@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Wajan Game vs Panah 200 km/jam — Pilot zach-d-films V2 Gemini</title>
+<style>
+  @font-face {
+    font-family: 'Cap';
+    src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2') format('woff2');
+    font-weight: 700;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Cap';
+    src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2');
+    font-weight: 800;
+    font-display: block;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #0b111b;
+    overflow: hidden;
+    height: 100%;
+  }
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #5b9fea;
+  }
+  #stage canvas {
+    display: block;
+    width: 1080px;
+    height: 1920px;
+  }
+  /* Lower-third bold kinetic caption strictly inside universal 9:16 safe area */
+  #cap-wrap {
+    position: absolute;
+    left: 65px;
+    width: 842px;
+    bottom: 486px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    pointer-events: none;
+    z-index: 10;
+  }
+  #cap {
+    max-width: 780px;
+    padding: 8px 18px;
+    text-align: center;
+    font-family: 'Cap', sans-serif;
+    font-weight: 800;
+    font-size: 66px;
+    line-height: 1.06;
+    letter-spacing: -0.6px;
+    text-transform: uppercase;
+    color: #ffffff;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 6.5px rgba(9, 16, 28, 0.80);
+    text-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.60),
+      0 10px 28px rgba(0, 0, 0, 0.38);
+    transform-origin: center bottom;
+    white-space: nowrap;
+  }
+  #cap:empty {
+    display: none;
+  }
+  #cap .hl-gold { color: #ffd147; }
+  #cap .hl-red { color: #ff4b4b; }
+  #cap .hl-cyan { color: #38bdf8; }
+  #micro-note {
+    position: absolute;
+    left: 78px;
+    bottom: 432px;
+    font-family: 'Cap', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.2px;
+    color: rgba(235, 245, 255, 0.82);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+    pointer-events: none;
+    z-index: 11;
+    opacity: 0;
+  }
+  #fade {
+    position: absolute;
+    inset: 0;
+    background: #000000;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 20;
+  }
+  #safe-guide {
+    display: none;
+    position: absolute;
+    top: 14%;
+    right: 16%;
+    bottom: 22%;
+    left: 6%;
+    border: 3px dashed rgba(255, 232, 110, 0.85);
+    z-index: 30;
+    pointer-events: none;
+  }
+  #hud {
+    display: none;
+    position: fixed;
+    left: 1094px;
+    top: 12px;
+    color: #cdd6e5;
+    font: 14px/1.5 ui-monospace, Consolas, monospace;
+  }
+  body.preview #hud { display: block; }
+  body.show-safe #safe-guide { display: block; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./node_modules/three/build/three.module.js",
+    "three/addons/": "./node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="stage">
+  <div id="fade"></div>
+  <div id="cap-wrap"><div id="cap"></div></div>
+  <div id="micro-note">*Simulasi visual — jangan dicoba</div>
+  <div id="safe-guide" data-guide-chrome="1"></div>
+</div>
+<div id="hud" data-guide-chrome="1"></div>
+<script type="module" src="./src/main-gemini.js"></script>
+</body>
+</html>

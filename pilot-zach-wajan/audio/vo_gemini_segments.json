@@ -1,0 +1,74 @@
+{
+  "voice": "Gemini Puck (audio/vo_gemini_puck.wav)",
+  "source_duration": 31.451,
+  "total_duration": 29.59,
+  "trimmed_seconds": 1.861,
+  "time_stretch": 1.0,
+  "keep_ranges_raw": [
+    [
+      0.18,
+      16.08
+    ],
+    [
+      16.86,
+      24.24
+    ],
+    [
+      25.0,
+      31.31
+    ]
+  ],
+  "speech_first_onset": 0.05,
+  "speech_last_offset": 29.31,
+  "dead_tail": 0.28,
+  "word_count": 64,
+  "words_per_sec": 2.16,
+  "transcript": "Wajan game nahan peluru, sanggup tahan panah. Panah melesat 200 km per jam. Banyak mengira besi pasti menang. Padahal bukan bahannya, tapi ketebalannya. 4,5 mili, lawan 0,6. Di wajan besi cor tebal, panah mental. Tapi besi cor getas, bikin retak dan tangan terhentak. Sementara di panci aluminium tipis, langsung jubol tembus. Kalau pake busur kompown baja, menurutmu wajan ini kuat atau pecah.",
+  "whisper_segments": [
+    {
+      "start": 0.0,
+      "end": 2.52,
+      "text": "Wajan game nahan peluru, sanggup tahan panah."
+    },
+    {
+      "start": 2.68,
+      "end": 5.06,
+      "text": "Panah melesat 200 km per jam."
+    },
+    {
+      "start": 5.44,
+      "end": 7.52,
+      "text": "Banyak mengira besi pasti menang."
+    },
+    {
+      "start": 7.8,
+      "end": 10.72,
+      "text": "Padahal bukan bahannya, tapi ketebalannya."
+    },
+    {
+      "start": 11.18,
+      "end": 13.86,
+      "text": "4,5 mili, lawan 0,6."
+    },
+    {
+      "start": 14.4,
+      "end": 16.92,
+      "text": "Di wajan besi cor tebal, panah mental."
+    },
+    {
+      "start": 17.22,
+      "end": 20.72,
+      "text": "Tapi besi cor getas, bikin retak dan tangan terhentak."
+    },
+    {
+      "start": 21.18,
+      "end": 24.62,
+      "text": "Sementara di panci aluminium tipis, langsung jubol tembus."
+    },
+    {
+      "start": 25.08,
+      "end": 29.32,
+      "text": "Kalau pake busur kompown baja, menurutmu wajan ini kuat atau pecah."
+    }
+  ]
+}
