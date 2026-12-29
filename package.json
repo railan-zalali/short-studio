@@ -1,0 +1,24 @@
+{
+  "name": "short-studio",
+  "version": "1.0.0",
+  "description": "Viral 9:16 3D marble race scene rendered frame-by-frame to 1080x1920 60fps MP4 via FFmpeg",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "audio": "node scripts/generate-audio.mjs",
+    "render": "node scripts/render.mjs",
+    "render:preview": "node scripts/render.mjs --preview",
+    "test:safe-area": "node scripts/test-safe-area.mjs",
+    "coach:audio": "node scripts/generate-coach-audio.mjs",
+    "coach:preview": "node scripts/render-coach.mjs --preview",
+    "coach:render": "node scripts/render-coach.mjs",
+    "coach:test-safe-area": "node scripts/test-coach-safe-area.mjs"
+  },
+  "dependencies": {
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.51.1"
+  }
+}

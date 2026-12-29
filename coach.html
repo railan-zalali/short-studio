@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seven Mornings — Callahan Desk (9:16)</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/coach.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/examples/jsm/": "./node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="stage-wrap" id="stage-wrap">
+        <canvas id="coach-canvas" width="1080" height="1920"></canvas>
+        <div class="editorial-scrim"></div>
+        <div class="grain-layer"></div>
+
+        <div class="coach-hud" id="coach-hud" aria-hidden="true">
+          <div class="hud-header-block">
+            <div class="top-meta" id="top-meta">
+              <div class="day-pill">
+                <span class="day-dot"></span>
+                <span id="day-name">MONDAY</span>
+              </div>
+              <div class="day-index" id="day-index">01 / 07</div>
+            </div>
+
+            <div class="top-rule-track">
+              <div class="top-rule-fill" id="top-rule-fill"></div>
+            </div>
+
+            <div class="kicker-row" id="kicker-row">
+              <span class="kicker-dash"></span>
+              <span class="kicker-text" id="kicker-text">THE PRIORITY</span>
+            </div>
+
+            <div class="quote-block" id="quote-block">
+              <p class="quote-lead" id="quote-lead"></p>
+              <p class="quote-punch" id="quote-punch"></p>
+              <div class="accent-underline-track">
+                <div class="accent-underline-fill" id="accent-underline-fill"></div>
+              </div>
+              <p class="quote-note" id="quote-note"></p>
+            </div>
+          </div>
+
+          <div class="artifact-spacer"></div>
+
+          <div class="hud-footer" id="hud-footer">
+            <div class="week-row">
+              <div class="week-strip" id="week-strip"></div>
+              <div class="series-tag" id="series-tag">SEVEN MORNINGS</div>
+            </div>
+
+            <div class="footer-rule"></div>
+
+            <div class="signature-row">
+              <div class="coach-id">
+                <span class="monogram" id="coach-monogram">GC</span>
+                <div class="coach-meta">
+                  <span class="coach-name" id="coach-name">Grant Callahan</span>
+                  <span class="coach-role" id="coach-practice">Callahan Desk</span>
+                </div>
+              </div>
+              <span class="coach-handle" id="coach-handle">@grantcallahan</span>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="safe-area-guide" id="safe-area-guide" data-guide-chrome aria-hidden="true">
+          <div class="safe-box"></div>
+        </div>
+      </div>
+
+      <div class="controls" id="controls">
+        <select class="day-select" id="day-select" aria-label="Weekday"></select>
+        <button class="btn" id="btn-play" type="button">Pause</button>
+        <button class="btn" id="btn-restart" type="button">Restart</button>
+        <button class="btn" id="btn-safe" type="button">Safe Area</button>
+        <input class="scrubber" id="scrubber" type="range" min="0" max="12" step="0.0166667" value="0" />
+        <span class="timecode" id="timecode">0.00 / 12.0s</span>
+      </div>
+    </div>
+
+    <script type="module" src="./src/coach-main.js"></script>
+  </body>
+</html>

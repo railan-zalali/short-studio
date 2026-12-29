@@ -1,0 +1,30 @@
+================================================================
+NASKAH VOICEOVER V2 — "Wajan Game vs Panah 200 km/jam"
+Gaya      : Explainer kartun 3D (remaster v2 sesuai AGENTS.md)
+Bahasa    : Bahasa Indonesia (dinamis, kontras energi, padat)
+Target    : Hook <= 1,8 dtk | 2,6–3,4 kata/dtk | Dead-tail <= 0,35 dtk
+================================================================
+
+1. HOOK IN MEDIAS RES (<= 1,8 dtk):
+   "Wajan game nahan peluru, sanggup tahan panah?"
+
+2. SETUP + SKALA KECEPATAN:
+   "Panah melesat dua ratus kilometer per jam. Banyak mengira besi pasti menang."
+
+3. TWIST DIEGETIK + ANGKA MM:
+   "Padahal bukan bahannya, tapi ketebalannya! Empat setengah mili lawan nol koma enam."
+
+4. BENTURAN WAJAN + COUNTER-INTUITIVE TWIST (BESI COR GETAS):
+   "Di wajan besi cor tebal,"
+   [Jeda Vacuum 100ms + Slow-Mo CLANG + Retak Halus ~0,54 dtk]
+   "panah mental, tapi besi cor getas, bikin retak dan tangan terhentak!"
+
+5. PEMBANDING PANCI TIPIS (TEMBUS TOTAL):
+   "Sementara di panci aluminium tipis,"
+   [Jeda Tembus & Panci Terhempas ~0,38 dtk]
+   "langsung jebol tembus!"
+
+6. ENDING DEBATE CTA (NO DEAD-TAIL):
+   "Kalau pakai busur compound baja, menurutmu wajan ini kuat atau pecah?"
+   [Berhenti rapi 0,28 dtk setelah suku kata terakhir]
+   [Mikro-teks aman di sudut layar: "*Simulasi visual — jangan dicoba"]

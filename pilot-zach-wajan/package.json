@@ -1,0 +1,14 @@
+{
+  "name": "pilot-zach-wajan",
+  "version": "1.0.0",
+  "description": "Pilot 3D cartoon explainer (zach-d-films style) in Bahasa Indonesia: Bisakah wajan menahan panah?",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "audio": "node scripts/generate-audio.mjs",
+    "test:safe-area": "node scripts/test-safe-area.mjs",
+    "stills": "node scripts/render.mjs --stills",
+    "render": "node scripts/render.mjs"
+  }
+}

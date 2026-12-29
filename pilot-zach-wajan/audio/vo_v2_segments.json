@@ -1,0 +1,74 @@
+{
+  "voice": "id-ID-ArdiNeural",
+  "total_duration": 22.332,
+  "hook_duration": 1.9909,
+  "dead_tail": 0.28,
+  "word_count": 66,
+  "words_per_sec": 2.96,
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Wajan game nahan peluru, sanggup tahan panah?",
+      "start": 0.05,
+      "end": 2.0409,
+      "dur": 1.9909,
+      "gap_after": 0.14
+    },
+    {
+      "id": "setup",
+      "text": "Panah melesat dua ratus kilometer per jam. Banyak mengira besi pasti menang.",
+      "start": 2.1809,
+      "end": 6.1073,
+      "dur": 3.9264,
+      "gap_after": 0.14
+    },
+    {
+      "id": "twist",
+      "text": "Padahal bukan bahannya, tapi ketebalannya! Empat setengah mili lawan nol koma enam.",
+      "start": 6.2473,
+      "end": 10.8132,
+      "dur": 4.5659,
+      "gap_after": 0.16
+    },
+    {
+      "id": "skillet_pre",
+      "text": "Di wajan besi cor tebal,",
+      "start": 10.9732,
+      "end": 12.1383,
+      "dur": 1.165,
+      "gap_after": 0.54
+    },
+    {
+      "id": "skillet_post",
+      "text": "panah mental, tapi besi cor getas, bikin retak dan tangan terhentak!",
+      "start": 12.6783,
+      "end": 15.8912,
+      "dur": 3.213,
+      "gap_after": 0.16
+    },
+    {
+      "id": "pot_pre",
+      "text": "Sementara di panci aluminium tipis,",
+      "start": 16.0512,
+      "end": 17.6153,
+      "dur": 1.564,
+      "gap_after": 0.38
+    },
+    {
+      "id": "pot_post",
+      "text": "langsung jebol tembus!",
+      "start": 17.9953,
+      "end": 18.834,
+      "dur": 0.8387,
+      "gap_after": 0.18
+    },
+    {
+      "id": "cta",
+      "text": "Kalau pakai busur compound baja, menurutmu wajan ini kuat atau pecah?",
+      "start": 19.014,
+      "end": 22.0519,
+      "dur": 3.0379,
+      "gap_after": 0.28
+    }
+  ]
+}

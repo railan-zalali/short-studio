@@ -1,0 +1,242 @@
+{
+  "series": "Seven Mornings",
+  "coach": {
+    "name": "Grant Callahan",
+    "monogram": "GC",
+    "practice": "Callahan Desk",
+    "role": "Executive & Operating Coach",
+    "handle": "@grantcallahan"
+  },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "durationSeconds": 12
+  },
+  "days": [
+    {
+      "index": 1,
+      "day": "Monday",
+      "short": "M",
+      "slug": "monday",
+      "file": "01_monday.mp4",
+      "kicker": "The Priority",
+      "lead": "A crowded calendar rarely means you are indispensable.",
+      "punch": "It means you stopped choosing.",
+      "line": "A crowded calendar rarely means you are indispensable. It means you stopped choosing.",
+      "note": "Pick one outcome before the inbox picks ten.",
+      "artifact": "compass",
+      "mode": "dark",
+      "palette": {
+        "bgTop": "#101622",
+        "bgBottom": "#1f1912",
+        "glow": "#6a5026",
+        "accent": "#e4b760",
+        "accentSoft": "#f6e0b0",
+        "ink": "#f7f2e8",
+        "muted": "rgba(247, 242, 232, 0.70)",
+        "rule": "rgba(228, 183, 96, 0.46)",
+        "surface": "rgba(22, 25, 34, 0.56)",
+        "metal": "#dbb05a",
+        "metalDark": "#5f461e"
+      },
+      "audio": {
+        "rootHz": 146.83,
+        "chordRatios": [1, 1.189, 1.498, 1.782, 2.245],
+        "shimmerHz": 880.0
+      }
+    },
+    {
+      "index": 2,
+      "day": "Tuesday",
+      "short": "T",
+      "slug": "tuesday",
+      "file": "02_tuesday.mp4",
+      "kicker": "The Standard",
+      "lead": "You do not have a motivation problem.",
+      "punch": "You have a vague finish line.",
+      "line": "You do not have a motivation problem. You have a vague finish line.",
+      "note": "Name what done looks like before noon.",
+      "artifact": "gauge",
+      "mode": "dark",
+      "palette": {
+        "bgTop": "#0e261d",
+        "bgBottom": "#191511",
+        "glow": "#366047",
+        "accent": "#e69364",
+        "accentSoft": "#f8cdb4",
+        "ink": "#f4f0e7",
+        "muted": "rgba(244, 240, 231, 0.70)",
+        "rule": "rgba(230, 147, 100, 0.46)",
+        "surface": "rgba(14, 30, 23, 0.56)",
+        "metal": "#d88556",
+        "metalDark": "#54301d"
+      },
+      "audio": {
+        "rootHz": 164.81,
+        "chordRatios": [1, 1.189, 1.498, 1.782, 2.378],
+        "shimmerHz": 987.77
+      }
+    },
+    {
+      "index": 3,
+      "day": "Wednesday",
+      "short": "W",
+      "slug": "wednesday",
+      "file": "03_wednesday.mp4",
+      "kicker": "The Bottleneck",
+      "lead": "Every decision you keep rescuing",
+      "punch": "teaches your team to wait for permission.",
+      "line": "Every decision you keep rescuing teaches your team to wait for permission.",
+      "note": "Hand back the call, not just the task.",
+      "artifact": "rings",
+      "mode": "dark",
+      "palette": {
+        "bgTop": "#0c2230",
+        "bgBottom": "#12242c",
+        "glow": "#276177",
+        "accent": "#ecbe5e",
+        "accentSoft": "#f8e3b2",
+        "ink": "#eef3f6",
+        "muted": "rgba(238, 243, 246, 0.70)",
+        "rule": "rgba(236, 190, 94, 0.44)",
+        "surface": "rgba(12, 28, 38, 0.56)",
+        "metal": "#82bdce",
+        "metalDark": "#294f5c"
+      },
+      "audio": {
+        "rootHz": 174.61,
+        "chordRatios": [1, 1.26, 1.498, 1.888, 2.245],
+        "shimmerHz": 1046.5
+      }
+    },
+    {
+      "index": 4,
+      "day": "Thursday",
+      "short": "T",
+      "slug": "thursday",
+      "file": "04_thursday.mp4",
+      "kicker": "The Leverage",
+      "lead": "Discounting your price buys a client today",
+      "punch": "and trains them to doubt you tomorrow.",
+      "line": "Discounting your price buys a client today and trains them to doubt you tomorrow.",
+      "note": "Hold the number. Raise the clarity.",
+      "artifact": "balance",
+      "mode": "dark",
+      "palette": {
+        "bgTop": "#2c1118",
+        "bgBottom": "#191115",
+        "glow": "#6b2b34",
+        "accent": "#eccb90",
+        "accentSoft": "#f8e8c8",
+        "ink": "#f7f0e9",
+        "muted": "rgba(247, 240, 233, 0.70)",
+        "rule": "rgba(236, 203, 144, 0.46)",
+        "surface": "rgba(38, 17, 22, 0.56)",
+        "metal": "#e2c388",
+        "metalDark": "#5f4828"
+      },
+      "audio": {
+        "rootHz": 196.0,
+        "chordRatios": [1, 1.189, 1.498, 1.782, 2.245],
+        "shimmerHz": 1174.66
+      }
+    },
+    {
+      "index": 5,
+      "day": "Friday",
+      "short": "F",
+      "slug": "friday",
+      "file": "05_friday.mp4",
+      "kicker": "The Ledger",
+      "lead": "Stop grading your week by hours spent.",
+      "punch": "Audit which promises actually cleared.",
+      "line": "Stop grading your week by hours spent. Audit which promises actually cleared.",
+      "note": "Close two open loops before you log off.",
+      "artifact": "ledger",
+      "mode": "dark",
+      "palette": {
+        "bgTop": "#131c33",
+        "bgBottom": "#181b26",
+        "glow": "#364878",
+        "accent": "#e6ce88",
+        "accentSoft": "#f6e9c2",
+        "ink": "#f1f3f8",
+        "muted": "rgba(241, 243, 248, 0.70)",
+        "rule": "rgba(230, 206, 136, 0.44)",
+        "surface": "rgba(18, 25, 44, 0.56)",
+        "metal": "#ced7e8",
+        "metalDark": "#4b556e"
+      },
+      "audio": {
+        "rootHz": 220.0,
+        "chordRatios": [1, 1.26, 1.498, 1.888, 2.245],
+        "shimmerHz": 1318.51
+      }
+    },
+    {
+      "index": 6,
+      "day": "Saturday",
+      "short": "S",
+      "slug": "saturday",
+      "file": "06_saturday.mp4",
+      "kicker": "The Margin",
+      "lead": "Busy founders react all week.",
+      "punch": "Sharp ones keep an hour where nobody needs them.",
+      "line": "Busy founders react all week. Sharp ones keep an hour where nobody needs them.",
+      "note": "White space is where better bets appear.",
+      "artifact": "arch",
+      "mode": "light",
+      "palette": {
+        "bgTop": "#efe6d6",
+        "bgBottom": "#dfd1ba",
+        "glow": "#fff6e5",
+        "accent": "#9a5d27",
+        "accentSoft": "#b77438",
+        "ink": "#1e1812",
+        "muted": "rgba(30, 24, 18, 0.66)",
+        "rule": "rgba(154, 93, 39, 0.42)",
+        "surface": "rgba(239, 230, 214, 0.62)",
+        "metal": "#a66c35",
+        "metalDark": "#4c3119"
+      },
+      "audio": {
+        "rootHz": 130.81,
+        "chordRatios": [1, 1.26, 1.498, 1.888, 2.245],
+        "shimmerHz": 783.99
+      }
+    },
+    {
+      "index": 7,
+      "day": "Sunday",
+      "short": "S",
+      "slug": "sunday",
+      "file": "07_sunday.mp4",
+      "kicker": "The Reset",
+      "lead": "Do not carry last week’s clutter into Monday",
+      "punch": "and call it momentum.",
+      "line": "Do not carry last week’s clutter into Monday and call it momentum.",
+      "note": "Clear the desk. Start the week lighter.",
+      "artifact": "astrolabe",
+      "mode": "dark",
+      "palette": {
+        "bgTop": "#261913",
+        "bgBottom": "#15121a",
+        "glow": "#75472a",
+        "accent": "#e8a26a",
+        "accentSoft": "#f8d0ad",
+        "ink": "#f6eee2",
+        "muted": "rgba(246, 238, 226, 0.70)",
+        "rule": "rgba(232, 162, 106, 0.46)",
+        "surface": "rgba(32, 22, 18, 0.56)",
+        "metal": "#d9915b",
+        "metalDark": "#59361e"
+      },
+      "audio": {
+        "rootHz": 233.08,
+        "chordRatios": [1, 1.26, 1.498, 1.888, 2.245],
+        "shimmerHz": 932.33
+      }
+    }
+  ]
+}

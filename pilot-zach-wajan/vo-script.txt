@@ -1,0 +1,62 @@
+================================================================
+NASKAH VOICEOVER — "Bisakah wajan menahan panah?"
+Gaya      : Explainer kartun 3D (what-if visual, ala zach-d-films)
+Bahasa    : Bahasa Indonesia (natural, energik, rasa ingin tahu)
+Durasi    : 24,0 detik (9:16, 1080x1920)
+Catatan   : Rekam/generate di aplikasi VO pilihan, lalu letakkan
+            di track suara di atas output\pilot-zach-wajan.mp4.
+            Audio video saat ini berisi SFX + musik latar tipis
+            (tanpa VO) dengan ruang frekuensi tengah agar VO jelas.
+            Ini skenario visual "what-if", bukan klaim uji keamanan.
+================================================================
+
+[00.08 - 02.95] SHOT 1 — HOOK (Pemanah membidik karakter berwajan)
+  00.08 - 01.50 | Caption: BISAKAH WAJAN
+  01.50 - 02.95 | Caption: MENAHAN PANAH?
+  VO: "Bisakah wajan menahan panah?"
+  Intonasi: Penasaran, hook cepat & punchy. Beri jeda 0,25 dtk sebelum cut.
+
+[03.05 - 05.88] SHOT 2 — MISKONSEPSI (Karakter pede mengetuk wajan)
+  03.05 - 04.50 | Caption: BESI PASTI
+  04.50 - 05.88 | Caption: SELALU MENANG
+  VO: "Banyak yang mengira, besi pasti selalu menang."
+  Intonasi: Percaya diri / santai. Sinkronkan kata "besi" dekat ketukan pertama (03.92 dtk).
+
+[05.80 - 06.32] TRANSISI — DIP TO BLACK (twist boom)
+  (Jeda napas singkat ~0,4 dtk mengikuti efek dip-to-black.)
+
+[06.30 - 08.95] SHOT 3 — TWIST (Zoom potongan tebal wajan vs panci tipis)
+  06.30 - 07.62 | Caption: TAPI KETEBALAN
+  07.62 - 08.95 | Caption: YANG MENENTUKAN
+  VO: "Tapi ketebalan yang menentukan."
+  Intonasi: Tegas & membalik ekspektasi, sedikit tekan kata "ketebalan".
+
+[09.08 - 14.92] SHOT 4 — MEKANISME SLOW-MO (Panah menghantam wajan besi)
+  09.08 - 11.45 | Caption: WAJAN BESI
+  11.45 - 14.92 | Caption: PANAH MENTAL
+  VO: "Di wajan besi tebal, panah langsung mental."
+  Intonasi:
+    - "Di wajan besi tebal," -> 09.10 - 10.60 (bangun tensi menuju benturan 10.65 dtk)
+    - (Hening 0,6-0,8 dtk saat dentuman CLANG 10.65 dtk)
+    - "panah langsung mental." -> 11.45 - 13.40 (ekspresif & sedikit lega)
+
+[15.08 - 19.92] SHOT 5 — PEMBANDING (Panah menembus panci tipis)
+  15.08 - 17.20 | Caption: PANCI TIPIS
+  17.20 - 19.92 | Caption: LANGSUNG TEMBUS
+  VO: "Sementara di panci tipis, langsung tembus."
+  Intonasi:
+    - "Sementara di panci tipis," -> 15.10 - 16.05
+    - (Efek robek/tembus di 16.05 - 16.38 dtk)
+    - "langsung tembus." -> 17.20 - 18.80 (tegas & cepat)
+
+[20.05 - 23.96] SHOT 6 — PAYOFF (Wajan diangkat, pemanah angkat jempol)
+  20.05 - 21.35 | Caption: WAJAN MENANG
+  21.35 - 22.65 | Caption: JANGAN COBA
+  22.65 - 23.96 | Caption: DI RUMAH
+  VO: "Wajan menang — tapi jangan coba di rumah!"
+  Intonasi: Hangat, ringan, tersenyum di akhir. Berhenti rapi sebelum 23.80 dtk.
+
+----------------------------------------------------------------
+TEKS VO LENGKAP (SIAP TEMPEL KE APLIKASI TTS / REKAMAN):
+"Bisakah wajan menahan panah? Banyak yang mengira, besi pasti selalu menang. Tapi ketebalan yang menentukan. Di wajan besi tebal, panah langsung mental. Sementara di panci tipis, langsung tembus. Wajan menang — tapi jangan coba di rumah!"
+----------------------------------------------------------------
