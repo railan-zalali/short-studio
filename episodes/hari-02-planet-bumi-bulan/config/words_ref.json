@@ -1,0 +1,203 @@
+{
+  "schema": "short-studio.words_ref.v1",
+  "episodeId": "hari-02-planet-bumi-bulan",
+  "status": "estimated_no_vo",
+  "voiceoverNote": "Estimasi ~2.9 kata/dtk dari naskah acuan BRIEF-HARI-02.md. Ketika VO asli direkam, ganti array `beats` dengan output faster-whisper word timestamps — tanpa perlu mengubah kode scene/animasi.",
+  "scriptVo": "Semua planet di tata surya ternyata muat kalau dijajarkan di antara Bumi dan Bulan. Terdengar mustahil, kan? Apalagi Jupiter saja ukurannya ratusan kali Bumi. Tapi jarak terjauh Bumi ke Bulan itu sekitar empat ratus lima ribu lima ratus kilometer. Kalau tujuh planet lain dijumlahkan diameternya, totalnya cuma tiga ratus delapan puluh ribu kilometer. [JEDA SFX 0.50s] Bahkan Bumi pun masih muat menyelip! Jadi ruang kosong langit itu jauh lebih gila dari yang kita kira, sampai...",
+  "colorTokens": {
+    "white": "#FFFFFF",
+    "cyan": "#38E8FF",
+    "gold": "#FFD147",
+    "red": "#FF4B4B"
+  },
+  "lastWordEnd": 26.56,
+  "videoEnd": 26.80,
+  "beats": [
+    {
+      "start": 0.00,
+      "end": 1.05,
+      "tokens": [
+        { "text": "SEMUA PLANET", "color": "cyan", "start": 0.00, "end": 0.72 },
+        { "text": "DI", "color": "white", "start": 0.72, "end": 1.05 }
+      ]
+    },
+    {
+      "start": 1.05,
+      "end": 2.02,
+      "tokens": [
+        { "text": "TATA SURYA", "color": "white", "start": 1.05, "end": 2.02 }
+      ]
+    },
+    {
+      "start": 2.02,
+      "end": 2.86,
+      "tokens": [
+        { "text": "TERNYATA", "color": "white", "start": 2.02, "end": 2.45 },
+        { "text": "MUAT", "color": "cyan", "start": 2.45, "end": 2.86 }
+      ]
+    },
+    {
+      "start": 2.86,
+      "end": 3.74,
+      "tokens": [
+        { "text": "DIJAJARKAN", "color": "white", "start": 2.86, "end": 3.45 },
+        { "text": "ANTARA", "color": "white", "start": 3.45, "end": 3.74 }
+      ]
+    },
+    {
+      "start": 3.74,
+      "end": 4.66,
+      "tokens": [
+        { "text": "BUMI & BULAN", "color": "gold", "start": 3.74, "end": 4.66 }
+      ]
+    },
+    {
+      "start": 4.76,
+      "end": 5.75,
+      "tokens": [
+        { "text": "TERDENGAR", "color": "white", "start": 4.76, "end": 5.20 },
+        { "text": "MUSTAHIL?", "color": "red", "start": 5.20, "end": 5.75 }
+      ]
+    },
+    {
+      "start": 5.78,
+      "end": 6.72,
+      "tokens": [
+        { "text": "APALAGI", "color": "white", "start": 5.78, "end": 6.18 },
+        { "text": "JUPITER", "color": "gold", "start": 6.18, "end": 6.72 }
+      ]
+    },
+    {
+      "start": 6.72,
+      "end": 7.56,
+      "tokens": [
+        { "text": "UKURANNYA", "color": "white", "start": 6.72, "end": 7.18 },
+        { "text": "RATUSAN", "color": "red", "start": 7.18, "end": 7.56 }
+      ]
+    },
+    {
+      "start": 7.56,
+      "end": 8.42,
+      "tokens": [
+        { "text": "KALI", "color": "white", "start": 7.56, "end": 7.90 },
+        { "text": "BUMI", "color": "cyan", "start": 7.90, "end": 8.42 }
+      ]
+    },
+    {
+      "start": 8.58,
+      "end": 9.52,
+      "tokens": [
+        { "text": "TAPI", "color": "white", "start": 8.58, "end": 8.86 },
+        { "text": "JARAK", "color": "white", "start": 8.86, "end": 9.16 },
+        { "text": "TERJAUH", "color": "cyan", "start": 9.16, "end": 9.52 }
+      ]
+    },
+    {
+      "start": 9.52,
+      "end": 10.52,
+      "tokens": [
+        { "text": "BUMI KE BULAN", "color": "white", "start": 9.52, "end": 10.52 }
+      ]
+    },
+    {
+      "start": 10.52,
+      "end": 11.35,
+      "tokens": [
+        { "text": "SEKITAR", "color": "white", "start": 10.52, "end": 11.02 },
+        { "text": "APOGEE", "color": "cyan", "start": 11.02, "end": 11.35 }
+      ]
+    },
+    {
+      "start": 11.35,
+      "end": 13.56,
+      "tokens": [
+        { "text": "405.500 KM", "color": "gold", "start": 11.35, "end": 13.56 }
+      ]
+    },
+    {
+      "start": 13.76,
+      "end": 14.95,
+      "tokens": [
+        { "text": "7 PLANET", "color": "cyan", "start": 13.76, "end": 14.42 },
+        { "text": "LAIN", "color": "white", "start": 14.42, "end": 14.95 }
+      ]
+    },
+    {
+      "start": 14.95,
+      "end": 16.05,
+      "tokens": [
+        { "text": "DIJUMLAHKAN", "color": "white", "start": 14.95, "end": 15.55 },
+        { "text": "DIAMETERNYA", "color": "white", "start": 15.55, "end": 16.05 }
+      ]
+    },
+    {
+      "start": 16.05,
+      "end": 16.92,
+      "tokens": [
+        { "text": "TOTALNYA", "color": "white", "start": 16.05, "end": 16.48 },
+        { "text": "CUMA", "color": "white", "start": 16.48, "end": 16.92 }
+      ]
+    },
+    {
+      "start": 16.92,
+      "end": 18.82,
+      "tokens": [
+        { "text": "380.000 KM", "color": "gold", "start": 16.92, "end": 18.82 }
+      ]
+    },
+    {
+      "start": 19.38,
+      "end": 20.15,
+      "tokens": [
+        { "text": "BAHKAN", "color": "white", "start": 19.38, "end": 19.72 },
+        { "text": "BUMI PUN", "color": "gold", "start": 19.72, "end": 20.15 }
+      ]
+    },
+    {
+      "start": 20.15,
+      "end": 21.78,
+      "tokens": [
+        { "text": "MASIH MUAT", "color": "cyan", "start": 20.15, "end": 21.05 },
+        { "text": "MENYELIP!", "color": "white", "start": 21.05, "end": 21.78 }
+      ]
+    },
+    {
+      "start": 21.95,
+      "end": 23.08,
+      "tokens": [
+        { "text": "JADI", "color": "white", "start": 21.95, "end": 22.30 },
+        { "text": "RUANG KOSONG", "color": "cyan", "start": 22.30, "end": 23.08 }
+      ]
+    },
+    {
+      "start": 23.08,
+      "end": 24.08,
+      "tokens": [
+        { "text": "LANGIT ITU", "color": "white", "start": 23.08, "end": 24.08 }
+      ]
+    },
+    {
+      "start": 24.08,
+      "end": 25.12,
+      "tokens": [
+        { "text": "JAUH", "color": "white", "start": 24.08, "end": 24.48 },
+        { "text": "LEBIH GILA", "color": "red", "start": 24.48, "end": 25.12 }
+      ]
+    },
+    {
+      "start": 25.12,
+      "end": 26.02,
+      "tokens": [
+        { "text": "DARI YANG", "color": "white", "start": 25.12, "end": 25.56 },
+        { "text": "KITA KIRA", "color": "white", "start": 25.56, "end": 26.02 }
+      ]
+    },
+    {
+      "start": 26.02,
+      "end": 26.56,
+      "tokens": [
+        { "text": "SAMPAI...", "color": "cyan", "start": 26.02, "end": 26.56 }
+      ]
+    }
+  ]
+}

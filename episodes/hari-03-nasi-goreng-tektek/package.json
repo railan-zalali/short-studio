@@ -1,0 +1,14 @@
+{
+  "name": "hari-03-nasi-goreng-tektek",
+  "version": "1.0.0",
+  "description": "Hari 3 Shorts 9:16: Kenapa Nasi Goreng Abang Tek-Tek Lebih Enak dari Buatan Rumah?",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "audio": "node scripts/generate-audio.mjs",
+    "test:safe-area": "node scripts/test-safe-area.mjs",
+    "stills": "node scripts/render.mjs --stills",
+    "render": "node scripts/render.mjs"
+  }
+}

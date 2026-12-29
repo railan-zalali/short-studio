@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:," />
+  <title>Hari 2 — Semua Planet Muat di Antara Bumi dan Bulan?</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="space-canvas" width="1080" height="1920"></canvas>
+    <svg id="overlay-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+    <div id="graph-layer">
+      <svg id="graph-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+    </div>
+    <div id="hud-layer">
+      <div id="telemetry-card">
+        <div class="t-label" id="tel-label">TOTAL 7 PLANET</div>
+        <div class="t-value" id="tel-value">0 km</div>
+        <div class="t-sub" id="tel-sub">CELAH: 397.392 km</div>
+      </div>
+      <div id="summary-card">
+        <div class="s-row">
+          <div class="s-item">
+            <div class="s-k">8 PLANET (RATA-RATA)</div>
+            <div class="s-v" style="color:#38E8FF">392.752 KM</div>
+          </div>
+          <div class="s-item" style="flex:0 0 auto;font-family:'Inter Tight',sans-serif;font-weight:800;font-size:38px;color:#3CF2A0">&lt;</div>
+          <div class="s-item">
+            <div class="s-k">APOGEE BUMI–BULAN</div>
+            <div class="s-v" style="color:#FFD147">405.500 KM</div>
+          </div>
+        </div>
+        <div class="s-note">Tanpa cincin Saturnus · sisa celah permukaan ±4.640 km</div>
+      </div>
+      <div id="pills-root"></div>
+    </div>
+    <div id="flash-overlay"></div>
+    <div id="whip-streak"></div>
+    <div id="caption-zone">
+      <div id="caption-box"></div>
+    </div>
+    <div id="footnote">Sumber: NASA Planetary Fact Sheet (diameter rata-rata)</div>
+    <div id="safe-debug"></div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

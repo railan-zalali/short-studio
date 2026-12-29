@@ -1,0 +1,358 @@
+{
+  "version": "1.0",
+  "mode": "estimated_ref_no_vo",
+  "note": "Timing estimasi berbasis 77 kata naskah (~2,92 kata/dtk) + jeda SFX 0,45 dtk. Saat VO asli siap, cukup ganti timestamp words & beats di file ini (tanpa mengubah scene).",
+  "fullScript": "Layar HP kamu tahan palu di tengah, tapi pecah jatuh setinggi lutut? Ini bukan karena kacanya murahan. Kaca HP modern justru dikeraskan dengan tekanan luar super padat, biar tahan gores dan benturan rata. Masalahnya, kalau yang kena duluan itu sudut tipisnya, atau satu butir pasir tajam, [JEDA SFX 0.45s: klik benturan mikro + jaring retak] pelindung tekannya jebol. Tegangan yang tadinya mengunci kaca malah meledak keluar, dan retaknya menjalar hampir seribu lima ratus meter per detik! Kalau HP jatuh, kamu tim casing tebal atau nekat polosan?",
+  "wordCount": 77,
+  "duration": 27.0,
+  "sfxGap": { "start": 15.65, "end": 16.10 },
+  "captions": [
+    {
+      "start": 0.06,
+      "end": 0.72,
+      "tokens": [
+        { "text": "LAYAR", "color": "white" },
+        { "text": "HP", "color": "white" }
+      ]
+    },
+    {
+      "start": 0.72,
+      "end": 1.08,
+      "tokens": [
+        { "text": "KAMU", "color": "white" }
+      ]
+    },
+    {
+      "start": 1.08,
+      "end": 1.84,
+      "tokens": [
+        { "text": "TAHAN", "color": "gold" },
+        { "text": "PALU", "color": "gold" }
+      ]
+    },
+    {
+      "start": 1.84,
+      "end": 2.46,
+      "tokens": [
+        { "text": "DI", "color": "white" },
+        { "text": "TENGAH,", "color": "white" }
+      ]
+    },
+    {
+      "start": 2.48,
+      "end": 2.78,
+      "tokens": [
+        { "text": "TAPI", "color": "white" }
+      ]
+    },
+    {
+      "start": 2.78,
+      "end": 3.44,
+      "tokens": [
+        { "text": "PECAH", "color": "red" },
+        { "text": "JATUH", "color": "white" }
+      ]
+    },
+    {
+      "start": 3.44,
+      "end": 4.14,
+      "tokens": [
+        { "text": "SETINGGI", "color": "white" },
+        { "text": "LUTUT?", "color": "gold" }
+      ]
+    },
+    {
+      "start": 4.24,
+      "end": 4.78,
+      "tokens": [
+        { "text": "INI", "color": "white" },
+        { "text": "BUKAN", "color": "white" }
+      ]
+    },
+    {
+      "start": 4.78,
+      "end": 5.28,
+      "tokens": [
+        { "text": "KARENA", "color": "white" },
+        { "text": "KACANYA", "color": "white" }
+      ]
+    },
+    {
+      "start": 5.28,
+      "end": 5.86,
+      "tokens": [
+        { "text": "MURAHAN.", "color": "gold" }
+      ]
+    },
+    {
+      "start": 5.98,
+      "end": 6.82,
+      "tokens": [
+        { "text": "KACA", "color": "cyan" },
+        { "text": "HP", "color": "cyan" },
+        { "text": "MODERN", "color": "white" }
+      ]
+    },
+    {
+      "start": 6.82,
+      "end": 7.64,
+      "tokens": [
+        { "text": "JUSTRU", "color": "white" },
+        { "text": "DIKERASKAN", "color": "white" }
+      ]
+    },
+    {
+      "start": 7.64,
+      "end": 8.64,
+      "tokens": [
+        { "text": "TEKANAN", "color": "cyan" },
+        { "text": "LUAR", "color": "cyan" }
+      ]
+    },
+    {
+      "start": 8.64,
+      "end": 9.38,
+      "tokens": [
+        { "text": "SUPER", "color": "white" },
+        { "text": "PADAT,", "color": "white" }
+      ]
+    },
+    {
+      "start": 9.38,
+      "end": 10.16,
+      "tokens": [
+        { "text": "TAHAN", "color": "gold" },
+        { "text": "GORES", "color": "gold" }
+      ]
+    },
+    {
+      "start": 10.16,
+      "end": 11.00,
+      "tokens": [
+        { "text": "BENTURAN", "color": "white" },
+        { "text": "RATA.", "color": "white" }
+      ]
+    },
+    {
+      "start": 11.12,
+      "end": 11.72,
+      "tokens": [
+        { "text": "MASALAHNYA,", "color": "white" }
+      ]
+    },
+    {
+      "start": 11.72,
+      "end": 12.66,
+      "tokens": [
+        { "text": "KENA", "color": "white" },
+        { "text": "DULUAN", "color": "white" }
+      ]
+    },
+    {
+      "start": 12.66,
+      "end": 13.48,
+      "tokens": [
+        { "text": "SUDUT", "color": "red" },
+        { "text": "TIPISNYA,", "color": "red" }
+      ]
+    },
+    {
+      "start": 13.48,
+      "end": 14.18,
+      "tokens": [
+        { "text": "ATAU", "color": "white" },
+        { "text": "SATU", "color": "white" }
+      ]
+    },
+    {
+      "start": 14.18,
+      "end": 14.84,
+      "tokens": [
+        { "text": "BUTIR", "color": "white" }
+      ]
+    },
+    {
+      "start": 14.84,
+      "end": 15.62,
+      "tokens": [
+        { "text": "PASIR", "color": "red" },
+        { "text": "TAJAM,", "color": "red" }
+      ]
+    },
+    {
+      "start": 16.10,
+      "end": 16.72,
+      "tokens": [
+        { "text": "PELINDUNG", "color": "white" },
+        { "text": "TEKANNYA", "color": "cyan" }
+      ]
+    },
+    {
+      "start": 16.72,
+      "end": 17.30,
+      "tokens": [
+        { "text": "JEBOL.", "color": "red" }
+      ]
+    },
+    {
+      "start": 17.42,
+      "end": 18.28,
+      "tokens": [
+        { "text": "TEGANGAN", "color": "gold" },
+        { "text": "TADINYA", "color": "white" }
+      ]
+    },
+    {
+      "start": 18.28,
+      "end": 18.92,
+      "tokens": [
+        { "text": "MENGUNCI", "color": "white" },
+        { "text": "KACA", "color": "white" }
+      ]
+    },
+    {
+      "start": 18.92,
+      "end": 19.78,
+      "tokens": [
+        { "text": "MELEDAK", "color": "red" },
+        { "text": "KELUAR,", "color": "red" }
+      ]
+    },
+    {
+      "start": 19.78,
+      "end": 20.68,
+      "tokens": [
+        { "text": "DAN", "color": "white" },
+        { "text": "RETAKNYA", "color": "white" }
+      ]
+    },
+    {
+      "start": 20.68,
+      "end": 21.52,
+      "tokens": [
+        { "text": "MENJALAR", "color": "white" },
+        { "text": "HAMPIR", "color": "white" }
+      ]
+    },
+    {
+      "start": 21.52,
+      "end": 23.58,
+      "tokens": [
+        { "text": "1.500", "color": "cyan" },
+        { "text": "M/DTK!", "color": "cyan" }
+      ]
+    },
+    {
+      "start": 23.75,
+      "end": 24.48,
+      "tokens": [
+        { "text": "KALAU", "color": "white" },
+        { "text": "HP", "color": "white" },
+        { "text": "JATUH,", "color": "white" }
+      ]
+    },
+    {
+      "start": 24.48,
+      "end": 25.05,
+      "tokens": [
+        { "text": "KAMU", "color": "white" },
+        { "text": "TIM", "color": "white" }
+      ]
+    },
+    {
+      "start": 25.05,
+      "end": 25.75,
+      "tokens": [
+        { "text": "CASING", "color": "white" },
+        { "text": "TEBAL", "color": "gold" }
+      ]
+    },
+    {
+      "start": 25.75,
+      "end": 26.70,
+      "tokens": [
+        { "text": "NEKAT", "color": "white" },
+        { "text": "POLOSAN?", "color": "gold" }
+      ]
+    }
+  ],
+  "words": [
+    { "w": "Layar", "t0": 0.06, "t1": 0.38 },
+    { "w": "HP", "t0": 0.38, "t1": 0.72 },
+    { "w": "kamu", "t0": 0.72, "t1": 1.08 },
+    { "w": "tahan", "t0": 1.08, "t1": 1.44 },
+    { "w": "palu", "t0": 1.44, "t1": 1.84 },
+    { "w": "di", "t0": 1.84, "t1": 2.02 },
+    { "w": "tengah,", "t0": 2.02, "t1": 2.46 },
+    { "w": "tapi", "t0": 2.48, "t1": 2.78 },
+    { "w": "pecah", "t0": 2.78, "t1": 3.12 },
+    { "w": "jatuh", "t0": 3.12, "t1": 3.44 },
+    { "w": "setinggi", "t0": 3.44, "t1": 3.80 },
+    { "w": "lutut?", "t0": 3.80, "t1": 4.14 },
+    { "w": "Ini", "t0": 4.24, "t1": 4.46 },
+    { "w": "bukan", "t0": 4.46, "t1": 4.78 },
+    { "w": "karena", "t0": 4.78, "t1": 5.02 },
+    { "w": "kacanya", "t0": 5.02, "t1": 5.28 },
+    { "w": "murahan.", "t0": 5.28, "t1": 5.86 },
+    { "w": "Kaca", "t0": 5.98, "t1": 6.26 },
+    { "w": "HP", "t0": 6.26, "t1": 6.50 },
+    { "w": "modern", "t0": 6.50, "t1": 6.82 },
+    { "w": "justru", "t0": 6.82, "t1": 7.18 },
+    { "w": "dikeraskan", "t0": 7.18, "t1": 7.64 },
+    { "w": "dengan", "t0": 7.64, "t1": 7.86 },
+    { "w": "tekanan", "t0": 7.86, "t1": 8.26 },
+    { "w": "luar", "t0": 8.26, "t1": 8.64 },
+    { "w": "super", "t0": 8.64, "t1": 8.98 },
+    { "w": "padat,", "t0": 8.98, "t1": 9.38 },
+    { "w": "biar", "t0": 9.38, "t1": 9.58 },
+    { "w": "tahan", "t0": 9.58, "t1": 9.86 },
+    { "w": "gores", "t0": 9.86, "t1": 10.16 },
+    { "w": "dan", "t0": 10.16, "t1": 10.34 },
+    { "w": "benturan", "t0": 10.34, "t1": 10.68 },
+    { "w": "rata.", "t0": 10.68, "t1": 11.00 },
+    { "w": "Masalahnya,", "t0": 11.12, "t1": 11.72 },
+    { "w": "kalau", "t0": 11.72, "t1": 11.92 },
+    { "w": "yang", "t0": 11.92, "t1": 12.06 },
+    { "w": "kena", "t0": 12.06, "t1": 12.34 },
+    { "w": "duluan", "t0": 12.34, "t1": 12.66 },
+    { "w": "itu", "t0": 12.66, "t1": 12.80 },
+    { "w": "sudut", "t0": 12.80, "t1": 13.10 },
+    { "w": "tipisnya,", "t0": 13.10, "t1": 13.48 },
+    { "w": "atau", "t0": 13.48, "t1": 13.84 },
+    { "w": "satu", "t0": 13.84, "t1": 14.18 },
+    { "w": "butir", "t0": 14.18, "t1": 14.84 },
+    { "w": "pasir", "t0": 14.84, "t1": 15.22 },
+    { "w": "tajam,", "t0": 15.22, "t1": 15.62 },
+    { "w": "pelindung", "t0": 16.10, "t1": 16.44 },
+    { "w": "tekannya", "t0": 16.44, "t1": 16.72 },
+    { "w": "jebol.", "t0": 16.72, "t1": 17.30 },
+    { "w": "Tegangan", "t0": 17.42, "t1": 17.78 },
+    { "w": "yang", "t0": 17.78, "t1": 17.94 },
+    { "w": "tadinya", "t0": 17.94, "t1": 18.28 },
+    { "w": "mengunci", "t0": 18.28, "t1": 18.62 },
+    { "w": "kaca", "t0": 18.62, "t1": 18.92 },
+    { "w": "malah", "t0": 18.92, "t1": 19.16 },
+    { "w": "meledak", "t0": 19.16, "t1": 19.48 },
+    { "w": "keluar,", "t0": 19.48, "t1": 19.78 },
+    { "w": "dan", "t0": 19.78, "t1": 20.06 },
+    { "w": "retaknya", "t0": 20.06, "t1": 20.68 },
+    { "w": "menjalar", "t0": 20.68, "t1": 21.14 },
+    { "w": "hampir", "t0": 21.14, "t1": 21.52 },
+    { "w": "seribu", "t0": 21.52, "t1": 21.86 },
+    { "w": "lima", "t0": 21.86, "t1": 22.10 },
+    { "w": "ratus", "t0": 22.10, "t1": 22.40 },
+    { "w": "meter", "t0": 22.40, "t1": 22.84 },
+    { "w": "per", "t0": 22.84, "t1": 23.10 },
+    { "w": "detik!", "t0": 23.10, "t1": 23.58 },
+    { "w": "Kalau", "t0": 23.75, "t1": 24.02 },
+    { "w": "HP", "t0": 24.02, "t1": 24.24 },
+    { "w": "jatuh,", "t0": 24.24, "t1": 24.48 },
+    { "w": "kamu", "t0": 24.48, "t1": 24.78 },
+    { "w": "tim", "t0": 24.78, "t1": 25.05 },
+    { "w": "casing", "t0": 25.05, "t1": 25.40 },
+    { "w": "tebal", "t0": 25.40, "t1": 25.75 },
+    { "w": "atau", "t0": 25.75, "t1": 26.02 },
+    { "w": "nekat", "t0": 26.02, "t1": 26.32 },
+    { "w": "polosan?", "t0": 26.32, "t1": 26.70 }
+  ]
+}

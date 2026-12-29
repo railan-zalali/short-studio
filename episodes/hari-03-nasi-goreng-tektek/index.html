@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Hari 3 — Kenapa Nasi Goreng Abang Tek-Tek Lebih Enak?</title>
+<style>
+  @font-face {
+    font-family: 'Cap';
+    src: url('./fonts/montserrat-latin-700-normal.woff2') format('woff2');
+    font-weight: 700;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Cap';
+    src: url('./fonts/montserrat-latin-800-normal.woff2') format('woff2');
+    font-weight: 800;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'JB';
+    src: url('./fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+    font-weight: 500;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Inter';
+    src: url('./fonts/inter-500-normal.woff2') format('woff2');
+    font-weight: 500;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Inter';
+    src: url('./fonts/inter-600-normal.woff2') format('woff2');
+    font-weight: 600;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Inter';
+    src: url('./fonts/inter-700-normal.woff2') format('woff2');
+    font-weight: 700;
+    font-display: block;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #0a0f18;
+    overflow: hidden;
+    height: 100%;
+  }
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #10192b;
+  }
+  #stage canvas {
+    display: block;
+    width: 1080px;
+    height: 1920px;
+  }
+
+  /* Crisp DOM HUD cards strictly inside L>=65 (6%), R<=907 (84%), T>=269 (14%), B<=1498 (78%) */
+  #hud-badges {
+    position: absolute;
+    left: 78px;
+    width: 816px;
+    top: 300px;
+    pointer-events: none;
+    z-index: 9;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .hud-card {
+    display: none;
+    background: rgba(11, 16, 26, 0.90);
+    border: 4px solid #FFD147;
+    border-radius: 24px;
+    padding: 16px 26px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    min-width: 260px;
+  }
+  .hud-card .lbl {
+    font: 500 22px/1.1 'JB', monospace;
+    letter-spacing: 0.08em;
+    color: #d5dfec;
+    text-transform: uppercase;
+  }
+  .hud-card .val {
+    margin-top: 6px;
+    font: 800 50px/1.0 'Cap', sans-serif;
+    letter-spacing: -0.5px;
+    color: #FFFFFF;
+  }
+  .hud-card .bar {
+    margin-top: 12px;
+    width: 100%;
+    height: 14px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+  }
+  .hud-card .bar > i {
+    display: block;
+    height: 100%;
+    border-radius: 7px;
+    background: linear-gradient(90deg, #38bdf8, #ffd147 50%, #ff4b4b);
+  }
+  .hud-card.choice {
+    flex: 1;
+    max-width: 360px;
+    padding: 20px 22px;
+  }
+  .hud-card.choice .val {
+    font-size: 46px;
+  }
+  .hud-card.choice .sub {
+    margin-top: 8px;
+    font: 500 21px/1.15 'JB', monospace;
+    color: #e2e8f0;
+  }
+
+  /* Breakdown insert UI — strictly inside L>=65, R<=907, T>=269, B<=1498 */
+  #breakdown-ui {
+    display: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 8;
+  }
+  #bd-hd {
+    position: absolute;
+    left: 96px;
+    top: 292px;
+    font: 500 26px/1.2 'JB', monospace;
+    letter-spacing: 0.14em;
+    color: #d5dde8;
+  }
+  #bd-hd b {
+    color: #ffffff;
+    font-weight: 500;
+  }
+  #bd-leads {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    height: 1920px;
+  }
+  .bd-lb {
+    position: absolute;
+    width: 332px;
+    opacity: 0;
+    font-family: 'Inter', sans-serif;
+  }
+  .bd-lb .n {
+    font: 500 22px 'JB', monospace;
+    letter-spacing: 0.08em;
+  }
+  .bd-lb .t {
+    margin-top: 3px;
+    font: 700 30px/1.08 'Inter', sans-serif;
+    color: #f8fafc;
+    letter-spacing: -0.01em;
+  }
+  .bd-lb .s {
+    margin-top: 4px;
+    font: 500 19px 'JB', monospace;
+    color: #d5dde8;
+  }
+
+  /* Lower-third kinetic caption strictly inside L>=65 (6%), R<=907 (84%), T>=269 (14%), B<=1498 (78%) */
+  #cap-wrap {
+    position: absolute;
+    left: 68px;
+    width: 836px;
+    bottom: 458px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    pointer-events: none;
+    z-index: 12;
+  }
+  #cap {
+    max-width: 786px;
+    padding: 8px 14px;
+    text-align: center;
+    font-family: 'Cap', sans-serif;
+    font-weight: 800;
+    font-size: 62px;
+    line-height: 1.08;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 6.5px rgba(8, 12, 20, 0.88);
+    text-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.65),
+      0 10px 28px rgba(0, 0, 0, 0.45);
+    transform-origin: center bottom;
+    white-space: normal;
+  }
+  #cap:empty { display: none; }
+  #cap .hl-gold { color: #FFD147; }
+  #cap .hl-red  { color: #FF4B4B; }
+  #cap .hl-cyan { color: #38E8FF; }
+
+  #safe-guide {
+    display: none;
+    position: absolute;
+    top: 14%;
+    right: 16%;
+    bottom: 22%;
+    left: 6%;
+    border: 3px dashed rgba(255, 209, 71, 0.85);
+    z-index: 30;
+    pointer-events: none;
+  }
+  #hud {
+    display: none;
+    position: fixed;
+    left: 1094px;
+    top: 12px;
+    color: #cdd6e5;
+    font: 14px/1.5 ui-monospace, Consolas, monospace;
+  }
+  body.preview #hud { display: block; }
+  body.show-safe #safe-guide { display: block; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./node_modules/three/build/three.module.js",
+    "three/addons/": "./node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="stage">
+  <div id="hud-badges">
+    <div id="card-single" class="hud-card">
+      <div class="lbl" id="cs-lbl"></div>
+      <div class="val" id="cs-val"></div>
+      <div class="bar" id="cs-bar" style="display:none"><i id="cs-fill"></i></div>
+    </div>
+    <div id="card-api" class="hud-card choice" style="border-color:#FF7B24;background:rgba(28,14,6,0.92);">
+      <div class="lbl" style="color:#ffd147;">PILIHAN 1</div>
+      <div class="val" style="color:#FFD147;">API JET</div>
+      <div class="sub">&gt;300°C · WOK HEI</div>
+    </div>
+    <div id="card-bumbu" class="hud-card choice" style="border-color:#FFD147;background:rgba(12,20,32,0.92);">
+      <div class="lbl" style="color:#e2e8f0;">PILIHAN 2</div>
+      <div class="val" style="color:#FFFFFF;">BUMBU</div>
+      <div class="sub">KECAP · REMPAH</div>
+    </div>
+  </div>
+
+  <div id="breakdown-ui">
+    <div id="bd-hd"><b id="bd-title"></b> / <span id="bd-sub"></span></div>
+    <svg id="bd-leads" viewBox="0 0 1080 1920"></svg>
+    <div id="bd-labels"></div>
+  </div>
+
+  <div id="cap-wrap"><div id="cap"></div></div>
+  <div id="safe-guide" data-guide-chrome="1"></div>
+</div>
+<div id="hud" data-guide-chrome="1"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

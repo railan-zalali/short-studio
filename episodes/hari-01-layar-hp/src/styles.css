@@ -1,0 +1,478 @@
+@font-face { font-family: 'Montserrat'; font-weight: 800; src: url('../fonts/montserrat-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 500; src: url('../fonts/inter-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 600; src: url('../fonts/inter-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 700; src: url('../fonts/inter-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'InterTight'; font-weight: 800; src: url('../fonts/inter-tight-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JB'; font-weight: 500; src: url('../fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; src: url('../fonts/poppins-latin-600-normal.woff2') format('woff2'); }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: #1a212c;
+}
+
+#stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(180deg, #273242 0%, #19202b 100%);
+}
+
+#scene-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 1920px;
+  display: block;
+}
+
+/* Kinetic whip blur wash & micro impact flash (zero dip-to-black!) */
+#whip-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, rgba(220,235,255,0) 0%, rgba(235,245,255,0.22) 50%, rgba(220,235,255,0) 100%);
+}
+
+#impact-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 56%, rgba(255,250,238,0.72) 0%, rgba(160,232,255,0.28) 38%, rgba(255,255,255,0) 72%);
+}
+
+/* Shot 4: Breakdown overlay (kept strictly inside L>=65, R<=907, T>=269, B<=1498) */
+#breakdown-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+#bd-header {
+  position: absolute;
+  left: 74px;
+  top: 286px;
+  font: 500 24px 'JB', monospace;
+  letter-spacing: 0.14em;
+  color: #9ba8ba;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+#bd-header b {
+  color: #f4f7fb;
+  font-weight: 500;
+}
+
+#bd-leads {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.bd-lb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 266px;
+  opacity: 0;
+}
+
+.bd-lb .n {
+  font: 500 20px 'JB', monospace;
+  color: #FFD147;
+  letter-spacing: 0.08em;
+}
+
+.bd-lb .t {
+  margin-top: 3px;
+  font: 600 24px/1.12 'Inter', sans-serif;
+  color: #f5f7fa;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
+}
+
+.bd-lb .s {
+  margin-top: 4px;
+  font: 500 17px/1.15 'JB', monospace;
+  color: #b7c3d3;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Shot 5/6: Diegetic Cross-Section Caliper & Badges */
+#slice-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+#slice-badge-top,
+#slice-badge-mid,
+#slice-corner-alert {
+  position: absolute;
+  font: 700 23px 'JB', monospace;
+  letter-spacing: 0.06em;
+  padding: 10px 18px;
+  border-radius: 999px;
+  white-space: nowrap;
+  opacity: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+#slice-badge-top {
+  left: 74px;
+  top: 300px;
+  color: #0b1620;
+  background: #38E8FF;
+}
+
+#slice-badge-mid {
+  left: 74px;
+  top: 368px;
+  color: #1e1605;
+  background: #FFD147;
+}
+
+#slice-corner-alert {
+  left: 74px;
+  top: 300px;
+  color: #ffffff;
+  background: #FF4B4B;
+}
+
+#slice-caliper {
+  position: absolute;
+  left: 742px;
+  top: 748px;
+  width: 152px;
+  height: 196px;
+  opacity: 0;
+}
+
+#slice-caliper .cal-line {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  width: 4px;
+  height: 196px;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.45);
+}
+
+#slice-caliper .cal-tick {
+  position: absolute;
+  left: 4px;
+  width: 26px;
+  height: 4px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.4);
+}
+
+#slice-caliper .cal-tick.top { top: 0; }
+#slice-caliper .cal-tick.bot { bottom: 0; }
+
+#slice-caliper .cal-val {
+  position: absolute;
+  left: 34px;
+  top: 72px;
+  padding: 5px 12px;
+  border-radius: 10px;
+  background: rgba(14, 22, 34, 0.88);
+  border: 1.5px solid #38E8FF;
+  font: 700 24px 'JB', monospace;
+  color: #38E8FF;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+}
+
+/* Shot 8B: /graph Insert (inside strict safe box L>=65, R<=907, T>=269, B<=1498) */
+#graph-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(165deg, #131b26 0%, #1d2736 52%, #131a24 100%);
+}
+
+#graph-backdrop {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  background:
+    linear-gradient(127deg, transparent 42%, rgba(56, 232, 255, 0.25) 42.3%, transparent 42.7%),
+    linear-gradient(64deg, transparent 60%, rgba(255, 255, 255, 0.22) 60.2%, transparent 60.6%),
+    linear-gradient(148deg, transparent 28%, rgba(255, 255, 255, 0.14) 28.15%, transparent 28.45%),
+    radial-gradient(circle at 22% 76%, rgba(56, 232, 255, 0.26) 0%, transparent 50%);
+}
+
+#graph-kicker {
+  position: absolute;
+  left: 86px;
+  top: 292px;
+  font: 500 22px 'JB', monospace;
+  letter-spacing: 0.15em;
+  color: #38E8FF;
+}
+
+#graph-title {
+  position: absolute;
+  left: 86px;
+  top: 332px;
+  font: 800 36px/1.05 'Montserrat', sans-serif;
+  letter-spacing: -0.015em;
+  color: #F4F7FC;
+}
+
+#graph-sub {
+  position: absolute;
+  left: 86px;
+  top: 382px;
+  font: 500 23px 'Inter', sans-serif;
+  color: #A7B4C7;
+}
+
+#graph-num-wrap {
+  position: absolute;
+  left: 82px;
+  top: 432px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+#graph-num {
+  font: 800 142px/1 'InterTight', sans-serif;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  color: #FFFFFF;
+}
+
+#graph-unit {
+  font: 800 44px/1 'Montserrat', sans-serif;
+  letter-spacing: -0.01em;
+  color: #38E8FF;
+}
+
+#graph-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.g-grid { stroke: rgba(255, 255, 255, 0.14); }
+.g-base { stroke: rgba(255, 255, 255, 0.42); }
+.g-mo {
+  font: 500 22px 'JB', monospace;
+  fill: #A7B4C7;
+}
+.g-ref {
+  font: 600 21px 'JB', monospace;
+  letter-spacing: 0.02em;
+}
+
+#graph-dist-card {
+  position: absolute;
+  left: 86px;
+  top: 1138px;
+  width: 786px;
+  padding: 20px 26px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(56, 232, 255, 0.30);
+}
+
+.gd-label {
+  font: 600 21px 'JB', monospace;
+  letter-spacing: 0.08em;
+  color: #B8C6D8;
+}
+
+.gd-bar-track {
+  margin-top: 12px;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+#gd-bar-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38E8FF 0%, #FFD147 100%);
+}
+
+.gd-val {
+  margin-top: 10px;
+  font: 800 32px 'Montserrat', sans-serif;
+  color: #FFD147;
+}
+
+#graph-note {
+  position: absolute;
+  left: 86px;
+  top: 1280px;
+  width: 786px;
+  font: 500 18px 'Inter', sans-serif;
+  color: #8292A8;
+}
+
+/* Shot 9: Dual Debate CTA Labels (inside safe zone!) */
+#cta-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.cta-pill {
+  position: absolute;
+  top: 300px;
+  width: 344px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(20, 27, 38, 0.86);
+  border: 2.5px solid rgba(255, 255, 255, 0.24);
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+#cta-left { left: 74px; }
+#cta-right { left: 552px; }
+
+.cta-tag {
+  font: 500 19px 'JB', monospace;
+  letter-spacing: 0.12em;
+  color: #A7B4C7;
+}
+
+.cta-name {
+  margin-top: 4px;
+  font: 800 28px/1.08 'Montserrat', sans-serif;
+  color: #FFFFFF;
+}
+
+.cta-pill.active-gold {
+  border-color: #FFD147;
+  background: rgba(34, 30, 14, 0.92);
+}
+
+.cta-pill.active-gold .cta-name { color: #FFD147; }
+
+#cta-vs {
+  position: absolute;
+  left: 442px;
+  top: 318px;
+  width: 86px;
+  text-align: center;
+  font: 800 34px 'Montserrat', sans-serif;
+  color: #FFD147;
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* Shot 3 Knee height scale badge */
+#knee-chip {
+  position: absolute;
+  left: 74px;
+  top: 300px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: rgba(20, 27, 38, 0.84);
+  border: 2px solid rgba(255, 209, 71, 0.72);
+  font: 700 23px 'JB', monospace;
+  color: #FFFFFF;
+  opacity: 0;
+}
+
+#knee-chip .kc-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #FFD147;
+}
+
+/* Universal Safe-Area Kinetic Caption (centered in x=[65..907], center=486px; y bottom <= 1498px) */
+#caption-wrap {
+  position: absolute;
+  left: 68px;
+  width: 836px;
+  top: 1326px;
+  height: 158px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+#caption {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  max-width: 828px;
+  padding: 10px 22px;
+  font: 800 62px/1.05 'Montserrat', sans-serif;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+  transform-origin: center center;
+  opacity: 0;
+}
+
+#caption .tok {
+  color: #FFFFFF;
+  -webkit-text-stroke: 3px rgba(10, 14, 22, 0.88);
+  paint-order: stroke fill;
+  text-shadow:
+    0 5px 0 rgba(8, 12, 20, 0.62),
+    0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+#caption .tok.c-gold { color: #FFD147; }
+#caption .tok.c-red { color: #FF4B4B; }
+#caption .tok.c-cyan { color: #38E8FF; }
+
+#micro-note {
+  position: absolute;
+  left: 74px;
+  top: 274px;
+  font: 500 18px 'Inter', sans-serif;
+  color: rgba(255, 255, 255, 0.68);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+}
+
+/* Safe-area debug box (?safe=1) */
+#safe-debug {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+
+#safe-debug.on { display: block; }
+
+#safe-box {
+  position: absolute;
+  left: 64.8px;
+  top: 268.8px;
+  width: 842.4px;
+  height: 1228.8px;
+  border: 3px dashed rgba(255, 75, 75, 0.88);
+}

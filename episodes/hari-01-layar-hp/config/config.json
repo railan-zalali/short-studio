@@ -1,0 +1,97 @@
+{
+  "episodeId": "hari-01-layar-hp",
+  "title": "Kenapa Layar HP Retak Cuma Jatuh dari Tinggi Lutut?",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 27.0,
+    "pixelFormat": "yuv420p"
+  },
+  "safeArea": {
+    "left": 0.06,
+    "right": 0.84,
+    "top": 0.14,
+    "bottom": 0.78
+  },
+  "palette": {
+    "white": "#FFFFFF",
+    "gold": "#FFD147",
+    "red": "#FF4B4B",
+    "cyan": "#38E8FF",
+    "bgStudioTop": "#242d3a",
+    "bgStudioBottom": "#11161e",
+    "bgTileWarm": "#e9e0d3"
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "hasVo": false,
+    "targetLufs": -14.0,
+    "truePeakDb": -2.8,
+    "bpm": 124,
+    "vacuums": [
+      { "id": "vac_hook", "start": 0.63, "end": 0.72, "depth": 0.94, "note": "90 ms pre-impact vacuum before hook corner kiss" },
+      { "id": "vac_breach", "start": 15.61, "end": 15.70, "depth": 0.95, "note": "90 ms pre-impact vacuum before sand/corner breach" }
+    ],
+    "sfxGap": { "start": 15.65, "end": 16.10, "duration": 0.45, "note": "[JEDA SFX 0.45s: klik benturan mikro + jaring retak]" }
+  },
+  "impacts": {
+    "hookDropStart": 0.0,
+    "hookCornerHit": 0.72,
+    "hookHitstopEnd": 0.82,
+    "hammerStrike": 1.48,
+    "hammerHitstopEnd": 1.54,
+    "kneeDropHit": 3.92,
+    "sliceSweepStart": 6.0,
+    "indenterStrike": 9.15,
+    "breachImpact": 15.70,
+    "breachHitstopEnd": 15.79,
+    "graphLand": 22.90
+  },
+  "shots": [
+    { "id": "01_hook_drop", "start": 0.0, "end": 1.08, "camera": "ECU Low-Angle Slow-Mo Drop" },
+    { "id": "02_hammer_test", "start": 1.08, "end": 2.48, "camera": "OTS / 3/4 Test Bench Macro" },
+    { "id": "03_knee_drop", "start": 2.48, "end": 4.18, "camera": "Dynamic Tracking Follow-Cam" },
+    { "id": "04_breakdown", "start": 4.18, "end": 5.92, "camera": "3/4 Hero Exploded Breakdown" },
+    { "id": "05a_slice_intro", "start": 5.92, "end": 8.48, "camera": "Diegetic Cross-Section Macro" },
+    { "id": "05b_flat_stress", "start": 8.48, "end": 11.08, "camera": "3/4 Macro Indenter Flex" },
+    { "id": "06a_corner_vuln", "start": 11.08, "end": 13.48, "camera": "ECU Glass Corner Bevel" },
+    { "id": "06b_sand_macro", "start": 13.48, "end": 15.65, "camera": "Micro-Zoom Sand Crystal" },
+    { "id": "07_breach_web", "start": 15.65, "end": 17.35, "camera": "ECU Breach & Crack Ignition" },
+    { "id": "08a_shard_cascade", "start": 17.35, "end": 19.80, "camera": "Follow-Cam Orbit Shard Cascade" },
+    { "id": "08b_speed_graph", "start": 19.80, "end": 23.65, "camera": "Editorial Vector Graph Insert" },
+    { "id": "09_cta_split", "start": 23.65, "end": 27.0, "camera": "Dual Hero Debate Showcase" }
+  ],
+  "breakdownLabels": [
+    ["Kaca Pelindung", "tempered · 0,6 mm"],
+    ["Layar OLED", "fleksibel · 6,3 inci"],
+    ["Rangka Titanium", "grade 5 · kaku"],
+    ["Mainboard", "chip 3 nm · PCB"],
+    ["Baterai Li-ion", "4.500 mAh"],
+    ["Kaca Belakang", "matte · coil magnet"]
+  ],
+  "graph": {
+    "title": "KECEPATAN RAMBAT RETAK",
+    "subtitle": "Kaca tempered / aluminosilicate · ~5.400 km/jam",
+    "note": "*Kurva ilustratif akselerasi menuju kecepatan terminal ~1.400–1.500 m/s",
+    "values": [0, 320, 740, 1080, 1290, 1410, 1470, 1500],
+    "xLabels": ["0", "15", "30", "45", "60", "75", "90", "100 µs"],
+    "final": 1500,
+    "unit": "M/DTK",
+    "refSpeeds": [
+      { "label": "Suara di udara", "value": 343, "color": "#FFD147" },
+      { "label": "Peluru 9 mm", "value": 380, "color": "#FF8C66" }
+    ],
+    "distanceNote": "Melintasi layar 15 cm ≈ 100 µs (0,1 ms)"
+  },
+  "factChecks": {
+    "crackSpeedRangeMs": "1.400–1.500 m/s (~5.040–5.400 km/jam)",
+    "screenCrossTime": "0.15 m / 1500 m/s = 100 µs",
+    "ratioVsSound": "1500 / 343 ≈ 4,37× kecepatan suara",
+    "glassThicknessMm": 0.6,
+    "kneeHeightM": 0.50
+  },
+  "lastWordEnd": 26.70,
+  "deadTailSec": 0.30
+}

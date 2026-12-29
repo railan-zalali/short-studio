@@ -1,0 +1,133 @@
+{
+  "episode": "hari-03-nasi-goreng-tektek",
+  "title": "Kenapa Nasi Goreng Abang Tek-Tek Lebih Enak dari Buatan Rumah?",
+  "style": "zach-d-films + breakdown",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 28.0,
+    "deadTailMaxSec": 0.35
+  },
+  "safeArea": {
+    "left": 0.06,
+    "right": 0.16,
+    "top": 0.14,
+    "bottom": 0.22
+  },
+  "palette": {
+    "white": "#FFFFFF",
+    "gold": "#FFD147",
+    "red": "#FF4B4B",
+    "cyan": "#38E8FF",
+    "accentBreakdown": "#F08A5D"
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "targetLUFS": -14.0,
+    "truePeakLimitDb": -1.5,
+    "normTruePeakDb": -2.2,
+    "hasVoiceover": false,
+    "voMergeDuckDb": -9.0,
+    "sfxPocket": {
+      "label": "semburan api + sizzle",
+      "start": 17.30,
+      "end": 17.75,
+      "duration": 0.45
+    },
+    "vacuumWindows": [
+      [17.21, 17.30, 0.94]
+    ],
+    "bpm": 124
+  },
+  "physics": {
+    "gravity": -9.81,
+    "riceCount": 380,
+    "eggCount": 42,
+    "scallionCount": 68,
+    "chiliCount": 26,
+    "garlicCount": 34,
+    "oilMistCount": 140,
+    "wokRadius": 0.44,
+    "wokDepth": 0.175
+  },
+  "flameBursts": [
+    { "id": "hook_burst", "start": 0.0, "peak": 0.35, "end": 2.05, "intensity": 1.15 },
+    { "id": "ots_flick", "start": 2.85, "peak": 3.12, "end": 3.85, "intensity": 0.55 },
+    { "id": "toss_build", "start": 14.05, "peak": 14.48, "end": 15.25, "intensity": 0.72 },
+    { "id": "hero_wok_hei", "start": 17.30, "peak": 17.46, "end": 19.65, "intensity": 1.48 },
+    { "id": "cta_glow", "start": 24.55, "peak": 25.15, "end": 28.0, "intensity": 0.62 }
+  ],
+  "hitstop": {
+    "start": 17.30,
+    "end": 17.39,
+    "slowMoEnd": 19.05,
+    "slowScale": 0.24
+  },
+  "whipCuts": [4.20, 10.20, 13.40, 20.70, 24.55],
+  "fades": [],
+  "shots": [
+    { "id": "s01_hook_follow",     "start": 0.00,  "end": 2.35,  "label": "Hook In Medias Res — Follow-Cam Flame Toss" },
+    { "id": "s02_ots_gerobak",     "start": 2.35,  "end": 4.20,  "label": "OTS Gerobak Tek-Tek & Mini Toss" },
+    { "id": "s03_not_seasoning",   "start": 4.20,  "end": 6.80,  "label": "Macro Bumbu & Kecap Rack Focus" },
+    { "id": "s04_jet_300c",        "start": 6.80,  "end": 10.20, "label": "Low-Angle Jet Burner >300°C" },
+    { "id": "s05_home_stove",      "start": 10.20, "end": 13.40, "label": "Kompor Rumah Lemah & Nasi Basah" },
+    { "id": "s06_side_toss",       "start": 13.40, "end": 15.30, "label": "Side-Profile Kinetic Wok Flip" },
+    { "id": "s07_ecu_oil_mist",    "start": 15.30, "end": 17.30, "label": "ECU Oil Mist Approaching Flame" },
+    { "id": "s08_hero_wok_hei",    "start": 17.30, "end": 20.70, "label": "Hero Ignition Hitstop & Wok Hei Smoke" },
+    { "id": "s09_breakdown_heat",  "start": 20.70, "end": 24.55, "label": "Exploded Breakdown Lapisan Reaksi Panas" },
+    { "id": "s10_cta_debate",      "start": 24.55, "end": 28.00, "label": "Hero Ending Debate CTA: Api vs Bumbu" }
+  ],
+  "breakdown": {
+    "title": "REAKSI PANAS",
+    "subtitle": "LAPISAN WOK HEI",
+    "accent": "#F08A5D",
+    "explodeStart": 20.92,
+    "explodeDuration": 0.95,
+    "labelStart": 21.30,
+    "labelStep": 0.34,
+    "layers": [
+      { "num": "01", "name": "Pirolisis Minyak", "note": "api sesaat · wok hei",     "color": "#FFD147", "yExploded": 2.95 },
+      { "num": "02", "name": "Karamelisasi",     "note": "160–180°C · gula cokelat", "color": "#38E8FF", "yExploded": 2.15 },
+      { "num": "03", "name": "Reaksi Maillard",  "note": "140–165°C · gula+protein", "color": "#FF9E44", "yExploded": 1.38 },
+      { "num": "04", "name": "Baja Karbon",      "note": "tipis · hantar kilat",     "color": "#B8C7DC", "yExploded": 0.62 },
+      { "num": "05", "name": "Kompor Jet",       "note": ">300°C · dorong energi",   "color": "#FF4B4B", "yExploded": -0.18 }
+    ]
+  },
+  "sfxEvents": [
+    { "t": 0.00, "type": "flame_whoosh_big", "dur": 1.55, "pan": 0.0,  "gain": 0.78 },
+    { "t": 0.08, "type": "oil_sizzle",       "dur": 1.90, "pan": 0.08, "gain": 0.62 },
+    { "t": 1.15, "type": "rice_land_wok",    "dur": 0.72, "pan": -0.05,"gain": 0.58 },
+    { "t": 2.35, "type": "jet_hum",          "dur": 1.80, "pan": 0.0,  "gain": 0.38 },
+    { "t": 2.86, "type": "wok_toss_clink",   "dur": 0.42, "pan": -0.12,"gain": 0.70 },
+    { "t": 3.04, "type": "flame_puff",       "dur": 0.62, "pan": 0.06, "gain": 0.52 },
+    { "t": 3.55, "type": "rice_land_wok",    "dur": 0.55, "pan": 0.08, "gain": 0.44 },
+    { "t": 4.14, "type": "whip_air",         "dur": 0.22, "dir": 1,    "pitch": 1.05, "gain": 0.62 },
+    { "t": 5.05, "type": "ui_tick",          "dur": 0.14, "pan": -0.2, "pitch": 0.92, "gain": 0.42 },
+    { "t": 5.95, "type": "ui_tick",          "dur": 0.14, "pan": 0.2,  "pitch": 0.85, "gain": 0.38 },
+    { "t": 6.80, "type": "jet_blast_low",    "dur": 3.20, "pan": 0.0,  "gain": 0.68 },
+    { "t": 7.80, "type": "temp_rise_tick",   "dur": 1.15, "pan": 0.15, "gain": 0.45 },
+    { "t": 8.98, "type": "alert_punch",      "dur": 0.45, "pan": 0.0,  "gain": 0.72 },
+    { "t": 10.14,"type": "whip_cloth",       "dur": 0.20, "dir": -1,   "pitch": 0.94, "gain": 0.58 },
+    { "t": 10.35,"type": "weak_simmer",      "dur": 2.95, "pan": 0.0,  "gain": 0.48 },
+    { "t": 13.34,"type": "sub_whoosh",       "dur": 0.24, "dir": 1,    "gain": 0.68 },
+    { "t": 13.95,"type": "wok_toss_clink",   "dur": 0.45, "pan": -0.18,"gain": 0.78 },
+    { "t": 14.12,"type": "flame_puff",       "dur": 0.78, "pan": 0.1,  "gain": 0.68 },
+    { "t": 15.30,"type": "oil_mist_riser",   "dur": 1.90, "pan": 0.0,  "gain": 0.50 },
+    { "t": 17.30,"type": "hero_flame_roar",  "dur": 1.95, "pan": 0.0,  "gain": 1.48 },
+    { "t": 17.34,"type": "hero_sizzle_bed",  "dur": 2.65, "pan": 0.04, "gain": 1.08 },
+    { "t": 19.35,"type": "rice_land_wok",    "dur": 0.88, "pan": -0.06,"gain": 0.62 },
+    { "t": 19.42,"type": "wok_hei_shimmer",  "dur": 0.95, "pan": 0.0,  "gain": 0.52 },
+    { "t": 20.62,"type": "sub_whoosh",       "dur": 0.24, "dir": -1,   "gain": 0.68 },
+    { "t": 21.30,"type": "breakdown_tick",   "dur": 0.12, "pan": 0.25, "pitch": 1.25, "gain": 0.42 },
+    { "t": 21.64,"type": "breakdown_tick",   "dur": 0.12, "pan": 0.25, "pitch": 1.15, "gain": 0.42 },
+    { "t": 21.98,"type": "breakdown_tick",   "dur": 0.12, "pan": 0.25, "pitch": 1.05, "gain": 0.42 },
+    { "t": 22.32,"type": "breakdown_tick",   "dur": 0.12, "pan": 0.25, "pitch": 0.96, "gain": 0.42 },
+    { "t": 22.66,"type": "breakdown_tick",   "dur": 0.12, "pan": 0.25, "pitch": 0.88, "gain": 0.42 },
+    { "t": 24.48,"type": "whip_air",         "dur": 0.20, "dir": -1,   "pitch": 0.92, "gain": 0.58 },
+    { "t": 24.65,"type": "jet_hum",          "dur": 3.15, "pan": 0.0,  "gain": 0.42 },
+    { "t": 24.80,"type": "oil_sizzle",       "dur": 2.95, "pan": 0.05, "gain": 0.34 },
+    { "t": 26.25,"type": "cta_pop",          "dur": 0.18, "pan": -0.35,"pitch": 1.08, "gain": 0.56 },
+    { "t": 26.90,"type": "cta_pop",          "dur": 0.18, "pan": 0.35, "pitch": 0.96, "gain": 0.56 }
+  ]
+}

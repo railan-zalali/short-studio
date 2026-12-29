@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hari 01 — Kenapa Layar HP Retak Jatuh Setinggi Lutut?</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./src/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="scene-canvas" width="1080" height="1920"></canvas>
+
+    <!-- Subtle kinetic whip blur / impact flash overlay (never dip-to-black!) -->
+    <div id="whip-overlay"></div>
+    <div id="impact-flash"></div>
+
+    <!-- Shot 4: Breakdown leader lines & labels -->
+    <div id="breakdown-layer">
+      <div id="bd-header"><b>LAYAR HP</b> / <span>STRUKTUR LAYER</span></div>
+      <svg id="bd-leads" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+      <div id="bd-labels"></div>
+    </div>
+
+    <!-- Shot 5: Diegetic Cross-Section Caliper & Force Callouts -->
+    <div id="slice-layer">
+      <div id="slice-badge-top">LAPISAN TEKANAN LUAR · ION K⁺</div>
+      <div id="slice-badge-mid">INTI TARIK INTERNAL</div>
+      <div id="slice-caliper">
+        <div class="cal-line"></div>
+        <div class="cal-tick top"></div>
+        <div class="cal-tick bot"></div>
+        <div class="cal-val">0,6 mm</div>
+      </div>
+      <div id="slice-corner-alert">TITIK LEMAH · 0,6 mm</div>
+    </div>
+
+    <!-- Shot 8B: /graph-style Editorial Crack Speed Chart Insert -->
+    <div id="graph-layer">
+      <div id="graph-backdrop"></div>
+      <div id="graph-kicker">REKOR FISIKA RETAK</div>
+      <div id="graph-title">KECEPATAN RAMBAT RETAK</div>
+      <div id="graph-sub">Kaca tempered / aluminosilicate · ~5.400 km/jam</div>
+      <div id="graph-num-wrap">
+        <span id="graph-num">0</span>
+        <span id="graph-unit">M/DTK</span>
+      </div>
+      <svg id="graph-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <line id="gg-2" class="g-grid" x1="92" y1="680" x2="92" y2="680" stroke-width="2" />
+        <line id="gg-1" class="g-grid" x1="92" y1="870" x2="92" y2="870" stroke-width="2" />
+        <line id="gg-0" class="g-base" x1="92" y1="1060" x2="92" y2="1060" stroke-width="2.5" />
+        <!-- Reference dashed speed lines (sound & 9mm bullet) -->
+        <line id="ref-sound-line" x1="92" y1="973" x2="872" y2="973" stroke="#FFD147" stroke-width="2" stroke-dasharray="6 8" opacity="0" />
+        <text id="ref-sound-lbl" class="g-ref" x="868" y="961" text-anchor="end" fill="#FFD147" opacity="0">SUARA · 343 m/s (4,4× lebih lambat)</text>
+        <g id="graph-xlabels"></g>
+        <path id="graph-area" fill="url(#cyanArea)" opacity="0" />
+        <defs>
+          <linearGradient id="cyanArea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38E8FF" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#38E8FF" stop-opacity="0.01" />
+          </linearGradient>
+        </defs>
+        <line id="graph-drop" x1="0" y1="0" x2="0" y2="0" stroke="#38E8FF" stroke-width="2.5" stroke-dasharray="4 9" opacity="0" />
+        <path id="graph-line" fill="none" stroke="#38E8FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+        <circle id="graph-halo" r="14" fill="#38E8FF" opacity="0" />
+        <circle id="graph-tip" r="12" fill="#FFFFFF" stroke="#38E8FF" stroke-width="5" opacity="0" />
+      </svg>
+      <div id="graph-dist-card">
+        <div class="gd-label">MELINTASI LAYAR 15 CM</div>
+        <div class="gd-bar-track"><div id="gd-bar-fill"></div></div>
+        <div class="gd-val" id="gd-val">≈ 100 µs (0,1 ms)</div>
+      </div>
+      <div id="graph-note">*Kurva ilustratif akselerasi menuju kecepatan terminal ~1.400–1.500 m/s</div>
+    </div>
+
+    <!-- Shot 9: Split Debate CTA Labels -->
+    <div id="cta-layer">
+      <div class="cta-pill" id="cta-left">
+        <div class="cta-tag">TIM A</div>
+        <div class="cta-name">CASING TEBAL</div>
+      </div>
+      <div class="cta-pill" id="cta-right">
+        <div class="cta-tag">TIM B</div>
+        <div class="cta-name">NEKAT POLOSAN</div>
+      </div>
+      <div id="cta-vs">VS</div>
+    </div>
+
+    <!-- Hook scale chip (Shot 3: knee height indicator) -->
+    <div id="knee-chip">
+      <span class="kc-dot"></span>
+      <span>TINGGI LUTUT · ~50 CM</span>
+    </div>
+
+    <!-- Universal safe-area kinetic caption -->
+    <div id="caption-wrap">
+      <div id="caption"></div>
+    </div>
+
+    <!-- Small subtle simulation micro-text when needed -->
+    <div id="micro-note">*Simulasi visual fisika kaca</div>
+
+    <!-- Safe-area debug overlay (?safe=1) -->
+    <div id="safe-debug">
+      <div id="safe-box"></div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
