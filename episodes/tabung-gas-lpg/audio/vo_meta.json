@@ -1,0 +1,82 @@
+{
+  "source": "vo-baru-tabung-gas-lpg.wav",
+  "source_duration": 28.895,
+  "output_duration": 28.266667,
+  "total_frames_30fps": 848,
+  "time_stretch": 1.0,
+  "lead_trim_sec": 0.115,
+  "pockets_inserted": [
+    {
+      "src_t": 23.5,
+      "out_t": 22.84,
+      "inserted_sec": 0.1
+    }
+  ],
+  "lead_silence_sec": 0.01,
+  "speech_last_offset": 28.23,
+  "tail_silence_sec": 0.037,
+  "seam_silence_sec": 0.047,
+  "pauses_ge_140ms": [
+    [
+      1.59,
+      2.03,
+      0.44
+    ],
+    [
+      4.48,
+      4.84,
+      0.36
+    ],
+    [
+      6.8,
+      7.24,
+      0.44
+    ],
+    [
+      11.16,
+      11.62,
+      0.46
+    ],
+    [
+      15.14,
+      15.59,
+      0.45
+    ],
+    [
+      16.99,
+      17.3,
+      0.31
+    ],
+    [
+      17.99,
+      18.43,
+      0.44
+    ],
+    [
+      19.64,
+      20.08,
+      0.44
+    ],
+    [
+      22.69,
+      23.12,
+      0.43
+    ],
+    [
+      24.37,
+      24.82,
+      0.45
+    ],
+    [
+      26.8,
+      27.17,
+      0.37
+    ]
+  ],
+  "unbiased_transcript": "Tabung gas jarang meledak. Setiap dengar berita tabung LPG 3 kilo meledak, banyak yang mengira bajanya pecah sendiri. Padahal, standar nasional menguji kekuatan pecahnya lebih dari 100 bar. Biang krok sebenarnya adalah gas bocor dari selang atau regulator. Karena lebih berat dari udara, gas mengendap. Di lantai dapur tertutup. Begitu kadarnya pas dan kena percikan saklar lampu, ruangan langsung meledak. Baja tebalnya sering masih utuh di lokasi. Membuktikan bahwa,",
+  "keywords_missing_unbiased": [
+    "tiga"
+  ],
+  "word_count": 69,
+  "words_per_sec": 2.45
+}

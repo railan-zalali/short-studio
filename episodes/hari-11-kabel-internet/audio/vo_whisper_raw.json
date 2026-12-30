@@ -1,0 +1,426 @@
+{
+  "words": [
+    {
+      "start": 0.02,
+      "end": 0.32,
+      "word": "Internet",
+      "prob": 0.757,
+      "start_raw": 0.0
+    },
+    {
+      "start": 0.32,
+      "end": 0.82,
+      "word": "dunia",
+      "prob": 0.912
+    },
+    {
+      "start": 0.82,
+      "end": 1.44,
+      "word": "bukan",
+      "prob": 0.775
+    },
+    {
+      "start": 1.44,
+      "end": 1.8,
+      "word": "lewat",
+      "prob": 0.961
+    },
+    {
+      "start": 1.8,
+      "end": 2.2,
+      "word": "satelit.",
+      "prob": 0.853
+    },
+    {
+      "start": 2.73,
+      "end": 3.22,
+      "word": "99",
+      "prob": 0.921,
+      "start_raw": 2.68
+    },
+    {
+      "start": 3.22,
+      "end": 4.0,
+      "word": "persen",
+      "prob": 0.652
+    },
+    {
+      "start": 4.0,
+      "end": 4.22,
+      "word": "data",
+      "prob": 0.989
+    },
+    {
+      "start": 4.22,
+      "end": 4.9,
+      "word": "antarbenua",
+      "prob": 0.869
+    },
+    {
+      "start": 4.9,
+      "end": 5.48,
+      "word": "justru",
+      "prob": 0.988
+    },
+    {
+      "start": 5.48,
+      "end": 5.94,
+      "word": "mengalir",
+      "prob": 0.98
+    },
+    {
+      "start": 5.94,
+      "end": 6.2,
+      "word": "lewat",
+      "prob": 0.977
+    },
+    {
+      "start": 6.2,
+      "end": 6.58,
+      "word": "kabel",
+      "prob": 0.985
+    },
+    {
+      "start": 6.58,
+      "end": 6.74,
+      "word": "di",
+      "prob": 0.951
+    },
+    {
+      "start": 6.74,
+      "end": 6.98,
+      "word": "dasar",
+      "prob": 0.957
+    },
+    {
+      "start": 6.98,
+      "end": 7.42,
+      "word": "Samudra.",
+      "prob": 0.723
+    },
+    {
+      "start": 8.09,
+      "end": 8.46,
+      "word": "Satelit",
+      "prob": 0.84,
+      "start_raw": 7.78
+    },
+    {
+      "start": 8.46,
+      "end": 8.68,
+      "word": "terlalu",
+      "prob": 0.967
+    },
+    {
+      "start": 8.68,
+      "end": 9.02,
+      "word": "jauh",
+      "prob": 0.998
+    },
+    {
+      "start": 9.02,
+      "end": 9.12,
+      "word": "di",
+      "prob": 0.998
+    },
+    {
+      "start": 9.12,
+      "end": 9.46,
+      "word": "angkasa,",
+      "prob": 0.86
+    },
+    {
+      "start": 9.82,
+      "end": 10.2,
+      "word": "sedangkan",
+      "prob": 0.987
+    },
+    {
+      "start": 10.2,
+      "end": 10.52,
+      "word": "lasar",
+      "prob": 0.609
+    },
+    {
+      "start": 10.52,
+      "end": 10.64,
+      "word": "di",
+      "prob": 0.924
+    },
+    {
+      "start": 10.64,
+      "end": 10.84,
+      "word": "serat",
+      "prob": 0.937
+    },
+    {
+      "start": 10.84,
+      "end": 11.14,
+      "word": "kaca",
+      "prob": 0.954
+    },
+    {
+      "start": 11.14,
+      "end": 11.7,
+      "word": "melesat",
+      "prob": 0.914
+    },
+    {
+      "start": 11.7,
+      "end": 12.02,
+      "word": "jauh",
+      "prob": 0.998
+    },
+    {
+      "start": 12.02,
+      "end": 12.16,
+      "word": "lebih",
+      "prob": 0.994
+    },
+    {
+      "start": 12.16,
+      "end": 12.48,
+      "word": "cepat.",
+      "prob": 0.998
+    },
+    {
+      "start": 13.24,
+      "end": 13.32,
+      "word": "Di",
+      "prob": 0.818,
+      "start_raw": 13.16
+    },
+    {
+      "start": 13.32,
+      "end": 13.6,
+      "word": "dasar",
+      "prob": 0.977
+    },
+    {
+      "start": 13.6,
+      "end": 13.76,
+      "word": "laut",
+      "prob": 0.965
+    },
+    {
+      "start": 13.76,
+      "end": 14.1,
+      "word": "dalam,",
+      "prob": 0.941
+    },
+    {
+      "start": 14.44,
+      "end": 14.64,
+      "word": "wujud",
+      "prob": 0.854
+    },
+    {
+      "start": 14.64,
+      "end": 15.06,
+      "word": "kabelnya",
+      "prob": 0.943
+    },
+    {
+      "start": 15.06,
+      "end": 15.24,
+      "word": "bukan",
+      "prob": 0.99
+    },
+    {
+      "start": 15.24,
+      "end": 15.58,
+      "word": "piparak",
+      "prob": 0.736
+    },
+    {
+      "start": 15.58,
+      "end": 15.96,
+      "word": "sasa,",
+      "prob": 0.96
+    },
+    {
+      "start": 16.36,
+      "end": 16.8,
+      "word": "melayinkan",
+      "prob": 0.613,
+      "start_raw": 16.34
+    },
+    {
+      "start": 16.8,
+      "end": 17.1,
+      "word": "cumpa",
+      "prob": 0.726
+    },
+    {
+      "start": 17.1,
+      "end": 17.5,
+      "word": "setipis",
+      "prob": 0.943
+    },
+    {
+      "start": 17.5,
+      "end": 17.76,
+      "word": "selang",
+      "prob": 0.949
+    },
+    {
+      "start": 17.76,
+      "end": 18.02,
+      "word": "17",
+      "prob": 0.985
+    },
+    {
+      "start": 18.02,
+      "end": 18.46,
+      "word": "mm,",
+      "prob": 0.605
+    },
+    {
+      "start": 19.08,
+      "end": 19.5,
+      "word": "membungkus",
+      "prob": 0.915,
+      "start_raw": 19.0
+    },
+    {
+      "start": 19.5,
+      "end": 19.78,
+      "word": "tabung",
+      "prob": 0.981
+    },
+    {
+      "start": 19.78,
+      "end": 20.08,
+      "word": "listrik",
+      "prob": 0.987
+    },
+    {
+      "start": 20.08,
+      "end": 20.38,
+      "word": "tegangan",
+      "prob": 0.943
+    },
+    {
+      "start": 20.38,
+      "end": 20.82,
+      "word": "tinggi",
+      "prob": 0.998
+    },
+    {
+      "start": 20.82,
+      "end": 21.08,
+      "word": "dan",
+      "prob": 0.707
+    },
+    {
+      "start": 21.08,
+      "end": 21.44,
+      "word": "inti",
+      "prob": 0.902
+    },
+    {
+      "start": 21.44,
+      "end": 21.66,
+      "word": "serat",
+      "prob": 0.973
+    },
+    {
+      "start": 21.66,
+      "end": 21.84,
+      "word": "kaca",
+      "prob": 0.947
+    },
+    {
+      "start": 21.84,
+      "end": 22.22,
+      "word": "murni",
+      "prob": 0.898
+    },
+    {
+      "start": 22.22,
+      "end": 22.74,
+      "word": "setipis",
+      "prob": 0.989
+    },
+    {
+      "start": 22.74,
+      "end": 23.04,
+      "word": "sehelai",
+      "prob": 0.691
+    },
+    {
+      "start": 23.04,
+      "end": 23.28,
+      "word": "rambut",
+      "prob": 0.93
+    },
+    {
+      "start": 23.28,
+      "end": 23.7,
+      "word": "manusia.",
+      "prob": 0.998
+    },
+    {
+      "start": 24.39,
+      "end": 24.56,
+      "word": "Dari",
+      "prob": 0.997,
+      "start_raw": 24.28
+    },
+    {
+      "start": 24.56,
+      "end": 25.12,
+      "word": "antarbenua,",
+      "prob": 0.988
+    },
+    {
+      "start": 25.36,
+      "end": 25.58,
+      "word": "sampai",
+      "prob": 0.968
+    },
+    {
+      "start": 25.58,
+      "end": 26.08,
+      "word": "palaparing",
+      "prob": 0.795
+    },
+    {
+      "start": 26.08,
+      "end": 26.5,
+      "word": "antarpulau",
+      "prob": 0.703
+    },
+    {
+      "start": 26.5,
+      "end": 27.04,
+      "word": "nusantara,",
+      "prob": 0.809
+    },
+    {
+      "start": 27.26,
+      "end": 27.56,
+      "word": "buktinya",
+      "prob": 0.974
+    },
+    {
+      "start": 27.56,
+      "end": 27.94,
+      "word": "sampai",
+      "prob": 0.853
+    },
+    {
+      "start": 27.94,
+      "end": 28.2,
+      "word": "hari",
+      "prob": 0.996
+    },
+    {
+      "start": 28.2,
+      "end": 28.4,
+      "word": "ini,",
+      "prob": 0.999
+    }
+  ],
+  "transcript": "Internet dunia bukan lewat satelit. 99 persen data antarbenua justru mengalir lewat kabel di dasar Samudra. Satelit terlalu jauh di angkasa, sedangkan lasar di serat kaca melesat jauh lebih cepat. Di dasar laut dalam, wujud kabelnya bukan piparak sasa, melayinkan cumpa setipis selang 17 mm, membungkus tabung listrik tegangan tinggi dan inti serat kaca murni setipis sehelai rambut manusia. Dari antarbenua, sampai palaparing antarpulau nusantara, buktinya sampai hari ini,"
+}

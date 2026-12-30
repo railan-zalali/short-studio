@@ -1,0 +1,76 @@
+{
+  "fileName": "vo-2026-12-30t16-50-55.wav",
+  "filePath": "C:\\Railan\\short-studio\\output\\tts\\vo-2026-12-30t16-50-55.wav",
+  "createdAt": "2026-12-30T16:50:55.431Z",
+  "engine": "gemini",
+  "voice": "Puck",
+  "geminiModel": "gemini-2.5-flash-preview-tts",
+  "takeMode": "single-take",
+  "rate": null,
+  "pitch": null,
+  "phoneticApplied": [],
+  "scriptId": "",
+  "title": "",
+  "isLoop": true,
+  "loop": {
+    "enabled": true,
+    "ghostHeadSpliced": true,
+    "ghostHeadMethod": "whisper_rms_exact",
+    "ghostCutSec": 29.96,
+    "leadSilenceSec": 0.02,
+    "tailSilenceSec": 0.035,
+    "seamSilenceSec": 0.055,
+    "seamPass": true,
+    "visualCtaCard": ""
+  },
+  "totalWords": 72,
+  "actualWps": 2.4,
+  "targetWps": 2.35,
+  "leadSilenceSec": 0.02,
+  "tailSec": 0.035,
+  "sfxPocketRange": null,
+  "keywords": [],
+  "highlights": [],
+  "beats": [
+    {
+      "index": 1,
+      "label": "Hook",
+      "style": "Sharp, counter-intuitive 5-word opener, firm punch on the negation.",
+      "transcript": "Jakarta tenggelam bukan karena laut."
+    },
+    {
+      "index": 2,
+      "label": "Setup",
+      "style": "Authoritative smart-friend tone, crisp contrast on slow global sea-level rise.",
+      "transcript": "Banyak yang mengira pesisir utara terancam cuma gara-gara es kutub mencair! Padahal permukaan laut global cuma naik sekitar empat milimeter per tahun, sangat pelan."
+    },
+    {
+      "index": 3,
+      "label": "Pre-Impact",
+      "style": "Tightening geological tension, close-mic urgency right before the underground collapse visual.",
+      "transcript": "Riset geodesi membuktikan titik kritis Jakarta Utara amblas hingga dua puluh sentimeter per tahun. Saat air tanah disedot,"
+    },
+    {
+      "index": 4,
+      "label": "Post-Impact / Twist",
+      "style": "Striking clarity, crisp downward weight on the soil compaction reveal.",
+      "transcript": "rongga lapisan tanah di bawah kota mengempis padat, bikin daratan turun jauh lebih cepat daripada laut!"
+    },
+    {
+      "index": 5,
+      "label": "Loop",
+      "style": "Grave forward-leaning bridge, suspended upward inflection flowing directly into Beat 1.",
+      "transcript": "Fakta bawah tanah ini membuktikan kenyataan paling mengejutkan, bahwa..."
+    }
+  ],
+  "cleanTranscript": "Jakarta tenggelam bukan karena laut. Banyak yang mengira pesisir utara terancam cuma gara-gara es kutub mencair! Padahal permukaan laut global cuma naik sekitar empat milimeter per tahun, sangat pelan. Riset geodesi membuktikan titik kritis Jakarta Utara amblas hingga dua puluh sentimeter per tahun. Saat air tanah disedot,\n\nrongga lapisan tanah di bawah kota mengempis padat, bikin daratan turun jauh lebih cepat daripada laut! Fakta bawah tanah ini membuktikan kenyataan paling mengejutkan, bahwa...",
+  "metrics": {
+    "durationSec": 30.015,
+    "sizeBytes": 2881518,
+    "sampleRate": 48000,
+    "channels": 1,
+    "codec": "pcm_s16le",
+    "meanDb": -18.5,
+    "maxDb": -0.1
+  }
+}

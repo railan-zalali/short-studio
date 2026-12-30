@@ -1,0 +1,46 @@
+{
+  "schema": "short-studio.loop_seam_qa.v1",
+  "checkedAt": "2026-12-30T17:55:40.736Z",
+  "sourceVideo": "C:\\Railan\\short-studio\\episodes\\tabung-gas-lpg\\tabung-gas-lpg-final.mp4",
+  "status": "PASS",
+  "hardFails": [],
+  "warnings": [],
+  "stream": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "totalFrames": 848,
+    "videoDurationSec": 28.2667,
+    "audioDurationSec": 28.2667,
+    "avDurationDiffSec": 0
+  },
+  "audioSeam": {
+    "audioPresent": true,
+    "totalSec": 28.2667,
+    "leadSilenceSec": 0,
+    "tailSilenceSec": 0,
+    "seamSilenceSec": 0,
+    "boundaryClickStep": 0.00006,
+    "headEdgeDb": -14.95,
+    "tailEdgeDb": -19.31,
+    "edgeEnergyDiffDb": 4.36
+  },
+  "visualBoundary": {
+    "frame0Extracted": true,
+    "lastFrameIndex": 847,
+    "maeNorm": 0.013,
+    "deltaLuma": 0.0085,
+    "compareImage": "C:\\Railan\\short-studio\\episodes\\tabung-gas-lpg\\qa\\loop_boundary_compare.png"
+  },
+  "checks": {
+    "avDurationLocked": true,
+    "audioSeamClickFree": true,
+    "audioSeamSilenceOk": true,
+    "visualNoFlash": true
+  },
+  "outputs": {
+    "seamTestClip": "C:\\Railan\\short-studio\\episodes\\tabung-gas-lpg\\qa\\loop_seam_test.mp4",
+    "boundaryCompareImage": "C:\\Railan\\short-studio\\episodes\\tabung-gas-lpg\\qa\\loop_boundary_compare.png",
+    "reportJson": "C:\\Railan\\short-studio\\episodes\\tabung-gas-lpg\\qa\\loop_seam_report.json"
+  }
+}

@@ -1,0 +1,127 @@
+// Strict 9:16 Safe-Area DOM Audit (L>=6%, R<=84%, T>=14%, B<=78%) + Loop Tail Cleanliness Check
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { startStaticServer, EPISODE_ROOT, WORKSPACE_ROOT } from './serve.mjs';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require(path.join(WORKSPACE_ROOT, 'node_modules', 'playwright-core'));
+
+const cfg = JSON.parse(fs.readFileSync(path.join(EPISODE_ROOT, 'config', 'config.json'), 'utf8'));
+const wordsRef = JSON.parse(fs.readFileSync(path.join(EPISODE_ROOT, 'config', 'words_ref.json'), 'utf8'));
+const TMP_DIR = path.join(EPISODE_ROOT, '.tmp-safe');
+
+function findBrowserExecutable() {
+  const candidates = [];
+  const localAppData = process.env.LOCALAPPDATA || '';
+  if (localAppData) {
+    const pwDir = path.join(localAppData, 'ms-playwright');
+    if (fs.existsSync(pwDir)) {
+      const entries = fs.readdirSync(pwDir).filter((d) => d.startsWith('chromium-')).sort().reverse();
+      for (const e of entries) {
+        candidates.push(path.join(pwDir, e, 'chrome-win64', 'chrome.exe'));
+        candidates.push(path.join(pwDir, e, 'chrome-win', 'chrome.exe'));
+      }
+    }
+  }
+  candidates.push(
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
+  );
+  return candidates.find((p) => p && fs.existsSync(p)) || null;
+}
+
+async function main() {
+  const exe = findBrowserExecutable();
+  if (!exe) throw new Error('No Chrome/Chromium/Edge binary found.');
+  fs.mkdirSync(TMP_DIR, { recursive: true });
+  process.env.TMP = TMP_DIR;
+  process.env.TEMP = TMP_DIR;
+
+  const { server, url } = await startStaticServer(0);
+  let context;
+  try {
+    context = await chromium.launchPersistentContext(path.join(TMP_DIR, 'profile'), {
+      headless: true,
+      executablePath: exe,
+      viewport: { width: cfg.video.width, height: cfg.video.height },
+      deviceScaleFactor: 1,
+      args: ['--use-gl=angle', '--use-angle=d3d11', '--enable-webgl', '--ignore-gpu-blocklist', '--mute-audio'],
+    });
+    const page = context.pages()[0] || (await context.newPage());
+    await page.goto(`${url}/index.html`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await page.waitForFunction(() => window.__SCENE_READY__ === true, { timeout: 45000 });
+
+    const safe = {
+      left: cfg.video.width * cfg.safeArea.left,
+      right: cfg.video.width * cfg.safeArea.right,
+      top: cfg.video.height * cfg.safeArea.top,
+      bottom: cfg.video.height * cfg.safeArea.bottom,
+    };
+
+    const times = wordsRef.captions.flatMap((c) => [c.start + 0.08, (c.start + c.end) / 2, c.end - 0.06]);
+    times.push(3.5, 7.2, 10.5, 12.1, 15.0, 20.4, 24.4, 26.8, 28.72, 28.867);
+
+    const cdp = await page.context().newCDPSession(page);
+    await page.setViewportSize({ width: cfg.video.width, height: cfg.video.height });
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: cfg.video.width, height: cfg.video.height, deviceScaleFactor: 1, mobile: false,
+    });
+
+    const res = await page.evaluate(({ times, safe }) => {
+      const stage = document.getElementById('stage').getBoundingClientRect();
+      const violations = [];
+      let checked = 0;
+
+      const checkEl = (t, name, el) => {
+        if (!el) return;
+        const cs = getComputedStyle(el);
+        if (parseFloat(cs.opacity) < 0.05) return;
+        const r = el.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1) return;
+        const L = r.left - stage.left, R = r.right - stage.left;
+        const T = r.top - stage.top, B = r.bottom - stage.top;
+        const ov = [];
+        if (L < safe.left - 0.5) ov.push(`L=${L.toFixed(1)}<${safe.left.toFixed(1)}`);
+        if (R > safe.right + 0.5) ov.push(`R=${R.toFixed(1)}>${safe.right.toFixed(1)}`);
+        if (T < safe.top - 0.5) ov.push(`T=${T.toFixed(1)}<${safe.top.toFixed(1)}`);
+        if (B > safe.bottom + 0.5) ov.push(`B=${B.toFixed(1)}>${safe.bottom.toFixed(1)}`);
+        checked++;
+        if (ov.length) violations.push({ t: +t.toFixed(2), name, ov, bounds: { L: +L.toFixed(1), T: +T.toFixed(1), R: +R.toFixed(1), B: +B.toFixed(1) } });
+      };
+
+      const ids = ['desing-chip', 'kampas-chip', 'xray-hud', 'mass-chip', 'volt-badge', 'graph-title', 'graph-num-wrap', 'graph-compare', 'graph-note', 'loop-cta-card', 'micro-note'];
+      for (const t of times) {
+        window.renderAt(t);
+        const cap = document.getElementById('caption');
+        if ((cap.textContent || '').trim()) checkEl(t, `cap: ${cap.textContent}`, cap);
+        for (const id of ids) checkEl(t, id, document.getElementById(id));
+        if (t >= 28.70) {
+          const opCap = parseFloat(getComputedStyle(cap).opacity || '0');
+          const opCta = parseFloat(getComputedStyle(document.getElementById('loop-cta-card')).opacity || '0');
+          if (opCap > 0.01 || opCta > 0.01) {
+            violations.push({ t, name: 'loop-tail-not-faded', ov: [`cap=${opCap}`, `cta=${opCta}`] });
+          }
+        }
+      }
+      return { checked, violations };
+    }, { times, safe });
+
+    console.log(`Strict Safe Box (${cfg.video.width}x${cfg.video.height}): L>=${safe.left.toFixed(1)} R<=${safe.right.toFixed(1)} T>=${safe.top.toFixed(1)} B<=${safe.bottom.toFixed(1)}`);
+    console.log(`Checked ${res.checked} element states.`);
+    if (res.violations.length) {
+      console.error('SAFE-AREA FAIL:', JSON.stringify(res.violations, null, 2));
+      process.exitCode = 1;
+    } else {
+      console.log('SAFE-AREA PASS: 100% of captions, HUD chips, graph & CTA stay strictly inside safe box.');
+    }
+  } finally {
+    if (context) await context.close().catch(() => {});
+    server.close();
+    fs.rmSync(TMP_DIR, { recursive: true, force: true });
+  }
+}
+
+main().catch((err) => { console.error(err); process.exit(1); });

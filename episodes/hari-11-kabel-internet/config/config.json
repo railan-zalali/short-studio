@@ -1,0 +1,107 @@
+{
+  "episodeId": "hari-11-kabel-internet",
+  "title": "99% Internet Dunia Lewat Kabel Dasar Samudera (+ Palapa Ring)",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 28.533333,
+    "totalFrames": 856,
+    "pixelFormat": "yuv420p"
+  },
+  "safeArea": {
+    "left": 0.06,
+    "right": 0.84,
+    "top": 0.14,
+    "bottom": 0.78
+  },
+  "palette": {
+    "white": "#FFFFFF",
+    "gold": "#FFD147",
+    "red": "#FF4B4B",
+    "cyan": "#38E8FF",
+    "deepOcean": "#0b2c44",
+    "abyssTeal": "#153d54"
+  },
+  "loop": {
+    "enabled": true,
+    "type": "spatial_return",
+    "leadSilenceSec": 0.02,
+    "tailSilenceSec": 0.033,
+    "seamSilenceSec": 0.053,
+    "ctaCardText": "Pernah kena gangguan internet pas kabel laut putus? ↓",
+    "ctaShowStart": 24.75,
+    "ctaFadeOutStart": 27.65,
+    "ctaFadeOutEnd": 28.02,
+    "ctaFadeOutBeforeEndSec": 0.513
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "hasVo": true,
+    "voSource": "episodes/vo-baru-hari-11-kabel-internet.wav",
+    "voTimed": "audio/vo_timed.wav",
+    "targetLufs": -14.0,
+    "truePeakLimitDb": -1.5,
+    "bpm": 120,
+    "vacuums": [
+      {
+        "id": "vac_hero_breakdown",
+        "start": 18.65,
+        "end": 18.75,
+        "depth": 0.98,
+        "note": "100 ms pre-impact vacuum beat immediately after '17 milimeter'"
+      }
+    ],
+    "sfxPocket": {
+      "start": 18.65,
+      "end": 19.08,
+      "duration": 0.43,
+      "note": "Hero 6-layer cable breakdown pocket (vacuum 100ms + hitstop 90ms + hydraulic snap/laser ignition/sub drop)"
+    }
+  },
+  "impacts": {
+    "satSlash": 1.05,
+    "diveStart": 1.95,
+    "surfacePierce": 2.86,
+    "trunkCut": 4.90,
+    "repeaterPass": 6.45,
+    "satOrbitCut": 8.05,
+    "fiberRaceCut": 9.80,
+    "pipeMythCut": 13.18,
+    "pipeShatter": 15.10,
+    "caliperCut": 16.32,
+    "caliperClamp": 17.52,
+    "vacuumStart": 18.65,
+    "heroImpact": 18.75,
+    "heroHitstopEnd": 18.84,
+    "hairMacroCut": 21.85,
+    "palapaCut": 24.32,
+    "loopClimbStart": 27.18
+  },
+  "whipCuts": [2.68, 4.90, 8.05, 9.80, 13.18, 16.32, 21.85, 24.32],
+  "shots": [
+    { "id": "s01a_orbit_hook",    "start": 0.00,  "end": 2.68,      "camera": "Orbit Earth + GEO Satellite Red-X Slash -> Plunge" },
+    { "id": "s01b_surface_dive",  "start": 2.68,  "end": 4.90,      "camera": "GLSL Water Surface Refraction Dive + God-Rays" },
+    { "id": "s02_abyss_trunk",    "start": 4.90,  "end": 8.05,      "camera": "Low-Angle Seabed Trunk Tracking + Optical Repeater" },
+    { "id": "s03a_sat_orbit",     "start": 8.05,  "end": 9.80,      "camera": "Orbital Profile GEO 35.786 KM Slow Wave" },
+    { "id": "s03b_fiber_race",    "start": 9.80,  "end": 13.18,     "camera": "Macro Refractive Silica Core Laser Pulse Race" },
+    { "id": "s04_pipe_myth",      "start": 13.18, "end": 16.32,     "camera": "Abyssal -4.000m Caustics + Giant Pipe Dissolve" },
+    { "id": "s05a_caliper_hose",  "start": 16.32, "end": 18.65,     "camera": "Macro Garden Hose vs 17mm Cable + Digital Caliper" },
+    { "id": "s05b_breakdown_6",   "start": 18.65, "end": 21.85,     "camera": "Vacuum + Hitstop + 6-Layer /breakdown Exploded View" },
+    { "id": "s05c_hair_macro",    "start": 21.85, "end": 24.32,     "camera": "ECU 125µm Silica Glass Fiber vs Human Hair + Bokeh DoF" },
+    { "id": "s06_palapa_ring",    "start": 24.32, "end": 27.18,     "camera": "/vox 3D Indonesia Archipelago + Glowing Palapa Ring" },
+    { "id": "s07_loop_return",    "start": 27.18, "end": 28.533333, "camera": "Spatial Return Orbit Climb -> Frame N-1 to Frame 0" }
+  ],
+  "factChecks": {
+    "intercontinentalTrafficPct": "~99% via submarine fiber-optic cables",
+    "geoSatelliteAltitudeKm": "35.786 km (~550-600 ms RTT)",
+    "fiberLightSpeedKmSec": "~200.000 km/s (refractive index n ≈ 1,47)",
+    "deepSeaCableDiameterMm": "17–21 mm (Lightweight deep-water type)",
+    "copperFeedVoltageV": "~10.000 V DC (powers optical repeaters)",
+    "silicaFiberDiameterUm": "125 µm cladding (~hair-thin)",
+    "indonesiaAnchor": "SKKL & Palapa Ring (West / Central / East)"
+  },
+  "lastWordEnd": 28.50,
+  "deadTailSec": 0.033
+}

@@ -1,0 +1,76 @@
+{
+  "fileName": "vo-2026-12-30t16-55-54.wav",
+  "filePath": "C:\\Railan\\short-studio\\output\\tts\\vo-2026-12-30t16-55-54.wav",
+  "createdAt": "2026-12-30T16:55:54.329Z",
+  "engine": "gemini",
+  "voice": "Puck",
+  "geminiModel": "gemini-2.5-flash-preview-tts",
+  "takeMode": "single-take",
+  "rate": null,
+  "pitch": null,
+  "phoneticApplied": [],
+  "scriptId": "",
+  "title": "",
+  "isLoop": true,
+  "loop": {
+    "enabled": true,
+    "ghostHeadSpliced": true,
+    "ghostHeadMethod": "whisper_rms_exact",
+    "ghostCutSec": 29.19,
+    "leadSilenceSec": 0.02,
+    "tailSilenceSec": 0.035,
+    "seamSilenceSec": 0.055,
+    "seamPass": true,
+    "visualCtaCard": ""
+  },
+  "totalWords": 72,
+  "actualWps": 2.47,
+  "targetWps": 2.35,
+  "leadSilenceSec": 0.02,
+  "tailSec": 0.035,
+  "sfxPocketRange": null,
+  "keywords": [],
+  "highlights": [],
+  "beats": [
+    {
+      "index": 1,
+      "label": "Hook",
+      "style": "Crisp, intriguing 5-word tech opener, upbeat emphasis on generating power.",
+      "transcript": "Rem ka-er-el menghasilkan listrik baru."
+    },
+    {
+      "index": 2,
+      "label": "Setup",
+      "style": "Relatable commuter tone shifting to fascinated engineering insight, brisk crisp pace.",
+      "transcript": "Pernah dengar suara desing melengking saat ka-er-el mengerem masuk stasiun? Itu bukan sekadar gesekan kampas rem biasa, melainkan motor traksi kereta yang membalik cara kerjanya!"
+    },
+    {
+      "index": 3,
+      "label": "Pre-Impact",
+      "style": "Building kinetic energy, leaning in as heavy train momentum converts into current.",
+      "transcript": "Saat melambat, gerak roda ratusan ton memutar motor menjadi generator. Energi listriknya langsung dikirim balik,"
+    },
+    {
+      "index": 4,
+      "label": "Post-Impact / Twist",
+      "style": "Bright, amazed tech payoff, crisp numbers on 1500V catenary and energy savings.",
+      "transcript": "lewat kabel atas seribu lima ratus volt buat mendorong ka-er-el lain, menghemat listrik hingga tiga puluh persen!"
+    },
+    {
+      "index": 5,
+      "label": "Loop",
+      "style": "Warm insider commuter wrap, suspended upward pitch flowing directly into Beat 1.",
+      "transcript": "Jadi setiap kali terdengar desingan masuk peron, kamu tahu kalau..."
+    }
+  ],
+  "cleanTranscript": "Rem ka-er-el menghasilkan listrik baru. Pernah dengar suara desing melengking saat ka-er-el mengerem masuk stasiun? Itu bukan sekadar gesekan kampas rem biasa, melainkan motor traksi kereta yang membalik cara kerjanya! Saat melambat, gerak roda ratusan ton memutar motor menjadi generator. Energi listriknya langsung dikirim balik,\n\nlewat kabel atas seribu lima ratus volt buat mendorong ka-er-el lain, menghemat listrik hingga tiga puluh persen! Jadi setiap kali terdengar desingan masuk peron, kamu tahu kalau...",
+  "metrics": {
+    "durationSec": 29.245,
+    "sizeBytes": 2807598,
+    "sampleRate": 48000,
+    "channels": 1,
+    "codec": "pcm_s16le",
+    "meanDb": -18.1,
+    "maxDb": -0.6
+  }
+}

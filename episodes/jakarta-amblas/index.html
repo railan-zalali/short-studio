@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jakarta Tenggelam Bukan Karena Laut</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./src/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="scene-canvas" width="1080" height="1920"></canvas>
+
+    <!-- Crisp kinetic transitions & impact flash (NO dip-to-black!) -->
+    <div id="whip-overlay"></div>
+    <div id="impact-flash"></div>
+
+    <!-- Subtle top-left editorial source micro-note inside safe box -->
+    <div id="micro-note">*Ilustrasi penampang geodesi · ITB &amp; BRIN (PS-InSAR)</div>
+
+    <!-- Persistent status chip -->
+    <div id="hud-chip" class="cyan">
+      <span class="chip-dot"></span>
+      <span id="hud-chip-text">PESISIR JAKARTA UTARA</span>
+    </div>
+
+    <!-- Shot 3: +4 mm/tahun Global Sea-Level Rise Card -->
+    <div id="sea-card">
+      <div class="card-kicker">KENAIKAN MUKA LAUT GLOBAL</div>
+      <div class="card-metric cyan">
+        <span id="sea-num">+0,0</span>
+        <span class="card-unit">MM / THN</span>
+      </div>
+      <div class="card-bar-track"><div id="sea-bar-fill"></div></div>
+      <div class="card-foot">Sangat pelan · ±0,4 cm per tahun</div>
+    </div>
+
+    <!-- Shot 4 & 6: Diegetic Data Comparison Chart (/graph: +4 mm vs -20 cm/thn!) -->
+    <div id="graph-card">
+      <div class="gc-kicker">DATA GEODESI · LAJU PER TAHUN</div>
+      <div class="gc-grid">
+        <svg id="gc-svg" viewBox="0 0 420 175" width="420" height="175">
+          <!-- Reference gridlines -->
+          <line x1="20" y1="30" x2="400" y2="30" stroke="rgba(255,255,255,0.14)" stroke-dasharray="6 6" />
+          <line x1="20" y1="95" x2="400" y2="95" stroke="rgba(255,255,255,0.10)" stroke-dasharray="6 6" />
+          <line x1="20" y1="155" x2="400" y2="155" stroke="rgba(255,255,255,0.14)" stroke-dasharray="6 6" />
+          <!-- Sea level (+4 mm flat cyan line) -->
+          <path id="gc-line-sea" d="M 24 38 L 392 34" fill="none" stroke="#38e8ff" stroke-width="7" stroke-linecap="round" />
+          <!-- Land subsidence (-20 cm plunging red curve) -->
+          <path id="gc-line-land" d="M 24 38 C 120 42, 210 92, 392 152" fill="none" stroke="#ff4b4b" stroke-width="9" stroke-linecap="round" />
+          <circle id="gc-dot-sea" cx="392" cy="34" r="8" fill="#38e8ff" />
+          <circle id="gc-dot-land" cx="392" cy="152" r="10" fill="#ff4b4b" />
+        </svg>
+        <div class="gc-label sea">LAUT +4 MM</div>
+        <div class="gc-label land" id="gc-land-lbl">TANAH -0 CM</div>
+      </div>
+      <div class="gc-ratio">RASIO <span class="gold">50×</span> LEBIH CEPAT AMBLAS</div>
+    </div>
+
+    <!-- Shot 5: Aquifer Suction Pill -->
+    <div id="pump-card">
+      <div class="pc-kicker">AKUIFER SEDIMEN ALUVIAL</div>
+      <div class="pc-title">AIR TANAH <span class="gold">DISEDOT</span></div>
+      <div class="pc-sub">Pori lempung mengosong → mengempis permanen</div>
+    </div>
+
+    <!-- Shot 6: Subsidence Drop Impact Card -->
+    <div id="impact-card">
+      <div class="ic-kicker">TITIK KRITIS JAKARTA UTARA</div>
+      <div class="ic-main">TANAH <span class="red">AMBLAS</span></div>
+      <div class="ic-pills">
+        <span class="ic-pill red">↓ −20 CM/THN</span>
+        <span class="ic-pill gold">50× LAUT</span>
+      </div>
+    </div>
+
+    <!-- Shot 7: Visual CTA Card (fades out >=0.25s BEFORE Frame N-1!) -->
+    <div id="cta-card">
+      <span class="cta-dot"></span>
+      <span class="cta-text">Di daerahmu masih pakai sumur bor atau full perpipaan? ↓</span>
+    </div>
+
+    <!-- Universal Safe-Area Kinetic Caption -->
+    <div id="caption-wrap">
+      <div id="caption"></div>
+    </div>
+
+    <!-- Safe-area debug overlay (?safe=1) -->
+    <div id="safe-debug">
+      <div id="safe-box"></div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

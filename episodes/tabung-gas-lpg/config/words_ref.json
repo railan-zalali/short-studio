@@ -1,0 +1,48 @@
+{
+  "schema": "short-studio.words_ref.v2",
+  "episode": "tabung-gas-lpg",
+  "timeStretch": 1.0,
+  "duration": 28.266667,
+  "note": "Exact 1-3 word captions anchored to faster-whisper small (id) + RMS onset snap on 1.00x VO. Last caption completes fade-out >= 0.18s before loop seam.",
+  "captions": [
+    { "start": 0.01, "end": 0.62, "html": "TABUNG <span class=\"k-cyan\">GAS</span>" },
+    { "start": 0.62, "end": 1.66, "html": "<span class=\"k-cyan\">JARANG MELEDAK!</span>" },
+
+    { "start": 2.03, "end": 2.94, "html": "SETIAP DENGAR BERITA" },
+    { "start": 2.94, "end": 3.60, "html": "TABUNG <span class=\"k-gold\">LPG</span>" },
+    { "start": 3.60, "end": 4.04, "html": "<span class=\"k-gold\">3 KILO</span>" },
+    { "start": 4.04, "end": 4.66, "html": "<span class=\"k-red\">MELEDAK,</span>" },
+
+    { "start": 4.84, "end": 5.68, "html": "BANYAK YANG MENGIRA" },
+    { "start": 5.68, "end": 6.66, "html": "<span class=\"k-red\">BAJANYA PECAH</span> SENDIRI" },
+
+    { "start": 7.24, "end": 7.88, "html": "PADAHAL," },
+    { "start": 8.02, "end": 8.76, "html": "<span class=\"k-gold\">STANDAR SNI</span>" },
+    { "start": 8.76, "end": 9.98, "html": "MENGUJI KEKUATAN" },
+    { "start": 9.98, "end": 11.24, "html": "<span class=\"k-gold\">&gt;100 BAR!</span>" },
+
+    { "start": 11.62, "end": 12.60, "html": "BIANG KEROK" },
+    { "start": 12.60, "end": 13.66, "html": "<span class=\"k-red\">GAS BOCOR!</span>" },
+    { "start": 13.66, "end": 14.32, "html": "DARI SELANG" },
+    { "start": 14.32, "end": 15.10, "html": "ATAU <span class=\"k-gold\">REGULATOR</span>" },
+
+    { "start": 15.59, "end": 16.32, "html": "KARENA <span class=\"k-cyan\">LEBIH BERAT</span>" },
+    { "start": 16.32, "end": 16.92, "html": "DARI UDARA," },
+    { "start": 17.30, "end": 18.14, "html": "GAS <span class=\"k-gold\">MENGENDAP</span>" },
+
+    { "start": 18.43, "end": 19.22, "html": "DI <span class=\"k-gold\">LANTAI DAPUR</span>" },
+    { "start": 19.22, "end": 19.82, "html": "TERTUTUP!" },
+
+    { "start": 20.12, "end": 21.02, "html": "BEGITU <span class=\"k-red\">KADARNYA PAS</span>" },
+    { "start": 21.02, "end": 21.92, "html": "DAN KENA <span class=\"k-red\">PERCIKAN</span>" },
+    { "start": 21.92, "end": 22.72, "html": "<span class=\"k-gold\">SAKLAR LAMPU,</span>" },
+
+    { "start": 23.12, "end": 23.98, "html": "RUANGAN LANGSUNG" },
+    { "start": 23.98, "end": 24.60, "html": "<span class=\"k-red\">MELEDAK!</span>" },
+
+    { "start": 24.82, "end": 25.86, "html": "<span class=\"k-cyan\">BAJA TEBALNYA</span>" },
+    { "start": 25.86, "end": 26.86, "html": "MASIH <span class=\"k-cyan\">UTUH!</span>" },
+
+    { "start": 27.17, "end": 28.05, "html": "MEMBUKTIKAN <span class=\"k-gold\">BAHWA...</span>" }
+  ]
+}

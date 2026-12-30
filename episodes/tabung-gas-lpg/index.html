@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tabung Gas LPG 3 Kg Jarang Meledak</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./src/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="scene-canvas" width="1080" height="1920"></canvas>
+
+    <!-- Subtle kinetic whip motion streak & impact ignition flash (zero dip-to-black!) -->
+    <div id="whip-overlay"></div>
+    <div id="spark-flash"></div>
+    <div id="blast-flash"></div>
+    <div id="ripple-overlay"></div>
+
+    <!-- Top Safe-Area HUD Status Chip (inside L>=65, R<=907, T>=269, B<=1498) -->
+    <div id="hud-chip" class="status-chip">
+      <span class="chip-dot"></span>
+      <span id="hud-chip-text">TABUNG LPG 3 KG · SNI 1452</span>
+    </div>
+
+    <!-- Secondary Spec Badge (Top Right inside R<=907) -->
+    <div id="spec-card">
+      <div class="sc-label" id="sc-label">TEKANAN UJI PECAH</div>
+      <div class="sc-val-row">
+        <span id="sc-val">108</span>
+        <span class="sc-unit" id="sc-unit">BAR</span>
+      </div>
+      <div class="sc-bar-wrap"><div id="sc-bar"></div></div>
+    </div>
+
+    <!-- Diegetic Density Callout Pill (during heavy gas leak beat) -->
+    <div id="density-pill">
+      <span class="dp-dot"></span>
+      <span>LPG 1,5–2× LEBIH BERAT → MENGENDAP</span>
+    </div>
+
+    <!-- LEL-UEL Explosive Zone Warning Pill (before spark!) -->
+    <div id="zone-pill">
+      <span class="zp-dot"></span>
+      <span>ZONA LEDAK: 1,8% – 9,5%</span>
+    </div>
+
+    <!-- Safety Prevention Chip (Shot 5) -->
+    <div id="safety-pill">
+      <span class="sf-icon">✓</span>
+      <span>BUKA VENTILASI · CEK SELANG &amp; REGULATOR</span>
+    </div>
+
+    <!-- Editorial Vector /graph Overlay: SNI 1452 Pressure Comparison (8 BAR vs >108 BAR) -->
+    <div id="graph-layer">
+      <div id="graph-backdrop"></div>
+      <div id="graph-kicker">STANDAR NASIONAL · SNI 1452</div>
+      <div id="graph-title">KUAT TEKAN TABUNG 3 KG</div>
+      <div id="graph-sub">Uji pecah baja lebih dari 13× tekanan kerja normal!</div>
+
+      <div id="graph-bars-wrap">
+        <div class="gb-col">
+          <div class="gb-val-top cyan"><span id="g-norm-num">8</span><small> BAR</small></div>
+          <div class="gb-track">
+            <div class="gb-fill cyan" id="g-bar-norm"></div>
+          </div>
+          <div class="gb-label">KERJA NORMAL</div>
+          <div class="gb-note">~25–30 °C</div>
+        </div>
+
+        <div class="gb-col">
+          <div class="gb-val-top gold"><span id="g-hydro-num">30</span><small> BAR</small></div>
+          <div class="gb-track">
+            <div class="gb-fill teal" id="g-bar-hydro"></div>
+          </div>
+          <div class="gb-label">UJI HIDROSTATIK</div>
+          <div class="gb-note">31 kg/cm²</div>
+        </div>
+
+        <div class="gb-col">
+          <div class="gb-val-top red"><span id="g-burst-num">108</span><small> BAR</small></div>
+          <div class="gb-track">
+            <div class="gb-fill gold" id="g-bar-burst"></div>
+          </div>
+          <div class="gb-label">UJI PECAH MIN.</div>
+          <div class="gb-note">110 kg/cm²</div>
+        </div>
+      </div>
+
+      <div id="graph-eq-pill">
+        <span class="eq-hi">&gt; 13× LEBIH KUAT</span>
+        <span class="eq-sep">·</span>
+        <span>BAJA TEBAL ~2 MM</span>
+      </div>
+      <div id="graph-source">*Sumber: BSN SNI 1452 (Tabung Baja LPG 3 kg)</div>
+    </div>
+
+    <!-- v3 Infinite Loop Visual CTA Card (fades out >= 0.24s BEFORE seam!) -->
+    <div id="loop-cta-card">
+      <div class="lcta-badge">CEK KEAMANAN DAPUR</div>
+      <div class="lcta-text">Kalau cium bau gas,<br /><span>langkah pertamamu apa? ↓</span></div>
+    </div>
+
+    <!-- Universal safe-area kinetic caption -->
+    <div id="caption-wrap">
+      <div id="caption"></div>
+    </div>
+
+    <!-- Subtle safety micro-disclaimer inside safe box -->
+    <div id="micro-note">*Ilustrasi edukasi · jauhkan tabung dari api/panas ekstrem</div>
+
+    <!-- Safe-area debug overlay (?safe=1) -->
+    <div id="safe-debug"><div id="safe-box"></div></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

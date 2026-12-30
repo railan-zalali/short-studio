@@ -1,0 +1,784 @@
+{
+  "unbiased": [
+    {
+      "start": 0.0,
+      "end": 0.42,
+      "word": "Jakarta",
+      "prob": 0.889
+    },
+    {
+      "start": 0.42,
+      "end": 0.98,
+      "word": "Tenggelam",
+      "prob": 0.777
+    },
+    {
+      "start": 0.98,
+      "end": 1.56,
+      "word": "bukan",
+      "prob": 0.842
+    },
+    {
+      "start": 1.56,
+      "end": 1.98,
+      "word": "karena",
+      "prob": 0.988
+    },
+    {
+      "start": 1.98,
+      "end": 2.3,
+      "word": "laut.",
+      "prob": 0.97
+    },
+    {
+      "start": 2.92,
+      "end": 3.16,
+      "word": "Banyak",
+      "prob": 0.987
+    },
+    {
+      "start": 3.16,
+      "end": 3.32,
+      "word": "yang",
+      "prob": 0.999
+    },
+    {
+      "start": 3.32,
+      "end": 3.62,
+      "word": "mengira",
+      "prob": 0.943
+    },
+    {
+      "start": 3.62,
+      "end": 4.1,
+      "word": "pesisir",
+      "prob": 0.858
+    },
+    {
+      "start": 4.1,
+      "end": 4.38,
+      "word": "utara",
+      "prob": 0.893
+    },
+    {
+      "start": 4.38,
+      "end": 4.86,
+      "word": "terancam",
+      "prob": 0.949
+    },
+    {
+      "start": 4.86,
+      "end": 5.04,
+      "word": "cuma",
+      "prob": 0.864
+    },
+    {
+      "start": 5.04,
+      "end": 5.26,
+      "word": "gara",
+      "prob": 0.965
+    },
+    {
+      "start": 5.26,
+      "end": 5.46,
+      "word": "-gara",
+      "prob": 0.983
+    },
+    {
+      "start": 5.46,
+      "end": 5.62,
+      "word": "es",
+      "prob": 0.468
+    },
+    {
+      "start": 5.62,
+      "end": 5.84,
+      "word": "kutup",
+      "prob": 0.864
+    },
+    {
+      "start": 5.84,
+      "end": 6.36,
+      "word": "mencair,",
+      "prob": 0.898
+    },
+    {
+      "start": 6.66,
+      "end": 7.32,
+      "word": "padahal",
+      "prob": 0.913
+    },
+    {
+      "start": 7.32,
+      "end": 7.78,
+      "word": "permukaan",
+      "prob": 0.924
+    },
+    {
+      "start": 7.78,
+      "end": 7.9,
+      "word": "laut",
+      "prob": 0.982
+    },
+    {
+      "start": 7.9,
+      "end": 8.28,
+      "word": "global",
+      "prob": 0.98
+    },
+    {
+      "start": 8.28,
+      "end": 8.52,
+      "word": "cuma",
+      "prob": 0.96
+    },
+    {
+      "start": 8.52,
+      "end": 8.74,
+      "word": "naik",
+      "prob": 0.988
+    },
+    {
+      "start": 8.74,
+      "end": 9.0,
+      "word": "sekitar",
+      "prob": 0.991
+    },
+    {
+      "start": 9.0,
+      "end": 9.24,
+      "word": "4",
+      "prob": 0.973
+    },
+    {
+      "start": 9.24,
+      "end": 9.58,
+      "word": "mm",
+      "prob": 0.728
+    },
+    {
+      "start": 9.58,
+      "end": 9.9,
+      "word": "per",
+      "prob": 0.046
+    },
+    {
+      "start": 9.9,
+      "end": 10.22,
+      "word": "tahun.",
+      "prob": 0.978
+    },
+    {
+      "start": 10.54,
+      "end": 11.1,
+      "word": "Sangat",
+      "prob": 0.97
+    },
+    {
+      "start": 11.1,
+      "end": 11.42,
+      "word": "pelan.",
+      "prob": 0.983
+    },
+    {
+      "start": 12.26,
+      "end": 12.62,
+      "word": "Riset",
+      "prob": 0.803
+    },
+    {
+      "start": 12.62,
+      "end": 13.08,
+      "word": "geodesi",
+      "prob": 0.923
+    },
+    {
+      "start": 13.08,
+      "end": 13.62,
+      "word": "membuktikan",
+      "prob": 0.975
+    },
+    {
+      "start": 13.62,
+      "end": 14.06,
+      "word": "titik",
+      "prob": 0.973
+    },
+    {
+      "start": 14.06,
+      "end": 14.34,
+      "word": "kritis",
+      "prob": 0.661
+    },
+    {
+      "start": 14.34,
+      "end": 14.68,
+      "word": "Jakarta",
+      "prob": 0.979
+    },
+    {
+      "start": 14.68,
+      "end": 15.08,
+      "word": "Utara",
+      "prob": 0.83
+    },
+    {
+      "start": 15.08,
+      "end": 15.74,
+      "word": "amblas",
+      "prob": 0.754
+    },
+    {
+      "start": 15.74,
+      "end": 16.12,
+      "word": "hingga",
+      "prob": 0.999
+    },
+    {
+      "start": 16.12,
+      "end": 16.66,
+      "word": "20",
+      "prob": 0.994
+    },
+    {
+      "start": 16.66,
+      "end": 17.12,
+      "word": "cm",
+      "prob": 0.907
+    },
+    {
+      "start": 17.12,
+      "end": 17.46,
+      "word": "per",
+      "prob": 0.177
+    },
+    {
+      "start": 17.46,
+      "end": 17.78,
+      "word": "tahun.",
+      "prob": 0.994
+    },
+    {
+      "start": 18.22,
+      "end": 18.62,
+      "word": "Saat",
+      "prob": 0.99
+    },
+    {
+      "start": 18.62,
+      "end": 18.76,
+      "word": "air",
+      "prob": 0.986
+    },
+    {
+      "start": 18.76,
+      "end": 19.04,
+      "word": "tanah",
+      "prob": 0.955
+    },
+    {
+      "start": 19.04,
+      "end": 19.46,
+      "word": "disedot,",
+      "prob": 0.898
+    },
+    {
+      "start": 20.12,
+      "end": 20.6,
+      "word": "rungga",
+      "prob": 0.925
+    },
+    {
+      "start": 20.6,
+      "end": 20.92,
+      "word": "lapisan",
+      "prob": 0.984
+    },
+    {
+      "start": 20.92,
+      "end": 21.24,
+      "word": "tanah",
+      "prob": 0.989
+    },
+    {
+      "start": 21.24,
+      "end": 21.34,
+      "word": "di",
+      "prob": 0.789
+    },
+    {
+      "start": 21.34,
+      "end": 21.56,
+      "word": "bawah",
+      "prob": 0.973
+    },
+    {
+      "start": 21.56,
+      "end": 21.84,
+      "word": "kota",
+      "prob": 0.995
+    },
+    {
+      "start": 21.84,
+      "end": 22.4,
+      "word": "mengempis",
+      "prob": 0.843
+    },
+    {
+      "start": 22.4,
+      "end": 22.86,
+      "word": "padat,",
+      "prob": 0.986
+    },
+    {
+      "start": 23.16,
+      "end": 23.4,
+      "word": "bikin",
+      "prob": 0.948
+    },
+    {
+      "start": 23.4,
+      "end": 23.7,
+      "word": "daratan",
+      "prob": 0.987
+    },
+    {
+      "start": 23.7,
+      "end": 24.06,
+      "word": "turun",
+      "prob": 0.994
+    },
+    {
+      "start": 24.06,
+      "end": 24.48,
+      "word": "jauh",
+      "prob": 0.99
+    },
+    {
+      "start": 24.48,
+      "end": 24.66,
+      "word": "lebih",
+      "prob": 0.967
+    },
+    {
+      "start": 24.66,
+      "end": 24.98,
+      "word": "cepat",
+      "prob": 0.995
+    },
+    {
+      "start": 24.98,
+      "end": 25.1,
+      "word": "dari",
+      "prob": 0.818
+    },
+    {
+      "start": 25.1,
+      "end": 25.3,
+      "word": "pada",
+      "prob": 0.851
+    },
+    {
+      "start": 25.3,
+      "end": 25.56,
+      "word": "laut.",
+      "prob": 0.993
+    },
+    {
+      "start": 26.12,
+      "end": 26.54,
+      "word": "Fakta",
+      "prob": 0.933
+    },
+    {
+      "start": 26.54,
+      "end": 26.76,
+      "word": "bahwa",
+      "prob": 0.903
+    },
+    {
+      "start": 26.76,
+      "end": 27.02,
+      "word": "tanah",
+      "prob": 0.967
+    },
+    {
+      "start": 27.02,
+      "end": 27.14,
+      "word": "ini",
+      "prob": 0.99
+    },
+    {
+      "start": 27.14,
+      "end": 27.62,
+      "word": "membuktikan",
+      "prob": 0.991
+    },
+    {
+      "start": 27.62,
+      "end": 28.12,
+      "word": "kenyataan",
+      "prob": 0.99
+    },
+    {
+      "start": 28.12,
+      "end": 28.42,
+      "word": "paling",
+      "prob": 0.996
+    },
+    {
+      "start": 28.42,
+      "end": 28.96,
+      "word": "mengejutkan,",
+      "prob": 0.919
+    },
+    {
+      "start": 28.96,
+      "end": 29.98,
+      "word": "bahwa...",
+      "prob": 0.425
+    }
+  ],
+  "aligned": [
+    {
+      "start": 16.64,
+      "end": 16.8,
+      "word": "Bapak",
+      "prob": 0.331
+    },
+    {
+      "start": 16.8,
+      "end": 16.82,
+      "word": "paktisan",
+      "prob": 0.004
+    },
+    {
+      "start": 16.82,
+      "end": 18.62,
+      "word": "bahwa",
+      "prob": 0.478
+    },
+    {
+      "start": 18.62,
+      "end": 23.5,
+      "word": "jauh",
+      "prob": 0.344
+    },
+    {
+      "start": 23.5,
+      "end": 26.98,
+      "word": "parahnya",
+      "prob": 0.245
+    },
+    {
+      "start": 26.98,
+      "end": 28.56,
+      "word": "dan",
+      "prob": 0.004
+    },
+    {
+      "start": 28.56,
+      "end": 28.56,
+      "word": "paktisan",
+      "prob": 0.271
+    },
+    {
+      "start": 28.56,
+      "end": 28.56,
+      "word": "lagu,",
+      "prob": 0.44
+    },
+    {
+      "start": 28.56,
+      "end": 28.56,
+      "word": "itu",
+      "prob": 0.009
+    },
+    {
+      "start": 28.56,
+      "end": 28.56,
+      "word": "tempatan",
+      "prob": 0.292
+    },
+    {
+      "start": 28.56,
+      "end": 28.56,
+      "word": "yang",
+      "prob": 0.099
+    },
+    {
+      "start": 28.56,
+      "end": 28.86,
+      "word": "menyerupakan",
+      "prob": 0.167
+    },
+    {
+      "start": 28.86,
+      "end": 29.1,
+      "word": "diri",
+      "prob": 0.424
+    },
+    {
+      "start": 29.49,
+      "end": 29.1,
+      "word": "mereka",
+      "prob": 0.002,
+      "start_raw": 29.1
+    },
+    {
+      "start": 29.49,
+      "end": 29.12,
+      "word": "beruntungnya,",
+      "prob": 0.248,
+      "start_raw": 29.1
+    },
+    {
+      "start": 29.49,
+      "end": 29.16,
+      "word": "dan",
+      "prob": 0.11,
+      "start_raw": 29.16
+    },
+    {
+      "start": 29.49,
+      "end": 29.18,
+      "word": "sebagian",
+      "prob": 0.209,
+      "start_raw": 29.16
+    },
+    {
+      "start": 29.49,
+      "end": 29.18,
+      "word": "terkini",
+      "prob": 0.084,
+      "start_raw": 29.18
+    },
+    {
+      "start": 29.49,
+      "end": 29.18,
+      "word": "yang",
+      "prob": 0.018,
+      "start_raw": 29.18
+    },
+    {
+      "start": 29.49,
+      "end": 29.18,
+      "word": "mengundangkan",
+      "prob": 0.138,
+      "start_raw": 29.18
+    },
+    {
+      "start": 29.49,
+      "end": 29.18,
+      "word": "di",
+      "prob": 0.085,
+      "start_raw": 29.18
+    },
+    {
+      "start": 29.49,
+      "end": 29.18,
+      "word": "sebuah",
+      "prob": 0.527,
+      "start_raw": 29.18
+    },
+    {
+      "start": 29.49,
+      "end": 29.18,
+      "word": "ruang",
+      "prob": 0.398,
+      "start_raw": 29.18
+    },
+    {
+      "start": 29.49,
+      "end": 29.18,
+      "word": "terbukannya,",
+      "prob": 0.072,
+      "start_raw": 29.18
+    },
+    {
+      "start": 29.49,
+      "end": 29.18,
+      "word": "sebaru",
+      "prob": 0.115,
+      "start_raw": 29.18
+    },
+    {
+      "start": 29.49,
+      "end": 29.18,
+      "word": "-bukanya",
+      "prob": 0.404,
+      "start_raw": 29.18
+    },
+    {
+      "start": 29.49,
+      "end": 29.18,
+      "word": "beruntung",
+      "prob": 0.434,
+      "start_raw": 29.18
+    },
+    {
+      "start": 29.49,
+      "end": 29.18,
+      "word": "dengan",
+      "prob": 0.01,
+      "start_raw": 29.18
+    },
+    {
+      "start": 29.49,
+      "end": 29.18,
+      "word": "rupanya",
+      "prob": 0.204,
+      "start_raw": 29.18
+    },
+    {
+      "start": 29.49,
+      "end": 29.18,
+      "word": "yang",
+      "prob": 0.123,
+      "start_raw": 29.18
+    },
+    {
+      "start": 29.49,
+      "end": 29.18,
+      "word": "menjadi",
+      "prob": 0.006,
+      "start_raw": 29.18
+    },
+    {
+      "start": 29.49,
+      "end": 29.2,
+      "word": "kematian.",
+      "prob": 0.336,
+      "start_raw": 29.18
+    },
+    {
+      "start": 29.49,
+      "end": 29.2,
+      "word": "Jika",
+      "prob": 0.07,
+      "start_raw": 29.2
+    },
+    {
+      "start": 29.49,
+      "end": 29.2,
+      "word": "satu",
+      "prob": 0.002,
+      "start_raw": 29.2
+    },
+    {
+      "start": 29.49,
+      "end": 29.2,
+      "word": "perusahaan",
+      "prob": 0.443,
+      "start_raw": 29.2
+    },
+    {
+      "start": 29.49,
+      "end": 29.2,
+      "word": "yang",
+      "prob": 0.078,
+      "start_raw": 29.2
+    },
+    {
+      "start": 29.49,
+      "end": 29.2,
+      "word": "menerima",
+      "prob": 0.217,
+      "start_raw": 29.2
+    },
+    {
+      "start": 29.49,
+      "end": 29.22,
+      "word": "maksudnya",
+      "prob": 0.107,
+      "start_raw": 29.2
+    },
+    {
+      "start": 29.49,
+      "end": 29.22,
+      "word": "di",
+      "prob": 0.097,
+      "start_raw": 29.22
+    },
+    {
+      "start": 29.49,
+      "end": 29.24,
+      "word": "Krakat,",
+      "prob": 0.127,
+      "start_raw": 29.22
+    },
+    {
+      "start": 29.49,
+      "end": 29.54,
+      "word": "di",
+      "prob": 0.054,
+      "start_raw": 29.26
+    },
+    {
+      "start": 29.54,
+      "end": 29.84,
+      "word": "Bapak",
+      "prob": 0.554
+    },
+    {
+      "start": 29.84,
+      "end": 29.9,
+      "word": "criminal,",
+      "prob": 0.0
+    },
+    {
+      "start": 29.9,
+      "end": 29.9,
+      "word": "adalah",
+      "prob": 0.006
+    },
+    {
+      "start": 29.9,
+      "end": 29.98,
+      "word": "hijau",
+      "prob": 0.446
+    },
+    {
+      "start": 29.98,
+      "end": 29.98,
+      "word": "jauh",
+      "prob": 0.353
+    },
+    {
+      "start": 29.98,
+      "end": 29.98,
+      "word": "di",
+      "prob": 0.044
+    },
+    {
+      "start": 29.98,
+      "end": 29.98,
+      "word": "sebuah",
+      "prob": 0.621
+    },
+    {
+      "start": 29.98,
+      "end": 29.98,
+      "word": "ruang",
+      "prob": 0.636
+    },
+    {
+      "start": 29.98,
+      "end": 29.98,
+      "word": "terbaik",
+      "prob": 0.425
+    },
+    {
+      "start": 29.98,
+      "end": 29.98,
+      "word": "yang",
+      "prob": 0.094
+    },
+    {
+      "start": 29.98,
+      "end": 29.98,
+      "word": "mematikkan",
+      "prob": 0.113
+    }
+  ]
+}

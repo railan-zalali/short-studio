@@ -1,0 +1,76 @@
+{
+  "fileName": "vo-2026-12-30t16-54-58.wav",
+  "filePath": "C:\\Railan\\short-studio\\output\\tts\\vo-2026-12-30t16-54-58.wav",
+  "createdAt": "2026-12-30T16:54:59.139Z",
+  "engine": "gemini",
+  "voice": "Puck",
+  "geminiModel": "gemini-2.5-flash-preview-tts",
+  "takeMode": "single-take",
+  "rate": null,
+  "pitch": null,
+  "phoneticApplied": [],
+  "scriptId": "",
+  "title": "",
+  "isLoop": true,
+  "loop": {
+    "enabled": true,
+    "ghostHeadSpliced": true,
+    "ghostHeadMethod": "whisper_rms_exact",
+    "ghostCutSec": 28.84,
+    "leadSilenceSec": 0.02,
+    "tailSilenceSec": 0.035,
+    "seamSilenceSec": 0.055,
+    "seamPass": true,
+    "visualCtaCard": ""
+  },
+  "totalWords": 69,
+  "actualWps": 2.39,
+  "targetWps": 2.35,
+  "leadSilenceSec": 0.02,
+  "tailSec": 0.035,
+  "sfxPocketRange": null,
+  "keywords": [],
+  "highlights": [],
+  "beats": [
+    {
+      "index": 1,
+      "label": "Hook",
+      "style": "Startling, crisp 4-word myth-buster opener, firm pause after final word.",
+      "transcript": "Tabung gas jarang meledak."
+    },
+    {
+      "index": 2,
+      "label": "Setup",
+      "style": "Confident, reassuring engineering-explainer tone, crisp delivery on SNI pressure test.",
+      "transcript": "Setiap dengar berita tabung el-pi-ji tiga kilo meledak, banyak yang mengira bajanya pecah sendiri! Padahal standar nasional menguji kekuatan pecahnya lebih dari seratus bar."
+    },
+    {
+      "index": 3,
+      "label": "Pre-Impact",
+      "style": "Leaning in with serious kitchen-safety tension, subtle hold right before ignition reveal.",
+      "transcript": "Biang kerok sebenarnya adalah gas bocor dari selang atau regulator. Karena lebih berat dari udara, gas mengendap"
+    },
+    {
+      "index": 4,
+      "label": "Post-Impact / Twist",
+      "style": "Sudden burst of urgent clarity, crisp punch on the light-switch spark.",
+      "transcript": "di lantai dapur tertutup! Begitu kadarnya pas dan kena percikan sakelar lampu, ruangan langsung meledak!"
+    },
+    {
+      "index": 5,
+      "label": "Loop",
+      "style": "Grounded factual forward-leaning wrap, suspended upward pitch flowing directly into Beat 1.",
+      "transcript": "Baja tebalnya sering masih utuh di lokasi, membuktikan bahwa..."
+    }
+  ],
+  "cleanTranscript": "Tabung gas jarang meledak. Setiap dengar berita tabung el-pi-ji tiga kilo meledak, banyak yang mengira bajanya pecah sendiri! Padahal standar nasional menguji kekuatan pecahnya lebih dari seratus bar. Biang kerok sebenarnya adalah gas bocor dari selang atau regulator. Karena lebih berat dari udara, gas mengendap\n\ndi lantai dapur tertutup! Begitu kadarnya pas dan kena percikan sakelar lampu, ruangan langsung meledak! Baja tebalnya sering masih utuh di lokasi, membuktikan bahwa...",
+  "metrics": {
+    "durationSec": 28.895,
+    "sizeBytes": 2773998,
+    "sampleRate": 48000,
+    "channels": 1,
+    "codec": "pcm_s16le",
+    "meanDb": -20.4,
+    "maxDb": 0
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "source": "vo-baru-hari-11-kabel-internet.wav",
+  "source_duration": 29.055,
+  "output_duration": 28.533333,
+  "total_frames_30fps": 856,
+  "time_stretch": 1.0,
+  "lead_trim_sec": 0.02,
+  "pocket_cut_raw": [
+    18.74,
+    19.04
+  ],
+  "lead_silence_sec": 0.02,
+  "speech_last_offset": 28.5,
+  "tail_silence_sec": 0.033,
+  "seam_silence_sec": 0.053,
+  "pauses_ge_140ms": [
+    [
+      2.15,
+      2.73,
+      0.58
+    ],
+    [
+      7.43,
+      8.08,
+      0.65
+    ],
+    [
+      9.51,
+      9.8,
+      0.29
+    ],
+    [
+      12.44,
+      13.19,
+      0.75
+    ],
+    [
+      16.03,
+      16.36,
+      0.33
+    ],
+    [
+      18.65,
+      19.08,
+      0.43
+    ],
+    [
+      23.73,
+      24.39,
+      0.66
+    ]
+  ],
+  "unbiased_transcript": "Internet dunia bukan lewat satelit. 99 persen data antarbenua justru mengalir lewat kabel di dasar Samudra. Satelit terlalu jauh di angkasa, sedangkan lasar di serat kaca melesat jauh lebih cepat. Di dasar laut dalam, wujud kabelnya bukan piparak sasa, melayinkan cumpa setipis selang 17 mm, membungkus tabung listrik tegangan tinggi dan inti serat kaca murni setipis sehelai rambut manusia. Dari antarbenua, sampai palaparing antarpulau nusantara, buktinya sampai hari ini,",
+  "keywords_missing_unbiased": [],
+  "word_count": 69,
+  "words_per_sec": 2.42
+}

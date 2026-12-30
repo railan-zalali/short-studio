@@ -1,0 +1,3 @@
+# Putaran perbaikan kekurangan — Hari 11 Kabel Internet
+Railan menegaskan lagi: cek catatan jujur/kekurangan setelah render berhasil, perbaiki sampai benar-benar final, jangan berhenti di render pertama.
+Baca LAPORAN-FINAL.md episode hari-11-kabel-internet, periksa ulang contact-sheet/strip gerak/loop seam MP4 final saat ini. Perbaiki semua kekurangan tersisa yang masih bisa diperbaiki di pipeline ini, render ulang ke hari-11-kabel-internet-final.mp4, QC ulang, perbarui LAPORAN-FINAL.md: kekurangan awal -> perbaikan putaran ini -> sisa. Bila sisa hanya batas pipeline/ASR, buktikan dengan QC ulang dan tulis eksplisit. QA rata-rata >=8,0 tanpa dimensi <7. Jangan upload/posting, kerja hanya folder episode ini.

@@ -1,0 +1,895 @@
+{
+  "schema": "short-studio.words_ref.v2",
+  "episodeId": "krl-rem-regeneratif",
+  "sourceAudio": "audio/vo_timed.wav",
+  "stretchFactor": 1.0,
+  "loop": {
+    "enabled": true,
+    "type": "motion_match_cut",
+    "ghostHeadSpliced": false,
+    "leadSilenceSec": 0.02,
+    "tailSilenceSec": 0.04,
+    "seamSilenceSec": 0.06,
+    "ctaCardText": "Anak KRL lintas mana nih? Baru tahu soal bunyi desing ini? ↓",
+    "ctaFadeOutBeforeEndSec": 0.24
+  },
+  "sfxPocket": {
+    "anchorWord": "balik",
+    "start": 18.89,
+    "vacuumStart": 18.9,
+    "vacuumEnd": 19.0,
+    "impactAt": 19.0,
+    "end": 19.36,
+    "label": "catenary_1500v_surge"
+  },
+  "captions": [
+    {
+      "start": 0.02,
+      "end": 0.72,
+      "tokens": [
+        {
+          "text": "REM KRL",
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "start": 0.74,
+      "end": 1.42,
+      "tokens": [
+        {
+          "text": "MENGHASILKAN",
+          "color": "white"
+        }
+      ]
+    },
+    {
+      "start": 1.44,
+      "end": 2.32,
+      "tokens": [
+        {
+          "text": "LISTRIK BARU!",
+          "color": "cyan"
+        }
+      ]
+    },
+    {
+      "start": 2.6,
+      "end": 3.58,
+      "tokens": [
+        {
+          "text": "PERNAH DENGAR",
+          "color": "white"
+        }
+      ]
+    },
+    {
+      "start": 3.6,
+      "end": 4.3,
+      "tokens": [
+        {
+          "text": "DESING MELENGKING",
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "start": 4.32,
+      "end": 4.98,
+      "tokens": [
+        {
+          "text": "SAAT KRL",
+          "color": "white"
+        }
+      ]
+    },
+    {
+      "start": 5.0,
+      "end": 6.2,
+      "tokens": [
+        {
+          "text": "MENGEREM STASIUN?",
+          "color": "cyan"
+        }
+      ]
+    },
+    {
+      "start": 6.3,
+      "end": 7.24,
+      "tokens": [
+        {
+          "text": "ITU BUKAN",
+          "color": "white"
+        }
+      ]
+    },
+    {
+      "start": 7.64,
+      "end": 8.32,
+      "tokens": [
+        {
+          "text": "GESEKAN KAMPAS",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "start": 8.34,
+      "end": 9.06,
+      "tokens": [
+        {
+          "text": "REM BIASA!",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "start": 9.38,
+      "end": 10.72,
+      "tokens": [
+        {
+          "text": "MOTOR TRAKSI",
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "start": 10.74,
+      "end": 11.42,
+      "tokens": [
+        {
+          "text": "KERETA YANG",
+          "color": "white"
+        }
+      ]
+    },
+    {
+      "start": 11.44,
+      "end": 12.74,
+      "tokens": [
+        {
+          "text": "MEMBALIK KERJANYA",
+          "color": "cyan"
+        }
+      ]
+    },
+    {
+      "start": 13.18,
+      "end": 14.14,
+      "tokens": [
+        {
+          "text": "SAAT MELAMBAT",
+          "color": "white"
+        }
+      ]
+    },
+    {
+      "start": 14.16,
+      "end": 15.22,
+      "tokens": [
+        {
+          "text": "RODA RATUSAN TON",
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "start": 15.24,
+      "end": 15.92,
+      "tokens": [
+        {
+          "text": "MEMUTAR MOTOR",
+          "color": "white"
+        }
+      ]
+    },
+    {
+      "start": 15.94,
+      "end": 16.98,
+      "tokens": [
+        {
+          "text": "JADI GENERATOR!",
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "start": 17.32,
+      "end": 18.04,
+      "tokens": [
+        {
+          "text": "ENERGI LISTRIK",
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "start": 18.06,
+      "end": 18.98,
+      "tokens": [
+        {
+          "text": "DIKIRIM BALIK!",
+          "color": "cyan"
+        }
+      ]
+    },
+    {
+      "start": 19.34,
+      "end": 20.24,
+      "tokens": [
+        {
+          "text": "KABEL ATAS",
+          "color": "white"
+        }
+      ]
+    },
+    {
+      "start": 20.26,
+      "end": 21.22,
+      "tokens": [
+        {
+          "text": "1.500 VOLT DC",
+          "color": "cyan"
+        }
+      ]
+    },
+    {
+      "start": 21.24,
+      "end": 21.9,
+      "tokens": [
+        {
+          "text": "DORONG",
+          "color": "white"
+        }
+      ]
+    },
+    {
+      "start": 21.92,
+      "end": 22.7,
+      "tokens": [
+        {
+          "text": "KRL LAIN!",
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "start": 22.96,
+      "end": 24.0,
+      "tokens": [
+        {
+          "text": "HEMAT LISTRIK",
+          "color": "white"
+        }
+      ]
+    },
+    {
+      "start": 24.02,
+      "end": 25.02,
+      "tokens": [
+        {
+          "text": "HINGGA 30%!",
+          "color": "cyan"
+        }
+      ]
+    },
+    {
+      "start": 25.28,
+      "end": 26.32,
+      "tokens": [
+        {
+          "text": "SETIAP KALI",
+          "color": "white"
+        }
+      ]
+    },
+    {
+      "start": 26.34,
+      "end": 27.26,
+      "tokens": [
+        {
+          "text": "DESINGAN",
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "start": 27.28,
+      "end": 27.9,
+      "tokens": [
+        {
+          "text": "MASUK PERON",
+          "color": "white"
+        }
+      ]
+    },
+    {
+      "start": 27.92,
+      "end": 28.64,
+      "tokens": [
+        {
+          "text": "KAMU TAHU KALAU...",
+          "color": "gold"
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": "Rem",
+      "start": 0.0,
+      "whisperStart": 0.0,
+      "end": 0.18,
+      "rmsOnsetVerified": true,
+      "prob": 0.362
+    },
+    {
+      "word": "KRL",
+      "start": 0.18,
+      "whisperStart": 0.18,
+      "end": 0.74,
+      "rmsOnsetVerified": true,
+      "prob": 0.183
+    },
+    {
+      "word": "menghasilkan",
+      "start": 0.74,
+      "whisperStart": 0.74,
+      "end": 1.44,
+      "rmsOnsetVerified": true,
+      "prob": 0.966
+    },
+    {
+      "word": "listrik",
+      "start": 1.44,
+      "whisperStart": 1.44,
+      "end": 1.8,
+      "rmsOnsetVerified": true,
+      "prob": 0.982
+    },
+    {
+      "word": "baru.",
+      "start": 1.72,
+      "whisperStart": 1.8,
+      "end": 2.08,
+      "rmsOnsetVerified": true,
+      "prob": 0.987
+    },
+    {
+      "word": "Pernah",
+      "start": 2.6,
+      "whisperStart": 2.6,
+      "end": 2.96,
+      "rmsOnsetVerified": true,
+      "prob": 0.981
+    },
+    {
+      "word": "dengar",
+      "start": 2.96,
+      "whisperStart": 2.96,
+      "end": 3.28,
+      "rmsOnsetVerified": true,
+      "prob": 0.987
+    },
+    {
+      "word": "suara",
+      "start": 3.28,
+      "whisperStart": 3.28,
+      "end": 3.6,
+      "rmsOnsetVerified": true,
+      "prob": 0.997
+    },
+    {
+      "word": "desing",
+      "start": 3.6,
+      "whisperStart": 3.6,
+      "end": 3.9,
+      "rmsOnsetVerified": true,
+      "prob": 0.939
+    },
+    {
+      "word": "melengking",
+      "start": 3.9,
+      "whisperStart": 3.9,
+      "end": 4.32,
+      "rmsOnsetVerified": true,
+      "prob": 0.942
+    },
+    {
+      "word": "saat",
+      "start": 4.32,
+      "whisperStart": 4.32,
+      "end": 4.58,
+      "rmsOnsetVerified": true,
+      "prob": 0.989
+    },
+    {
+      "word": "KRL",
+      "start": 4.58,
+      "whisperStart": 4.58,
+      "end": 5.0,
+      "rmsOnsetVerified": true,
+      "prob": 0.921
+    },
+    {
+      "word": "mengerem",
+      "start": 5.0,
+      "whisperStart": 5.0,
+      "end": 5.3,
+      "rmsOnsetVerified": true,
+      "prob": 0.38
+    },
+    {
+      "word": "masuk",
+      "start": 5.3,
+      "whisperStart": 5.3,
+      "end": 5.56,
+      "rmsOnsetVerified": true,
+      "prob": 0.988
+    },
+    {
+      "word": "stasiun?",
+      "start": 5.48,
+      "whisperStart": 5.56,
+      "end": 6.12,
+      "rmsOnsetVerified": true,
+      "prob": 0.952
+    },
+    {
+      "word": "Itu",
+      "start": 6.3,
+      "whisperStart": 6.3,
+      "end": 6.98,
+      "rmsOnsetVerified": true,
+      "prob": 0.951
+    },
+    {
+      "word": "bukan",
+      "start": 6.98,
+      "whisperStart": 6.98,
+      "end": 7.26,
+      "rmsOnsetVerified": true,
+      "prob": 0.99
+    },
+    {
+      "word": "sekadar",
+      "start": 7.26,
+      "whisperStart": 7.26,
+      "end": 7.64,
+      "rmsOnsetVerified": true,
+      "prob": 0.658
+    },
+    {
+      "word": "gesekan",
+      "start": 7.64,
+      "whisperStart": 7.64,
+      "end": 8.06,
+      "rmsOnsetVerified": true,
+      "prob": 0.855
+    },
+    {
+      "word": "kampas",
+      "start": 8.06,
+      "whisperStart": 8.06,
+      "end": 8.34,
+      "rmsOnsetVerified": true,
+      "prob": 0.672
+    },
+    {
+      "word": "rem",
+      "start": 8.34,
+      "whisperStart": 8.34,
+      "end": 8.5,
+      "rmsOnsetVerified": true,
+      "prob": 0.339
+    },
+    {
+      "word": "biasa,",
+      "start": 8.5,
+      "whisperStart": 8.5,
+      "end": 8.92,
+      "rmsOnsetVerified": true,
+      "prob": 0.992
+    },
+    {
+      "word": "melainkan",
+      "start": 9.38,
+      "whisperStart": 9.38,
+      "end": 10.02,
+      "rmsOnsetVerified": true,
+      "prob": 0.777
+    },
+    {
+      "word": "motor",
+      "start": 10.02,
+      "whisperStart": 10.02,
+      "end": 10.3,
+      "rmsOnsetVerified": true,
+      "prob": 0.985
+    },
+    {
+      "word": "traksi",
+      "start": 10.3,
+      "whisperStart": 10.3,
+      "end": 10.74,
+      "rmsOnsetVerified": true,
+      "prob": 0.306
+    },
+    {
+      "word": "kereta",
+      "start": 10.74,
+      "whisperStart": 10.74,
+      "end": 11.16,
+      "rmsOnsetVerified": true,
+      "prob": 0.818
+    },
+    {
+      "word": "yang",
+      "start": 11.16,
+      "whisperStart": 11.16,
+      "end": 11.44,
+      "rmsOnsetVerified": true,
+      "prob": 0.993
+    },
+    {
+      "word": "membalik",
+      "start": 11.44,
+      "whisperStart": 11.44,
+      "end": 11.88,
+      "rmsOnsetVerified": true,
+      "prob": 0.938
+    },
+    {
+      "word": "cara",
+      "start": 11.8,
+      "whisperStart": 11.88,
+      "end": 12.1,
+      "rmsOnsetVerified": true,
+      "prob": 0.771
+    },
+    {
+      "word": "kerjanya.",
+      "start": 12.1,
+      "whisperStart": 12.1,
+      "end": 12.56,
+      "rmsOnsetVerified": true,
+      "prob": 0.986
+    },
+    {
+      "word": "Saat",
+      "start": 13.18,
+      "whisperStart": 13.12,
+      "end": 13.44,
+      "rmsOnsetVerified": true,
+      "prob": 0.997
+    },
+    {
+      "word": "melambat,",
+      "start": 13.36,
+      "whisperStart": 13.44,
+      "end": 13.94,
+      "rmsOnsetVerified": true,
+      "prob": 0.983
+    },
+    {
+      "word": "gerak",
+      "start": 14.16,
+      "whisperStart": 14.16,
+      "end": 14.34,
+      "rmsOnsetVerified": true,
+      "prob": 0.992
+    },
+    {
+      "word": "roda",
+      "start": 14.26,
+      "whisperStart": 14.34,
+      "end": 14.62,
+      "rmsOnsetVerified": true,
+      "prob": 0.59
+    },
+    {
+      "word": "ratusan",
+      "start": 14.62,
+      "whisperStart": 14.62,
+      "end": 14.94,
+      "rmsOnsetVerified": true,
+      "prob": 0.88
+    },
+    {
+      "word": "ton",
+      "start": 14.94,
+      "whisperStart": 14.94,
+      "end": 15.24,
+      "rmsOnsetVerified": true,
+      "prob": 0.412
+    },
+    {
+      "word": "memutar",
+      "start": 15.24,
+      "whisperStart": 15.24,
+      "end": 15.62,
+      "rmsOnsetVerified": true,
+      "prob": 0.924
+    },
+    {
+      "word": "motor",
+      "start": 15.62,
+      "whisperStart": 15.62,
+      "end": 15.94,
+      "rmsOnsetVerified": true,
+      "prob": 0.993
+    },
+    {
+      "word": "menjadi",
+      "start": 15.94,
+      "whisperStart": 15.94,
+      "end": 16.26,
+      "rmsOnsetVerified": true,
+      "prob": 0.996
+    },
+    {
+      "word": "generator.",
+      "start": 16.26,
+      "whisperStart": 16.26,
+      "end": 16.76,
+      "rmsOnsetVerified": true,
+      "prob": 0.913
+    },
+    {
+      "word": "Energi",
+      "start": 17.32,
+      "whisperStart": 17.26,
+      "end": 17.6,
+      "rmsOnsetVerified": true,
+      "prob": 0.722
+    },
+    {
+      "word": "listriknya",
+      "start": 17.6,
+      "whisperStart": 17.6,
+      "end": 18.06,
+      "rmsOnsetVerified": true,
+      "prob": 0.985
+    },
+    {
+      "word": "langsung",
+      "start": 18.06,
+      "whisperStart": 18.06,
+      "end": 18.32,
+      "rmsOnsetVerified": true,
+      "prob": 0.998
+    },
+    {
+      "word": "dikirim",
+      "start": 18.32,
+      "whisperStart": 18.32,
+      "end": 18.56,
+      "rmsOnsetVerified": true,
+      "prob": 0.937
+    },
+    {
+      "word": "balik,",
+      "start": 18.56,
+      "whisperStart": 18.56,
+      "end": 18.96,
+      "rmsOnsetVerified": true,
+      "prob": 0.996
+    },
+    {
+      "word": "lewat",
+      "start": 19.14,
+      "whisperStart": 19.14,
+      "end": 19.62,
+      "rmsOnsetVerified": true,
+      "prob": 0.978
+    },
+    {
+      "word": "kabel",
+      "start": 19.54,
+      "whisperStart": 19.62,
+      "end": 19.86,
+      "rmsOnsetVerified": true,
+      "prob": 0.914
+    },
+    {
+      "word": "atas",
+      "start": 19.86,
+      "whisperStart": 19.86,
+      "end": 20.26,
+      "rmsOnsetVerified": true,
+      "prob": 0.991
+    },
+    {
+      "word": "seribu",
+      "start": 20.26,
+      "whisperStart": 20.26,
+      "end": 20.52,
+      "rmsOnsetVerified": true,
+      "prob": 0.609
+    },
+    {
+      "word": "lima",
+      "start": 20.52,
+      "whisperStart": 20.52,
+      "end": 20.74,
+      "rmsOnsetVerified": true,
+      "prob": 0.956
+    },
+    {
+      "word": "ratus",
+      "start": 20.74,
+      "whisperStart": 20.74,
+      "end": 21.0,
+      "rmsOnsetVerified": true,
+      "prob": 0.995
+    },
+    {
+      "word": "volt",
+      "start": 21.0,
+      "whisperStart": 21.0,
+      "end": 21.24,
+      "rmsOnsetVerified": true,
+      "prob": 0.9
+    },
+    {
+      "word": "buat",
+      "start": 21.24,
+      "whisperStart": 21.24,
+      "end": 21.52,
+      "rmsOnsetVerified": true,
+      "prob": 0.987
+    },
+    {
+      "word": "mendorong",
+      "start": 21.52,
+      "whisperStart": 21.52,
+      "end": 21.92,
+      "rmsOnsetVerified": true,
+      "prob": 0.785
+    },
+    {
+      "word": "KRL",
+      "start": 21.92,
+      "whisperStart": 21.92,
+      "end": 22.26,
+      "rmsOnsetVerified": true,
+      "prob": 0.975
+    },
+    {
+      "word": "lain,",
+      "start": 22.26,
+      "whisperStart": 22.26,
+      "end": 22.58,
+      "rmsOnsetVerified": true,
+      "prob": 0.995
+    },
+    {
+      "word": "menghemat",
+      "start": 22.96,
+      "whisperStart": 22.96,
+      "end": 23.3,
+      "rmsOnsetVerified": true,
+      "prob": 0.978
+    },
+    {
+      "word": "listrik",
+      "start": 23.3,
+      "whisperStart": 23.3,
+      "end": 23.76,
+      "rmsOnsetVerified": true,
+      "prob": 0.998
+    },
+    {
+      "word": "hingga",
+      "start": 23.76,
+      "whisperStart": 23.76,
+      "end": 24.1,
+      "rmsOnsetVerified": true,
+      "prob": 0.999
+    },
+    {
+      "word": "tiga",
+      "start": 24.02,
+      "whisperStart": 24.1,
+      "end": 24.26,
+      "rmsOnsetVerified": true,
+      "prob": 0.576
+    },
+    {
+      "word": "puluh",
+      "start": 24.26,
+      "whisperStart": 24.26,
+      "end": 24.46,
+      "rmsOnsetVerified": true,
+      "prob": 0.788
+    },
+    {
+      "word": "persen.",
+      "start": 24.46,
+      "whisperStart": 24.46,
+      "end": 24.86,
+      "rmsOnsetVerified": true,
+      "prob": 0.98
+    },
+    {
+      "word": "Jadi",
+      "start": 25.28,
+      "whisperStart": 25.28,
+      "end": 25.66,
+      "rmsOnsetVerified": true,
+      "prob": 0.964
+    },
+    {
+      "word": "setiap",
+      "start": 25.66,
+      "whisperStart": 25.66,
+      "end": 26.14,
+      "rmsOnsetVerified": true,
+      "prob": 0.859
+    },
+    {
+      "word": "kali",
+      "start": 26.06,
+      "whisperStart": 26.14,
+      "end": 26.34,
+      "rmsOnsetVerified": true,
+      "prob": 0.975
+    },
+    {
+      "word": "terdengar",
+      "start": 26.34,
+      "whisperStart": 26.34,
+      "end": 26.72,
+      "rmsOnsetVerified": true,
+      "prob": 0.575
+    },
+    {
+      "word": "desingan",
+      "start": 26.72,
+      "whisperStart": 26.72,
+      "end": 27.08,
+      "rmsOnsetVerified": true,
+      "prob": 0.986
+    },
+    {
+      "word": "masuk",
+      "start": 27.08,
+      "whisperStart": 27.08,
+      "end": 27.28,
+      "rmsOnsetVerified": true,
+      "prob": 0.998
+    },
+    {
+      "word": "peron,",
+      "start": 27.28,
+      "whisperStart": 27.28,
+      "end": 27.68,
+      "rmsOnsetVerified": true,
+      "prob": 0.819
+    },
+    {
+      "word": "kamu",
+      "start": 27.92,
+      "whisperStart": 27.88,
+      "end": 28.08,
+      "rmsOnsetVerified": true,
+      "prob": 0.977
+    },
+    {
+      "word": "tahu",
+      "start": 28.08,
+      "whisperStart": 28.08,
+      "end": 28.4,
+      "rmsOnsetVerified": true,
+      "prob": 0.286
+    },
+    {
+      "word": "kalau...",
+      "start": 28.4,
+      "whisperStart": 28.4,
+      "end": 28.9,
+      "rmsOnsetVerified": true,
+      "prob": 0.52
+    }
+  ]
+}

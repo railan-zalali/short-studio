@@ -1,0 +1,101 @@
+{
+  "episodeId": "krl-rem-regeneratif",
+  "title": "Rem KRL Menghasilkan Listrik Baru (Pengereman Regeneratif 1.500 V DC)",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 28.9,
+    "totalFrames": 867
+  },
+  "safeArea": {
+    "left": 0.06,
+    "right": 0.84,
+    "top": 0.14,
+    "bottom": 0.78
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "targetLufs": -14.0,
+    "truePeakDb": -1.8,
+    "vacuums": [
+      {
+        "id": "vac_hero_1500v",
+        "start": 18.9,
+        "end": 19.0,
+        "depth": 0.96,
+        "label": "Pre-1500V surge vacuum"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "s01_hook_bogie",
+      "start": 0.0,
+      "end": 2.58,
+      "label": "Hook Follow-Cam Bogie"
+    },
+    {
+      "id": "s02_desing_panto",
+      "start": 2.58,
+      "end": 6.24,
+      "label": "ECU Pantograf & Desing"
+    },
+    {
+      "id": "s03_kampas_myth",
+      "start": 6.24,
+      "end": 9.38,
+      "label": "Bukan Kampas Biasa"
+    },
+    {
+      "id": "s04_xray_motor",
+      "start": 9.38,
+      "end": 13.1,
+      "label": "Diegetic X-Ray Motor"
+    },
+    {
+      "id": "s05_generator_mass",
+      "start": 13.1,
+      "end": 17.24,
+      "label": "Generator Ratusan Ton"
+    },
+    {
+      "id": "s06_busbar_climb",
+      "start": 17.24,
+      "end": 19.0,
+      "label": "Energi Naik + Vacuum"
+    },
+    {
+      "id": "s07_hero_1500v",
+      "start": 19.0,
+      "end": 22.88,
+      "label": "Hero Impact 1.500V DC"
+    },
+    {
+      "id": "s08_graph_savings",
+      "start": 22.88,
+      "end": 25.24,
+      "label": "Editorial Graph Hemat 30%"
+    },
+    {
+      "id": "s09_loop_return",
+      "start": 25.24,
+      "end": 28.9,
+      "label": "Motion Match-Cut Loop"
+    }
+  ],
+  "facts": {
+    "catenaryVoltageDC": 1500,
+    "energySavingsRangePct": [
+      15,
+      30
+    ],
+    "typicalTrainsetMassTons": "250–300+"
+  },
+  "loop": {
+    "type": "motion_match_cut",
+    "ctaStart": 25.35,
+    "ctaEnd": 28.64,
+    "fadeOutBeforeEndSec": 0.26
+  }
+}

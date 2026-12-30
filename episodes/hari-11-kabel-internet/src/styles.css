@@ -1,0 +1,463 @@
+@font-face { font-family: 'Montserrat'; font-weight: 800; src: url('../fonts/montserrat-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 500; src: url('../fonts/inter-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 600; src: url('../fonts/inter-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 700; src: url('../fonts/inter-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'InterTight'; font-weight: 800; src: url('../fonts/inter-tight-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JB'; font-weight: 500; src: url('../fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; src: url('../fonts/poppins-latin-600-normal.woff2') format('woff2'); }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: #0b2438;
+}
+
+#stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  background: #0b2438;
+}
+
+#scene-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 1920px;
+  display: block;
+}
+
+/* Subtle kinetic whip wash & crisp optical flash (zero dip-to-black!) */
+#whip-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(100deg, rgba(56,232,255,0) 0%, rgba(160,245,255,0.44) 50%, rgba(56,232,255,0) 100%);
+}
+
+#impact-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255,252,235,0.88) 0%, rgba(56,232,255,0.42) 34%, rgba(56,232,255,0) 72%);
+}
+
+#refraction-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 48%, rgba(56,232,255,0) 36%, rgba(18,168,218,0.18) 72%, rgba(8,82,126,0.34) 100%);
+}
+
+/* Micro-note top-left strictly inside L>=65, T>=269 */
+#micro-note {
+  position: absolute;
+  left: 74px;
+  top: 274px;
+  font: 500 17px 'JB', monospace;
+  color: rgba(226, 244, 255, 0.80);
+  text-shadow: 0 2px 8px rgba(0, 12, 24, 0.72);
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+/* Status chip strictly inside safe box */
+.status-chip {
+  position: absolute;
+  left: 74px;
+  top: 316px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(8, 28, 46, 0.86);
+  border: 2px solid rgba(56, 232, 255, 0.90);
+  font: 700 21px 'JB', monospace;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+  opacity: 0;
+  white-space: nowrap;
+}
+.status-chip .chip-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #38E8FF;
+  box-shadow: 0 0 10px #38E8FF;
+}
+.status-chip.red { border-color: rgba(255, 75, 75, 0.94); }
+.status-chip.red .chip-dot { background: #FF4B4B; box-shadow: 0 0 10px #FF4B4B; }
+.status-chip.gold { border-color: rgba(255, 209, 71, 0.94); }
+.status-chip.gold .chip-dot { background: #FFD147; box-shadow: 0 0 10px #FFD147; }
+
+/* Satellite red X slash SVG overlay (Hook Shot 1a) */
+#sat-slash-svg {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Latency Race Card (Shot 3 — SATELIT GEO vs LASER FIBER) */
+#race-card {
+  position: absolute;
+  left: 74px;
+  top: 384px;
+  width: 780px;
+  padding: 18px 22px 20px;
+  border-radius: 18px;
+  background: rgba(7, 25, 42, 0.88);
+  border: 2px solid rgba(56, 232, 255, 0.72);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  pointer-events: none;
+}
+.rc-title {
+  font: 700 18px 'JB', monospace;
+  letter-spacing: 0.10em;
+  color: #B4DCF2;
+  margin-bottom: 12px;
+}
+.rc-row {
+  margin-bottom: 12px;
+}
+.rc-row:last-child { margin-bottom: 0; }
+.rc-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.rc-name {
+  font: 800 22px 'Montserrat', sans-serif;
+  color: #FFFFFF;
+}
+.rc-name.red { color: #FF6B6B; }
+.rc-name.cyan { color: #38E8FF; }
+.rc-val {
+  font: 700 21px 'JB', monospace;
+  color: #FFD147;
+  font-variant-numeric: tabular-nums;
+}
+.rc-track {
+  width: 100%;
+  height: 16px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.rc-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+}
+.rc-fill.red { background: linear-gradient(90deg, #FF4B4B 0%, #FF8C42 100%); }
+.rc-fill.cyan { background: linear-gradient(90deg, #00C6FF 0%, #38E8FF 60%, #D9FFFF 100%); box-shadow: 0 0 14px rgba(56,232,255,0.6); }
+
+/* 99% Hero Metric Card (Shot 2) */
+#pct-card {
+  position: absolute;
+  left: 74px;
+  top: 382px;
+  width: 410px;
+  padding: 16px 22px 18px;
+  border-radius: 18px;
+  background: rgba(7, 26, 44, 0.88);
+  border: 2px solid rgba(56, 232, 255, 0.85);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+  opacity: 0;
+  pointer-events: none;
+}
+.pc-kicker {
+  font: 500 17px 'JB', monospace;
+  letter-spacing: 0.08em;
+  color: #8FD9F5;
+}
+.pc-big {
+  font: 800 76px/1 'InterTight', sans-serif;
+  color: #FFD147;
+  font-variant-numeric: tabular-nums;
+  margin: 4px 0;
+}
+.pc-big small {
+  font: 800 42px 'InterTight', sans-serif;
+  color: #38E8FF;
+  margin-left: 4px;
+}
+.pc-sub {
+  font: 600 19px 'Inter', sans-serif;
+  color: #E2F1FC;
+}
+
+/* Digital Caliper Badge 17 mm (Shot 5a) */
+#caliper-card {
+  position: absolute;
+  left: 74px;
+  top: 382px;
+  width: 410px;
+  padding: 16px 22px 18px;
+  border-radius: 18px;
+  background: rgba(8, 26, 44, 0.90);
+  border: 2px solid rgba(255, 209, 71, 0.90);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+  opacity: 0;
+  pointer-events: none;
+}
+.cal-lbl {
+  font: 500 17px 'JB', monospace;
+  letter-spacing: 0.10em;
+  color: #D2E4F5;
+}
+.cal-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 4px 0;
+}
+#cal-num {
+  font: 800 72px/1 'InterTight', sans-serif;
+  color: #FFD147;
+  font-variant-numeric: tabular-nums;
+}
+.cal-unit {
+  font: 700 28px 'JB', monospace;
+  color: #38E8FF;
+}
+.cal-sub {
+  font: 600 18px 'Inter', sans-serif;
+  color: #B4DCF2;
+}
+
+/* 6-Layer /breakdown SVG leader lines + pills (STRICTLY inside R<=907, L>=65, T>=269!) */
+#breakdown-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+#breakdown-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 1920px;
+}
+.bd-pill {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: rgba(7, 22, 38, 0.92);
+  border: 2px solid rgba(56, 232, 255, 0.85);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.44);
+  white-space: nowrap;
+  opacity: 0;
+  max-width: 390px;
+}
+.bd-pill.gold { border-color: #FFD147; }
+.bd-pill.red  { border-color: #FF4B4B; }
+.bd-pill.cyan { border-color: #38E8FF; }
+.bd-idx {
+  font: 800 18px 'JB', monospace;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #38E8FF;
+  color: #061b26;
+}
+.bd-pill.gold .bd-idx { background: #FFD147; color: #191102; }
+.bd-pill.red  .bd-idx { background: #FF4B4B; color: #FFFFFF; }
+.bd-txt {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.12;
+}
+.bd-name {
+  font: 800 19px 'Montserrat', sans-serif;
+  color: #FFFFFF;
+}
+.bd-spec {
+  font: 500 16px 'JB', monospace;
+  color: #B4DCF2;
+}
+
+/* Hair vs Fiber Comparison Badge (Shot 5b close) */
+#hair-card {
+  position: absolute;
+  left: 74px;
+  top: 382px;
+  width: 790px;
+  padding: 16px 22px;
+  border-radius: 16px;
+  background: rgba(7, 24, 42, 0.90);
+  border: 2px solid rgba(56, 232, 255, 0.86);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  opacity: 0;
+  pointer-events: none;
+}
+.hc-item {
+  flex: 1;
+}
+.hc-lbl {
+  font: 600 16px 'JB', monospace;
+  color: #B4DCF2;
+  letter-spacing: 0.06em;
+}
+.hc-val {
+  font: 800 36px/1.1 'InterTight', sans-serif;
+  margin-top: 2px;
+}
+.hc-val.cyan { color: #38E8FF; }
+.hc-val.gold { color: #FFD147; }
+.hc-sep {
+  font: 800 26px 'Montserrat', sans-serif;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.strand-lbl {
+  position: absolute;
+  left: 74px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(6, 20, 36, 0.88);
+  font: 700 18px 'JB', monospace;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+  opacity: 0;
+  white-space: nowrap;
+}
+.strand-lbl.cyan { top: 690px; border: 2px solid #38E8FF; color: #9BF3FF; }
+.strand-lbl.gold { top: 1126px; border: 2px solid #FFD147; color: #FFE58F; }
+
+/* Palapa Ring Legend Pills (Shot 6 — positioned cleanly below CTA card!) */
+#palapa-card {
+  position: absolute;
+  left: 74px;
+  top: 492px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 810px;
+  opacity: 0;
+  pointer-events: none;
+}
+.pr-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(8, 28, 46, 0.90);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  font: 700 18px 'JB', monospace;
+  color: #FFFFFF;
+}
+.pr-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+/* Visual CTA Card (v3 Infinite Loop — strict safe area, fade-out >= 0.22s before seam!) */
+#loop-cta-card {
+  position: absolute;
+  left: 74px;
+  top: 316px;
+  width: 792px;
+  padding: 18px 24px 20px;
+  border-radius: 18px;
+  background: rgba(7, 24, 42, 0.92);
+  border: 2px solid rgba(255, 209, 71, 0.92);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44);
+  opacity: 0;
+  pointer-events: none;
+}
+.lcta-badge {
+  display: inline-block;
+  font: 700 16px 'JB', monospace;
+  letter-spacing: 0.10em;
+  color: #161004;
+  background: #FFD147;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.lcta-text {
+  font: 800 31px/1.22 'Montserrat', sans-serif;
+  color: #FFFFFF;
+}
+.lcta-text span {
+  color: #38E8FF;
+}
+
+/* Universal safe-area kinetic caption: L>=65, R<=907, B<=1498 */
+#caption-wrap {
+  position: absolute;
+  left: 74px;
+  width: 816px;
+  top: 1272px;
+  height: 196px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+#caption {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 14px;
+  max-width: 752px;
+  padding: 12px 22px;
+  border-radius: 18px;
+  background: rgba(6, 18, 32, 0.76);
+  border: 1.5px solid rgba(56, 232, 255, 0.24);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.40);
+  font: 800 45px/1.08 'Montserrat', sans-serif;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #FFFFFF;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.56);
+  opacity: 0;
+  transform-origin: center center;
+}
+#caption .tk-white { color: #FFFFFF; }
+#caption .tk-gold  { color: #FFD147; }
+#caption .tk-red   { color: #FF4B4B; }
+#caption .tk-cyan  { color: #38E8FF; }
+
+#safe-debug {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+}
+#safe-debug.on { display: block; }
+#safe-box {
+  position: absolute;
+  left: 64.8px;
+  top: 268.8px;
+  width: 842.4px;
+  height: 1228.8px;
+  border: 3px dashed rgba(0, 255, 140, 0.9);
+  box-shadow: 0 0 0 9999px rgba(255, 0, 0, 0.08);
+}

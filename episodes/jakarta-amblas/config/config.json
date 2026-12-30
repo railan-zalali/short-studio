@@ -1,0 +1,84 @@
+{
+  "episodeId": "jakarta-amblas",
+  "title": "Jakarta Tenggelam Bukan Karena Laut",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 30.0,
+    "totalFrames": 900,
+    "pixelFormat": "yuv420p"
+  },
+  "safeArea": {
+    "left": 0.06,
+    "right": 0.84,
+    "top": 0.14,
+    "bottom": 0.78
+  },
+  "palette": {
+    "ink": "#0f1a26",
+    "gold": "#ffd147",
+    "red": "#ff4b4b",
+    "cyan": "#38e8ff",
+    "white": "#ffffff",
+    "slate": "#233f56"
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "hasVo": true,
+    "voSource": "episodes/vo-baru-jakarta-amblas.wav",
+    "voTimed": "audio/vo_timed.wav",
+    "targetLufs": -14.0,
+    "truePeakLimitDb": -1.5,
+    "bpm": 116,
+    "vacuums": [
+      {
+        "id": "vac_compaction_slam",
+        "start": 20.070,
+        "end": 20.175,
+        "depth": 0.96,
+        "note": "105 ms pre-impact vacuum beat right after 'Saat air tanah disedot,' before soil compaction slam"
+      }
+    ],
+    "sfxPocket": {
+      "start": 19.470,
+      "vacuumStart": 20.070,
+      "vacuumEnd": 20.175,
+      "end": 20.180,
+      "duration": 0.710,
+      "note": "Natural VO pause before 'rongga lapisan tanah di bawah kota mengempis padat'"
+    }
+  },
+  "impacts": {
+    "s02Start": 2.85,
+    "s03Start": 6.72,
+    "s04Start": 12.18,
+    "s05Start": 18.22,
+    "vacuumStart": 20.070,
+    "impactSlam": 20.180,
+    "s07Start": 26.05
+  },
+  "whipCuts": [6.72, 12.18],
+  "shots": [
+    { "id": "s01_hook",             "start": 0.00,  "end": 2.85,  "camera": "Hero 50/50 Coastal Split (towering sea + seawall + sunken city)" },
+    { "id": "s02_sea_ice",          "start": 2.85,  "end": 6.72,  "camera": "Sweeping Aerial 3/4 Flyover (ice-melt myth wave)" },
+    { "id": "s03a_water_skim",      "start": 6.72,  "end": 8.55,  "camera": "Water-Level Meniscus Skim toward Elevation Ruler" },
+    { "id": "s03b_ruler_ecu",       "start": 8.55,  "end": 10.45, "camera": "ECU Macro Lock (+4 mm/thn cyan caliper pulse)" },
+    { "id": "s03c_ruler_contrast",  "start": 10.45, "end": 12.18, "camera": "Contrast Pull-Back revealing giant empty scale below" },
+    { "id": "s04_cutaway_20cm",     "start": 12.18, "end": 18.22, "camera": "Laser Slice Underground Cutaway + /graph (-20 cm/tahun)" },
+    { "id": "s05_pump_suction",     "start": 18.22, "end": 20.18, "camera": "Tracking Macro Borehole Pipe + Aquifer Draining Suction" },
+    { "id": "s06_hero_compaction",  "start": 20.18, "end": 26.05, "camera": "Hitstop Compaction Slam -> Wide 50x Comparison" },
+    { "id": "s07_reverse_recharge", "start": 26.05, "end": 30.00, "camera": "Physical Reverse Aquifer Recharge + Mint Laser Seal + Spatial Return Loop" }
+  ],
+  "factChecks": {
+    "globalSeaLevelRise": "~3-5 mm/tahun (~4 mm/tahun rata-rata global/regional)",
+    "jakartaNorthSubsidence": "Hingga ~15-25+ cm/tahun di titik kritis Jakarta Utara (riset Geodesi ITB & BRIN PS-InSAR)",
+    "ratio": "±50× lebih cepat tanah amblas vs kenaikan muka laut (+4 mm vs -20 cm/thn)",
+    "mechanism": "Penyedotan air tanah berlebih mengosongkan pori akuifer sedimen aluvial hingga lempung memadat permanen"
+  },
+  "lastWordEnd": 29.97,
+  "deadTailSec": 0.03,
+  "seamSilenceSec": 0.05,
+  "endingPattern": "infinite_loop_spatial_return"
+}

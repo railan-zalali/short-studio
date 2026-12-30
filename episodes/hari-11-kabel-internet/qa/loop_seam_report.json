@@ -1,0 +1,46 @@
+{
+  "schema": "short-studio.loop_seam_qa.v1",
+  "checkedAt": "2026-12-30T17:57:22.911Z",
+  "sourceVideo": "C:\\Railan\\short-studio\\episodes\\hari-11-kabel-internet\\hari-11-kabel-internet-final.mp4",
+  "status": "PASS",
+  "hardFails": [],
+  "warnings": [],
+  "stream": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "totalFrames": 856,
+    "videoDurationSec": 28.5333,
+    "audioDurationSec": 28.5333,
+    "avDurationDiffSec": 0
+  },
+  "audioSeam": {
+    "audioPresent": true,
+    "totalSec": 28.5333,
+    "leadSilenceSec": 0,
+    "tailSilenceSec": 0.02,
+    "seamSilenceSec": 0.02,
+    "boundaryClickStep": 0.00008,
+    "headEdgeDb": -16.41,
+    "tailEdgeDb": -18.08,
+    "edgeEnergyDiffDb": 1.67
+  },
+  "visualBoundary": {
+    "frame0Extracted": true,
+    "lastFrameIndex": 855,
+    "maeNorm": 0.0166,
+    "deltaLuma": 0.0006,
+    "compareImage": "C:\\Railan\\short-studio\\episodes\\hari-11-kabel-internet\\qa\\loop_boundary_compare.png"
+  },
+  "checks": {
+    "avDurationLocked": true,
+    "audioSeamClickFree": true,
+    "audioSeamSilenceOk": true,
+    "visualNoFlash": true
+  },
+  "outputs": {
+    "seamTestClip": "C:\\Railan\\short-studio\\episodes\\hari-11-kabel-internet\\qa\\loop_seam_test.mp4",
+    "boundaryCompareImage": "C:\\Railan\\short-studio\\episodes\\hari-11-kabel-internet\\qa\\loop_boundary_compare.png",
+    "reportJson": "C:\\Railan\\short-studio\\episodes\\hari-11-kabel-internet\\qa\\loop_seam_report.json"
+  }
+}

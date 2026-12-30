@@ -1,0 +1,3 @@
+# Putaran perbaikan kekurangan — Tabung Gas LPG
+Railan menegaskan lagi: cek catatan jujur/kekurangan setelah render berhasil, perbaiki sampai benar-benar final, jangan berhenti di render pertama.
+Baca LAPORAN-FINAL.md episode tabung-gas-lpg. Kekurangan tersisa tercatat: kedip micro-note di batas loop, partikel debu bokeh dekat lensa frame akhir, overlap caption BAJANYA PECAH SENDIRI dengan sablon UJI PECAH, kubah api stylized. Perbaiki yang bisa diperbaiki (minimal micro-note loop dan overlap caption), render ulang ke tabung-gas-lpg-final.mp4, QC ulang, perbarui LAPORAN-FINAL.md: kekurangan awal -> perbaikan putaran ini -> sisa. QA rata-rata >=8,0 tanpa dimensi <7. Jangan upload/posting, kerja hanya folder episode ini.

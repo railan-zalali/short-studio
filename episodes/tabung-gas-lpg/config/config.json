@@ -1,0 +1,38 @@
+{
+  "episodeId": "tabung-gas-lpg",
+  "title": "Tabung Gas LPG 3 Kg Jarang Meledak — Yang Meledak Gas di Lantai!",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 28.266667,
+    "totalFrames": 848
+  },
+  "safeArea": {
+    "left": 0.06,
+    "right": 0.84,
+    "top": 0.14,
+    "bottom": 0.78
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "targetLufs": -14.0,
+    "truePeakDb": -1.5,
+    "bpm": 118,
+    "vacuums": [
+      {
+        "name": "pre_spark_hero_vacuum",
+        "start": 22.73,
+        "end": 22.84
+      }
+    ],
+    "events": {
+      "switchClick": 22.85,
+      "sparkArc": 22.87,
+      "heroBlast": 23.08,
+      "sniReveal": 8.95,
+      "leakStart": 13.26,
+      "windowOpen": 25.45
+    }
+  }
+}

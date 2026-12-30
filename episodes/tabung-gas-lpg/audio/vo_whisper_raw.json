@@ -1,0 +1,428 @@
+{
+  "words": [
+    {
+      "start": 0.01,
+      "end": 0.3,
+      "word": "Tabung",
+      "prob": 0.843,
+      "start_raw": 0.0
+    },
+    {
+      "start": 0.3,
+      "end": 0.6,
+      "word": "gas",
+      "prob": 0.834
+    },
+    {
+      "start": 0.6,
+      "end": 1.22,
+      "word": "jarang",
+      "prob": 0.986
+    },
+    {
+      "start": 1.22,
+      "end": 1.62,
+      "word": "meledak.",
+      "prob": 0.748
+    },
+    {
+      "start": 2.03,
+      "end": 2.4,
+      "word": "Setiap",
+      "prob": 0.992,
+      "start_raw": 2.0
+    },
+    {
+      "start": 2.4,
+      "end": 2.64,
+      "word": "dengar",
+      "prob": 0.798
+    },
+    {
+      "start": 2.64,
+      "end": 2.92,
+      "word": "berita",
+      "prob": 0.869
+    },
+    {
+      "start": 2.92,
+      "end": 3.22,
+      "word": "tabung",
+      "prob": 0.932
+    },
+    {
+      "start": 3.22,
+      "end": 3.62,
+      "word": "LPG",
+      "prob": 0.976
+    },
+    {
+      "start": 3.62,
+      "end": 3.88,
+      "word": "3",
+      "prob": 0.486
+    },
+    {
+      "start": 3.88,
+      "end": 4.04,
+      "word": "kilo",
+      "prob": 0.405
+    },
+    {
+      "start": 4.04,
+      "end": 4.52,
+      "word": "meledak,",
+      "prob": 0.986
+    },
+    {
+      "start": 4.84,
+      "end": 5.14,
+      "word": "banyak",
+      "prob": 0.994,
+      "start_raw": 4.76
+    },
+    {
+      "start": 5.14,
+      "end": 5.36,
+      "word": "yang",
+      "prob": 0.994
+    },
+    {
+      "start": 5.36,
+      "end": 5.68,
+      "word": "mengira",
+      "prob": 0.843
+    },
+    {
+      "start": 5.68,
+      "end": 6.04,
+      "word": "bajanya",
+      "prob": 0.653
+    },
+    {
+      "start": 6.04,
+      "end": 6.4,
+      "word": "pecah",
+      "prob": 0.921
+    },
+    {
+      "start": 6.4,
+      "end": 6.62,
+      "word": "sendiri.",
+      "prob": 0.997
+    },
+    {
+      "start": 7.24,
+      "end": 7.84,
+      "word": "Padahal,",
+      "prob": 0.983,
+      "start_raw": 7.16
+    },
+    {
+      "start": 8.02,
+      "end": 8.36,
+      "word": "standar",
+      "prob": 0.91
+    },
+    {
+      "start": 8.36,
+      "end": 8.74,
+      "word": "nasional",
+      "prob": 0.923
+    },
+    {
+      "start": 8.74,
+      "end": 9.16,
+      "word": "menguji",
+      "prob": 0.959
+    },
+    {
+      "start": 9.16,
+      "end": 9.5,
+      "word": "kekuatan",
+      "prob": 0.992
+    },
+    {
+      "start": 9.5,
+      "end": 10.0,
+      "word": "pecahnya",
+      "prob": 0.993
+    },
+    {
+      "start": 10.0,
+      "end": 10.32,
+      "word": "lebih",
+      "prob": 0.995
+    },
+    {
+      "start": 10.32,
+      "end": 10.58,
+      "word": "dari",
+      "prob": 0.991
+    },
+    {
+      "start": 10.58,
+      "end": 10.82,
+      "word": "100",
+      "prob": 0.947
+    },
+    {
+      "start": 10.82,
+      "end": 11.14,
+      "word": "bar.",
+      "prob": 0.968
+    },
+    {
+      "start": 11.62,
+      "end": 11.84,
+      "word": "Biang",
+      "prob": 0.821,
+      "start_raw": 11.58
+    },
+    {
+      "start": 11.84,
+      "end": 12.04,
+      "word": "krok",
+      "prob": 0.563
+    },
+    {
+      "start": 12.04,
+      "end": 12.58,
+      "word": "sebenarnya",
+      "prob": 0.975
+    },
+    {
+      "start": 12.58,
+      "end": 12.88,
+      "word": "adalah",
+      "prob": 0.996
+    },
+    {
+      "start": 12.88,
+      "end": 13.26,
+      "word": "gas",
+      "prob": 0.933
+    },
+    {
+      "start": 13.26,
+      "end": 13.62,
+      "word": "bocor",
+      "prob": 0.922
+    },
+    {
+      "start": 13.62,
+      "end": 13.88,
+      "word": "dari",
+      "prob": 0.998
+    },
+    {
+      "start": 13.88,
+      "end": 14.24,
+      "word": "selang",
+      "prob": 0.949
+    },
+    {
+      "start": 14.24,
+      "end": 14.54,
+      "word": "atau",
+      "prob": 0.967
+    },
+    {
+      "start": 14.54,
+      "end": 15.0,
+      "word": "regulator.",
+      "prob": 0.983
+    },
+    {
+      "start": 15.59,
+      "end": 15.76,
+      "word": "Karena",
+      "prob": 0.953,
+      "start_raw": 15.5
+    },
+    {
+      "start": 15.76,
+      "end": 16.06,
+      "word": "lebih",
+      "prob": 0.998
+    },
+    {
+      "start": 16.06,
+      "end": 16.3,
+      "word": "berat",
+      "prob": 0.992
+    },
+    {
+      "start": 16.3,
+      "end": 16.5,
+      "word": "dari",
+      "prob": 0.998
+    },
+    {
+      "start": 16.5,
+      "end": 16.84,
+      "word": "udara,",
+      "prob": 0.997
+    },
+    {
+      "start": 17.3,
+      "end": 17.5,
+      "word": "gas",
+      "prob": 0.991,
+      "start_raw": 17.24
+    },
+    {
+      "start": 17.5,
+      "end": 18.02,
+      "word": "mengendap.",
+      "prob": 0.957
+    },
+    {
+      "start": 18.5,
+      "end": 18.6,
+      "word": "Di",
+      "prob": 0.387
+    },
+    {
+      "start": 18.6,
+      "end": 18.94,
+      "word": "lantai",
+      "prob": 0.964
+    },
+    {
+      "start": 18.94,
+      "end": 19.2,
+      "word": "dapur",
+      "prob": 0.948
+    },
+    {
+      "start": 19.2,
+      "end": 19.7,
+      "word": "tertutup.",
+      "prob": 0.996
+    },
+    {
+      "start": 20.12,
+      "end": 20.38,
+      "word": "Begitu",
+      "prob": 0.983
+    },
+    {
+      "start": 20.38,
+      "end": 20.66,
+      "word": "kadarnya",
+      "prob": 0.725
+    },
+    {
+      "start": 20.66,
+      "end": 20.98,
+      "word": "pas",
+      "prob": 0.996
+    },
+    {
+      "start": 20.98,
+      "end": 21.28,
+      "word": "dan",
+      "prob": 0.94
+    },
+    {
+      "start": 21.28,
+      "end": 21.54,
+      "word": "kena",
+      "prob": 0.918
+    },
+    {
+      "start": 21.54,
+      "end": 21.92,
+      "word": "percikan",
+      "prob": 0.793
+    },
+    {
+      "start": 21.92,
+      "end": 22.22,
+      "word": "saklar",
+      "prob": 0.943
+    },
+    {
+      "start": 22.22,
+      "end": 22.64,
+      "word": "lampu,",
+      "prob": 0.98
+    },
+    {
+      "start": 23.12,
+      "end": 23.46,
+      "word": "ruangan",
+      "prob": 0.998,
+      "start_raw": 23.06
+    },
+    {
+      "start": 23.46,
+      "end": 24.0,
+      "word": "langsung",
+      "prob": 0.998
+    },
+    {
+      "start": 24.0,
+      "end": 24.42,
+      "word": "meledak.",
+      "prob": 0.986
+    },
+    {
+      "start": 24.82,
+      "end": 25.04,
+      "word": "Baja",
+      "prob": 0.855
+    },
+    {
+      "start": 25.04,
+      "end": 25.48,
+      "word": "tebalnya",
+      "prob": 0.985
+    },
+    {
+      "start": 25.48,
+      "end": 25.84,
+      "word": "sering",
+      "prob": 0.993
+    },
+    {
+      "start": 25.84,
+      "end": 25.98,
+      "word": "masih",
+      "prob": 0.968
+    },
+    {
+      "start": 25.98,
+      "end": 26.26,
+      "word": "utuh",
+      "prob": 0.955
+    },
+    {
+      "start": 26.26,
+      "end": 26.34,
+      "word": "di",
+      "prob": 0.743
+    },
+    {
+      "start": 26.34,
+      "end": 26.76,
+      "word": "lokasi.",
+      "prob": 0.959
+    },
+    {
+      "start": 27.17,
+      "end": 27.66,
+      "word": "Membuktikan",
+      "prob": 0.816,
+      "start_raw": 27.14
+    },
+    {
+      "start": 27.66,
+      "end": 28.1,
+      "word": "bahwa,",
+      "prob": 0.999
+    }
+  ],
+  "transcript": "Tabung gas jarang meledak. Setiap dengar berita tabung LPG 3 kilo meledak, banyak yang mengira bajanya pecah sendiri. Padahal, standar nasional menguji kekuatan pecahnya lebih dari 100 bar. Biang krok sebenarnya adalah gas bocor dari selang atau regulator. Karena lebih berat dari udara, gas mengendap. Di lantai dapur tertutup. Begitu kadarnya pas dan kena percikan saklar lampu, ruangan langsung meledak. Baja tebalnya sering masih utuh di lokasi. Membuktikan bahwa,"
+}

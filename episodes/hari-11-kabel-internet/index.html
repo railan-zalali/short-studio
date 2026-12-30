@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hari 11 — 99% Internet Dunia Lewat Kabel Dasar Samudera</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./src/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="scene-canvas" width="1080" height="1920"></canvas>
+
+    <div id="refraction-vignette"></div>
+    <div id="whip-overlay"></div>
+    <div id="impact-flash"></div>
+
+    <!-- Subtle top-left disclaimer micro-note -->
+    <div id="micro-note">*Skala &amp; kedalaman disederhanakan · sumber: TeleGeography &amp; BAKTI</div>
+
+    <!-- Safe-zone status chip -->
+    <div id="hud-chip" class="status-chip">
+      <span class="chip-dot"></span>
+      <span id="hud-chip-text">ORBIT GEO · 35.786 KM</span>
+    </div>
+
+    <!-- Hook Red X Satellite Slash (Shot 1a) -->
+    <svg id="sat-slash-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <g id="sat-slash-g" transform="translate(500 720)">
+        <line id="slash-a" x1="-130" y1="-130" x2="130" y2="130" stroke="#FF4B4B" stroke-width="24" stroke-linecap="round" />
+        <line id="slash-b" x1="130" y1="-130" x2="-130" y2="130" stroke="#FF4B4B" stroke-width="24" stroke-linecap="round" />
+      </g>
+    </svg>
+
+    <!-- 99% Hero Card (Shot 1b/2) -->
+    <div id="pct-card">
+      <div class="pc-kicker">DATA ANTARBENUA GLOBAL</div>
+      <div class="pc-big"><span id="pct-num">0</span><small>%</small></div>
+      <div class="pc-sub">Lewat kabel serat optik dasar laut</div>
+    </div>
+
+    <!-- Latency Race Card (Shot 3a/3b) -->
+    <div id="race-card">
+      <div class="rc-title">PERBANDINGAN LATENSI &amp; KECEPATAN</div>
+      <div class="rc-row">
+        <div class="rc-meta">
+          <span class="rc-name red">SATELIT GEO (35.786 KM)</span>
+          <span class="rc-val" id="rc-sat-ms">~600 ms</span>
+        </div>
+        <div class="rc-track"><div class="rc-fill red" id="rc-sat-bar"></div></div>
+      </div>
+      <div class="rc-row">
+        <div class="rc-meta">
+          <span class="rc-name cyan">LASER SERAT KACA (~200.000 KM/DTK)</span>
+          <span class="rc-val" id="rc-fib-ms">~60 ms</span>
+        </div>
+        <div class="rc-track"><div class="rc-fill cyan" id="rc-fib-bar"></div></div>
+      </div>
+    </div>
+
+    <!-- Digital Caliper Badge 17 mm (Shot 5a) -->
+    <div id="caliper-card">
+      <div class="cal-lbl">DIAMETER KABEL LAUT DALAM (LW)</div>
+      <div class="cal-row">
+        <span id="cal-num">0,0</span>
+        <span class="cal-unit">mm</span>
+      </div>
+      <div class="cal-sub">Setara selang air taman standar</div>
+    </div>
+
+    <!-- 6-Layer /breakdown SVG Leader Lines + Pills (strictly R<=907!) -->
+    <div id="breakdown-layer">
+      <svg id="breakdown-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+      <div class="bd-pill cyan" id="bd-0" style="left:74px; top:430px;">
+        <span class="bd-idx">01</span>
+        <span class="bd-txt"><span class="bd-name">Jaket Polietilena</span><span class="bd-spec">Pelindung abrasi</span></span>
+      </div>
+      <div class="bd-pill gold" id="bd-1" style="left:74px; top:552px;">
+        <span class="bd-idx">02</span>
+        <span class="bd-txt"><span class="bd-name">Kawat Baja</span><span class="bd-spec">Tahan tekanan</span></span>
+      </div>
+      <div class="bd-pill red" id="bd-2" style="left:74px; top:674px;">
+        <span class="bd-idx">03</span>
+        <span class="bd-txt"><span class="bd-name">Tabung Tembaga</span><span class="bd-spec">~10.000 V DC</span></span>
+      </div>
+      <div class="bd-pill cyan" id="bd-3" style="left:74px; top:796px;">
+        <span class="bd-idx">04</span>
+        <span class="bd-txt"><span class="bd-name">Barrier Kedap</span><span class="bd-spec">Aluminium &amp; gel</span></span>
+      </div>
+      <div class="bd-pill gold" id="bd-4" style="left:74px; top:918px;">
+        <span class="bd-idx">05</span>
+        <span class="bd-txt"><span class="bd-name">Buffer Tube</span><span class="bd-spec">Pelindung serat</span></span>
+      </div>
+      <div class="bd-pill cyan" id="bd-5" style="left:74px; top:1040px;">
+        <span class="bd-idx">06</span>
+        <span class="bd-txt"><span class="bd-name">Inti Serat Kaca</span><span class="bd-spec">125 µm · laser</span></span>
+      </div>
+    </div>
+
+    <!-- Hair vs Silica Fiber Card (Shot 5c) + diegetic strand labels -->
+    <div id="hair-card">
+      <div class="hc-item">
+        <div class="hc-lbl">SERAT KACA MURNI</div>
+        <div class="hc-val cyan">125 µm</div>
+      </div>
+      <div class="hc-sep">≈</div>
+      <div class="hc-item">
+        <div class="hc-lbl">RAMBUT MANUSIA</div>
+        <div class="hc-val gold">70–100 µm</div>
+      </div>
+    </div>
+    <div id="hair-lbl-fiber" class="strand-lbl cyan">SERAT KACA · 125 µm</div>
+    <div id="hair-lbl-hair" class="strand-lbl gold">RAMBUT · ~80 µm</div>
+
+    <!-- Palapa Ring Legend Pills (Shot 6) -->
+    <div id="palapa-card">
+      <div class="pr-pill" style="border-color:#38E8FF;"><span class="pr-dot" style="background:#38E8FF;"></span>BARAT</div>
+      <div class="pr-pill" style="border-color:#FFD147;"><span class="pr-dot" style="background:#FFD147;"></span>TENGAH</div>
+      <div class="pr-pill" style="border-color:#FF6B6B;"><span class="pr-dot" style="background:#FF6B6B;"></span>TIMUR</div>
+    </div>
+
+    <!-- Visual CTA Card (v3 Infinite Loop; fades out 0.283s before seam!) -->
+    <div id="loop-cta-card">
+      <div class="lcta-badge">DISKUSI DI KOMENTAR</div>
+      <div class="lcta-text">Pernah kena gangguan internet<br /><span>pas kabel laut putus? ↓</span></div>
+    </div>
+
+    <!-- Universal safe-area kinetic caption -->
+    <div id="caption-wrap">
+      <div id="caption"></div>
+    </div>
+
+    <!-- Safe-area debug overlay (?safe=1) -->
+    <div id="safe-debug"><div id="safe-box"></div></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

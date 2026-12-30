@@ -1,0 +1,41 @@
+{
+  "schema": "short-studio.captions.v1",
+  "duration": 30.0,
+  "source": "unbiased faster-whisper small (id) + RMS onset refinement on 1.00x vo_timed.wav",
+  "captions": [
+    { "start": 0.02,  "end": 0.96,  "plain": "JAKARTA TENGGELAM",       "html": "JAKARTA <span class='hl-red'>TENGGELAM</span>" },
+    { "start": 0.96,  "end": 2.40,  "plain": "BUKAN KARENA LAUT!",      "html": "<span class='hl-red'>BUKAN</span> KARENA <span class='hl-cyan'>LAUT!</span>" },
+
+    { "start": 2.99,  "end": 3.63,  "plain": "BANYAK YANG MENGIRA",     "html": "BANYAK YANG MENGIRA" },
+    { "start": 3.63,  "end": 4.85,  "plain": "PESISIR UTARA TERANCAM",  "html": "<span class='hl-gold'>PESISIR UTARA</span> TERANCAM" },
+    { "start": 4.85,  "end": 5.48,  "plain": "CUMA GARA-GARA",          "html": "CUMA GARA-GARA" },
+    { "start": 5.48,  "end": 6.40,  "plain": "ES KUTUB MENCAIR",        "html": "<span class='hl-cyan'>ES KUTUB</span> MENCAIR" },
+
+    { "start": 6.82,  "end": 7.78,  "plain": "PADAHAL PERMUKAAN",       "html": "PADAHAL PERMUKAAN" },
+    { "start": 7.78,  "end": 8.75,  "plain": "LAUT GLOBAL NAIK",        "html": "<span class='hl-cyan'>LAUT GLOBAL</span> NAIK" },
+    { "start": 8.75,  "end": 10.28, "plain": "+4 MM / TAHUN",           "html": "<span class='hl-cyan'>+4 MM</span> / TAHUN" },
+    { "start": 10.59, "end": 11.50, "plain": "SANGAT PELAN",            "html": "SANGAT <span class='hl-cyan'>PELAN</span>" },
+
+    { "start": 12.37, "end": 13.60, "plain": "RISET GEODESI",           "html": "RISET <span class='hl-gold'>GEODESI</span>" },
+    { "start": 13.60, "end": 14.36, "plain": "TITIK KRITIS",            "html": "TITIK <span class='hl-red'>KRITIS</span>" },
+    { "start": 14.36, "end": 15.10, "plain": "JAKARTA UTARA",           "html": "<span class='hl-gold'>JAKARTA UTARA</span>" },
+    { "start": 15.10, "end": 16.12, "plain": "AMBLAS HINGGA",           "html": "<span class='hl-red'>AMBLAS</span> HINGGA" },
+    { "start": 16.12, "end": 17.85, "plain": "-20 CM / TAHUN!",         "html": "<span class='hl-red'>−20 CM</span> / TAHUN!" },
+
+    { "start": 18.34, "end": 19.04, "plain": "SAAT AIR TANAH",          "html": "SAAT <span class='hl-cyan'>AIR TANAH</span>" },
+    { "start": 19.04, "end": 19.55, "plain": "DISEDOT",                 "html": "<span class='hl-gold'>DISEDOT!</span>" },
+
+    { "start": 20.18, "end": 21.22, "plain": "RONGGA TANAH",            "html": "<span class='hl-gold'>RONGGA</span> TANAH" },
+    { "start": 21.22, "end": 21.84, "plain": "DI BAWAH KOTA",           "html": "DI BAWAH KOTA" },
+    { "start": 21.84, "end": 22.88, "plain": "MENGEMPIS PADAT!",        "html": "<span class='hl-red'>MENGEMPIS</span> PADAT!" },
+
+    { "start": 23.18, "end": 24.06, "plain": "DARATAN TURUN",           "html": "<span class='hl-red'>DARATAN TURUN</span>" },
+    { "start": 24.06, "end": 24.98, "plain": "JAUH LEBIH CEPAT",        "html": "<span class='hl-gold'>JAUH LEBIH</span> CEPAT" },
+    { "start": 24.98, "end": 25.76, "plain": "DARIPADA LAUT!",          "html": "DARIPADA <span class='hl-cyan'>LAUT!</span>" },
+
+    { "start": 26.23, "end": 27.15, "plain": "FAKTA BAWAH TANAH",       "html": "FAKTA <span class='hl-gold'>BAWAH TANAH</span>" },
+    { "start": 27.15, "end": 28.40, "plain": "KENYATAAN PALING",        "html": "<span class='hl-cyan'>KENYATAAN</span> PALING" },
+    { "start": 28.40, "end": 29.10, "plain": "MENGEJUTKAN...",          "html": "<span class='hl-gold'>MENGEJUTKAN...</span>" },
+    { "start": 29.49, "end": 29.78, "plain": "BAHWA...",                "html": "<span class='hl-cyan'>BAHWA...</span>" }
+  ]
+}

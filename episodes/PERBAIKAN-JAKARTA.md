@@ -1,0 +1,3 @@
+# Putaran perbaikan kekurangan — Jakarta Amblas
+Railan menegaskan lagi: cek catatan jujur/kekurangan setelah render berhasil, perbaiki sampai benar-benar final, jangan berhenti di render pertama.
+Baca LAPORAN-FINAL.md episode jakarta-amblas. Catatan tersisa: spatial return memakai scan cover berkabut bukan pompa terbalik fisik, pacing shot makro penggaris menahan gerak pelan sekitar 5,4 detik, ejaan ASR minor. Perbaiki yang bisa diperbaiki di pipeline ini, render ulang ke jakarta-amblas-final.mp4, QC ulang, perbarui LAPORAN-FINAL.md: kekurangan awal -> perbaikan putaran ini -> sisa. QA rata-rata >=8,0 tanpa dimensi <7. Jangan upload/posting, kerja hanya folder episode ini.

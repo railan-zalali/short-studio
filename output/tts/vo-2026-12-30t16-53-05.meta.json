@@ -1,0 +1,76 @@
+{
+  "fileName": "vo-2026-12-30t16-53-05.wav",
+  "filePath": "C:\\Railan\\short-studio\\output\\tts\\vo-2026-12-30t16-53-05.wav",
+  "createdAt": "2026-12-30T16:53:06.071Z",
+  "engine": "gemini",
+  "voice": "Puck",
+  "geminiModel": "gemini-2.5-flash-preview-tts",
+  "takeMode": "single-take",
+  "rate": null,
+  "pitch": null,
+  "phoneticApplied": [],
+  "scriptId": "",
+  "title": "",
+  "isLoop": true,
+  "loop": {
+    "enabled": true,
+    "ghostHeadSpliced": true,
+    "ghostHeadMethod": "whisper_rms_exact",
+    "ghostCutSec": 29,
+    "leadSilenceSec": 0.02,
+    "tailSilenceSec": 0.035,
+    "seamSilenceSec": 0.055,
+    "seamPass": true,
+    "visualCtaCard": ""
+  },
+  "totalWords": 73,
+  "actualWps": 2.52,
+  "targetWps": 2.35,
+  "leadSilenceSec": 0.02,
+  "tailSec": 0.035,
+  "sfxPocketRange": null,
+  "keywords": [],
+  "highlights": [],
+  "beats": [
+    {
+      "index": 1,
+      "label": "Hook",
+      "style": "Bold, crisp 5-word myth-buster opener, firm stress on satellite.",
+      "transcript": "Internet dunia bukan lewat satelit."
+    },
+    {
+      "index": 2,
+      "label": "Setup",
+      "style": "Energetic tech-explainer pace, sharp contrast between space orbit and undersea fiber speed.",
+      "transcript": "Sembilan puluh sembilan persen data antarbenua justru mengalir lewat kabel di dasar samudra! Satelit terlalu jauh di angkasa, sedangkan laser di serat kaca melesat jauh lebih cepat."
+    },
+    {
+      "index": 3,
+      "label": "Pre-Impact",
+      "style": "Hushed close-mic wonder, slight slowdown on the 17-millimeter surprise.",
+      "transcript": "Di dasar laut dalam, wujud kabelnya bukan pipa raksasa, melainkan cuma setipis selang tujuh belas milimeter,"
+    },
+    {
+      "index": 4,
+      "label": "Post-Impact / Twist",
+      "style": "Electric stunned intensity, crisp punch on high voltage and hair-thin glass.",
+      "transcript": "membungkus tabung listrik tegangan tinggi dan inti serat kaca murni setipis sehelai rambut manusia!"
+    },
+    {
+      "index": 5,
+      "label": "Loop",
+      "style": "Conspiratorial proud wrap-back with Indonesia anchor, suspended upward pitch flowing directly into Beat 1.",
+      "transcript": "Dari antarbenua sampai Palapa Ring antar-pulau Nusantara, buktinya sampai hari ini..."
+    }
+  ],
+  "cleanTranscript": "Internet dunia bukan lewat satelit. Sembilan puluh sembilan persen data antarbenua justru mengalir lewat kabel di dasar samudra! Satelit terlalu jauh di angkasa, sedangkan laser di serat kaca melesat jauh lebih cepat. Di dasar laut dalam, wujud kabelnya bukan pipa raksasa, melainkan cuma setipis selang tujuh belas milimeter,\n\nmembungkus tabung listrik tegangan tinggi dan inti serat kaca murni setipis sehelai rambut manusia! Dari antarbenua sampai Palapa Ring antar-pulau Nusantara, buktinya sampai hari ini...",
+  "metrics": {
+    "durationSec": 29.055,
+    "sizeBytes": 2789358,
+    "sampleRate": 48000,
+    "channels": 1,
+    "codec": "pcm_s16le",
+    "meanDb": -16.2,
+    "maxDb": 0
+  }
+}
