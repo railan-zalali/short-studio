@@ -1,0 +1,490 @@
+[
+  {
+    "start": 0.06,
+    "end": 0.58,
+    "word": "Resepnya",
+    "prob": 0.75,
+    "whisperStart": 0.0,
+    "rmsOnsetVerified": true
+  },
+  {
+    "start": 0.58,
+    "end": 0.82,
+    "word": "sama",
+    "prob": 0.995
+  },
+  {
+    "start": 0.82,
+    "end": 1.44,
+    "word": "persis,",
+    "prob": 0.979
+  },
+  {
+    "start": 1.58,
+    "end": 1.8,
+    "word": "tapi",
+    "prob": 0.99
+  },
+  {
+    "start": 1.8,
+    "end": 2.0,
+    "word": "kok",
+    "prob": 0.989
+  },
+  {
+    "start": 2.0,
+    "end": 2.4,
+    "word": "nasi",
+    "prob": 0.981
+  },
+  {
+    "start": 2.4,
+    "end": 2.66,
+    "word": "goreng",
+    "prob": 0.971
+  },
+  {
+    "start": 2.66,
+    "end": 2.92,
+    "word": "abang",
+    "prob": 0.962
+  },
+  {
+    "start": 2.92,
+    "end": 3.14,
+    "word": "tek",
+    "prob": 0.341
+  },
+  {
+    "start": 3.14,
+    "end": 3.32,
+    "word": "-tek",
+    "prob": 0.66
+  },
+  {
+    "start": 3.32,
+    "end": 3.72,
+    "word": "selalu",
+    "prob": 0.989
+  },
+  {
+    "start": 3.72,
+    "end": 3.96,
+    "word": "lebih",
+    "prob": 0.958
+  },
+  {
+    "start": 3.96,
+    "end": 4.36,
+    "word": "sedap",
+    "prob": 0.994
+  },
+  {
+    "start": 4.36,
+    "end": 4.58,
+    "word": "dari",
+    "prob": 0.97
+  },
+  {
+    "start": 4.58,
+    "end": 4.9,
+    "word": "buatan",
+    "prob": 0.936
+  },
+  {
+    "start": 4.9,
+    "end": 5.16,
+    "word": "kamu",
+    "prob": 0.979
+  },
+  {
+    "start": 5.16,
+    "end": 5.28,
+    "word": "di",
+    "prob": 0.951
+  },
+  {
+    "start": 5.28,
+    "end": 5.48,
+    "word": "rumah?",
+    "prob": 0.999
+  },
+  {
+    "start": 5.99,
+    "end": 6.5,
+    "word": "Bukan",
+    "prob": 0.951,
+    "whisperStart": 5.92,
+    "rmsOnsetVerified": true
+  },
+  {
+    "start": 6.5,
+    "end": 6.7,
+    "word": "gara",
+    "prob": 0.824
+  },
+  {
+    "start": 6.7,
+    "end": 6.86,
+    "word": "-gara",
+    "prob": 0.993
+  },
+  {
+    "start": 6.86,
+    "end": 7.14,
+    "word": "bumbu",
+    "prob": 0.725
+  },
+  {
+    "start": 7.14,
+    "end": 7.68,
+    "word": "rasia",
+    "prob": 0.55
+  },
+  {
+    "start": 7.68,
+    "end": 7.94,
+    "word": "atau",
+    "prob": 0.942
+  },
+  {
+    "start": 7.94,
+    "end": 8.16,
+    "word": "kacap",
+    "prob": 0.813
+  },
+  {
+    "start": 8.16,
+    "end": 8.94,
+    "word": "khusus.",
+    "prob": 0.937
+  },
+  {
+    "start": 9.3,
+    "end": 9.66,
+    "word": "Kompor",
+    "prob": 0.875,
+    "whisperStart": 9.26,
+    "rmsOnsetVerified": true
+  },
+  {
+    "start": 9.66,
+    "end": 10.02,
+    "word": "tekanan",
+    "prob": 0.972
+  },
+  {
+    "start": 10.02,
+    "end": 10.54,
+    "word": "tinggi",
+    "prob": 0.997
+  },
+  {
+    "start": 10.54,
+    "end": 10.9,
+    "word": "bikin",
+    "prob": 0.922
+  },
+  {
+    "start": 10.9,
+    "end": 11.12,
+    "word": "suhu",
+    "prob": 0.942
+  },
+  {
+    "start": 11.12,
+    "end": 11.5,
+    "word": "wajan",
+    "prob": 0.959
+  },
+  {
+    "start": 11.5,
+    "end": 11.86,
+    "word": "tembus",
+    "prob": 0.887
+  },
+  {
+    "start": 11.86,
+    "end": 12.22,
+    "word": "300",
+    "prob": 0.915
+  },
+  {
+    "start": 12.22,
+    "end": 13.06,
+    "word": "derajat.",
+    "prob": 0.826
+  },
+  {
+    "start": 13.37,
+    "end": 13.9,
+    "word": "Sedangkan",
+    "prob": 0.986,
+    "whisperStart": 13.3,
+    "rmsOnsetVerified": true
+  },
+  {
+    "start": 13.9,
+    "end": 14.3,
+    "word": "kompor",
+    "prob": 0.948
+  },
+  {
+    "start": 14.3,
+    "end": 14.52,
+    "word": "rumah",
+    "prob": 0.995
+  },
+  {
+    "start": 14.52,
+    "end": 14.84,
+    "word": "cuma",
+    "prob": 0.917
+  },
+  {
+    "start": 14.84,
+    "end": 15.18,
+    "word": "bikin",
+    "prob": 0.998
+  },
+  {
+    "start": 15.18,
+    "end": 15.38,
+    "word": "nasi",
+    "prob": 0.772
+  },
+  {
+    "start": 15.38,
+    "end": 15.6,
+    "word": "lemek",
+    "prob": 0.964
+  },
+  {
+    "start": 15.6,
+    "end": 16.04,
+    "word": "berair.",
+    "prob": 0.902
+  },
+  {
+    "start": 17.29,
+    "end": 17.58,
+    "word": "Nah,",
+    "prob": 0.975,
+    "whisperStart": 17.06,
+    "rmsOnsetVerified": true
+  },
+  {
+    "start": 18.16,
+    "end": 18.36,
+    "word": "begitu",
+    "prob": 0.93
+  },
+  {
+    "start": 18.36,
+    "end": 19.02,
+    "word": "wajan",
+    "prob": 0.964
+  },
+  {
+    "start": 19.02,
+    "end": 19.3,
+    "word": "super",
+    "prob": 0.944
+  },
+  {
+    "start": 19.3,
+    "end": 19.72,
+    "word": "panas",
+    "prob": 0.889
+  },
+  {
+    "start": 19.72,
+    "end": 19.96,
+    "word": "itu",
+    "prob": 0.875
+  },
+  {
+    "start": 19.96,
+    "end": 20.42,
+    "word": "dilempar",
+    "prob": 0.655
+  },
+  {
+    "start": 20.42,
+    "end": 21.1,
+    "word": "tinggi.",
+    "prob": 0.998
+  },
+  {
+    "start": 21.74,
+    "end": 22.3,
+    "word": "Kaput",
+    "prob": 0.84
+  },
+  {
+    "start": 22.3,
+    "end": 22.68,
+    "word": "minyak",
+    "prob": 0.996
+  },
+  {
+    "start": 22.68,
+    "end": 23.2,
+    "word": "halusnya",
+    "prob": 0.988
+  },
+  {
+    "start": 23.2,
+    "end": 23.78,
+    "word": "langsung",
+    "prob": 0.998
+  },
+  {
+    "start": 23.78,
+    "end": 24.32,
+    "word": "menyambar",
+    "prob": 0.897
+  },
+  {
+    "start": 24.32,
+    "end": 24.98,
+    "word": "api.",
+    "prob": 0.971
+  },
+  {
+    "start": 24.98,
+    "end": 26.06,
+    "word": "Melahirkan",
+    "prob": 0.682
+  },
+  {
+    "start": 26.06,
+    "end": 26.54,
+    "word": "aroma",
+    "prob": 0.976
+  },
+  {
+    "start": 26.54,
+    "end": 27.06,
+    "word": "asap",
+    "prob": 0.957
+  },
+  {
+    "start": 27.06,
+    "end": 27.58,
+    "word": "haswok",
+    "prob": 0.567
+  },
+  {
+    "start": 27.58,
+    "end": 27.9,
+    "word": "hei",
+    "prob": 0.436
+  },
+  {
+    "start": 27.9,
+    "end": 28.1,
+    "word": "dan",
+    "prob": 0.966
+  },
+  {
+    "start": 28.1,
+    "end": 28.98,
+    "word": "karamelisasi",
+    "prob": 0.909
+  },
+  {
+    "start": 28.98,
+    "end": 29.42,
+    "word": "sedap",
+    "prob": 0.996
+  },
+  {
+    "start": 29.42,
+    "end": 29.78,
+    "word": "dalam",
+    "prob": 0.967
+  },
+  {
+    "start": 29.78,
+    "end": 30.26,
+    "word": "hitungan",
+    "prob": 0.923
+  },
+  {
+    "start": 30.26,
+    "end": 30.58,
+    "word": "detik.",
+    "prob": 0.985
+  },
+  {
+    "start": 30.97,
+    "end": 31.36,
+    "word": "Menurut",
+    "prob": 0.992,
+    "whisperStart": 30.84,
+    "rmsOnsetVerified": true
+  },
+  {
+    "start": 31.36,
+    "end": 31.6,
+    "word": "kamu,",
+    "prob": 0.945
+  },
+  {
+    "start": 31.96,
+    "end": 32.44,
+    "word": "rasia",
+    "prob": 0.455,
+    "whisperStart": 32.06,
+    "rmsOnsetVerified": true
+  },
+  {
+    "start": 32.44,
+    "end": 32.9,
+    "word": "utamanya",
+    "prob": 0.994
+  },
+  {
+    "start": 32.9,
+    "end": 33.16,
+    "word": "menang",
+    "prob": 0.997
+  },
+  {
+    "start": 33.16,
+    "end": 33.28,
+    "word": "di",
+    "prob": 0.997
+  },
+  {
+    "start": 33.28,
+    "end": 33.84,
+    "word": "api",
+    "prob": 0.954
+  },
+  {
+    "start": 33.84,
+    "end": 34.08,
+    "word": "atau",
+    "prob": 0.913
+  },
+  {
+    "start": 34.08,
+    "end": 34.48,
+    "word": "tetap",
+    "prob": 0.989
+  },
+  {
+    "start": 34.48,
+    "end": 34.56,
+    "word": "di",
+    "prob": 0.63
+  },
+  {
+    "start": 34.56,
+    "end": 34.98,
+    "word": "bumbunya?",
+    "prob": 0.947
+  }
+]

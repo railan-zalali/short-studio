@@ -41,22 +41,22 @@ function shakeOffset(t, tHit, amp = 0.22, dur = 0.28) {
 }
 
 // Kinetic whip wash intensity at shot boundaries (<= 0.10 s, NEVER dip-to-black!)
-const WHIP_CUTS = [1.08, 2.48, 4.18, 5.92, 11.08, 13.48, 19.80, 23.65];
+const WHIP_CUTS = [0.80, 2.04, 4.02, 6.08, 11.48, 14.68, 21.02, 24.22];
 export function getWhipAmount(t) {
   let m = 0;
   for (const c of WHIP_CUTS) {
     const d = Math.abs(t - c);
-    if (d < 0.075) m = Math.max(m, 1 - d / 0.075);
+    if (d < 0.072) m = Math.max(m, 1 - d / 0.072);
   }
   return m * m;
 }
 
 export function getImpactFlash(t) {
   const hits = [
-    { t: 0.72, a: 0.58, d: 0.16 },
-    { t: 1.48, a: 0.34, d: 0.12 },
-    { t: 3.92, a: 0.42, d: 0.14 },
-    { t: 15.70, a: 0.85, d: 0.24 },
+    { t: 0.58, a: 0.58, d: 0.15 },
+    { t: 1.12, a: 0.34, d: 0.12 },
+    { t: 3.36, a: 0.42, d: 0.14 },
+    { t: 16.47, a: 0.85, d: 0.24 },
   ];
   let m = 0;
   for (const h of hits) {
@@ -191,68 +191,68 @@ export function evaluateScene(t, state) {
   };
 
   // =========================================================================
-  // SHOT 1A (0.00 - 1.08s): Hook Frame 0 — Phone falling 10 cm above tile corner!
-  // Slow-mo fall -> 90ms Vacuum (0.63-0.72) -> HITSTOP (0.72-0.82) -> recoil
+  // SHOT 1A (0.00 - 0.80s): Hook Frame 0 — Phone falling ~10 cm above tile corner!
+  // Slow-mo fall -> 90ms Vacuum (0.49-0.58) -> HITSTOP (0.58-0.66) -> recoil
   // =========================================================================
-  if (t < 1.08) {
+  if (t < 0.80) {
     shotId = '01_hook_drop';
     setWarmRoom();
     ceramicWorld.group.visible = true;
     phoneHero.pivot.visible = true;
 
-    const uFall = clamp(t / 0.72);
-    // Slow-mo gravity curve arriving gently at hitstop
-    const dropGap = 3.65 * Math.pow(1 - uFall, 1.55); // ~8-10 cm above ceramic corner at Frame 0!
-    const isHitstop = t >= 0.72 && t <= 0.82;
-    const recoilT = Math.max(0, t - 0.82);
+    const uFall = clamp(t / 0.58);
+    // Slow-mo gravity curve arriving cleanly at hitstop on ceramic corner
+    const dropGap = 3.25 * Math.pow(1 - uFall, 1.55);
+    const isHitstop = t >= 0.58 && t <= 0.66;
+    const recoilT = Math.max(0, t - 0.66);
 
-    const rotX = lerp(0.86, 1.04, smooth(0, 0.72, t)) - recoilT * 0.55;
-    const rotY = lerp(-0.48, -0.34, smooth(0, 0.72, t)) + recoilT * 0.42;
-    const rotZ = lerp(-0.22, -0.36, smooth(0, 0.72, t)) + recoilT * 0.65;
+    const rotX = lerp(0.86, 1.04, smooth(0, 0.58, t)) - recoilT * 0.55;
+    const rotY = lerp(-0.48, -0.34, smooth(0, 0.58, t)) + recoilT * 0.42;
+    const rotZ = lerp(-0.22, -0.36, smooth(0, 0.58, t)) + recoilT * 0.65;
     phoneHero.pivot.rotation.set(rotX, rotY, rotZ);
 
-    if (t < 0.72) {
+    if (t < 0.58) {
       _target.set(0, tileCorner.y + dropGap, 0);
       alignCornerTo(phoneHero, _target);
     } else if (isHitstop) {
       alignCornerTo(phoneHero, tileCorner);
     } else {
       // Bounce recoil upward around CoM cleanly
-      _target.set(recoilT * 1.15, tileCorner.y + recoilT * 4.8 - 0.5 * 5.2 * recoilT * recoilT, recoilT * 0.6);
+      _target.set(recoilT * 1.15, tileCorner.y + recoilT * 5.0 - 0.5 * 5.5 * recoilT * recoilT, recoilT * 0.6);
       alignCornerTo(phoneHero, _target);
     }
 
     // Immediate crack ignition on exact corner!
-    if (t >= 0.72 && phoneHero.crack) {
-      const cp = smooth(0.72, 1.08, t) * 0.36;
+    if (t >= 0.58 && phoneHero.crack) {
+      const cp = smooth(0.58, 0.80, t) * 0.36;
       phoneHero.crack.setProgress(0.06 + cp, 1.0);
-      phoneHero.crack.star.material.opacity = clamp(1 - (t - 0.72) / 0.25);
-      phoneHero.crack.star.scale.setScalar(1 + (t - 0.72) * 8);
+      phoneHero.crack.star.material.opacity = clamp(1 - (t - 0.58) / 0.22);
+      phoneHero.crack.star.scale.setScalar(1 + (t - 0.58) * 9);
 
       impactRing.visible = true;
       impactRing.position.set(tileCorner.x, tileCorner.y + 0.03, tileCorner.z);
-      const rp = clamp((t - 0.72) / 0.30);
+      const rp = clamp((t - 0.58) / 0.24);
       impactRing.scale.setScalar(0.35 + rp * 4.8);
       impactRing.material.color.set(0x38e8ff);
       impactRing.material.opacity = (1 - rp) * 0.85;
 
-      shardsHook.update(t - 0.72, 0.40, ceramicWorld.tileFloorY, new THREE.Vector3(0, tileCorner.y + 0.08, 0));
+      shardsHook.update(t - 0.58, 0.40, ceramicWorld.tileFloorY, new THREE.Vector3(0, tileCorner.y + 0.08, 0));
     }
 
-    const [sx, sy] = shakeOffset(t, 0.72, 0.28, 0.26);
-    camera.fov = lerp(36, 33, smooth(0, 0.72, t));
+    const [sx, sy] = shakeOffset(t, 0.58, 0.28, 0.22);
+    camera.fov = lerp(36, 33, smooth(0, 0.58, t));
     camera.position.set(
-      lerp(7.2, 5.8, smooth(0, 1.08, t)) + sx,
-      lerp(3.6, 2.75, smooth(0, 0.72, t)) + sy + recoilT * 0.6,
-      lerp(13.2, 10.6, smooth(0, 0.72, t))
+      lerp(7.9, 5.8, smooth(0, 0.80, t)) + sx,
+      lerp(4.2, 2.75, smooth(0, 0.58, t)) + sy + recoilT * 0.6,
+      lerp(15.2, 10.6, smooth(0, 0.58, t))
     );
-    camera.lookAt(0.0, lerp(2.05, 1.45, smooth(0, 0.72, t)), 0.0);
+    camera.lookAt(0.0, lerp(2.85, 1.45, smooth(0, 0.58, t)), 0.0);
   }
 
   // =========================================================================
-  // SHOT 2 (1.08 - 2.48s): Hammer strikes FLAT center — glass survives spotless!
+  // SHOT 2 (0.80 - 2.04s): Hammer strikes FLAT center — glass survives spotless!
   // =========================================================================
-  else if (t < 2.48) {
+  else if (t < 2.04) {
     shotId = '02_hammer_test';
     setStudio(1.08);
     studioFloor.visible = false;
@@ -265,20 +265,20 @@ export function evaluateScene(t, state) {
     phoneHero.pivot.rotation.set(0, -0.18, 0);
 
     const glassTopY = 0.51;
-    const hitT = 1.48;
-    const holdEnd = 1.55;
+    const hitT = 1.12;
+    const holdEnd = 1.18;
     let hAngle = 0;
     let hy = glassTopY + 0.89;
 
     if (t < hitT) {
-      // Anticipation raise then snap strike down!
-      const u = (t - 1.08) / (hitT - 1.08);
-      if (u < 0.35) {
-        const up = outCubic(u / 0.35);
+      // Anticipation raise then snap strike down on "palu"!
+      const u = (t - 0.80) / (hitT - 0.80);
+      if (u < 0.34) {
+        const up = outCubic(u / 0.34);
         hAngle = lerp(0.55, 0.92, up);
         hy = lerp(3.4, 4.4, up);
       } else {
-        const dn = inCubic((u - 0.35) / 0.65);
+        const dn = inCubic((u - 0.34) / 0.66);
         hAngle = lerp(0.92, 0.0, dn);
         hy = lerp(4.4, glassTopY + 0.89, dn);
       }
@@ -287,14 +287,14 @@ export function evaluateScene(t, state) {
       hy = glassTopY + 0.89;
     } else {
       // Kinetic rebound rotating around handle/CoM
-      const rb = smooth(holdEnd, 2.38, t);
+      const rb = smooth(holdEnd, 1.98, t);
       hAngle = lerp(0.0, 0.68, rb);
       hy = glassTopY + 0.89 + 3.2 * Math.sin(rb * Math.PI * 0.68);
     }
     hammer.position.set(-0.2 + hAngle * 0.4, hy, 0);
     hammer.rotation.set(0, 0, hAngle);
 
-    if (t >= hitT && t < 2.08) {
+    if (t >= hitT && t < 1.72) {
       const rp = clamp((t - hitT) / 0.52);
       impactRing.visible = true;
       impactRing.position.set(0, glassTopY + 0.02, 0);
@@ -305,30 +305,30 @@ export function evaluateScene(t, state) {
 
     const [sx, sy] = shakeOffset(t, hitT, 0.20, 0.20);
     camera.fov = 34;
-    camera.position.set(lerp(5.8, 4.6, smooth(1.08, 2.48, t)) + sx, lerp(6.8, 5.4, smooth(1.08, 2.48, t)) + sy, lerp(11.8, 9.8, smooth(1.08, 2.48, t)));
+    camera.position.set(lerp(5.8, 4.6, smooth(0.80, 2.04, t)) + sx, lerp(6.8, 5.4, smooth(0.80, 2.04, t)) + sy, lerp(11.8, 9.8, smooth(0.80, 2.04, t)));
     camera.lookAt(0, 0.8, 0);
   }
 
   // =========================================================================
-  // SHOT 3 (2.48 - 4.18s): Dynamic Tracking Drop from KNEE HEIGHT (~50 cm)!
+  // SHOT 3 (2.04 - 4.02s): Dynamic Tracking Drop from KNEE HEIGHT (~50 cm)!
   // =========================================================================
-  else if (t < 4.18) {
+  else if (t < 4.02) {
     shotId = '03_knee_drop';
     setWarmRoom();
     ceramicWorld.group.visible = true;
     kneeProp.visible = true;
     phoneHero.pivot.visible = true;
-    ui.kneeChip = smooth(2.58, 2.75, t) * (1 - smooth(3.98, 4.16, t));
+    ui.kneeChip = smooth(2.14, 2.30, t) * (1 - smooth(3.82, 4.00, t));
 
     // Subtle natural leg breathing sway + clean clearance from falling phone (zero sneaker graze!)
     kneeProp.position.set(-2.1, 0, -0.4);
-    kneeProp.rotation.z = Math.sin((t - 2.48) * 1.4) * 0.015;
-    kneeProp.rotation.x = Math.cos((t - 2.48) * 1.1) * 0.01;
+    kneeProp.rotation.z = Math.sin((t - 2.04) * 1.4) * 0.015;
+    kneeProp.rotation.x = Math.cos((t - 2.04) * 1.1) * 0.01;
 
-    const uFall = clamp((t - 2.48) / (3.92 - 2.48));
-    // Starts right at knee height (y = 21.5) and accelerates smoothly toward ceramic corner!
+    const uFall = clamp((t - 2.04) / (3.36 - 2.04));
+    // Starts right at knee height (y = 21.5) and accelerates smoothly toward ceramic corner on "lutut"!
     const fallY = lerp(21.5, tileCorner.y, Math.pow(uFall, 1.85));
-    const afterHit = Math.max(0, t - 3.92);
+    const afterHit = Math.max(0, t - 3.36);
 
     phoneHero.pivot.rotation.set(
       lerp(0.25, 1.05, uFall) - afterHit * 1.1,
@@ -336,52 +336,52 @@ export function evaluateScene(t, state) {
       lerp(0.65, -0.28, uFall) - afterHit * 0.45
     );
 
-    if (t < 3.92) {
+    if (t < 3.36) {
       _target.set(lerp(1.5, 0.0, uFall), fallY, lerp(1.0, 0.0, uFall));
       alignCornerTo(phoneHero, _target);
     } else {
       // Bounce cleanly UP and AWAY (+X, +Z) — zero clipping into raised ceramic tile (-X, -Z)!
-      _target.set(0.35 + afterHit * 3.8, tileCorner.y + 0.18 + afterHit * 6.8 - 0.5 * 11.0 * afterHit * afterHit, 0.35 + afterHit * 2.8);
+      _target.set(0.35 + afterHit * 3.2, tileCorner.y + 0.18 + afterHit * 6.4 - 0.5 * 10.2 * afterHit * afterHit, 0.35 + afterHit * 2.4);
       alignCornerTo(phoneHero, _target);
       if (phoneHero.crack) {
-        phoneHero.crack.setProgress(0.18 + smooth(3.92, 4.18, t) * 0.42, 1.0);
+        phoneHero.crack.setProgress(0.18 + smooth(3.36, 3.85, t) * 0.44, 1.0);
       }
       impactRing.visible = true;
       impactRing.position.set(tileCorner.x, tileCorner.y + 0.03, tileCorner.z);
-      const rp = clamp(afterHit / 0.24);
+      const rp = clamp(afterHit / 0.28);
       impactRing.scale.setScalar(0.4 + rp * 5.6);
       impactRing.material.color.set(0xff4b4b);
       impactRing.material.opacity = (1 - rp) * 0.9;
     }
 
-    const [sx, sy] = shakeOffset(t, 3.92, 0.26, 0.22);
-    const trackY = t < 3.92 ? lerp(20.0, 3.8, Math.pow(uFall, 1.65)) : 3.4;
+    const [sx, sy] = shakeOffset(t, 3.36, 0.26, 0.22);
+    const trackY = t < 3.36 ? lerp(20.0, 3.8, Math.pow(uFall, 1.65)) : 3.4;
     camera.fov = 38;
     camera.position.set(
-      lerp(11.0, 8.8, smooth(2.48, 4.18, t)) + sx,
+      lerp(11.0, 8.8, smooth(2.04, 4.02, t)) + sx,
       trackY + 4.4 + sy,
-      lerp(28.5, 17.5, smooth(2.48, 4.0, t))
+      lerp(28.5, 17.5, smooth(2.04, 3.55, t))
     );
     camera.lookAt(-0.5, trackY - 0.5, -0.6);
   }
 
   // =========================================================================
-  // SHOT 4 (4.18 - 5.92s): Hero 6-Layer Exploded Breakdown (inspired by /breakdown)
+  // SHOT 4 (4.02 - 6.08s): Hero 6-Layer Exploded Breakdown (inspired by /breakdown)
   // =========================================================================
-  else if (t < 5.92) {
+  else if (t < 6.08) {
     shotId = '04_breakdown';
     setStudio(0.92);
     studioFloor.visible = false; // clean studio gradient background so bright right-hand labels pop!
     phoneHero.pivot.visible = true;
-    ui.breakdownAlpha = smooth(4.18, 4.30, t) * (1 - smooth(5.78, 5.92, t));
-    ui.breakdownLeadT = clamp((t - 4.44) / 1.05);
+    ui.breakdownAlpha = smooth(4.02, 4.16, t) * (1 - smooth(5.92, 6.08, t));
+    ui.breakdownLeadT = clamp((t - 4.24) / 1.15);
 
-    const ex = inOutCubic(clamp((t - 4.20) / 0.92));
+    const ex = inOutCubic(clamp((t - 4.04) / 0.96));
     phoneHero.setExplode(ex);
     phoneHero.pivot.position.set(-0.95, -0.1 + 0.10 * Math.sin(t * 2.1), 0);
     phoneHero.pivot.rotation.set(
       THREE.MathUtils.degToRad(14 + 2.0 * Math.sin(t * 1.4)),
-      THREE.MathUtils.degToRad(-30 + 10 * smooth(4.18, 5.92, t)),
+      THREE.MathUtils.degToRad(-30 + 10 * smooth(4.02, 6.08, t)),
       THREE.MathUtils.degToRad(-2)
     );
 
@@ -394,63 +394,63 @@ export function evaluateScene(t, state) {
   }
 
   // =========================================================================
-  // SHOT 5A (5.92 - 8.48s): Diegetic Cross-Section Slice (Cyan K+ skin vs Amber core)
+  // SHOT 5A (6.08 - 8.85s): Diegetic Cross-Section Slice (Cyan K+ skin vs Amber core)
   // =========================================================================
-  else if (t < 8.48) {
+  else if (t < 8.85) {
     shotId = '05a_slice_intro';
     setStudio(1.08);
     crossRig.group.visible = true;
-    crossRig.laserBar.visible = t < 7.35;
+    crossRig.laserBar.visible = t < 7.45;
     crossRig.group.position.set(-0.2, 2.15, 0);
     crossRig.group.rotation.set(
-      THREE.MathUtils.degToRad(lerp(18, 6, smooth(5.92, 7.6, t))),
-      THREE.MathUtils.degToRad(lerp(-24, -10, smooth(5.92, 8.48, t))),
+      THREE.MathUtils.degToRad(lerp(18, 6, smooth(6.08, 7.75, t))),
+      THREE.MathUtils.degToRad(lerp(-24, -10, smooth(6.08, 8.85, t))),
       0
     );
 
     // Laser sweep across the glass slab
-    const lp = smooth(6.00, 7.20, t);
+    const lp = smooth(6.14, 7.34, t);
     crossRig.laserBar.position.x = lerp(-crossRig.W / 2 - 0.1, crossRig.W / 2 + 0.1, lp);
 
     // Gentle compression pulse on inward cyan arrows
-    const pulse = 0.08 * Math.sin((t - 5.92) * 5.2);
+    const pulse = 0.08 * Math.sin((t - 6.08) * 5.2);
     crossRig.arrowGroup.children.forEach((a, idx) => {
       const sign = idx % 2 === 0 ? 1 : -1;
       a.position.y = sign * (crossRig.H * 0.62 + pulse);
     });
 
-    ui.sliceAlpha = smooth(5.98, 6.18, t) * (1 - smooth(8.34, 8.48, t));
-    ui.sliceBadgeTop = smooth(6.55, 6.90, t);
-    ui.sliceBadgeMid = smooth(7.25, 7.60, t);
-    ui.sliceCaliper = smooth(6.90, 7.25, t);
+    ui.sliceAlpha = smooth(6.12, 6.32, t) * (1 - smooth(8.72, 8.85, t));
+    ui.sliceBadgeTop = smooth(6.72, 7.05, t);
+    ui.sliceBadgeMid = smooth(7.65, 7.98, t);
+    ui.sliceCaliper = smooth(7.15, 7.48, t);
 
     camera.fov = 34;
-    camera.position.set(lerp(2.2, 0.8, smooth(5.92, 8.48, t)), lerp(3.4, 2.8, smooth(5.92, 8.48, t)), lerp(14.8, 12.2, smooth(5.92, 8.48, t)));
+    camera.position.set(lerp(2.2, 0.8, smooth(6.08, 8.85, t)), lerp(3.4, 2.8, smooth(6.08, 8.85, t)), lerp(14.8, 12.2, smooth(6.08, 8.85, t)));
     camera.lookAt(-0.15, 2.1, 0);
   }
 
   // =========================================================================
-  // SHOT 5B (8.48 - 11.08s): Blunt Flat Indenter Flex — Compression Skin Absorbs!
+  // SHOT 5B (8.85 - 11.48s): Blunt Flat Indenter Flex — Compression Skin Absorbs!
   // =========================================================================
-  else if (t < 11.08) {
+  else if (t < 11.48) {
     shotId = '05b_flat_stress';
     setStudio(1.08);
     crossRig.group.visible = true;
     crossRig.indenter.visible = true;
     crossRig.group.position.set(-0.15, 2.0, 0);
-    crossRig.group.rotation.set(0.08, lerp(-0.18, 0.16, smooth(8.48, 11.08, t)), 0);
+    crossRig.group.rotation.set(0.08, lerp(-0.18, 0.16, smooth(8.85, 11.48, t)), 0);
 
-    const strikeT = 9.15;
+    const strikeT = 9.76;
     let iy = 3.85;
     let flex = 0;
     if (t < strikeT) {
-      iy = lerp(4.6, 1.72, inCubic((t - 8.55) / (strikeT - 8.55)));
-    } else if (t < 9.48) {
-      const k = Math.sin(((t - strikeT) / 0.33) * Math.PI);
+      iy = lerp(4.6, 1.72, inCubic((t - 8.95) / (strikeT - 8.95)));
+    } else if (t < 10.10) {
+      const k = Math.sin(((t - strikeT) / 0.34) * Math.PI);
       iy = 1.72 - k * 0.22;
       flex = k * 0.18;
     } else {
-      const rb = outCubic((t - 9.48) / 0.85);
+      const rb = outCubic((t - 10.10) / 0.90);
       iy = lerp(1.72, 4.15, rb);
     }
     crossRig.indenter.position.set(0, iy, 0);
@@ -465,53 +465,53 @@ export function evaluateScene(t, state) {
       a.position.y = sign * (crossRig.H * 0.62 - (sign > 0 ? flex * 0.45 : 0));
     });
 
-    ui.sliceAlpha = 1.0 - smooth(10.94, 11.08, t);
+    ui.sliceAlpha = 1.0 - smooth(11.34, 11.48, t);
     ui.sliceBadgeTop = 1.0;
     ui.sliceBadgeMid = 1.0;
     ui.sliceCaliper = 1.0;
 
     const [sx, sy] = shakeOffset(t, strikeT, 0.12, 0.18);
     camera.fov = 34;
-    camera.position.set(lerp(1.4, -1.6, smooth(8.48, 11.08, t)) + sx, 2.8 + sy, 14.8);
+    camera.position.set(lerp(1.4, -1.6, smooth(8.85, 11.48, t)) + sx, 2.8 + sy, 14.8);
     camera.lookAt(-0.15, 1.35, 0);
   }
 
   // =========================================================================
-  // SHOT 6A (11.08 - 13.48s): ECU Vulnerable Thin Corner Bevel (SUDUT TIPISNYA!)
+  // SHOT 6A (11.48 - 14.68s): ECU Vulnerable Thin Corner Bevel (SUDUT TIPISNYA!)
   // =========================================================================
-  else if (t < 13.48) {
+  else if (t < 14.68) {
     shotId = '06a_corner_vuln';
     setWarmRoom();
     ceramicWorld.group.visible = true;
     phoneHero.pivot.visible = true;
 
-    const hover = 0.85 + 0.16 * Math.sin((t - 11.08) * 3.1);
-    phoneHero.pivot.rotation.set(0.95, -0.35 + Math.sin((t - 11.08) * 0.8) * 0.12, -0.32);
+    const hover = 0.85 + 0.16 * Math.sin((t - 11.48) * 3.1);
+    phoneHero.pivot.rotation.set(0.95, -0.35 + Math.sin((t - 11.48) * 0.85) * 0.14, -0.32);
     _target.set(0, tileCorner.y + hover, 0);
     alignCornerTo(phoneHero, _target);
 
     if (phoneHero.crack) {
-      const pulse = 0.45 + 0.55 * Math.abs(Math.sin((t - 11.08) * 6.5));
-      phoneHero.crack.halo.material.opacity = smooth(11.65, 12.10, t) * pulse * 0.92;
+      const pulse = 0.45 + 0.55 * Math.abs(Math.sin((t - 11.48) * 6.5));
+      phoneHero.crack.halo.material.opacity = smooth(12.28, 12.70, t) * pulse * 0.92;
       phoneHero.crack.halo.scale.setScalar(0.95 + 0.35 * pulse);
     }
 
     ui.sliceAlpha = 1.0;
-    ui.sliceCornerAlert = smooth(12.20, 12.55, t) * (1 - smooth(13.34, 13.48, t));
+    ui.sliceCornerAlert = smooth(13.56, 13.86, t) * (1 - smooth(14.54, 14.68, t));
 
-    camera.fov = lerp(32, 27, smooth(11.08, 13.48, t));
+    camera.fov = lerp(32, 26, smooth(11.48, 14.68, t));
     camera.position.set(
-      lerp(4.4, 2.9, smooth(11.08, 13.48, t)),
-      lerp(2.4, 1.45, smooth(11.08, 13.48, t)),
-      lerp(7.6, 5.2, smooth(11.08, 13.48, t))
+      lerp(4.4, 2.8, smooth(11.48, 14.68, t)),
+      lerp(2.4, 1.42, smooth(11.48, 14.68, t)),
+      lerp(7.6, 5.1, smooth(11.48, 14.68, t))
     );
     camera.lookAt(0.0, tileCorner.y + 0.55, 0.0);
   }
 
   // =========================================================================
-  // SHOT 6B (13.48 - 15.65s): Micro-Zoom Faceted Quartz Sand Grain on Ceramic!
+  // SHOT 6B (14.68 - 16.40s): Micro-Zoom Faceted Quartz Sand Grain on Ceramic!
   // =========================================================================
-  else if (t < 15.65) {
+  else if (t < 16.40) {
     shotId = '06b_sand_macro';
     setStudio(1.04);
     studioFloor.visible = false;
@@ -522,18 +522,18 @@ export function evaluateScene(t, state) {
     crossRig.arrowGroup.visible = true;
 
     // Slab lowers toward the prominent sharp faceted quartz crystal standing firmly on tile floor!
-    const u = smooth(13.48, 15.65, t);
-    crossRig.group.position.set(-1.35, lerp(5.1, 3.32, u), 0);
+    const u = smooth(14.68, 16.40, t);
+    crossRig.group.position.set(-1.35, lerp(5.1, 3.02, u), 0);
     crossRig.group.rotation.set(0.06, -0.14, 0.0);
 
     // Stand crystal cleanly on floor (world y ≈ 0..1.85 -> local inside crossRig shifted cleanly each frame)
     crossRig.sand.position.set(1.85, 0.925 - crossRig.group.position.y, 0.35);
     crossRig.sand.rotation.set(0.0, 0.45, 0.0);
 
-    // Urgent red highlight on the tip as tension mounts into Vacuum Beat 2 (15.61-15.70)
-    const alert = smooth(14.5, 15.60, t);
+    // Urgent red highlight on the tip as tension mounts into Vacuum Beat 2 (16.38-16.47)
+    const alert = smooth(15.50, 16.36, t);
     crossRig.sand.material.emissive.set(alert > 0.3 ? 0xff4b4b : 0xffb347);
-    crossRig.sand.material.emissiveIntensity = 0.22 + alert * 0.55;
+    crossRig.sand.material.emissiveIntensity = 0.22 + alert * 0.58;
 
     camera.fov = lerp(35, 31, u);
     camera.position.set(lerp(3.2, 1.9, u), lerp(2.6, 1.95, u), lerp(14.8, 11.6, u));
@@ -541,10 +541,10 @@ export function evaluateScene(t, state) {
   }
 
   // =========================================================================
-  // SHOT 7 (15.65 - 17.35s): [SFX GAP 0.45s -> 15.70s HITSTOP] Shell Breaches!
+  // SHOT 7 (16.40 - 18.22s): [SFX POCKET 0.60s -> 16.47s HITSTOP] Shell Breaches!
   // Quartz punctures cyan compression skin -> AMBER CORE EXPLODES + web ignites!
   // =========================================================================
-  else if (t < 17.35) {
+  else if (t < 18.22) {
     shotId = '07_breach_web';
     setStudio(1.06);
     studioFloor.visible = false;
@@ -553,8 +553,8 @@ export function evaluateScene(t, state) {
     crossRig.group.visible = true;
     crossRig.sand.visible = true;
 
-    const dtHit = Math.max(0, t - 15.70);
-    const pierce = smooth(15.65, 15.80, t);
+    const dtHit = Math.max(0, t - 16.47);
+    const pierce = smooth(16.40, 16.56, t);
     // Slab drops onto stationary floor-anchored quartz tip so tip punctures right through cyan skin into amber core!
     const slabY = 2.95 - pierce * 1.15;
     crossRig.group.position.set(-1.35, slabY, 0);
@@ -570,19 +570,19 @@ export function evaluateScene(t, state) {
     crossRig.slabCrackDarkGeo.setDrawRange(0, nSegs * 2);
 
     // Protective cyan skin breaks/fades out while sleek tensile arrows burst outward!
-    crossRig.skinMat.opacity = lerp(0.78, 0.26, smooth(16.05, 16.95, t));
-    crossRig.arrowGroup.visible = t < 16.20;
+    crossRig.skinMat.opacity = lerp(0.78, 0.26, smooth(16.82, 17.75, t));
+    crossRig.arrowGroup.visible = t < 16.96;
     crossRig.coreDots.forEach((d) => {
-      d.m.position.copy(d.p0).addScaledVector(d.dir, smooth(15.78, 17.35, t) * 0.65);
+      d.m.position.copy(d.p0).addScaledVector(d.dir, smooth(16.55, 18.22, t) * 0.65);
     });
     crossRig.burstArrows.forEach((ba) => {
-      ba.visible = t >= 15.76;
-      const bp = smooth(15.76, 17.15, t);
+      ba.visible = t >= 16.53;
+      const bp = smooth(16.53, 17.95, t);
       ba.position.set(1.85, -0.55, 1.65).addScaledVector(ba.userData.dir, bp * ba.userData.reach);
       ba.scale.setScalar(0.85 + bp * 0.25);
     });
 
-    if (t >= 15.70 && t < 16.25) {
+    if (t >= 16.47 && t < 17.02) {
       impactRing.visible = true;
       impactRing.position.set(0.5, 1.45, 1.85);
       impactRing.rotation.x = Math.PI / 2;
@@ -594,22 +594,22 @@ export function evaluateScene(t, state) {
       impactRing.rotation.x = 0;
     }
 
-    const [sx, sy] = shakeOffset(t, 15.70, 0.30, 0.32);
-    camera.fov = lerp(33, 37, smooth(15.75, 17.35, t));
-    camera.position.set(1.8 + sx, 2.25 + sy, lerp(11.8, 14.8, smooth(15.75, 17.35, t)));
+    const [sx, sy] = shakeOffset(t, 16.47, 0.30, 0.32);
+    camera.fov = lerp(33, 37, smooth(16.52, 18.22, t));
+    camera.position.set(1.8 + sx, 2.25 + sy, lerp(11.8, 14.8, smooth(16.52, 18.22, t)));
     camera.lookAt(0.1, 1.6, 0.15);
   }
 
   // =========================================================================
-  // SHOT 8A (17.35 - 19.80s): Full Screen Fracture Cascade & CoM Shards Bounce!
+  // SHOT 8A (18.22 - 21.02s): Full Screen Fracture Cascade & CoM Shards Bounce!
   // =========================================================================
-  else if (t < 19.80) {
+  else if (t < 21.02) {
     shotId = '08a_shard_cascade';
     setWarmRoom();
     ceramicWorld.group.visible = true;
     phoneHero.pivot.visible = true;
 
-    const u = (t - 17.35) / (19.80 - 17.35);
+    const u = (t - 18.22) / (21.02 - 18.22);
     phoneHero.pivot.position.set(lerp(0.1, -0.3, u), lerp(3.4, 4.1, Math.sin(u * Math.PI * 0.6)), 0);
     phoneHero.pivot.rotation.set(
       lerp(1.02, 0.68, smooth(0, 1, u)),
@@ -619,48 +619,47 @@ export function evaluateScene(t, state) {
 
     // Branched crack web explodes edge-to-edge strictly from bottom-right corner!
     if (phoneHero.crack) {
-      phoneHero.crack.setProgress(0.24 + smooth(17.35, 18.80, t) * 0.76, 1.0);
+      phoneHero.crack.setProgress(0.24 + smooth(18.22, 19.75, t) * 0.76, 1.0);
     }
 
     // 32 CoM-centered glass shards ejecting from corner & bouncing cleanly on ceramic tile!
-    shardsCascade.update(t - 17.28, 0.48, ceramicWorld.tileFloorY, new THREE.Vector3(0.95, 1.75, 1.85));
+    shardsCascade.update(t - 18.18, 0.48, ceramicWorld.tileFloorY, new THREE.Vector3(0.95, 1.75, 1.85));
 
     camera.fov = 40;
     camera.position.set(
-      lerp(7.8, -2.8, smooth(17.35, 19.80, t)),
-      lerp(5.2, 8.2, smooth(17.35, 19.80, t)),
-      lerp(18.6, 19.6, smooth(17.35, 19.80, t))
+      lerp(7.8, -2.8, smooth(18.22, 21.02, t)),
+      lerp(5.2, 8.2, smooth(18.22, 21.02, t)),
+      lerp(18.6, 19.6, smooth(18.22, 21.02, t))
     );
     camera.lookAt(0.0, 2.75, 0.2);
   }
 
   // =========================================================================
-  // SHOT 8B (19.80 - 23.65s): /graph Insert — Crack Speed 0 -> 1.500 M/DTK!
+  // SHOT 8B (21.02 - 24.22s): /graph Insert — Crack Speed 0 -> 1.500 M/DTK!
   // =========================================================================
-  else if (t < 23.65) {
+  else if (t < 24.22) {
     shotId = '08b_speed_graph';
     setStudio(1.0);
-    ui.graphAlpha = smooth(19.80, 19.94, t) * (1 - smooth(23.52, 23.65, t));
-    ui.graphLocalT = t - 19.80;
+    ui.graphAlpha = smooth(21.02, 21.16, t) * (1 - smooth(24.08, 24.22, t));
+    ui.graphLocalT = t - 21.02;
     ui.microNote = 0.0;
-    // Keep camera stable behind graph layer
     camera.position.set(0, 5, 15);
     camera.lookAt(0, 2, 0);
   }
 
   // =========================================================================
-  // SHOT 9 (23.65 - 27.00s): Dual Hero Debate CTA (Casing Tebal VS Polosan!)
+  // SHOT 9 (24.22 - 27.80s): Dual Hero Debate CTA (Casing Tebal VS Polosan!)
   // =========================================================================
   else {
     shotId = '09_cta_split';
     setStudio(1.12);
     phoneArmor.pivot.visible = true;
     phoneNaked.pivot.visible = true;
-    ui.ctaAlpha = smooth(23.68, 23.92, t);
-    ui.ctaActiveSide = t >= 25.05 && t < 25.75 ? 1 : t >= 25.75 ? 2 : 0;
+    ui.ctaAlpha = smooth(24.25, 24.48, t);
+    ui.ctaActiveSide = t >= 25.84 && t < 26.68 ? 1 : t >= 26.68 ? 2 : 0;
 
-    const u = (t - 23.65) / (27.0 - 23.65);
-    const bob = Math.sin((t - 23.65) * 2.6);
+    const u = (t - 24.22) / (27.8 - 24.22);
+    const bob = Math.sin((t - 24.22) * 2.6);
 
     // Left: Armored heavy case phone
     phoneArmor.pivot.position.set(-2.18, 4.15 + bob * 0.14, 0);
@@ -687,7 +686,7 @@ export function evaluateScene(t, state) {
     camera.fov = 38;
     // Frame BOTH complete phones strictly inside safe box x=[65..907] (center x=486px) with generous padding!
     camera.setViewOffset(1080, 1920, 54, 0, 1080, 1920);
-    camera.position.set(0, 4.15, lerp(34.5, 31.8, u));
+    camera.position.set(0, 4.15, lerp(34.5, 31.6, u));
     camera.lookAt(0, 3.85, 0);
   }
 

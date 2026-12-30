@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hari 07 — Tusukan Nyamuk 6 Pisau Bedah Mikro</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./src/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="scene-canvas" width="1080" height="1920"></canvas>
+
+    <!-- Kinetic whip wash & micro impact flash (zero dip-to-black!) -->
+    <div id="whip-overlay"></div>
+    <div id="impact-flash"></div>
+
+    <!-- Shot 1A/1B scale chips -->
+    <div id="scale-chip-needle" class="hud-chip chip-red">JARUM MEDIS 23G · ~1,8 N</div>
+    <div id="scale-chip-mosq" class="hud-chip chip-cyan">PROBOSCIS · 400× MAKRO</div>
+
+    <!-- Shot 2: /breakdown 6-Stylet Leader Lines & Right-Column Labels (strictly R<=84%!) -->
+    <div id="breakdown-layer">
+      <div id="bd-header"><b>PROBOSCIS NYAMUK</b> / <span>6 STYLET MIKRO</span></div>
+      <svg id="bd-leads" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+      <div id="bd-labels"></div>
+    </div>
+
+    <!-- Shot 3: Diegetic Cross-Section Labium Callouts -->
+    <div id="slice-layer">
+      <div id="slice-lbl-epi" class="layer-pill pill-gold">STRATUM · EPIDERMIS</div>
+      <div id="slice-lbl-derm" class="layer-pill pill-cyan">DERMIS · SARAF NYERI</div>
+      <div id="slice-chip-labium" class="hud-chip chip-gold">LABIUM · PENYANGGA ANTI-PATAH</div>
+    </div>
+
+    <!-- Shot 4: ECU Micro-Saw Telemetry Chip (transparent about 0.23x slow-mo to avoid Nyquist strobe!) -->
+    <div id="saw-hud">
+      <div class="saw-badge"><span class="saw-dot"></span>15 Hz ASLI · SLOW-MO 0,25×</div>
+      <div class="saw-sub">2 Maxillae menggergaji berlawanan fase</div>
+    </div>
+
+    <!-- Shot 5: 18 µN Hero Force Chip + Nerve Calm Tag -->
+    <div id="force-hud">
+      <div class="force-val">18 µN</div>
+      <div class="force-lbl">GAYA TUSUK · SARAF TETAP TENANG</div>
+    </div>
+
+    <!-- Shot 6A: /graph-style Editorial Logarithmic Force Comparison (strict safe zone!) -->
+    <div id="graph-layer">
+      <div id="graph-bg-grid"></div>
+      <div id="graph-kicker">PERBANDINGAN GAYA TUSUK</div>
+      <div id="graph-title">JARUM MEDIS VS NYAMUK</div>
+      <div id="graph-sub">Skala logaritmik gaya penetrasi (µN)</div>
+
+      <div id="graph-ratio-wrap">
+        <span id="graph-num">1</span>
+        <span id="graph-x">×</span>
+        <span id="graph-unit">LEBIH RINGAN</span>
+      </div>
+
+      <!-- Crisp horizontal log-scale bar comparison -->
+      <div id="log-card">
+        <div class="log-row">
+          <div class="log-meta">
+            <span class="log-name">Jarum Medis Baja (23G)</span>
+            <span class="log-val red">1.800.000 µN <small>(1,8 N)</small></span>
+          </div>
+          <div class="log-track">
+            <div class="log-bar bar-red" id="bar-needle"></div>
+          </div>
+        </div>
+        <div class="log-row">
+          <div class="log-meta">
+            <span class="log-name">Belalai Nyamuk (6 Pisau)</span>
+            <span class="log-val cyan">18 µN</span>
+          </div>
+          <div class="log-track">
+            <div class="log-bar bar-cyan" id="bar-mosq"></div>
+          </div>
+        </div>
+        <div class="log-ticks">
+          <span>10¹</span><span>10²</span><span>10³</span><span>10⁴</span><span>10⁵</span><span>10⁶ µN</span>
+        </div>
+      </div>
+
+      <!-- Animated log-ratio curve ported from /graph aesthetic -->
+      <svg id="graph-svg" width="1080" height="320" viewBox="0 0 1080 320">
+        <line id="gg-2" class="g-grid" x1="88" y1="60" x2="88" y2="60" stroke-width="2" />
+        <line id="gg-1" class="g-grid" x1="88" y1="160" x2="88" y2="160" stroke-width="2" />
+        <line id="gg-0" class="g-base" x1="88" y1="260" x2="88" y2="260" stroke-width="2.5" />
+        <defs>
+          <linearGradient id="goldArea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFD147" stop-opacity="0.30" />
+            <stop offset="100%" stop-color="#FFD147" stop-opacity="0.01" />
+          </linearGradient>
+        </defs>
+        <path id="graph-area" fill="url(#goldArea)" opacity="0" />
+        <path id="graph-line" fill="none" stroke="#FFD147" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+        <circle id="graph-halo" r="14" fill="#FFD147" opacity="0" />
+        <circle id="graph-tip" r="11" fill="#FFFFFF" stroke="#FFD147" stroke-width="5" opacity="0" />
+      </svg>
+
+      <div id="graph-note">*Referensi: 1,8 N (rentang jarum medis 1–5 N) ÷ 18 µN ≈ 100.000×</div>
+    </div>
+
+    <!-- Shot 6B: Split nerve compare badges -->
+    <div id="nerve-cmp-layer">
+      <div class="cmp-pill cmp-red">JARUM MEDIS → NYERI!</div>
+      <div class="cmp-pill cmp-cyan">NYAMUK → LOLOS!</div>
+    </div>
+
+    <!-- Shot 7: Histamine itch alert & Dual Debate CTA pills -->
+    <div id="histamine-chip" class="hud-chip chip-red">REAKSI HISTAMIN · BARU GATAL!</div>
+
+    <div id="cta-layer">
+      <div class="cta-pill" id="cta-left">
+        <div class="cta-tag">TIM A</div>
+        <div class="cta-name">GATALNYA</div>
+      </div>
+      <div id="cta-vs">VS</div>
+      <div class="cta-pill" id="cta-right">
+        <div class="cta-tag">TIM B</div>
+        <div class="cta-name">BERDENGUNG?</div>
+      </div>
+    </div>
+
+    <!-- Subtle simulation micro-disclaimer (not a punchline!) -->
+    <div id="micro-note">*Ilustrasi bio-mekanika 3D · Tanpa darah</div>
+
+    <!-- Universal Safe-Area Kinetic Caption -->
+    <div id="caption-wrap">
+      <div id="caption"></div>
+    </div>
+
+    <!-- Safe-area debug overlay (?safe=1) -->
+    <div id="safe-debug">
+      <div id="safe-box"></div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

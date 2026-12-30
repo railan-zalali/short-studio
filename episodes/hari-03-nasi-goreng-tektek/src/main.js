@@ -158,9 +158,9 @@ const bdLineEls = [];
 const bdDotEls = [];
 const bdLabEls = [];
 // Clean non-crossing elbow geometry: disc rim <= 490 -> gutter x=514 -> tail x=538 -> label left=552..884 <= 907!
-const BD_GUTTER = 514;
-const BD_END_X = 538;
-const BD_LAB_X = 552;
+const BD_GUTTER = 502;
+const BD_END_X = 524;
+const BD_LAB_X = 538;
 const BD_LY = [530, 696, 862, 1028, 1194];
 
 function renderCaptionContent(el, tokens) {
@@ -336,25 +336,29 @@ async function init() {
           }
         }
         bdLineEls[i].setAttribute('points', out.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' '));
-        bdLineEls[i].setAttribute('opacity', it.lineProg > 0.02 ? '0.90' : '0');
+        bdLineEls[i].setAttribute('stroke', it.isFocus ? it.color : '#dce5f2');
+        bdLineEls[i].setAttribute('stroke-width', it.isFocus ? '3.5' : '2.4');
+        bdLineEls[i].setAttribute('opacity', it.lineProg > 0.02 ? (it.isFocus ? '1.0' : '0.82') : '0');
         bdDotEls[i].setAttribute('cx', it.ax.toFixed(1));
         bdDotEls[i].setAttribute('cy', it.ay.toFixed(1));
+        bdDotEls[i].setAttribute('r', it.isFocus ? '9' : '7');
         bdDotEls[i].setAttribute('opacity', it.lineProg > 0.02 ? '1' : '0');
         bdLabEls[i].style.opacity = it.labOp.toFixed(3);
         bdLabEls[i].style.transform = `translateX(${((1 - it.labOp) * 14).toFixed(1)}px)`;
+        bdLabEls[i].classList.toggle('is-focus', Boolean(it.isFocus));
       });
     } else {
       bdWrap.style.display = 'none';
     }
 
-    // Update kinetic captions
+    // Update kinetic captions — instant 1.0 opacity with crisp spring pop (ZERO ghostly first frame!)
     const activeCap = CAPTIONS.find((c) => t >= c.start && t < c.end);
     if (activeCap) {
       renderCaptionContent(capEl, activeCap.tokens);
       const age = t - activeCap.start;
-      const pop = age < 0.11 ? 0.86 + 0.14 * easeBackOut(age / 0.11) : 1.0;
+      const pop = age < 0.095 ? 0.89 + 0.11 * easeBackOut(age / 0.095) : 1.0;
       capEl.style.transform = `scale(${pop.toFixed(4)})`;
-      capEl.style.opacity = age < 0.035 ? (age / 0.035).toFixed(3) : '1';
+      capEl.style.opacity = '1';
     } else {
       capEl.textContent = '';
     }
@@ -378,7 +382,7 @@ async function init() {
   if (qs.has('t')) {
     window.renderAt(parseFloat(qs.get('t')));
   } else if (!qs.has('render')) {
-    const audio = new Audio('./output/stem-musik-sfx.wav');
+    const audio = new Audio('./stem-musik-sfx.wav');
     let t0 = null;
     document.body.addEventListener('click', () => {
       audio.currentTime = 0;

@@ -1,0 +1,57 @@
+{
+  "schema": "short-studio.words_ref.v2",
+  "episodeId": "hari-06-bali-lombok",
+  "sourceAudio": "audio/vo_timed.wav",
+  "stretchFactor": 1.0,
+  "duration": 31.70,
+  "wordCount": 78,
+  "fullScript": "Bali ke Lombok cuma tiga puluh lima kilometer, tapi kenapa hewan yang kamu lihat kayak beda planet? Burung pun sanggup terbang lewat, tapi tetap enggak nyebrang! Rahasianya ada di Zaman Es dua puluh ribu tahun lalu, saat laut dunia turun seratus dua puluh meter. Sumatera, Jawa, Kalimantan, sampai Bali kering menyatu sama benua Asia, tapi Selat Lombok adalah jurang laut sedalam tiga ratus meter berarus ganas yang tak pernah kering! Tembok gaib ini membelah Nusantara sampai sekarang, makanya...",
+  "sfxPocket": {
+    "start": 22.050,
+    "vacuumEnd": 22.150,
+    "end": 22.600,
+    "label": "wallace_trench_slice_abyss_rush",
+    "note": "Caption intentionally hidden during 0.55s Vacuum + Hero Trench Slice SFX"
+  },
+  "captions": [
+    { "start": 0.06,  "end": 0.76,  "tokens": [{ "text": "BALI", "color": "gold" }, { "text": "KE", "color": "white" }] },
+    { "start": 0.76,  "end": 1.40,  "tokens": [{ "text": "LOMBOK", "color": "cyan" }, { "text": "CUMA", "color": "white" }] },
+    { "start": 1.40,  "end": 2.68,  "tokens": [{ "text": "35", "color": "gold" }, { "text": "KILOMETER,", "color": "gold" }] },
+
+    { "start": 3.02,  "end": 3.80,  "tokens": [{ "text": "TAPI", "color": "white" }, { "text": "KENAPA", "color": "white" }] },
+    { "start": 3.80,  "end": 4.40,  "tokens": [{ "text": "HEWAN", "color": "gold" }, { "text": "YANG", "color": "white" }, { "text": "KAMU", "color": "white" }] },
+    { "start": 4.40,  "end": 5.12,  "tokens": [{ "text": "LIHAT", "color": "white" }, { "text": "KAYAK", "color": "white" }] },
+    { "start": 5.12,  "end": 5.80,  "tokens": [{ "text": "BEDA", "color": "cyan" }, { "text": "PLANET?", "color": "cyan" }] },
+
+    { "start": 6.25,  "end": 6.78,  "tokens": [{ "text": "BURUNG", "color": "gold" }, { "text": "PUN", "color": "white" }] },
+    { "start": 6.78,  "end": 7.74,  "tokens": [{ "text": "SANGGUP", "color": "white" }, { "text": "TERBANG", "color": "cyan" }, { "text": "LEWAT,", "color": "white" }] },
+    { "start": 8.01,  "end": 8.62,  "tokens": [{ "text": "TAPI", "color": "white" }, { "text": "TETAP", "color": "white" }] },
+    { "start": 8.62,  "end": 9.34,  "tokens": [{ "text": "ENGGAK", "color": "red" }, { "text": "NYEBRANG!", "color": "red" }] },
+
+    { "start": 9.68,  "end": 10.74, "tokens": [{ "text": "RAHASIANYA", "color": "gold" }, { "text": "ADA", "color": "white" }, { "text": "DI", "color": "white" }] },
+    { "start": 10.74, "end": 11.22, "tokens": [{ "text": "ZAMAN", "color": "cyan" }, { "text": "ES", "color": "cyan" }] },
+    { "start": 11.22, "end": 12.46, "tokens": [{ "text": "20.000", "color": "gold" }, { "text": "TAHUN", "color": "white" }, { "text": "LALU,", "color": "white" }] },
+    { "start": 12.87, "end": 13.92, "tokens": [{ "text": "SAAT", "color": "white" }, { "text": "LAUT", "color": "cyan" }, { "text": "DUNIA", "color": "white" }] },
+    { "start": 13.92, "end": 14.34, "tokens": [{ "text": "TURUN", "color": "red" }] },
+    { "start": 14.34, "end": 15.60, "tokens": [{ "text": "120", "color": "gold" }, { "text": "METER.", "color": "gold" }] },
+
+    { "start": 16.55, "end": 17.26, "tokens": [{ "text": "SUMATERA,", "color": "gold" }] },
+    { "start": 17.57, "end": 18.12, "tokens": [{ "text": "JAWA,", "color": "gold" }] },
+    { "start": 18.44, "end": 19.14, "tokens": [{ "text": "KALIMANTAN,", "color": "gold" }] },
+    { "start": 19.53, "end": 20.26, "tokens": [{ "text": "SAMPAI", "color": "white" }, { "text": "BALI", "color": "gold" }] },
+    { "start": 20.26, "end": 21.02, "tokens": [{ "text": "KERING", "color": "gold" }, { "text": "MENYATU", "color": "cyan" }] },
+    { "start": 21.02, "end": 22.05, "tokens": [{ "text": "SAMA", "color": "white" }, { "text": "BENUA", "color": "gold" }, { "text": "ASIA,", "color": "gold" }] },
+
+    { "start": 22.60, "end": 23.62, "tokens": [{ "text": "TAPI", "color": "white" }, { "text": "SELAT", "color": "red" }, { "text": "LOMBOK", "color": "red" }] },
+    { "start": 23.62, "end": 24.48, "tokens": [{ "text": "ADALAH", "color": "white" }, { "text": "JURANG", "color": "red" }] },
+    { "start": 24.48, "end": 25.16, "tokens": [{ "text": "LAUT", "color": "cyan" }, { "text": "SEDALAM", "color": "white" }] },
+    { "start": 25.16, "end": 26.00, "tokens": [{ "text": "300", "color": "red" }, { "text": "METER", "color": "red" }] },
+    { "start": 26.00, "end": 27.20, "tokens": [{ "text": "BERARUS", "color": "cyan" }, { "text": "GANAS", "color": "cyan" }] },
+    { "start": 27.20, "end": 28.08, "tokens": [{ "text": "TAK", "color": "white" }, { "text": "PERNAH", "color": "cyan" }, { "text": "KERING!", "color": "cyan" }] },
+
+    { "start": 28.49, "end": 29.10, "tokens": [{ "text": "TEMBOK", "color": "gold" }, { "text": "GAIB", "color": "gold" }, { "text": "INI", "color": "white" }] },
+    { "start": 29.10, "end": 29.94, "tokens": [{ "text": "MEMBELAH", "color": "red" }, { "text": "NUSANTARA", "color": "gold" }] },
+    { "start": 29.94, "end": 30.66, "tokens": [{ "text": "SAMPAI", "color": "white" }, { "text": "SEKARANG,", "color": "gold" }] },
+    { "start": 31.05, "end": 31.66, "tokens": [{ "text": "MAKANYA...", "color": "cyan" }] }
+  ]
+}

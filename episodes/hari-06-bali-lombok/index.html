@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hari 06 — Bali–Lombok 35 KM, Garis Wallace</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./src/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="scene-canvas" width="1080" height="1920"></canvas>
+
+    <!-- Crisp kinetic transitions & impact flash (NO dip-to-black!) -->
+    <div id="whip-overlay"></div>
+    <div id="impact-flash"></div>
+
+    <!-- Subtle top-left disclaimer micro-text inside safe box -->
+    <div id="micro-note">*Ilustrasi kartografi & profil batimetri</div>
+
+    <!-- General status badge (Shots 1, 3B, 6) -->
+    <div id="hud-chip" class="gold">
+      <span class="chip-dot"></span>
+      <span id="hud-chip-text">GARIS WALLACE · SELAT LOMBOK</span>
+    </div>
+
+    <!-- Shot 2 /map-route Distance Card -->
+    <div id="route-card">
+      <div class="rc-top">
+        <div class="rc-badge">▲ RUTE SELAT</div>
+        <div class="rc-sub">8,5° LS · 115,8° BT</div>
+      </div>
+      <div class="rc-main">
+        <span class="rc-dist">35 KM</span>
+        <span class="rc-route-name">BALI ↔ LOMBOK</span>
+      </div>
+      <div class="rc-foot">Burung sanggup terbang &lt;30 menit · tapi tetap tak menyeberang</div>
+    </div>
+    <div id="strait-bali" class="strait-pill">BALI · FAUNA ASIA</div>
+    <div id="strait-lombok" class="strait-pill">LOMBOK · AUSTRALASIA</div>
+    <div id="strait-wall-chip">GARIS WALLACE</div>
+
+    <!-- Shot 3 Sea-Level Bathymetry Drain Gauge -->
+    <div id="sea-gauge">
+      <div class="sg-kicker">ZAMAN ES · 20.000 THN LALU</div>
+      <div class="sg-row">
+        <span id="sg-num">0 M</span>
+        <span class="sg-label">MUKA LAUT<br/>DUNIA</span>
+      </div>
+      <div class="sg-track"><div id="sg-fill"></div></div>
+    </div>
+
+    <!-- Shot 4 Hero Trench Slice Callouts -->
+    <div id="trench-layer">
+      <div id="tr-bali" class="tr-pill">SELAT BALI · -50 M (KERING)</div>
+      <div id="tr-lombok" class="tr-pill">SELAT LOMBOK · -300 M</div>
+      <div id="tr-current" class="tr-pill">ARUS ARLINDO · DERAS U → S</div>
+      <div id="tr-compass" class="tr-pill">U ↑</div>
+    </div>
+
+    <!-- Shot 5 Editorial /graph Bathymetry Cross-Section Profile (strict safe box!) -->
+    <div id="graph-layer">
+      <div id="graph-backdrop"></div>
+      <div id="graph-kicker">PROFIL KEDALAMAN SELAT</div>
+      <div id="graph-title">BALI (-50 M) VS LOMBOK (-300 M)</div>
+      <div id="graph-sub">Saat laut Zaman Es surut -120 m dari muka laut modern</div>
+      <div id="graph-num-wrap">
+        <span id="graph-num">0</span>
+        <span id="graph-unit">M</span>
+        <span id="graph-state">SELAT LOMBOK</span>
+      </div>
+      <svg id="graph-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <!-- Horizontal depth gridlines: 0m=635, -120m=803, -200m=915, -300m=1055 -->
+        <line class="g-grid" x1="150" y1="635" x2="866" y2="635" stroke-width="2" />
+        <line class="g-grid" x1="150" y1="915" x2="866" y2="915" stroke-width="1.6" />
+        <line class="g-grid" x1="150" y1="1055" x2="866" y2="1055" stroke-width="1.8" />
+        <text class="g-yl" x="136" y="641" text-anchor="end">0 m</text>
+        <text class="g-yl" x="136" y="809" text-anchor="end" fill="#38e8ff">-120 m</text>
+        <text class="g-yl" x="136" y="921" text-anchor="end">-200 m</text>
+        <text class="g-yl" x="136" y="1061" text-anchor="end" fill="#ff5b54">-300 m</text>
+
+        <defs>
+          <linearGradient id="waterFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38e8ff" stop-opacity="0.50" />
+            <stop offset="100%" stop-color="#0b4670" stop-opacity="0.86" />
+          </linearGradient>
+          <linearGradient id="profGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#ffd426" />
+            <stop offset="46%" stop-color="#ffd426" />
+            <stop offset="60%" stop-color="#ff4b4b" />
+            <stop offset="82%" stop-color="#ff4b4b" />
+            <stop offset="100%" stop-color="#38e8ff" />
+          </linearGradient>
+          <clipPath id="revealClip">
+            <rect id="graph-clip-rect" x="150" y="560" width="0" height="540" />
+          </clipPath>
+        </defs>
+
+        <!-- Trapped deep water volume below -120m inside Selat Lombok -->
+        <path id="graph-water-poly" fill="url(#waterFill)" opacity="0" />
+        <!-- Ice age -120m sea level dashed line -->
+        <line id="g-ice-line" x1="150" y1="803" x2="866" y2="803" stroke="#38e8ff" stroke-width="3" stroke-dasharray="12 9" opacity="0" />
+        <text id="g-ice-lbl" class="g-ref" x="862" y="790" text-anchor="end" fill="#38e8ff" opacity="0">ZAMAN ES -120 M</text>
+
+        <!-- Terrain bathymetry profile curve -->
+        <g clip-path="url(#revealClip)">
+          <path id="graph-profile-area" fill="rgba(214,192,148,0.22)" />
+          <path id="graph-profile-line" fill="none" stroke="url(#profGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+
+        <!-- Labels directly under valleys -->
+        <text id="g-lbl-bali" class="g-xl" x="304" y="746" text-anchor="middle" fill="#ffd426" font-size="16" opacity="0">SELAT BALI</text>
+        <text id="g-lbl-bali2" class="g-ref" x="304" y="772" text-anchor="middle" fill="#ffd426" font-size="16" opacity="0">-50 m (KERING)</text>
+        <text id="g-lbl-lom" class="g-ref" x="636" y="962" text-anchor="middle" fill="#b8f4ff" opacity="0">180 m AIR</text>
+        <text id="g-lbl-lom2" class="g-ref" x="636" y="988" text-anchor="middle" fill="#b8f4ff" opacity="0">TERSISA</text>
+        <circle id="graph-tip" r="12" fill="#ffffff" stroke="#ff4b4b" stroke-width="5" opacity="0" />
+        <text class="g-xl" x="192" y="616" text-anchor="middle" fill="#d8c7a3">JAWA</text>
+        <text class="g-xl" x="454" y="616" text-anchor="middle" fill="#d8c7a3">BALI</text>
+        <text class="g-xl" x="802" y="616" text-anchor="middle" fill="#d8c7a3">LOMBOK</text>
+      </svg>
+
+      <div id="graph-compare">
+        <div class="gc-row">
+          <span class="gc-name">SELAT BALI</span>
+          <div class="gc-track"><div class="gc-fill gold" id="gc-bali"></div></div>
+          <span class="gc-val">-50 m</span>
+        </div>
+        <div class="gc-row">
+          <span class="gc-name">SELAT LOMBOK</span>
+          <div class="gc-track"><div class="gc-fill red" id="gc-lombok"></div></div>
+          <span class="gc-val red">-300 m</span>
+        </div>
+      </div>
+
+      <div id="graph-note">*Kedalaman ambang Selat Lombok ±250–310 m (palung tengah &gt;1.000 m); Paparan Sunda ±20–70 m.</div>
+    </div>
+
+    <!-- Universal Safe-Area Kinetic Caption -->
+    <div id="caption-wrap">
+      <div id="caption"></div>
+    </div>
+
+    <!-- Safe-area debug overlay (?safe=1) -->
+    <div id="safe-debug">
+      <div id="safe-box"></div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

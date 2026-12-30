@@ -1,0 +1,898 @@
+{
+  "source_file": "episodes/vo-hari-05-charge-hp.wav",
+  "source_duration": 33.011,
+  "timed_duration": 32.2,
+  "keep_ranges_raw": [
+    [
+      0.17,
+      21.58
+    ],
+    [
+      22.36,
+      33.010958
+    ]
+  ],
+  "time_stretch": 1.0,
+  "speech_first_onset": 0.045,
+  "speech_last_offset": 31.945,
+  "dead_tail_sec": 0.255,
+  "word_count": 78,
+  "words_per_sec": 2.45,
+  "transcript": "Nge-chass HP kamu dari 0-80% ngebut banget, kok 20% terakhirnya lama minta ampun? Ini bukan akal-akalan pabrik, tapi sistem penyelamat baterai lithium-ion. Saat masih kosong, arus penuh bebas memompak ion masuk ke celah grafit. Tapi lewat 80%, slot parkirnya penuh sesak. Kalau arus tetap dipaksan ngebut, ionnya malah menumpuk jadi jarum logam tajam yang bisa menusuk membran tipis 12 mikron. Kalau kamu sendiri, tim cabut chass di 80% atau wajib 100%.",
+  "pauses_42db": [
+    [
+      3.435,
+      3.645,
+      0.21
+    ],
+    [
+      6.025,
+      6.585,
+      0.56
+    ],
+    [
+      8.14,
+      8.36,
+      0.22
+    ],
+    [
+      10.81,
+      11.3,
+      0.49
+    ],
+    [
+      12.255,
+      12.45,
+      0.195
+    ],
+    [
+      15.39,
+      15.805,
+      0.415
+    ],
+    [
+      19.17,
+      19.65,
+      0.48
+    ],
+    [
+      21.19,
+      21.88,
+      0.69
+    ],
+    [
+      27.03,
+      27.885,
+      0.855
+    ],
+    [
+      28.775,
+      28.995,
+      0.22
+    ],
+    [
+      31.945,
+      32.2,
+      0.255
+    ]
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.94,
+      "text": "Nge-chass HP kamu dari 0-80% ngebut banget, kok 20% terakhirnya lama minta ampun?"
+    },
+    {
+      "start": 6.46,
+      "end": 10.64,
+      "text": "Ini bukan akal-akalan pabrik, tapi sistem penyelamat baterai lithium-ion."
+    },
+    {
+      "start": 11.22,
+      "end": 15.18,
+      "text": "Saat masih kosong, arus penuh bebas memompak ion masuk ke celah grafit."
+    },
+    {
+      "start": 15.7,
+      "end": 19.1,
+      "text": "Tapi lewat 80%, slot parkirnya penuh sesak."
+    },
+    {
+      "start": 19.52,
+      "end": 21.16,
+      "text": "Kalau arus tetap dipaksan ngebut,"
+    },
+    {
+      "start": 21.74,
+      "end": 26.88,
+      "text": "ionnya malah menumpuk jadi jarum logam tajam yang bisa menusuk membran tipis 12 mikron."
+    },
+    {
+      "start": 26.88,
+      "end": 31.72,
+      "text": "Kalau kamu sendiri, tim cabut chass di 80% atau wajib 100%."
+    }
+  ],
+  "words": [
+    {
+      "idx": 0,
+      "word": "Nge",
+      "w_start": 0.0,
+      "w_end": 0.24,
+      "start": 0.045,
+      "end": 0.24,
+      "delta_ms": 45.0,
+      "prob": 0.577
+    },
+    {
+      "idx": 1,
+      "word": "-chass",
+      "w_start": 0.24,
+      "w_end": 0.46,
+      "start": 0.275,
+      "end": 0.46,
+      "delta_ms": 35.0,
+      "prob": 0.358
+    },
+    {
+      "idx": 2,
+      "word": "HP",
+      "w_start": 0.46,
+      "w_end": 0.68,
+      "start": 0.46,
+      "end": 0.68,
+      "delta_ms": 0.0,
+      "prob": 0.649
+    },
+    {
+      "idx": 3,
+      "word": "kamu",
+      "w_start": 0.68,
+      "w_end": 1.0,
+      "start": 0.68,
+      "end": 1.0,
+      "delta_ms": 0.0,
+      "prob": 0.987
+    },
+    {
+      "idx": 4,
+      "word": "dari",
+      "w_start": 1.0,
+      "w_end": 1.26,
+      "start": 1.0,
+      "end": 1.26,
+      "delta_ms": 0.0,
+      "prob": 0.993
+    },
+    {
+      "idx": 5,
+      "word": "0",
+      "w_start": 1.26,
+      "w_end": 1.62,
+      "start": 1.26,
+      "end": 1.62,
+      "delta_ms": 0.0,
+      "prob": 0.863
+    },
+    {
+      "idx": 6,
+      "word": "-80",
+      "w_start": 1.62,
+      "w_end": 2.06,
+      "start": 1.62,
+      "end": 2.06,
+      "delta_ms": 0.0,
+      "prob": 0.687
+    },
+    {
+      "idx": 7,
+      "word": "%",
+      "w_start": 2.06,
+      "w_end": 2.54,
+      "start": 2.06,
+      "end": 2.54,
+      "delta_ms": 0.0,
+      "prob": 0.913
+    },
+    {
+      "idx": 8,
+      "word": "ngebut",
+      "w_start": 2.54,
+      "w_end": 2.86,
+      "start": 2.54,
+      "end": 2.86,
+      "delta_ms": 0.0,
+      "prob": 0.859
+    },
+    {
+      "idx": 9,
+      "word": "banget,",
+      "w_start": 2.86,
+      "w_end": 3.26,
+      "start": 2.86,
+      "end": 3.26,
+      "delta_ms": 0.0,
+      "prob": 0.994
+    },
+    {
+      "idx": 10,
+      "word": "kok",
+      "w_start": 3.58,
+      "w_end": 3.76,
+      "start": 3.645,
+      "end": 3.76,
+      "delta_ms": 65.0,
+      "prob": 0.915
+    },
+    {
+      "idx": 11,
+      "word": "20",
+      "w_start": 3.76,
+      "w_end": 4.22,
+      "start": 3.76,
+      "end": 4.22,
+      "delta_ms": 0.0,
+      "prob": 0.986
+    },
+    {
+      "idx": 12,
+      "word": "%",
+      "w_start": 4.22,
+      "w_end": 4.56,
+      "start": 4.22,
+      "end": 4.56,
+      "delta_ms": 0.0,
+      "prob": 0.981
+    },
+    {
+      "idx": 13,
+      "word": "terakhirnya",
+      "w_start": 4.56,
+      "w_end": 5.08,
+      "start": 4.56,
+      "end": 5.08,
+      "delta_ms": 0.0,
+      "prob": 0.959
+    },
+    {
+      "idx": 14,
+      "word": "lama",
+      "w_start": 5.08,
+      "w_end": 5.26,
+      "start": 5.08,
+      "end": 5.26,
+      "delta_ms": 0.0,
+      "prob": 0.879
+    },
+    {
+      "idx": 15,
+      "word": "minta",
+      "w_start": 5.26,
+      "w_end": 5.54,
+      "start": 5.26,
+      "end": 5.54,
+      "delta_ms": 0.0,
+      "prob": 0.992
+    },
+    {
+      "idx": 16,
+      "word": "ampun?",
+      "w_start": 5.54,
+      "w_end": 5.94,
+      "start": 5.54,
+      "end": 5.94,
+      "delta_ms": 0.0,
+      "prob": 0.975
+    },
+    {
+      "idx": 17,
+      "word": "Ini",
+      "w_start": 6.46,
+      "w_end": 6.78,
+      "start": 6.585,
+      "end": 6.78,
+      "delta_ms": 125.0,
+      "prob": 0.982
+    },
+    {
+      "idx": 18,
+      "word": "bukan",
+      "w_start": 6.78,
+      "w_end": 7.04,
+      "start": 6.78,
+      "end": 7.04,
+      "delta_ms": 0.0,
+      "prob": 0.984
+    },
+    {
+      "idx": 19,
+      "word": "akal",
+      "w_start": 7.04,
+      "w_end": 7.36,
+      "start": 7.04,
+      "end": 7.36,
+      "delta_ms": 0.0,
+      "prob": 0.963
+    },
+    {
+      "idx": 20,
+      "word": "-akalan",
+      "w_start": 7.36,
+      "w_end": 7.6,
+      "start": 7.36,
+      "end": 7.6,
+      "delta_ms": 0.0,
+      "prob": 0.929
+    },
+    {
+      "idx": 21,
+      "word": "pabrik,",
+      "w_start": 7.6,
+      "w_end": 8.06,
+      "start": 7.6,
+      "end": 8.06,
+      "delta_ms": 0.0,
+      "prob": 0.916
+    },
+    {
+      "idx": 22,
+      "word": "tapi",
+      "w_start": 8.32,
+      "w_end": 8.64,
+      "start": 8.36,
+      "end": 8.64,
+      "delta_ms": 40.0,
+      "prob": 0.995
+    },
+    {
+      "idx": 23,
+      "word": "sistem",
+      "w_start": 8.64,
+      "w_end": 9.02,
+      "start": 8.64,
+      "end": 9.02,
+      "delta_ms": 0.0,
+      "prob": 0.932
+    },
+    {
+      "idx": 24,
+      "word": "penyelamat",
+      "w_start": 9.02,
+      "w_end": 9.5,
+      "start": 9.02,
+      "end": 9.5,
+      "delta_ms": 0.0,
+      "prob": 0.858
+    },
+    {
+      "idx": 25,
+      "word": "baterai",
+      "w_start": 9.5,
+      "w_end": 9.9,
+      "start": 9.5,
+      "end": 9.9,
+      "delta_ms": 0.0,
+      "prob": 0.894
+    },
+    {
+      "idx": 26,
+      "word": "lithium",
+      "w_start": 9.9,
+      "w_end": 10.32,
+      "start": 9.9,
+      "end": 10.32,
+      "delta_ms": 0.0,
+      "prob": 0.712
+    },
+    {
+      "idx": 27,
+      "word": "-ion.",
+      "w_start": 10.32,
+      "w_end": 10.64,
+      "start": 10.32,
+      "end": 10.64,
+      "delta_ms": 0.0,
+      "prob": 0.654
+    },
+    {
+      "idx": 28,
+      "word": "Saat",
+      "w_start": 11.22,
+      "w_end": 11.56,
+      "start": 11.3,
+      "end": 11.56,
+      "delta_ms": 80.0,
+      "prob": 0.995
+    },
+    {
+      "idx": 29,
+      "word": "masih",
+      "w_start": 11.56,
+      "w_end": 11.76,
+      "start": 11.56,
+      "end": 11.76,
+      "delta_ms": 0.0,
+      "prob": 0.996
+    },
+    {
+      "idx": 30,
+      "word": "kosong,",
+      "w_start": 11.76,
+      "w_end": 12.2,
+      "start": 11.76,
+      "end": 12.2,
+      "delta_ms": 0.0,
+      "prob": 0.996
+    },
+    {
+      "idx": 31,
+      "word": "arus",
+      "w_start": 12.44,
+      "w_end": 12.72,
+      "start": 12.45,
+      "end": 12.72,
+      "delta_ms": 10.0,
+      "prob": 0.613
+    },
+    {
+      "idx": 32,
+      "word": "penuh",
+      "w_start": 12.72,
+      "w_end": 12.98,
+      "start": 12.72,
+      "end": 12.98,
+      "delta_ms": 0.0,
+      "prob": 0.918
+    },
+    {
+      "idx": 33,
+      "word": "bebas",
+      "w_start": 12.98,
+      "w_end": 13.42,
+      "start": 12.98,
+      "end": 13.42,
+      "delta_ms": 0.0,
+      "prob": 0.934
+    },
+    {
+      "idx": 34,
+      "word": "memompak",
+      "w_start": 13.42,
+      "w_end": 13.84,
+      "start": 13.42,
+      "end": 13.84,
+      "delta_ms": 0.0,
+      "prob": 0.708
+    },
+    {
+      "idx": 35,
+      "word": "ion",
+      "w_start": 13.84,
+      "w_end": 14.04,
+      "start": 13.84,
+      "end": 14.04,
+      "delta_ms": 0.0,
+      "prob": 0.697
+    },
+    {
+      "idx": 36,
+      "word": "masuk",
+      "w_start": 14.04,
+      "w_end": 14.44,
+      "start": 14.04,
+      "end": 14.44,
+      "delta_ms": 0.0,
+      "prob": 0.989
+    },
+    {
+      "idx": 37,
+      "word": "ke",
+      "w_start": 14.44,
+      "w_end": 14.6,
+      "start": 14.44,
+      "end": 14.6,
+      "delta_ms": 0.0,
+      "prob": 0.998
+    },
+    {
+      "idx": 38,
+      "word": "celah",
+      "w_start": 14.6,
+      "w_end": 14.86,
+      "start": 14.6,
+      "end": 14.86,
+      "delta_ms": 0.0,
+      "prob": 0.691
+    },
+    {
+      "idx": 39,
+      "word": "grafit.",
+      "w_start": 14.86,
+      "w_end": 15.18,
+      "start": 14.86,
+      "end": 15.18,
+      "delta_ms": 0.0,
+      "prob": 0.649
+    },
+    {
+      "idx": 40,
+      "word": "Tapi",
+      "w_start": 15.7,
+      "w_end": 16.12,
+      "start": 15.805,
+      "end": 16.12,
+      "delta_ms": 105.0,
+      "prob": 0.991
+    },
+    {
+      "idx": 41,
+      "word": "lewat",
+      "w_start": 16.12,
+      "w_end": 16.54,
+      "start": 16.12,
+      "end": 16.54,
+      "delta_ms": 0.0,
+      "prob": 0.972
+    },
+    {
+      "idx": 42,
+      "word": "80%,",
+      "w_start": 16.54,
+      "w_end": 17.52,
+      "start": 16.605,
+      "end": 17.52,
+      "delta_ms": 65.0,
+      "prob": 0.852
+    },
+    {
+      "idx": 43,
+      "word": "slot",
+      "w_start": 17.52,
+      "w_end": 17.86,
+      "start": 17.655,
+      "end": 17.86,
+      "delta_ms": 135.0,
+      "prob": 0.993
+    },
+    {
+      "idx": 44,
+      "word": "parkirnya",
+      "w_start": 17.86,
+      "w_end": 18.42,
+      "start": 17.86,
+      "end": 18.42,
+      "delta_ms": 0.0,
+      "prob": 0.98
+    },
+    {
+      "idx": 45,
+      "word": "penuh",
+      "w_start": 18.42,
+      "w_end": 18.72,
+      "start": 18.42,
+      "end": 18.72,
+      "delta_ms": 0.0,
+      "prob": 0.992
+    },
+    {
+      "idx": 46,
+      "word": "sesak.",
+      "w_start": 18.72,
+      "w_end": 19.1,
+      "start": 18.72,
+      "end": 19.1,
+      "delta_ms": 0.0,
+      "prob": 0.937
+    },
+    {
+      "idx": 47,
+      "word": "Kalau",
+      "w_start": 19.52,
+      "w_end": 19.82,
+      "start": 19.65,
+      "end": 19.82,
+      "delta_ms": 130.0,
+      "prob": 0.918
+    },
+    {
+      "idx": 48,
+      "word": "arus",
+      "w_start": 19.82,
+      "w_end": 20.18,
+      "start": 19.82,
+      "end": 20.18,
+      "delta_ms": 0.0,
+      "prob": 0.972
+    },
+    {
+      "idx": 49,
+      "word": "tetap",
+      "w_start": 20.18,
+      "w_end": 20.5,
+      "start": 20.18,
+      "end": 20.5,
+      "delta_ms": 0.0,
+      "prob": 0.986
+    },
+    {
+      "idx": 50,
+      "word": "dipaksan",
+      "w_start": 20.5,
+      "w_end": 20.86,
+      "start": 20.5,
+      "end": 20.86,
+      "delta_ms": 0.0,
+      "prob": 0.755
+    },
+    {
+      "idx": 51,
+      "word": "ngebut,",
+      "w_start": 20.86,
+      "w_end": 21.16,
+      "start": 20.86,
+      "end": 21.16,
+      "delta_ms": 0.0,
+      "prob": 0.995
+    },
+    {
+      "idx": 52,
+      "word": "ionnya",
+      "w_start": 21.74,
+      "w_end": 22.3,
+      "start": 21.885,
+      "end": 22.3,
+      "delta_ms": 145.0,
+      "prob": 0.862
+    },
+    {
+      "idx": 53,
+      "word": "malah",
+      "w_start": 22.3,
+      "w_end": 22.68,
+      "start": 22.3,
+      "end": 22.68,
+      "delta_ms": 0.0,
+      "prob": 0.997
+    },
+    {
+      "idx": 54,
+      "word": "menumpuk",
+      "w_start": 22.68,
+      "w_end": 23.1,
+      "start": 22.68,
+      "end": 23.1,
+      "delta_ms": 0.0,
+      "prob": 0.975
+    },
+    {
+      "idx": 55,
+      "word": "jadi",
+      "w_start": 23.1,
+      "w_end": 23.32,
+      "start": 23.105,
+      "end": 23.32,
+      "delta_ms": 5.0,
+      "prob": 0.619
+    },
+    {
+      "idx": 56,
+      "word": "jarum",
+      "w_start": 23.32,
+      "w_end": 23.66,
+      "start": 23.32,
+      "end": 23.66,
+      "delta_ms": 0.0,
+      "prob": 0.949
+    },
+    {
+      "idx": 57,
+      "word": "logam",
+      "w_start": 23.66,
+      "w_end": 23.96,
+      "start": 23.66,
+      "end": 23.96,
+      "delta_ms": 0.0,
+      "prob": 0.914
+    },
+    {
+      "idx": 58,
+      "word": "tajam",
+      "w_start": 23.96,
+      "w_end": 24.38,
+      "start": 23.96,
+      "end": 24.38,
+      "delta_ms": 0.0,
+      "prob": 0.934
+    },
+    {
+      "idx": 59,
+      "word": "yang",
+      "w_start": 24.38,
+      "w_end": 24.6,
+      "start": 24.38,
+      "end": 24.6,
+      "delta_ms": 0.0,
+      "prob": 0.987
+    },
+    {
+      "idx": 60,
+      "word": "bisa",
+      "w_start": 24.6,
+      "w_end": 24.88,
+      "start": 24.6,
+      "end": 24.88,
+      "delta_ms": 0.0,
+      "prob": 0.998
+    },
+    {
+      "idx": 61,
+      "word": "menusuk",
+      "w_start": 24.88,
+      "w_end": 25.3,
+      "start": 24.88,
+      "end": 25.3,
+      "delta_ms": 0.0,
+      "prob": 0.924
+    },
+    {
+      "idx": 62,
+      "word": "membran",
+      "w_start": 25.3,
+      "w_end": 25.66,
+      "start": 25.31,
+      "end": 25.66,
+      "delta_ms": 10.0,
+      "prob": 0.705
+    },
+    {
+      "idx": 63,
+      "word": "tipis",
+      "w_start": 25.66,
+      "w_end": 26.04,
+      "start": 25.66,
+      "end": 26.04,
+      "delta_ms": 0.0,
+      "prob": 0.991
+    },
+    {
+      "idx": 64,
+      "word": "12",
+      "w_start": 26.04,
+      "w_end": 26.52,
+      "start": 26.04,
+      "end": 26.52,
+      "delta_ms": 0.0,
+      "prob": 0.997
+    },
+    {
+      "idx": 65,
+      "word": "mikron.",
+      "w_start": 26.52,
+      "w_end": 26.88,
+      "start": 26.52,
+      "end": 26.88,
+      "delta_ms": 0.0,
+      "prob": 0.736
+    },
+    {
+      "idx": 66,
+      "word": "Kalau",
+      "w_start": 26.88,
+      "w_end": 28.02,
+      "start": 26.88,
+      "end": 28.02,
+      "delta_ms": 0.0,
+      "prob": 0.608
+    },
+    {
+      "idx": 67,
+      "word": "kamu",
+      "w_start": 28.02,
+      "w_end": 28.26,
+      "start": 28.02,
+      "end": 28.26,
+      "delta_ms": 0.0,
+      "prob": 0.985
+    },
+    {
+      "idx": 68,
+      "word": "sendiri,",
+      "w_start": 28.26,
+      "w_end": 28.62,
+      "start": 28.26,
+      "end": 28.62,
+      "delta_ms": 0.0,
+      "prob": 0.998
+    },
+    {
+      "idx": 69,
+      "word": "tim",
+      "w_start": 28.94,
+      "w_end": 29.1,
+      "start": 28.995,
+      "end": 29.1,
+      "delta_ms": 55.0,
+      "prob": 0.74
+    },
+    {
+      "idx": 70,
+      "word": "cabut",
+      "w_start": 29.1,
+      "w_end": 29.46,
+      "start": 29.1,
+      "end": 29.46,
+      "delta_ms": 0.0,
+      "prob": 0.873
+    },
+    {
+      "idx": 71,
+      "word": "chass",
+      "w_start": 29.46,
+      "w_end": 29.68,
+      "start": 29.495,
+      "end": 29.68,
+      "delta_ms": 35.0,
+      "prob": 0.017
+    },
+    {
+      "idx": 72,
+      "word": "di",
+      "w_start": 29.68,
+      "w_end": 29.8,
+      "start": 29.68,
+      "end": 29.8,
+      "delta_ms": 0.0,
+      "prob": 0.896
+    },
+    {
+      "idx": 73,
+      "word": "80",
+      "w_start": 29.8,
+      "w_end": 30.14,
+      "start": 29.8,
+      "end": 30.14,
+      "delta_ms": 0.0,
+      "prob": 0.866
+    },
+    {
+      "idx": 74,
+      "word": "%",
+      "w_start": 30.14,
+      "w_end": 30.56,
+      "start": 30.14,
+      "end": 30.56,
+      "delta_ms": 0.0,
+      "prob": 0.011
+    },
+    {
+      "idx": 75,
+      "word": "atau",
+      "w_start": 30.56,
+      "w_end": 30.76,
+      "start": 30.605,
+      "end": 30.76,
+      "delta_ms": 45.0,
+      "prob": 0.973
+    },
+    {
+      "idx": 76,
+      "word": "wajib",
+      "w_start": 30.76,
+      "w_end": 31.16,
+      "start": 30.76,
+      "end": 31.16,
+      "delta_ms": 0.0,
+      "prob": 0.973
+    },
+    {
+      "idx": 77,
+      "word": "100%.",
+      "w_start": 31.16,
+      "w_end": 31.72,
+      "start": 31.165,
+      "end": 31.72,
+      "delta_ms": 5.0,
+      "prob": 0.781
+    }
+  ]
+}

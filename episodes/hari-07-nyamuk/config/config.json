@@ -1,0 +1,110 @@
+{
+  "episodeId": "hari-07-nyamuk",
+  "title": "Kenapa Tusukan Nyamuk Nggak Terasa Sakit? Ternyata 6 Pisau Bedah Mikro!",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 31.6,
+    "pixelFormat": "yuv420p"
+  },
+  "safeArea": {
+    "left": 0.06,
+    "right": 0.84,
+    "top": 0.14,
+    "bottom": 0.78
+  },
+  "palette": {
+    "white": "#FFFFFF",
+    "gold": "#FFD147",
+    "red": "#FF4B4B",
+    "cyan": "#38E8FF",
+    "amber": "#FFA93A",
+    "coral": "#FF5E6C",
+    "bgTop": "#1c2b3c",
+    "bgBottom": "#111b26"
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "hasVo": true,
+    "voFile": "audio/vo_timed.wav",
+    "timeStretch": 1.0,
+    "targetLufs": -14.0,
+    "truePeakDb": -1.8,
+    "bpm": 122,
+    "vacuums": [
+      {
+        "id": "vac_hero_entry",
+        "start": 18.575,
+        "end": 18.660,
+        "depth": 0.94,
+        "note": "85 ms pre-impact vacuum beat right after 'per detik' before micro-entry hitstop"
+      }
+    ],
+    "sfxPocket": {
+      "start": 18.54,
+      "end": 18.83,
+      "duration": 0.29,
+      "note": "Natural VO breath gap between 'per detik' and 'dengan gaya' hosting vacuum + micro-chitin entry impact"
+    }
+  },
+  "impacts": {
+    "needlePlunge": 0.56,
+    "needleAlarm": 0.88,
+    "mosquitoLand": 3.05,
+    "sheathOpen": 6.10,
+    "sliceSweepStart": 10.75,
+    "sliceSweepEnd": 11.55,
+    "labiumBendStart": 12.46,
+    "sawStart": 14.82,
+    "heroEntryHit": 18.66,
+    "heroHitstopEnd": 18.74,
+    "graphStart": 21.40,
+    "graphLand": 23.22,
+    "nerveCompareStart": 24.00,
+    "salivaDropStart": 25.95,
+    "retractStart": 26.50,
+    "histamineBloom": 26.95,
+    "ctaStart": 27.60
+  },
+  "shots": [
+    { "id": "01a_hook_needle", "start": 0.0, "end": 2.78, "camera": "Extreme Macro Side-by-Side Low Angle" },
+    { "id": "01b_hook_mosquito", "start": 2.78, "end": 5.65, "camera": "Rack-Focus Macro Push-In" },
+    { "id": "02_breakdown_6", "start": 5.65, "end": 10.68, "camera": "Exploded 3D /breakdown 6-Stylet" },
+    { "id": "03_labium_bend", "start": 10.68, "end": 14.68, "camera": "Diegetic Cross-Section Side Follow-Cam" },
+    { "id": "04_micro_saw", "start": 14.68, "end": 18.66, "camera": "ECU Macro Antiphase Sawing (0.25x)" },
+    { "id": "05_hero_bypass", "start": 18.66, "end": 21.40, "camera": "Hero Entry Follow-Cam & Hitstop" },
+    { "id": "06a_graph_force", "start": 21.40, "end": 24.00, "camera": "Editorial /graph Log Force Scale" },
+    { "id": "06b_nerve_bypass", "start": 24.00, "end": 26.52, "camera": "Split Macro Nerve Detection Compare" },
+    { "id": "07_saliva_cta", "start": 26.52, "end": 31.60, "camera": "Macro Saliva Drop -> Pull-Back Debate Hero" }
+  ],
+  "breakdownLabels": [
+    ["Maxilla Kiri", "pisau gergaji · nano"],
+    ["Maxilla Kanan", "gergaji · 15 Hz"],
+    ["Mandibula Kiri", "pembuka jaringan"],
+    ["Mandibula Kanan", "penahan celah"],
+    ["Hypopharynx", "pipa air liur"],
+    ["Labrum", "pipa penyedot"]
+  ],
+  "graph": {
+    "kicker": "PERBANDINGAN GAYA TUSUK",
+    "title": "JARUM MEDIS VS NYAMUK",
+    "subtitle": "Skala logaritmik gaya penetrasi (µN)",
+    "needleForceUn": 1800000,
+    "mosquitoForceUn": 18,
+    "ratioFinal": 100000,
+    "note": "*Referensi: 1,8 N (rentang jarum medis 1–5 N) ÷ 18 µN ≈ 100.000×"
+  },
+  "factChecks": {
+    "styletCount": 6,
+    "styletBreakdown": "2 maxillae (serrated saws), 2 mandibles (spreaders), 1 hypopharynx (saliva tube), 1 labrum (feeding tube)",
+    "sawFrequencyHz": 15,
+    "sawVisualSlowMo": "0.23× (~3.5 Hz visual oscillation at 30 fps to prevent Nyquist aliasing)",
+    "mosquitoForceUn": "16–18 µN (represented as 18 µN)",
+    "medicalNeedleForceN": "1–5 N (1.8 N = 1.800.000 µN used for exact 100.000× ratio)",
+    "ratio": "1.800.000 µN / 18 µN = 100.000×"
+  },
+  "lastWordEnd": 31.315,
+  "deadTailSec": 0.285
+}

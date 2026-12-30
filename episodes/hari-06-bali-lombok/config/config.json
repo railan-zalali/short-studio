@@ -1,0 +1,100 @@
+{
+  "episodeId": "hari-06-bali-lombok",
+  "title": "Cuma Dipisah Selat 35 Km, Kenapa Hewan Bali & Lombok Beda Dunia?",
+  "rankViral": 8,
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 31.70,
+    "totalFrames": 951,
+    "pixelFormat": "yuv420p"
+  },
+  "safeArea": {
+    "left": 0.06,
+    "right": 0.84,
+    "top": 0.14,
+    "bottom": 0.78
+  },
+  "palette": {
+    "paper": "#f6efe0",
+    "ink": "#1c1a19",
+    "gold": "#ffd426",
+    "red": "#e0261c",
+    "cyan": "#38e8ff",
+    "abyss": "#0c3558"
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "hasVo": true,
+    "voSource": "episodes/vo-hari-06-bali-lombok.wav",
+    "voTimed": "audio/vo_timed.wav",
+    "targetLufs": -14.0,
+    "truePeakLimitDb": -1.5,
+    "bpm": 116,
+    "vacuums": [
+      {
+        "id": "vac_trench_slice",
+        "start": 22.055,
+        "end": 22.150,
+        "depth": 0.96,
+        "note": "95 ms pre-impact vacuum beat immediately after 'benua Asia'"
+      }
+    ],
+    "sfxPocket": {
+      "start": 22.050,
+      "end": 22.600,
+      "duration": 0.550,
+      "note": "Hero trench slice pocket (vacuum 95ms + hitstop 90ms + paper tear + abyssal water rush + 42Hz sub-drop)"
+    }
+  },
+  "impacts": {
+    "hookBadgePop": 1.40,
+    "faunaPop": 3.40,
+    "headlinePop": 4.10,
+    "highlightStart": 4.65,
+    "highlightEnd": 5.45,
+    "straitCut": 5.92,
+    "birdTurn": 8.05,
+    "sundaCut": 9.50,
+    "drainStart": 12.87,
+    "drainEnd": 15.42,
+    "sundaLabels": {
+      "sumatera": 16.55,
+      "jawa": 17.57,
+      "kalimantan": 18.44,
+      "bali": 19.84,
+      "asia": 21.30
+    },
+    "heroSlice": 22.150,
+    "heroHitstopEnd": 22.240,
+    "graphCut": 26.18,
+    "graphDrawStart": 26.28,
+    "graphDrawEnd": 27.32,
+    "loopCut": 28.34,
+    "loopMorphStart": 29.85,
+    "loopMorphEnd": 31.6667
+  },
+  "whipCuts": [5.92, 9.50, 22.15, 26.18, 28.34],
+  "shots": [
+    { "id": "s01_vox_bali_lombok", "start": 0.00,  "end": 5.92,  "camera": "Overhead Angled /vox Desk Map (Bali-Lombok + Garis Wallace)" },
+    { "id": "s02_strait_route",    "start": 5.92,  "end": 9.50,  "camera": "Low Across-Strait /map-route (Agung vs Rinjani + Birds)" },
+    { "id": "s03a_ice_age_drain",  "start": 9.50,  "end": 16.20, "camera": "Wide Nusantara Relief Map (Sea-Level 0m -> -120m Drain)" },
+    { "id": "s03b_sunda_shelf",    "start": 16.20, "end": 22.05, "camera": "Gliding Sunda Shelf Reveal (Label Stamps + Pawprint Trail)" },
+    { "id": "s04_hero_trench",     "start": 22.05, "end": 26.18, "camera": "Hero Diegetic 3D Bathymetry Trench Slice (-50m vs -300m)" },
+    { "id": "s05_depth_graph",     "start": 26.18, "end": 28.34, "camera": "Editorial /graph Bathymetry Profile (-120m vs -300m)" },
+    { "id": "s06_loop_to_f0",      "start": 28.34, "end": 31.70, "camera": "Sea Rise + Full Wallace Line -> Seamless Morph to Frame 0" }
+  ],
+  "factChecks": {
+    "baliLombokStraitWidth": "~35 km (narrowest central strait zone)",
+    "lgmSeaLevelDrop": "~120 m below modern sea level (~20.000-26.000 yrs ago)",
+    "baliStraitDepth": "~50-60 m (dry land bridge during LGM)",
+    "lombokStraitDepth": "~250-310 m sill (displayed 300 m; >1.000 m central trough)",
+    "waterRemainingAtLgm": "300 - 120 = 180 m",
+    "currentName": "Indonesian Throughflow (Arlindo) — flows North to South"
+  },
+  "lastWordEnd": 31.55,
+  "deadTailSec": 0.15,
+  "endingPattern": "seamless_loop"
+}

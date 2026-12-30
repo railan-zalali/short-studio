@@ -1,0 +1,95 @@
+{
+  "source": "vo-hari-04-aspal-gerimis.wav",
+  "source_duration": 32.5148,
+  "output_duration": 32.2,
+  "time_stretch": 1.0,
+  "keep_ranges_raw": [
+    [
+      0.2,
+      21.85
+    ],
+    [
+      22.1,
+      32.514792
+    ]
+  ],
+  "speech_first_onset": 0.06,
+  "speech_last_offset": 31.91,
+  "dead_tail": 0.29,
+  "pauses_ge_160ms": [
+    [
+      3.12,
+      3.39,
+      0.27
+    ],
+    [
+      5.19,
+      5.57,
+      0.38
+    ],
+    [
+      8.04,
+      8.34,
+      0.3
+    ],
+    [
+      12.16,
+      12.49,
+      0.33
+    ],
+    [
+      14.5,
+      14.87,
+      0.37
+    ],
+    [
+      17.04,
+      17.72,
+      0.68
+    ],
+    [
+      19.1,
+      19.31,
+      0.21
+    ],
+    [
+      21.4,
+      21.92,
+      0.52
+    ],
+    [
+      23.82,
+      24.0,
+      0.18
+    ],
+    [
+      27.21,
+      27.66,
+      0.45
+    ],
+    [
+      29.13,
+      29.43,
+      0.3
+    ],
+    [
+      30.76,
+      30.94,
+      0.18
+    ],
+    [
+      31.91,
+      32.2,
+      0.29
+    ]
+  ],
+  "unbiased_transcript": "Jalan aspal paling licin mematikan justru pukan pasujian diras, tapi sebelum menit pertama grimis. Kok bisa hujan rintik lebih bahaya buat ban kamu? Selamat cocok kering, pori aspal menimbul oli mesin dan debu karet pan. Begitu grimis tipis turun, airnya belum cukup teras membilas. Karena lebih hingan, oli justru terangkat mengapung. Membentuk selaput licin mirip sabun yang bikin daya cengkamban kamu anjolok drastis dalam sekejap. Pas grimis baru turun, kamu tim menepi dulu atau lanjut pelan.",
+  "aligned_transcript": "Jalan aspal paling licin mematikan justru bukan pas hujan deras, tapi sepuluh menit pertama gerimis! Kok bisa hujan rintik lebih bahaya buat ban kamu? Selama cuaca kering, pori aspal menimbun oli mesin dan debu karet ban. Begitu gerimis tipis turun, airnya belum cukup deras membilas. Karena lebih ringan, oli justru terangkat mengapung. Membentuk selaput licin mirip sabun yang bikin daya cengkeram ban kamu anjlok drastis dalam sekejap! Pas gerimis baru turun, kamu tim menepi dulu atau lanjut pelan?",
+  "keywords_missing_unbiased": [
+    "gerimis",
+    "cengkeram"
+  ],
+  "keywords_missing_aligned": [],
+  "word_count_aligned": 78,
+  "words_per_sec": 2.45
+}

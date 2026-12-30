@@ -1,0 +1,46 @@
+{
+  "episode": "hari-05-charge-hp",
+  "title": "Kenapa Charge HP 0–80% Ngebut, tapi 20% Terakhir Lemot?",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 32.2
+  },
+  "safeArea": {
+    "left": 0.06,
+    "right": 0.84,
+    "top": 0.14,
+    "bottom": 0.78
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "bpm": 124,
+    "voFile": "audio/vo_timed.wav",
+    "vacuums": [
+      {
+        "name": "pre_dendrite_hitstop",
+        "start": 21.19,
+        "end": 21.29,
+        "depth": 0.92
+      }
+    ],
+    "heroImpactTime": 21.29
+  },
+  "shots": {
+    "s1_hud_surge": [0.0, 3.52],
+    "s2_graph_cccv": [3.52, 6.48],
+    "s3_slice_breakdown": [6.48, 11.20],
+    "s4_ion_flow": [11.20, 15.68],
+    "s5_anode_crowd": [15.68, 21.29],
+    "s6_dendrite_hero": [21.29, 27.68],
+    "s7_cta_dual": [27.68, 32.20]
+  },
+  "whips": [3.52, 6.48, 11.20, 15.68, 27.68],
+  "breakdownLabels": [
+    ["KONTROLER BMS", "Penjaga batas 4,35 V"],
+    ["KATODA (NMC)", "Sumber ion Li+"],
+    ["SEPARATOR", "Membran tipis 12 µm"],
+    ["ANODA GRAFIT", "Rak parkir ion Li+"]
+  ]
+}

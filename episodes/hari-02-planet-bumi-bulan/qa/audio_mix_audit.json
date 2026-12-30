@@ -1,0 +1,29 @@
+{
+  "vacuumStem": {
+    "preRiserDb": -18.51,
+    "vacuumDb": -76.9,
+    "slamDb": -11.41,
+    "dropDb": -58.39,
+    "jumpDb": 65.49
+  },
+  "duckBalance": {
+    "voActiveRmsDb": -15.37,
+    "bedDuckedActiveRmsDb": -22.89,
+    "voOverBedDb": 7.52,
+    "activeSpeechSec": 23.36
+  },
+  "loudnormPass1": {
+    "input_i": "-13.84",
+    "input_tp": "0.04",
+    "input_lra": "2.50",
+    "input_thresh": "-23.84",
+    "output_i": "-14.13",
+    "output_tp": "-1.80",
+    "output_lra": "2.60",
+    "output_thresh": "-24.13",
+    "normalization_type": "dynamic",
+    "target_offset": "0.13"
+  },
+  "targetI": -14,
+  "targetTP": -1.8
+}

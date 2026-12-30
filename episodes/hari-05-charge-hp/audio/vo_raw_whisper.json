@@ -1,0 +1,524 @@
+{
+  "raw_duration": 33.011,
+  "raw_sr": 24000,
+  "transcript": "Ngecas HP kamu dari 0% ke 80% ngebut banget, kok 20% terakhirnya lama minta ampun? Ini bukan akal-akalan pabrik, tapi sistem penyelamat baterai lithium ion. Saat masih kosong, arus penuh bebas memompak ion masuk ke celah grafit. Tapi lewat 80%, slot parkirnya penuh sesak. Kalau arus tetap di paksan ngebut. Ionnya malah menumpuk jadi jarum logam tajam yang bisa menusuk membran tipis 12 mikron. Kalau kamu sendiri, tim cabut cas di 80% atau wajib 100%.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.1,
+      "text": "Ngecas HP kamu dari 0% ke 80% ngebut banget, kok 20% terakhirnya lama minta ampun?"
+    },
+    {
+      "start": 6.6,
+      "end": 10.82,
+      "text": "Ini bukan akal-akalan pabrik, tapi sistem penyelamat baterai lithium ion."
+    },
+    {
+      "start": 11.4,
+      "end": 15.36,
+      "text": "Saat masih kosong, arus penuh bebas memompak ion masuk ke celah grafit."
+    },
+    {
+      "start": 15.88,
+      "end": 19.28,
+      "text": "Tapi lewat 80%, slot parkirnya penuh sesak."
+    },
+    {
+      "start": 19.66,
+      "end": 21.34,
+      "text": "Kalau arus tetap di paksan ngebut."
+    },
+    {
+      "start": 22.54,
+      "end": 27.84,
+      "text": "Ionnya malah menumpuk jadi jarum logam tajam yang bisa menusuk membran tipis 12 mikron."
+    },
+    {
+      "start": 27.84,
+      "end": 32.68,
+      "text": "Kalau kamu sendiri, tim cabut cas di 80% atau wajib 100%."
+    }
+  ],
+  "words": [
+    {
+      "start": 0.0,
+      "end": 0.58,
+      "word": "Ngecas",
+      "prob": 0.661
+    },
+    {
+      "start": 0.58,
+      "end": 0.86,
+      "word": "HP",
+      "prob": 0.664
+    },
+    {
+      "start": 0.86,
+      "end": 1.18,
+      "word": "kamu",
+      "prob": 0.985
+    },
+    {
+      "start": 1.18,
+      "end": 1.44,
+      "word": "dari",
+      "prob": 0.989
+    },
+    {
+      "start": 1.44,
+      "end": 1.8,
+      "word": "0",
+      "prob": 0.878
+    },
+    {
+      "start": 1.8,
+      "end": 1.9,
+      "word": "%",
+      "prob": 0.118
+    },
+    {
+      "start": 1.9,
+      "end": 1.94,
+      "word": "ke",
+      "prob": 0.691
+    },
+    {
+      "start": 1.94,
+      "end": 2.36,
+      "word": "80",
+      "prob": 0.99
+    },
+    {
+      "start": 2.36,
+      "end": 2.76,
+      "word": "%",
+      "prob": 0.986
+    },
+    {
+      "start": 2.76,
+      "end": 3.04,
+      "word": "ngebut",
+      "prob": 0.909
+    },
+    {
+      "start": 3.04,
+      "end": 3.42,
+      "word": "banget,",
+      "prob": 0.992
+    },
+    {
+      "start": 3.76,
+      "end": 3.92,
+      "word": "kok",
+      "prob": 0.922
+    },
+    {
+      "start": 3.92,
+      "end": 4.38,
+      "word": "20",
+      "prob": 0.981
+    },
+    {
+      "start": 4.38,
+      "end": 4.72,
+      "word": "%",
+      "prob": 0.986
+    },
+    {
+      "start": 4.72,
+      "end": 5.24,
+      "word": "terakhirnya",
+      "prob": 0.938
+    },
+    {
+      "start": 5.24,
+      "end": 5.44,
+      "word": "lama",
+      "prob": 0.864
+    },
+    {
+      "start": 5.44,
+      "end": 5.7,
+      "word": "minta",
+      "prob": 0.992
+    },
+    {
+      "start": 5.7,
+      "end": 6.1,
+      "word": "ampun?",
+      "prob": 0.977
+    },
+    {
+      "start": 6.6,
+      "end": 6.96,
+      "word": "Ini",
+      "prob": 0.983
+    },
+    {
+      "start": 6.96,
+      "end": 7.22,
+      "word": "bukan",
+      "prob": 0.989
+    },
+    {
+      "start": 7.22,
+      "end": 7.52,
+      "word": "akal",
+      "prob": 0.965
+    },
+    {
+      "start": 7.52,
+      "end": 7.78,
+      "word": "-akalan",
+      "prob": 0.941
+    },
+    {
+      "start": 7.78,
+      "end": 8.22,
+      "word": "pabrik,",
+      "prob": 0.903
+    },
+    {
+      "start": 8.48,
+      "end": 8.8,
+      "word": "tapi",
+      "prob": 0.994
+    },
+    {
+      "start": 8.8,
+      "end": 9.2,
+      "word": "sistem",
+      "prob": 0.958
+    },
+    {
+      "start": 9.2,
+      "end": 9.68,
+      "word": "penyelamat",
+      "prob": 0.846
+    },
+    {
+      "start": 9.68,
+      "end": 10.08,
+      "word": "baterai",
+      "prob": 0.848
+    },
+    {
+      "start": 10.08,
+      "end": 10.46,
+      "word": "lithium",
+      "prob": 0.738
+    },
+    {
+      "start": 10.46,
+      "end": 10.82,
+      "word": "ion.",
+      "prob": 0.457
+    },
+    {
+      "start": 11.4,
+      "end": 11.76,
+      "word": "Saat",
+      "prob": 0.991
+    },
+    {
+      "start": 11.76,
+      "end": 11.92,
+      "word": "masih",
+      "prob": 0.986
+    },
+    {
+      "start": 11.92,
+      "end": 12.38,
+      "word": "kosong,",
+      "prob": 0.997
+    },
+    {
+      "start": 12.64,
+      "end": 12.88,
+      "word": "arus",
+      "prob": 0.59
+    },
+    {
+      "start": 12.88,
+      "end": 13.16,
+      "word": "penuh",
+      "prob": 0.909
+    },
+    {
+      "start": 13.16,
+      "end": 13.6,
+      "word": "bebas",
+      "prob": 0.937
+    },
+    {
+      "start": 13.6,
+      "end": 14.0,
+      "word": "memompak",
+      "prob": 0.774
+    },
+    {
+      "start": 14.0,
+      "end": 14.22,
+      "word": "ion",
+      "prob": 0.96
+    },
+    {
+      "start": 14.22,
+      "end": 14.6,
+      "word": "masuk",
+      "prob": 0.993
+    },
+    {
+      "start": 14.6,
+      "end": 14.78,
+      "word": "ke",
+      "prob": 0.998
+    },
+    {
+      "start": 14.78,
+      "end": 15.04,
+      "word": "celah",
+      "prob": 0.717
+    },
+    {
+      "start": 15.04,
+      "end": 15.36,
+      "word": "grafit.",
+      "prob": 0.643
+    },
+    {
+      "start": 15.88,
+      "end": 16.28,
+      "word": "Tapi",
+      "prob": 0.988
+    },
+    {
+      "start": 16.28,
+      "end": 16.7,
+      "word": "lewat",
+      "prob": 0.962
+    },
+    {
+      "start": 16.7,
+      "end": 17.64,
+      "word": "80%,",
+      "prob": 0.857
+    },
+    {
+      "start": 17.64,
+      "end": 18.02,
+      "word": "slot",
+      "prob": 0.992
+    },
+    {
+      "start": 18.02,
+      "end": 18.58,
+      "word": "parkirnya",
+      "prob": 0.977
+    },
+    {
+      "start": 18.58,
+      "end": 18.9,
+      "word": "penuh",
+      "prob": 0.996
+    },
+    {
+      "start": 18.9,
+      "end": 19.28,
+      "word": "sesak.",
+      "prob": 0.955
+    },
+    {
+      "start": 19.66,
+      "end": 20.0,
+      "word": "Kalau",
+      "prob": 0.887
+    },
+    {
+      "start": 20.0,
+      "end": 20.34,
+      "word": "arus",
+      "prob": 0.979
+    },
+    {
+      "start": 20.34,
+      "end": 20.66,
+      "word": "tetap",
+      "prob": 0.964
+    },
+    {
+      "start": 20.66,
+      "end": 20.76,
+      "word": "di",
+      "prob": 0.381
+    },
+    {
+      "start": 20.76,
+      "end": 21.02,
+      "word": "paksan",
+      "prob": 0.819
+    },
+    {
+      "start": 21.02,
+      "end": 21.34,
+      "word": "ngebut.",
+      "prob": 0.994
+    },
+    {
+      "start": 22.54,
+      "end": 23.26,
+      "word": "Ionnya",
+      "prob": 0.909
+    },
+    {
+      "start": 23.26,
+      "end": 23.62,
+      "word": "malah",
+      "prob": 0.997
+    },
+    {
+      "start": 23.62,
+      "end": 24.04,
+      "word": "menumpuk",
+      "prob": 0.978
+    },
+    {
+      "start": 24.04,
+      "end": 24.26,
+      "word": "jadi",
+      "prob": 0.933
+    },
+    {
+      "start": 24.26,
+      "end": 24.62,
+      "word": "jarum",
+      "prob": 0.931
+    },
+    {
+      "start": 24.62,
+      "end": 24.92,
+      "word": "logam",
+      "prob": 0.9
+    },
+    {
+      "start": 24.92,
+      "end": 25.34,
+      "word": "tajam",
+      "prob": 0.91
+    },
+    {
+      "start": 25.34,
+      "end": 25.54,
+      "word": "yang",
+      "prob": 0.99
+    },
+    {
+      "start": 25.54,
+      "end": 25.84,
+      "word": "bisa",
+      "prob": 0.998
+    },
+    {
+      "start": 25.84,
+      "end": 26.26,
+      "word": "menusuk",
+      "prob": 0.917
+    },
+    {
+      "start": 26.26,
+      "end": 26.62,
+      "word": "membran",
+      "prob": 0.725
+    },
+    {
+      "start": 26.62,
+      "end": 26.98,
+      "word": "tipis",
+      "prob": 0.991
+    },
+    {
+      "start": 26.98,
+      "end": 27.44,
+      "word": "12",
+      "prob": 0.996
+    },
+    {
+      "start": 27.44,
+      "end": 27.84,
+      "word": "mikron.",
+      "prob": 0.741
+    },
+    {
+      "start": 27.84,
+      "end": 28.96,
+      "word": "Kalau",
+      "prob": 0.65
+    },
+    {
+      "start": 28.96,
+      "end": 29.2,
+      "word": "kamu",
+      "prob": 0.99
+    },
+    {
+      "start": 29.2,
+      "end": 29.56,
+      "word": "sendiri,",
+      "prob": 0.998
+    },
+    {
+      "start": 29.9,
+      "end": 30.06,
+      "word": "tim",
+      "prob": 0.694
+    },
+    {
+      "start": 30.06,
+      "end": 30.4,
+      "word": "cabut",
+      "prob": 0.914
+    },
+    {
+      "start": 30.4,
+      "end": 30.56,
+      "word": "cas",
+      "prob": 0.329
+    },
+    {
+      "start": 30.56,
+      "end": 30.76,
+      "word": "di",
+      "prob": 0.86
+    },
+    {
+      "start": 30.76,
+      "end": 31.1,
+      "word": "80",
+      "prob": 0.903
+    },
+    {
+      "start": 31.1,
+      "end": 31.5,
+      "word": "%",
+      "prob": 0.018
+    },
+    {
+      "start": 31.5,
+      "end": 31.72,
+      "word": "atau",
+      "prob": 0.971
+    },
+    {
+      "start": 31.72,
+      "end": 32.12,
+      "word": "wajib",
+      "prob": 0.977
+    },
+    {
+      "start": 32.12,
+      "end": 32.68,
+      "word": "100%.",
+      "prob": 0.814
+    }
+  ]
+}

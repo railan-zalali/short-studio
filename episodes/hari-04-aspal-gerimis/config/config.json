@@ -1,0 +1,107 @@
+{
+  "episodeId": "hari-04-aspal-gerimis",
+  "title": "Kenapa Jalan Aspal Paling Licin Mematikan di 10 Menit Pertama Gerimis?",
+  "rankViral": 1,
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 32.20,
+    "totalFrames": 966,
+    "pixelFormat": "yuv420p"
+  },
+  "safeArea": {
+    "left": 0.06,
+    "right": 0.84,
+    "top": 0.14,
+    "bottom": 0.78
+  },
+  "palette": {
+    "white": "#FFFFFF",
+    "gold": "#FFD147",
+    "red": "#FF4B4B",
+    "cyan": "#38E8FF",
+    "bgDuskTop": "#1e2c40",
+    "bgDuskBottom": "#2a3646"
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "hasVo": true,
+    "voSource": "episodes/vo-hari-04-aspal-gerimis.wav",
+    "voTimed": "audio/vo_timed.wav",
+    "targetLufs": -14.0,
+    "truePeakLimitDb": -1.5,
+    "bpm": 122,
+    "vacuums": [
+      {
+        "id": "vac_hero_slip",
+        "start": 21.405,
+        "end": 21.500,
+        "depth": 0.96,
+        "note": "95 ms pre-impact vacuum beat immediately after 'mengapung'"
+      }
+    ],
+    "sfxPocket": {
+      "start": 21.400,
+      "end": 21.920,
+      "duration": 0.520,
+      "note": "Hero tire hydro-oil impact pocket (vacuum 95ms + hitstop 90ms + screech/wet slap/sub thump)"
+    }
+  },
+  "impacts": {
+    "hookSlipStart": 0.0,
+    "hookTwitch": 0.88,
+    "heavyRainCut": 2.04,
+    "drizzleReturnCut": 3.45,
+    "treadCompareCut": 5.42,
+    "laserSliceStart": 8.48,
+    "laserSliceEnd": 9.85,
+    "heroImpact": 21.500,
+    "heroHitstopEnd": 21.590,
+    "heroSlowMoEnd": 22.85,
+    "graphCut": 24.48,
+    "graphPlungeStart": 25.00,
+    "graphPlungeHit": 26.15,
+    "graphRecoverEnd": 27.20,
+    "ctaCut": 27.58
+  },
+  "whipCuts": [2.04, 5.42, 8.28, 12.42, 24.48, 27.58],
+  "shots": [
+    { "id": "s01a_hook_slip",      "start": 0.00,  "end": 2.04,  "camera": "Low-Angle Tracking ECU (Rainbow Oil Micro-Slip)" },
+    { "id": "s01b_heavy_rain",     "start": 2.04,  "end": 3.45,  "camera": "Dynamic 3/4 Wheel (Heavy Rain Clean Evacuation)" },
+    { "id": "s01c_drizzle_return", "start": 3.45,  "end": 5.42,  "camera": "Rear-3/4 ECU (First 10 Min Drizzle Slick)" },
+    { "id": "s02_tread_compare",   "start": 5.42,  "end": 8.28,  "camera": "High 3/4 Tire Tread & Brake Rotor Macro" },
+    { "id": "s03a_laser_slice",    "start": 8.28,  "end": 10.12, "camera": "Diegetic Red Laser Asphalt Slice" },
+    { "id": "s03b_dry_pores",      "start": 10.12, "end": 12.42, "camera": "Macro Zoom-Through (Dry Pores + Oil & Dust)" },
+    { "id": "s04a_drizzle_fill",   "start": 12.42, "end": 17.50, "camera": "Macro Pore Side-Cutaway (Drizzle Filling Pores)" },
+    { "id": "s04b_buoyancy_xray",  "start": 17.50, "end": 21.40, "camera": "Backlit X-Ray Fluid Buoyancy (0,88 vs 1,00)" },
+    { "id": "s05_hero_impact",     "start": 21.40, "end": 24.48, "camera": "Hero Impact ECU Contact Patch (Hitstop + Lateral Slide)" },
+    { "id": "s06_friction_graph",  "start": 24.48, "end": 27.58, "camera": "Editorial Vector /graph Friction Curve" },
+    { "id": "s07_cta_debate",      "start": 27.58, "end": 32.20, "camera": "Low Hero Dual-Choice OTS Dusk Street" }
+  ],
+  "graph": {
+    "title": "KOEFISIEN GESEK BAN (µ)",
+    "subtitle": "Aspal kering → 10 mnt gerimis → hujan deras 20+ mnt",
+    "note": "*Rentang terukur jalan raya: kering 0,70–0,85 · film oli 0,15–0,30 · deras 0,40–0,55",
+    "points": [
+      { "x": 0.00, "mu": 0.80, "label": "Kering" },
+      { "x": 0.14, "mu": 0.78, "label": "0 mnt" },
+      { "x": 0.28, "mu": 0.34, "label": "3 mnt" },
+      { "x": 0.44, "mu": 0.20, "label": "10 mnt" },
+      { "x": 0.62, "mu": 0.23, "label": "12 mnt" },
+      { "x": 0.82, "mu": 0.43, "label": "16 mnt" },
+      { "x": 1.00, "mu": 0.50, "label": "20+ mnt" }
+    ]
+  },
+  "factChecks": {
+    "oilDensityGcm3": "0,85–0,90 g/cm³ (displayed 0,88)",
+    "waterDensityGcm3": "1,00 g/cm³",
+    "dryFrictionMu": "0,70–0,85 (graph 0,80)",
+    "firstRainOilMu": "0,15–0,30 (graph 0,20)",
+    "heavyRainSteadyMu": "0,40–0,55 (graph 0,50)",
+    "washoutMinutes": "15–20 menit hujan deras"
+  },
+  "lastWordEnd": 31.91,
+  "deadTailSec": 0.29
+}

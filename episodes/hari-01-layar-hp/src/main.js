@@ -289,9 +289,9 @@ function updateCaption(t) {
     .map((tk) => `<span class="tok c-${tk.color || 'white'}">${tk.text}</span>`)
     .join('');
   captionEl.style.opacity = '1';
-  // Shrink font smoothly if a 3-word beat gets wide so it never leaves safe zone!
+  // Shrink font smoothly if a 2-3 word beat gets wide so it never leaves safe zone!
   const charLen = active.tokens.map((x) => x.text).join(' ').length;
-  const fSize = charLen > 16 ? 48 : charLen > 13 ? 54 : 62;
+  const fSize = charLen > 18 ? 42 : charLen > 16 ? 48 : charLen > 13 ? 54 : 62;
   captionEl.style.fontSize = `${fSize}px`;
   captionEl.style.transform = `scale(${scale.toFixed(4)})`;
   return active.tokens.map((x) => x.text).join(' ');
@@ -309,8 +309,8 @@ function updateGraph(lt) {
   refSoundLine.setAttribute('opacity', refA.toFixed(2));
   refSoundLbl.setAttribute('opacity', refA.toFixed(2));
 
-  // Curve draws smoothly from 0.25s to 3.10s (lands at global 22.90s!)
-  const p = smooth(0.25, 3.10, lt);
+  // Curve draws smoothly from 0.22s to 2.36s (lands at global 23.38s right on "per detik"!)
+  const p = smooth(0.22, 2.36, lt);
   const q = p * gLen;
   gLine.setAttribute('stroke-dashoffset', (gLen - q).toFixed(1));
   const pt = gLine.getPointAtLength(Math.max(0.05, q));
@@ -323,7 +323,7 @@ function updateGraph(lt) {
   gNum.textContent = rawVal.toLocaleString('id-ID');
 
   // Landing ring & dotted vertical drop
-  const land = clamp((lt - 3.10) / 0.55);
+  const land = clamp((lt - 2.36) / 0.55);
   if (land > 0) {
     const end = gPts[gPts.length - 1];
     gHalo.setAttribute('cx', end[0]);

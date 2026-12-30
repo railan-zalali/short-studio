@@ -348,7 +348,7 @@ async function boot() {
         captionBox.appendChild(sp);
       });
       // Auto-shrink font so long phrases stay comfortably inside 842px safe box
-      const fs = charCount > 17 ? 42 : charCount > 14 ? 48 : charCount > 11 ? 52 : 56;
+      const fs = charCount > 21 ? 37 : charCount > 17 ? 42 : charCount > 14 ? 47 : charCount > 11 ? 52 : 56;
       [...captionBox.children].forEach((c) => {
         c.style.fontSize = `${fs}px`;
       });
@@ -357,8 +357,8 @@ async function boot() {
     // Spring pop entry (0.84 -> 1.05 -> 1.0 in 0.13s); Frame 0 beat starts crisp & opaque for instant thumbnail hook!
     const age = t - beat.start;
     const rem = beat.end - t;
-    const sc = found === 0 && age < 0.08 ? 1.0 : age < 0.13 ? lerp(0.84, 1.0, easeOutBack(age / 0.13, 2.6)) : 1.0;
-    const op = found === 0 ? Math.min(1, rem / 0.04 + 0.35) : Math.min(1, age / 0.04) * Math.min(1, rem / 0.04 + 0.35);
+    const sc = found === 0 && age < 0.08 ? 1.0 : age < 0.12 ? lerp(0.86, 1.0, easeOutBack(age / 0.12, 2.6)) : 1.0;
+    const op = found === 0 ? Math.min(1, rem / 0.03 + 0.55) : Math.min(1, age / 0.025 + 0.45) * Math.min(1, rem / 0.025 + 0.55);
     captionBox.style.opacity = clamp(op, 0, 1).toFixed(3);
     captionBox.style.transform = `scale(${sc.toFixed(4)})`;
 
@@ -375,6 +375,25 @@ async function boot() {
 
     return beat.tokens.map((x) => x.text).join(' ');
   }
+
+  // --- Timeline constants driven 100% by config.json ---
+  const beatsMap = Object.fromEntries((config.timeline.beats || []).map((b) => [b.id, b]));
+  const cues = config.timeline.cues || {};
+  const vacBeat = config.timeline.vacuumBeat;
+  const T_HOOK_END = beatsMap.hook_chasm.end;
+  const T_JUP_END = beatsMap.jupiter_shock.end;
+  const T_GRAPH_END = beatsMap.graph_orbit.end;
+  const T_STACK_START = beatsMap.planet_stack.start;
+  const T_STACK_END = beatsMap.planet_stack.end;
+  const T_SLIP_START = beatsMap.earth_slip.start;
+  const T_SLIP_END = beatsMap.earth_slip.end;
+  const T_RETRACT = cues.retractStart ?? 32.42;
+  const T_MORPH = cues.morphStart ?? 33.00;
+  const T_MORPH_END = config.video.duration - 1 / config.video.fps; // exact last frame matches Frame 0!
+  const T_JUP_APPROACH = cues.jupApproachStart ?? 19.62;
+  const T_VAC_START = vacBeat.start;
+  const T_VAC_END = vacBeat.end;
+  const T_JUP_LOCK = vacBeat.end;
 
   // --- Shared helper: render exact column planets ---
   function renderColumnPlanets(t, opts = {}) {
@@ -399,8 +418,11 @@ async function boot() {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Clean outer measuring rail at left (cumulative km ruler)
-      if (camZoom < 1.8) {
+      // Clean outer measuring rail at left (fades cleanly before clipping off x=0 on zoom!)
+      const rulerAlpha = clamp(1 - (camZoom - 1.0) / 0.20, 0, 1);
+      if (rulerAlpha > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = rulerAlpha;
         const rulerX = 118;
         ctx.strokeStyle = 'rgba(255,255,255,0.22)';
         ctx.lineWidth = 3;
@@ -441,6 +463,7 @@ async function boot() {
           ctx.arc(rulerX, fy, 7, 0, Math.PI * 2);
           ctx.fill();
         }
+        ctx.restore();
       }
       ctx.restore();
     }
@@ -449,8 +472,8 @@ async function boot() {
     drawPlanet(ctx, planetLib, 'earth', COL_X, EARTH_Y, EARTH_R, { rotation: t * 0.04 });
     drawPlanet(ctx, planetLib, 'moon', COL_X, MOON_Y, MOON_R, { rotation: -0.1 });
 
-    // Compute retract progress (24.75s -> 25.65s)
-    const retractBase = mode === 'retract' ? smooth((t - 24.75) / 0.65) : 0;
+    // Compute retract progress (config-driven!)
+    const retractBase = mode === 'retract' ? smooth((t - T_RETRACT) / 0.65) : 0;
 
     // Stacked 7 planets (EXACT tangential coordinates, ZERO overlap!)
     stackedPlanets.forEach((p, idx) => {
@@ -462,12 +485,12 @@ async function boot() {
       if (mode === 'stack') {
         const dt = t - p.entryTime;
         if (p.hero) {
-          // Jupiter: fast approach 14.80->15.095, 80ms VACUUM SUSPENSION 15.095->15.175, SLAM at 15.18!
-          if (t < 14.78) return;
-          if (t < 15.095) {
-            const ap = easeInCubic((t - 14.78) / 0.315);
+          // Jupiter: fast approach -> 85ms VACUUM SUSPENSION -> SLAM & HITSTOP!
+          if (t < T_JUP_APPROACH) return;
+          if (t < T_VAC_START) {
+            const ap = easeInCubic((t - T_JUP_APPROACH) / Math.max(0.05, T_VAC_START - T_JUP_APPROACH));
             xOff = lerp(690, 44, ap);
-            alpha = clamp((t - 14.78) / 0.08, 0, 1);
+            alpha = clamp((t - T_JUP_APPROACH) / 0.08, 0, 1);
             // Motion trail streaks behind speeding Jupiter!
             ctx.save();
             const grad = ctx.createLinearGradient(COL_X + xOff, p.cy, COL_X + xOff + 320, p.cy);
@@ -476,28 +499,29 @@ async function boot() {
             ctx.fillStyle = grad;
             ctx.fillRect(COL_X + xOff, p.cy - p.r * 0.72, 340, p.r * 1.44);
             ctx.restore();
-          } else if (t < 15.18) {
+          } else if (t < T_JUP_LOCK) {
             // VACUUM BEAT: eerie tense micro-creep right next to center!
-            const vp = (t - 15.095) / 0.085;
+            const vp = (t - T_VAC_START) / Math.max(0.01, T_JUP_LOCK - T_VAC_START);
             xOff = lerp(44, 16, vp);
-            scale = 1 + 0.03 * Math.sin(vp * Math.PI);
-            // Subtle cyan/gold imploding target ring
+            scale = 1 + 0.035 * Math.sin(vp * Math.PI);
+            // Subtle gold imploding target ring
             ctx.save();
-            ctx.strokeStyle = 'rgba(255, 209, 71, 0.85)';
+            ctx.strokeStyle = 'rgba(255, 209, 71, 0.90)';
             ctx.lineWidth = 4;
             ctx.beginPath();
-            ctx.arc(COL_X, p.cy, p.r * (1.28 - 0.24 * vp), 0, Math.PI * 2);
+            ctx.arc(COL_X, p.cy, p.r * (1.30 - 0.26 * vp), 0, Math.PI * 2);
             ctx.stroke();
             ctx.restore();
           } else {
             // HITSTOP slam + damped lock overshoot!
-            const settle = easeOutElasticSoft(clamp((t - 15.18) / 0.42, 0, 1));
+            const sinceLock = t - T_JUP_LOCK;
+            const settle = easeOutElasticSoft(clamp(sinceLock / 0.42, 0, 1));
             xOff = lerp(16, 0, settle);
-            scale = 1 + 0.045 * Math.exp(-(t - 15.18) * 10) * Math.sin((t - 15.18) * 32);
+            scale = 1 + 0.048 * Math.exp(-sinceLock * 10) * Math.sin(sinceLock * 32);
             // Shockwave ring + dust burst right on slam!
-            drawShockRing(COL_X, p.cy, (t - 15.18) / 0.55, '#FFD147', p.r * 2.15, 10);
-            drawShockRing(COL_X, p.cy, (t - 15.22) / 0.48, '#38E8FF', p.r * 1.75, 5);
-            drawBurstSparks(COL_X, p.cy, (t - 15.18) / 0.65, '#FFE299', 26, p.r * 2.1, 42);
+            drawShockRing(COL_X, p.cy, sinceLock / 0.55, '#FFD147', p.r * 2.15, 10);
+            drawShockRing(COL_X, p.cy, (sinceLock - 0.04) / 0.48, '#38E8FF', p.r * 1.75, 5);
+            drawBurstSparks(COL_X, p.cy, sinceLock / 0.65, '#FFE299', 26, p.r * 2.1, 42);
           }
         } else {
           const pre = p.id === 'saturn' ? 0.36 : p.id === 'uranus' || p.id === 'neptune' ? 0.30 : 0.24;
@@ -508,7 +532,6 @@ async function boot() {
             alpha = clamp((t - (p.entryTime - pre)) / 0.07, 0, 1);
             if (p.rings) ringTiltBoost = p.side * (1 - u) * 0.24;
           } else {
-            const settle = clamp(dt / 0.30, 0, 1);
             scale = 1 + 0.04 * Math.exp(-dt * 11) * Math.sin(dt * 28);
             if (p.rings) ringTiltBoost = 0.08 * Math.exp(-dt * 7) * Math.sin(dt * 20);
             drawShockRing(COL_X, p.cy, dt / 0.36, p.tagColor, p.r * 1.9 + 24, p.r > 40 ? 6 : 3);
@@ -517,7 +540,7 @@ async function boot() {
         }
       } else if (mode === 'retract') {
         const stagger = idx * 0.025;
-        const rp = easeInCubic(clamp((t - 24.75 - stagger) / 0.38, 0, 1));
+        const rp = easeInCubic(clamp((t - T_RETRACT - stagger) / 0.36, 0, 1));
         xOff = p.side * rp * 980;
         alpha = 1 - smooth((rp - 0.55) / 0.45);
         if (rp > 0.01 && rp < 0.99) {
@@ -563,7 +586,7 @@ async function boot() {
     // Earth slip-in copy inside the exact 17.382 km emerald gap!
     if (showEarthSlip) {
       const slipP = opts.slipProgress ?? 1;
-      const retractE = mode === 'retract' ? easeInCubic(clamp((t - 24.75) / 0.36, 0, 1)) : 0;
+      const retractE = mode === 'retract' ? easeInCubic(clamp((t - T_RETRACT) / 0.34, 0, 1)) : 0;
       const eX = COL_X + (1 - easeOutBack(clamp(slipP, 0, 1), 1.45)) * 185 + retractE * 960;
       const eAlpha = clamp(slipP * 3, 0, 1) * (1 - retractE);
       if (eAlpha > 0.01) {
@@ -583,7 +606,8 @@ async function boot() {
       const msy = toScreenY(MOON_Y);
       placePill(pills.stackEarth, esx, esy, 0.90, 1, 1, 0.5);
       placePill(pills.stackMoon, msx, msy, 0.90, 1, 0, 0.5);
-      const innerShow = mode === 'stack' ? clamp((t - 14.50) / 0.18, 0, 1) : 1;
+      const marsEntry = stackedPlanets[2] ? stackedPlanets[2].entryTime : 19.22;
+      const innerShow = mode === 'stack' ? clamp((t - marsEntry) / 0.18, 0, 1) : 1;
       placePill(pills.stackInner, toScreenX(COL_X - 24), toScreenY(EARTH_Y + EARTH_R + 32), easeOutBack(innerShow) * 0.80, innerShow, 1, 0.5);
     }
   }
@@ -599,6 +623,7 @@ async function boot() {
     footnote.style.opacity = '0';
     flashOverlay.style.opacity = '0';
     whipStreak.style.opacity = '0';
+    whipStreak.style.transform = '';
     ctx.setTransform(1, 0, 0, 1, 0, 0);
 
     let activeShot = 'unknown';
@@ -607,18 +632,24 @@ async function boot() {
     graphInsert.update(t);
 
     // =========================================================================
-    // SHOT 1: HOOK IN MEDIAS RES (0.00 - 4.70s) — Red Caliper & Chasm Reveal
+    // SHOT 1: HOOK IN MEDIAS RES (0.00 - T_HOOK_END) — Red Caliper & Chasm Reveal
     // =========================================================================
-    if (t < 4.70) {
+    if (t < T_HOOK_END) {
       activeShot = '01_hook_caliper_wide';
+      const hookLock = cues.hookLock ?? 0.85;
+      const hookGhosts = cues.hookGhosts ?? 1.25;
+      const hookQuestion = cues.hookQuestion ?? 2.12;
+      const hookScan = cues.hookScanStart ?? 2.85;
+      const whipStart = config.timeline.transitions.whipToJupiter.start;
+
       // Dynamic push/tilt so Frame 0 is already alive!
-      const recP = easeOutCubic(clamp(t / 0.85, 0, 1));
-      const driftY = Math.sin(t * 0.9) * 10 - t * 6;
-      const shake = t > 0.85 && t < 1.15 ? Math.sin((t - 0.85) * 90) * Math.exp(-(t - 0.85) * 16) * 8 : 0;
-      const whipOut = t > 4.56 ? easeInCubic((t - 4.56) / 0.14) : 0;
+      const recP = easeOutCubic(clamp(t / hookLock, 0, 1));
+      const driftY = Math.sin(t * 0.9) * 10 - t * 5;
+      const shake = t > hookLock && t < hookLock + 0.30 ? Math.sin((t - hookLock) * 90) * Math.exp(-(t - hookLock) * 16) * 8 : 0;
+      const whipOut = t > whipStart ? easeInCubic((t - whipStart) / (T_HOOK_END - whipStart)) : 0;
       drawBackground(t, shake * 2, driftY * 3 + whipOut * 220);
 
-      // Frame 0: Earth starts mid-upper (y=560 -> 355), Moon already racing down (y=930 -> 1250)!
+      // Frame 0: Earth starts mid-upper (y=520 -> 360), Moon already racing down (y=890 -> 1218)!
       const ex = 486 + shake;
       const ey = lerp(520, 360, recP) + driftY * 0.4;
       const er = lerp(102, 74, recP);
@@ -637,39 +668,51 @@ async function boot() {
       ctx.setLineDash([]);
       ctx.restore();
 
-      // Ghost silhouettes of planets flickering subtly inside the empty chasm (curiosity gap!)
-      if (t > 1.25 && t < 4.56) {
-        const gp = smooth((t - 1.25) / 0.28) * (1 - whipOut);
+      // Ghost silhouettes of planets flickering inside the empty chasm (curiosity gap!)
+      if (t > hookGhosts && t < whipStart) {
+        const gp = smooth((t - hookGhosts) / 0.28) * (1 - whipOut);
         const midTop = ey + er + 14;
         const midBot = my - mr - 14;
         const span = midBot - midTop;
         const ghosts = [
-          { r: span * 0.18, y: midTop + span * 0.22, col: '#f09f5e' }, // Jupiter hint
-          { r: span * 0.15, y: midTop + span * 0.56, col: '#e8c474', ring: true }, // Saturn hint
-          { r: span * 0.068, y: midTop + span * 0.78, col: '#5be6ea' },
-          { r: span * 0.065, y: midTop + span * 0.92, col: '#5d86ff' },
+          { r: span * 0.18, y: midTop + span * 0.22, col: '#f09f5e', tag: 'J?' },
+          { r: span * 0.15, y: midTop + span * 0.56, col: '#e8c474', ring: true, tag: 'S?' },
+          { r: span * 0.068, y: midTop + span * 0.78, col: '#5be6ea', tag: 'U?' },
+          { r: span * 0.065, y: midTop + span * 0.92, col: '#5d86ff', tag: 'N?' },
         ];
         ghosts.forEach((gh, idx) => {
-          const pulse = 0.22 + 0.18 * Math.sin(t * 5.2 - idx * 0.9);
+          const pulse = 0.24 + 0.18 * Math.sin(t * 5.2 - idx * 0.9);
+          const scanBeat = smooth((t - (hookScan + idx * 0.42)) / 0.22) * (1 - smooth((t - (hookScan + idx * 0.42 + 0.95)) / 0.35));
           ctx.save();
           ctx.strokeStyle = gh.col;
-          ctx.globalAlpha = gp * pulse;
-          ctx.lineWidth = 3;
+          ctx.globalAlpha = gp * (pulse + scanBeat * 0.42);
+          ctx.lineWidth = 3 + scanBeat * 2.5;
           ctx.setLineDash([8, 8]);
           ctx.beginPath();
-          ctx.arc(486, gh.y, gh.r, 0, Math.PI * 2);
+          ctx.arc(486, gh.y, gh.r * (1 + scanBeat * 0.06), 0, Math.PI * 2);
           ctx.stroke();
           if (gh.ring) {
             ctx.beginPath();
-            ctx.ellipse(486, gh.y, gh.r * 1.95, gh.r * 0.36, -0.28, 0, Math.PI * 2);
+            ctx.ellipse(486, gh.y, gh.r * 1.95 * (1 + scanBeat * 0.05), gh.r * 0.36, -0.28, 0, Math.PI * 2);
             ctx.stroke();
+          }
+          // Subtle ghost monogram appearing sequentially to keep visual beat <= 1.2s!
+          if (t > hookScan + idx * 0.38) {
+            ctx.setLineDash([]);
+            ctx.fillStyle = gh.col;
+            ctx.font = '800 22px "JetBrains Mono", monospace';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            const tx = 486 + (gh.ring ? gh.r * 2.08 : gh.r + 16);
+            ctx.globalAlpha = gp * (0.48 + scanBeat * 0.50);
+            ctx.fillText(gh.tag, Math.min(820, tx), gh.y);
           }
           ctx.restore();
         });
       }
 
       // Red laser caliper shooting rapidly downward between Earth & Moon!
-      const laserTipY = lerp(ey + er + 18, my - mr - 4, easeOutCubic(clamp(t / 0.80, 0, 1)));
+      const laserTipY = lerp(ey + er + 18, my - mr - 4, easeOutCubic(clamp(t / (hookLock - 0.05), 0, 1)));
       ctx.save();
       // Outer red glow beam
       ctx.strokeStyle = 'rgba(255, 75, 75, 0.36)';
@@ -686,13 +729,24 @@ async function boot() {
       ctx.moveTo(486, ey + er + 4);
       ctx.lineTo(486, laserTipY);
       ctx.stroke();
+      // Animated caliper scan marker travelling vertically after lock (zero static frames!)
+      if (t > hookLock + 0.15 && t < whipStart) {
+        const sp = ((t - hookLock) * 0.62) % 1;
+        const scanY = lerp(ey + er + 22, my - mr - 22, sp < 0.5 ? sp * 2 : 2 - sp * 2);
+        ctx.strokeStyle = 'rgba(255, 209, 71, 0.85)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(462, scanY);
+        ctx.lineTo(510, scanY);
+        ctx.stroke();
+      }
       // Horizontal caliper end-brackets
       ctx.strokeStyle = '#FF4B4B';
       ctx.lineWidth = 5;
       ctx.beginPath();
       ctx.moveTo(446, ey + er + 6);
       ctx.lineTo(526, ey + er + 6);
-      if (t > 0.72) {
+      if (t > hookLock - 0.13) {
         ctx.moveTo(446, my - mr - 4);
         ctx.lineTo(526, my - mr - 4);
       }
@@ -704,8 +758,8 @@ async function boot() {
       ctx.fill();
       ctx.restore();
 
-      if (t > 0.82 && t < 1.38) {
-        drawShockRing(486, my - mr, (t - 0.82) / 0.50, '#FF4B4B', 110, 6);
+      if (t > hookLock - 0.03 && t < hookLock + 0.53) {
+        drawShockRing(486, my - mr, (t - (hookLock - 0.03)) / 0.50, '#FF4B4B', 110, 6);
       }
 
       // Apply slight whip-zoom scale on exit into Jupiter ECU
@@ -720,20 +774,20 @@ async function boot() {
       if (whipOut > 0) ctx.restore();
 
       // Big racing distance ticker beside the red beam
-      const distKm = t < 0.85 ? lerp(42000, 405500, easeOutCubic(t / 0.85)) : 405500;
+      const distKm = t < hookLock ? lerp(42000, 405500, easeOutCubic(t / hookLock)) : 405500;
       telCard.style.opacity = clamp(1 - whipOut * 1.4, 0, 1).toFixed(3);
       telCard.style.left = '90px';
       telCard.style.top = '724px';
       telLabel.textContent = 'JARAK BUMI → BULAN';
       telValue.textContent = `${fmtId(distKm)} km`;
-      telValue.style.color = t >= 0.85 ? '#FFD147' : '#FF4B4B';
-      telSub.textContent = t >= 0.85 ? 'APOGEE (TERJAUH)' : 'MENGUKUR...';
-      telSub.style.color = t >= 0.85 ? '#3CF2A0' : '#ff9898';
+      telValue.style.color = t >= hookLock ? '#FFD147' : '#FF4B4B';
+      telSub.textContent = t >= hookLock ? 'APOGEE (TERJAUH)' : 'MENGUKUR...';
+      telSub.style.color = t >= hookLock ? '#3CF2A0' : '#ff9898';
 
       placePill(pills.hookEarth, ex + er + 18, ey - 10, easeOutBack(clamp((t - 0.12) / 0.25, 0, 1)), 1 - whipOut, 0, 0.5);
       placePill(pills.hookMoon, mx + mr + 20, my + 2, easeOutBack(clamp((t - 0.25) / 0.25, 0, 1)), 1 - whipOut, 0, 0.5);
-      if (t > 2.45) {
-        const qp = easeOutBack(clamp((t - 2.45) / 0.28, 0, 1), 2.4);
+      if (t > hookQuestion) {
+        const qp = easeOutBack(clamp((t - hookQuestion) / 0.28, 0, 1), 2.4);
         placePill(pills.hookQuestion, 486, 980, qp * (1 + 0.04 * Math.sin(t * 7)), 1 - whipOut, 0.5, 0.5, -2.5);
       }
 
@@ -743,21 +797,29 @@ async function boot() {
       }
 
     // =========================================================================
-    // SHOT 2: JUPITER vs EARTH SCALE SHOCK (4.70 - 8.50s)
+    // SHOT 2: JUPITER vs EARTH SCALE SHOCK (T_HOOK_END - T_JUP_END)
     // =========================================================================
-    } else if (t < 8.50) {
+    } else if (t < T_JUP_END) {
       activeShot = '02_jupiter_vs_earth_ecu';
-      const lt = t - 4.70;
-      const sliceOut = t > 8.38 ? easeInCubic((t - 8.38) / 0.12) : 0;
-      const dollyP = easeOutCubic(clamp(lt / 2.2, 0, 1));
-      drawBackground(t, lt * 28, -lt * 10);
+      const lt = t - T_HOOK_END;
+      const sliceStart = config.timeline.transitions.sliceToGraph.start;
+      const sliceOut = t > sliceStart ? easeInCubic((t - sliceStart) / (T_JUP_END - sliceStart)) : 0;
+      const dollyP = easeOutCubic(clamp(lt / 3.8, 0, 1));
+      drawBackground(t, lt * 26, -lt * 9);
+
+      const tJupPill = cues.jupPill ?? 8.40;
+      const tJupRatio = cues.jupRatio ?? 8.98;
+      const tJupVol = cues.jupVol ?? 9.38;
+      const tCascade = cues.jupCascadeStart ?? 9.72;
+      const cascadeStep = cues.jupCascadeStep ?? 0.068;
+      const tBracket = cues.jupBracket ?? 10.52;
 
       // True ratio 10.97× diameter! Earth diameter = 52 px (r=26) -> Jupiter r = 285 px!
       const earthR = lerp(34, 26, dollyP);
       const jupR = earthR * astro.jupiterToEarthDiameterRatio;
       const earthX = lerp(175, 168, dollyP) - sliceOut * 160;
       const earthY = 820;
-      const jupX = lerp(940, 560, easeOutCubic(clamp(lt / 1.15, 0, 1))) + sliceOut * 180;
+      const jupX = lerp(940, 560, easeOutCubic(clamp(lt / 1.35, 0, 1))) + sliceOut * 180;
       const jupY = 820;
 
       // Subtle comparative equatorial grid line
@@ -776,14 +838,46 @@ async function boot() {
       drawPlanet(ctx, planetLib, 'jupiter', jupX, jupY, jupR, { rotation: -0.04 + lt * 0.012, haloBoost: 1.25 });
       drawPlanet(ctx, planetLib, 'earth', earthX, earthY, earthR, { rotation: lt * 0.14, haloBoost: 1.4 });
 
-      // 11× Earth diameter copy cascade across Jupiter's equator (7.20 -> 7.92s!)
-      if (t > 7.12) {
-        const count = Math.min(11, Math.floor((t - 7.12) / 0.068) + 1);
+      // Pulsing disbelief focus ring on tiny Earth during "Terdengar mustahil buat kamu kan?"
+      if (t > T_HOOK_END + 0.35 && t < tJupPill) {
+        const ringP = ((t - (T_HOOK_END + 0.35)) * 0.95) % 1;
+        drawShockRing(earthX, earthY, ringP, '#FF4B4B', earthR * 3.1, 4);
+      }
+      // Subtle scanning diameter gauge across Jupiter during 7.05..8.40s (eliminates low-energy hold!)
+      if (t > T_HOOK_END + 1.05 && t < tJupPill + 0.15) {
+        const gp = smooth((t - (T_HOOK_END + 1.05)) / 0.25) * (1 - smooth((t - (tJupPill - 0.10)) / 0.25));
+        const scanAng = (t - T_HOOK_END) * 2.2;
+        const jL = Math.max(earthX + earthR + 24, jupX - jupR);
+        const jR = Math.min(892, jupX + jupR);
+        ctx.save();
+        ctx.globalAlpha = gp * 0.65;
+        ctx.strokeStyle = '#FFD147';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([10, 8]);
+        ctx.beginPath();
+        ctx.moveTo(jL, jupY - jupR * 0.85);
+        ctx.lineTo(jL, jupY - jupR * 0.98);
+        ctx.lineTo(jR, jupY - jupR * 0.98);
+        ctx.lineTo(jR, jupY - jupR * 0.85);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // Sweeping reticle pulse along Jupiter edge
+        ctx.strokeStyle = 'rgba(56, 232, 255, 0.72)';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(jupX, jupY, jupR + 12, scanAng, scanAng + 0.9);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 11× Earth diameter copy cascade across Jupiter's equator (synced to "sebelas kali Bumi"!)
+      if (t > tCascade) {
+        const count = Math.min(11, Math.floor((t - tCascade) / cascadeStep) + 1);
         const startX = jupX - jupR + earthR;
         for (let k = 0; k < count; k++) {
           const cx = startX + k * (earthR * 2);
           if (cx > 940) break;
-          const age = t - (7.12 + k * 0.068);
+          const age = t - (tCascade + k * cascadeStep);
           const sc = easeOutBack(clamp(age / 0.14, 0, 1), 2.5);
           ctx.save();
           ctx.globalAlpha = 0.94;
@@ -801,14 +895,35 @@ async function boot() {
           ctx.fillText(String(k + 1), cx, jupY + 1);
           ctx.restore();
         }
+        // Horizontal cyan caliper bracket locking 1×..11× right after cascade completes!
+        if (t > tBracket) {
+          const bp = smooth((t - tBracket) / 0.22);
+          const xL = startX - earthR;
+          const xR = Math.min(894, startX + 10 * (earthR * 2) + earthR);
+          const by = jupY - earthR - 22;
+          ctx.save();
+          ctx.globalAlpha = bp * (1 - sliceOut);
+          ctx.strokeStyle = '#FFD147';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(xL, by + 12);
+          ctx.lineTo(xL, by);
+          ctx.lineTo(lerp(xL, xR, bp), by);
+          if (bp > 0.9) {
+            ctx.moveTo(xR, by);
+            ctx.lineTo(xR, by + 12);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
       }
 
-      // Clean diegetic caliper showing 11× diameter ratio
-      if (t > 5.75) {
-        const cp = smooth((t - 5.75) / 0.28);
+      // Clean diegetic pills showing 11× diameter ratio & volume
+      if (t > tJupPill) {
+        const cp = smooth((t - tJupPill) / 0.28);
         placePill(pills.jupTitle, 580, 466, easeOutBack(cp), 1 - sliceOut, 0.5, 0.5);
-        placePill(pills.jupRatio, 486, 360, easeOutBack(clamp((t - 6.08) / 0.25, 0, 1), 2.3), 1 - sliceOut, 0.5, 0.5, -2);
-        placePill(pills.jupVol, 486, 1218, easeOutBack(clamp((t - 6.35) / 0.25, 0, 1)), 1 - sliceOut, 0.5, 0.5);
+        placePill(pills.jupRatio, 486, 360, easeOutBack(clamp((t - tJupRatio) / 0.25, 0, 1), 2.3), 1 - sliceOut, 0.5, 0.5, -2);
+        placePill(pills.jupVol, 486, 1218, easeOutBack(clamp((t - tJupVol) / 0.25, 0, 1)), 1 - sliceOut, 0.5, 0.5);
       }
       placePill(pills.jupEarth, earthX, earthY + earthR + 36, easeOutBack(clamp((lt - 0.15) / 0.25, 0, 1)), 1 - sliceOut, 0.5, 0);
 
@@ -818,12 +933,11 @@ async function boot() {
       }
 
     // =========================================================================
-    // SHOT 3: GRAPH INSERT OVER COSMIC BACKGROUND (8.50 - 13.70s)
+    // SHOT 3: GRAPH INSERT OVER COSMIC BACKGROUND (T_JUP_END - T_GRAPH_END)
     // =========================================================================
-    } else if (t < 13.70) {
+    } else if (t < T_GRAPH_END) {
       activeShot = '03_apogee_graph_insert';
-      drawBackground(t, 40 + (t - 8.5) * 14, (t - 8.5) * 8, 0.72);
-      // Faint giant shadowed Earth silhouette far behind graph card for depth!
+      drawBackground(t, 40 + (t - T_JUP_END) * 14, (t - T_JUP_END) * 8, 0.72);
       ctx.save();
       ctx.globalAlpha = 0.08;
       drawPlanet(ctx, planetLib, 'earth', 920, 410, 290, { rotation: t * 0.02 });
@@ -832,32 +946,37 @@ async function boot() {
       footnote.style.opacity = '0.78';
 
     // =========================================================================
-    // SHOT 4: HERO PLANETS-TO-SCALE STACK + 80ms VACUUM BEAT (13.70 - 19.35s)
+    // SHOT 4: HERO PLANETS-TO-SCALE STACK + 85ms VACUUM BEAT (T_STACK_START - T_STACK_END)
     // =========================================================================
-    } else if (t < 19.35) {
-      activeShot = t >= 15.095 && t < 15.18 ? '04b_vacuum_pre_jupiter' : '04_planets_to_scale_stack';
-      const isVac = t >= 15.095 && t < 15.18;
-      // Subtle damped screen shake after Jupiter slam (15.18s) & Saturn (16.10s) & Neptune (18.10s)
+    } else if (t < T_STACK_END) {
+      const isVac = t >= T_VAC_START && t < T_JUP_LOCK;
+      activeShot = isVac ? '04b_vacuum_pre_jupiter' : '04_planets_to_scale_stack';
+      const satEntry = stackedPlanets[4] ? stackedPlanets[4].entryTime : 21.04;
+      const tSpareBracket = cues.spareBracket ?? 23.40;
+      const tSpareZoom = cues.spareZoomStart ?? 23.38;
+      const tSparePill = cues.sparePill ?? 23.86;
+
+      // Subtle damped screen shake after Jupiter slam & Saturn lock
       let sx = 0, sy = 0;
-      if (t >= 15.18 && t < 15.65) {
-        const dt = t - 15.18;
+      if (t >= T_JUP_LOCK && t < T_JUP_LOCK + 0.48) {
+        const dt = t - T_JUP_LOCK;
         sx += Math.sin(dt * 120) * Math.exp(-dt * 11) * 12;
         sy += Math.cos(dt * 105) * Math.exp(-dt * 12) * 9;
       }
-      if (t >= 16.10 && t < 16.40) {
-        const dt = t - 16.10;
+      if (t >= satEntry && t < satEntry + 0.30) {
+        const dt = t - satEntry;
         sx += Math.sin(dt * 95) * Math.exp(-dt * 14) * 5;
       }
 
-      // Compute gentle zoom toward spare gap at the end of Shot 4 (18.85 -> 19.35s)!
-      const zoomEnd = smooth((t - 18.78) / 0.57);
+      // Smooth zoom toward emerald spare gap inside SFX pocket!
+      const zoomEnd = smooth((t - tSpareZoom) / Math.max(0.15, T_STACK_END - tSpareZoom));
       const camZoom = lerp(1.0, 1.48, zoomEnd);
       const camX = lerp(W / 2, COL_X + 18, zoomEnd) + sx;
       const camY = lerp(H / 2, MOON_Y - 120, zoomEnd) + sy;
 
       // Vacuum Beat subtly dims stars & pulls focus right before Jupiter slams!
-      const dim = isVac ? 0.52 : 1.0;
-      drawBackground(t, (camX - W / 2) * 0.5, (t - 13.7) * 6, dim);
+      const dim = isVac ? 0.50 : 1.0;
+      drawBackground(t, (camX - W / 2) * 0.5, (t - T_STACK_START) * 6, dim);
 
       // Compute exact cumulative km locked so far
       let lockedKm = 0;
@@ -875,14 +994,37 @@ async function boot() {
         zoom: camZoom,
         camX,
         camY,
-        showLabels: t < 18.88,
+        showLabels: t < tSpareBracket + 0.14,
         fillKm: lockedKm,
-        railColor: t >= 18.85 ? '#3CF2A0' : 'rgba(141, 125, 255, 0.58)',
+        railColor: t >= tSpareBracket ? '#3CF2A0' : 'rgba(141, 125, 255, 0.58)',
       });
+      // Energized downward scan pulse bridging Graph -> Mercury arrival (eliminates dark empty dip!)
+      if (t < T_STACK_START + 0.65) {
+        const sp = clamp((t - T_STACK_START) / 0.65, 0, 1);
+        const py = lerp(EARTH_Y + EARTH_R, MOON_Y - MOON_R, easeOutCubic(sp));
+        ctx.save();
+        const pg = ctx.createLinearGradient(COL_X, Math.max(EARTH_Y, py - 240), COL_X, py);
+        pg.addColorStop(0, 'rgba(56, 232, 255, 0)');
+        pg.addColorStop(1, 'rgba(56, 232, 255, 0.85)');
+        ctx.strokeStyle = pg;
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(COL_X, Math.max(EARTH_Y + EARTH_R, py - 240));
+        ctx.lineTo(COL_X, py);
+        ctx.stroke();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.globalAlpha = 1 - sp;
+        ctx.beginPath();
+        ctx.arc(COL_X, py, 12 * (1 - sp * 0.4), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
 
-      // Emerald spare-gap bracket lights up during [JEDA SFX 18.85-19.35s]!
-      if (t >= 18.55) {
-        const bp = smooth((t - 18.55) / 0.25);
+      // Emerald spare-gap bracket lights up right as Neptune finishes into SFX pocket!
+      if (t >= tSpareBracket - 0.15) {
+        const bp = smooth((t - (tSpareBracket - 0.15)) / 0.25);
+        const pulse = 0.20 + 0.14 * Math.sin((t - tSpareBracket) * 8);
         ctx.save();
         ctx.strokeStyle = '#3CF2A0';
         ctx.lineWidth = 5;
@@ -895,21 +1037,20 @@ async function boot() {
         ctx.lineTo(bx, spareBotY);
         ctx.lineTo(bx + 18, spareBotY);
         ctx.stroke();
-        // Luminous mint strip marking the empty corridor!
-        ctx.fillStyle = 'rgba(60, 242, 160, 0.24)';
+        ctx.fillStyle = `rgba(60, 242, 160, ${pulse.toFixed(3)})`;
         ctx.fillRect(COL_X - 42, spareTopY, 84, sparePx);
         ctx.restore();
       }
       ctx.restore();
 
       // Jupiter impact flash (brief luminous cyan-gold bloom!)
-      if (t >= 15.18 && t < 15.42) {
-        flashOverlay.style.opacity = ((1 - (t - 15.18) / 0.24) * 0.72).toFixed(3);
+      if (t >= T_JUP_LOCK && t < T_JUP_LOCK + 0.24) {
+        flashOverlay.style.opacity = ((1 - (t - T_JUP_LOCK) / 0.24) * 0.72).toFixed(3);
       }
 
-      // Telemetry counter card (upper-RIGHT clear zone: bottom ~386px, above Jupiter top ~391px!)
-      if (t < 18.88) {
-        const cIn = smooth((t - 13.70) / 0.22);
+      // Telemetry counter card (upper-RIGHT clear zone)
+      if (t < tSpareBracket + 0.14) {
+        const cIn = smooth((t - T_STACK_START) / 0.22);
         telCard.style.opacity = cIn.toFixed(3);
         telCard.style.left = '590px';
         telCard.style.top = '278px';
@@ -922,24 +1063,34 @@ async function boot() {
       }
 
       // Spare room pill at reveal!
-      if (t >= 18.82) {
-        const spP = easeOutBack(clamp((t - 18.82) / 0.25, 0, 1));
+      if (t >= tSparePill - 0.04) {
+        const spP = easeOutBack(clamp((t - (tSparePill - 0.04)) / 0.25, 0, 1));
         const bsy = H / 2 + ((spareTopY + spareBotY) / 2 - camY) * camZoom;
         const bsx = W / 2 + (COL_X - 88 - camX) * camZoom;
         placePill(pills.stackSpare, bsx, bsy, spP, 1, 1, 0.5);
       }
 
     // =========================================================================
-    // SHOT 5: MACRO ECU (3.4× ZOOM) — EARTH SLIPS RIGHT INTO THE GAP! (19.35 - 21.85s)
+    // SHOT 5: MACRO ECU (3.45× -> 3.62× ZOOM) — EARTH SLIPS RIGHT INTO THE GAP!
     // =========================================================================
-    } else if (t < 21.85) {
+    } else if (t < T_SLIP_END) {
       activeShot = '05_earth_slip_macro_ecu';
-      const lt = t - 19.35;
-      const zoomIn = easeOutCubic(clamp(lt / 0.42, 0, 1));
-      const camZoom = lerp(1.48, 3.45, zoomIn);
+      const lt = t - T_SLIP_START;
+      const tEarthSlip = cues.earthSlipStart ?? 25.12;
+      const tEarthLock = cues.earthLock ?? 25.64;
+      const tSlipEarthPill = cues.slipEarthPill ?? 25.84;
+      const tSlipHeroPill = cues.slipHeroPill ?? 26.18;
+      const tSlipGlow = cues.slipMarginGlow ?? 27.28;
+      const tSlipBrackets = cues.slipBrackets ?? 27.74;
+      const tSlipLeftover = cues.slipLeftoverPill ?? 27.96;
+      const tSplitLabels = cues.slipSplitLabels ?? 28.72;
+
+      const zoomIn = easeOutCubic(clamp(lt / 0.44, 0, 1));
+      const dollyBreath = smooth((t - tSlipBrackets) / Math.max(0.5, T_SLIP_END - tSlipBrackets)) * 0.17;
+      const camZoom = lerp(1.48, 3.45, zoomIn) + dollyBreath;
       const camX = lerp(COL_X + 18, COL_X + 10, zoomIn);
       const camY = lerp(MOON_Y - 120, slipEarthY - 6, zoomIn);
-      const impactShake = t >= 19.95 && t < 20.24 ? Math.sin((t - 19.95) * 110) * Math.exp(-(t - 19.95) * 14) * 5 : 0;
+      const impactShake = t >= tEarthLock && t < tEarthLock + 0.29 ? Math.sin((t - tEarthLock) * 110) * Math.exp(-(t - tEarthLock) * 14) * 5 : 0;
 
       drawBackground(t, (camX - W / 2) * 0.4, 140 + lt * 10);
 
@@ -951,26 +1102,26 @@ async function boot() {
       // Sleek emerald spare corridor highlight (hugs Earth diameter tightly!)
       const cg = ctx.createLinearGradient(COL_X - 30, spareTopY, COL_X + 30, spareTopY);
       cg.addColorStop(0, 'rgba(60, 242, 160, 0.0)');
-      cg.addColorStop(0.5, 'rgba(60, 242, 160, 0.18)');
+      cg.addColorStop(0.5, 'rgba(60, 242, 160, 0.20)');
       cg.addColorStop(1, 'rgba(60, 242, 160, 0.0)');
       ctx.fillStyle = cg;
       ctx.fillRect(COL_X - 34, spareTopY, 68, sparePx);
 
       // Dashed Earth target slot guide before Earth locks in
-      if (t < 19.98) {
+      if (t < tEarthLock + 0.04) {
         ctx.save();
         ctx.strokeStyle = '#38E8FF';
         ctx.lineWidth = 1.6;
         ctx.setLineDash([4, 4]);
-        ctx.globalAlpha = 0.72 * (1 - smooth((t - 19.88) / 0.12));
+        ctx.globalAlpha = 0.76 * (1 - smooth((t - (tEarthLock - 0.08)) / 0.12));
         ctx.beginPath();
         ctx.arc(COL_X, slipEarthY, EARTH_R, 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
       }
 
-      // Slipping Earth animation (19.45 -> 19.95s)
-      const slipP = clamp((t - 19.45) / 0.50, 0, 1);
+      // Slipping Earth animation
+      const slipP = clamp((t - tEarthSlip) / Math.max(0.1, tEarthLock - tEarthSlip), 0, 1);
       renderColumnPlanets(t, {
         mode: 'pullback',
         zoom: camZoom,
@@ -983,16 +1134,26 @@ async function boot() {
       });
 
       // Exact lock shockwave + dual emerald residual margins (+/- 2.320 km!)
-      if (t >= 19.95) {
-        drawShockRing(COL_X, slipEarthY, (t - 19.95) / 0.52, '#3CF2A0', EARTH_R * 2.8, 3.2);
-        drawBurstSparks(COL_X, slipEarthY, (t - 19.95) / 0.55, '#7ef2ff', 18, EARTH_R * 2.5, 19);
+      if (t >= tEarthLock) {
+        drawShockRing(COL_X, slipEarthY, (t - tEarthLock) / 0.52, '#3CF2A0', EARTH_R * 2.8, 3.2);
+        drawBurstSparks(COL_X, slipEarthY, (t - tEarthLock) / 0.55, '#7ef2ff', 18, EARTH_R * 2.5, 19);
       }
-      if (t >= 20.42) {
-        const gp = smooth((t - 20.42) / 0.25);
+      // Anticipation glint on margins before full brackets pop!
+      if (t >= tSlipGlow && t < tSlipBrackets) {
+        const gPulse = Math.sin(((t - tSlipGlow) / Math.max(0.1, tSlipBrackets - tSlipGlow)) * Math.PI);
+        ctx.save();
+        ctx.fillStyle = `rgba(60, 242, 160, ${(0.18 + 0.35 * gPulse).toFixed(3)})`;
+        ctx.fillRect(COL_X - 20, spareTopY, 40, slipEarthTop - spareTopY);
+        ctx.fillRect(COL_X - 20, slipEarthBot, 40, spareBotY - slipEarthBot);
+        ctx.restore();
+      }
+      if (t >= tSlipBrackets) {
+        const gp = smooth((t - tSlipBrackets) / 0.24);
+        const pulse = 0.52 + 0.20 * Math.sin((t - tSlipBrackets) * 8);
         ctx.save();
         ctx.globalAlpha = gp;
         ctx.strokeStyle = '#3CF2A0';
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1.6;
         // Upper 2.320 km sliver bracket (between Neptune bottom and Earth top)
         ctx.beginPath();
         ctx.moveTo(COL_X + 26, spareTopY);
@@ -1006,7 +1167,7 @@ async function boot() {
         ctx.lineTo(COL_X + 26, spareBotY);
         ctx.stroke();
         // Luminous green ticks inside exact gap
-        ctx.fillStyle = 'rgba(60, 242, 160, 0.55)';
+        ctx.fillStyle = `rgba(60, 242, 160, ${pulse.toFixed(3)})`;
         ctx.fillRect(COL_X - 18, spareTopY, 36, slipEarthTop - spareTopY);
         ctx.fillRect(COL_X - 18, slipEarthBot, 36, spareBotY - slipEarthBot);
         ctx.restore();
@@ -1014,73 +1175,98 @@ async function boot() {
       ctx.restore();
 
       // Safe-area Hero payoff pills with crisp Kurzgesagt leader lines!
-      if (t >= 19.96) {
-        const p1 = easeOutBack(clamp((t - 19.96) / 0.28, 0, 1), 2.6);
-        placePill(pills.slipHero, 486, 368, p1, 1, 0.5, 0.5, -2.5);
+      if (t >= tSlipHeroPill) {
+        const p1 = easeOutBack(clamp((t - tSlipHeroPill) / 0.28, 0, 1), 2.6);
+        placePill(pills.slipHero, 486, 326, p1, 1, 0.5, 0.5, -1.6);
       }
-      if (t >= 20.12) {
-        const ep = easeOutBack(clamp((t - 20.12) / 0.22, 0, 1));
+      if (t >= tSlipEarthPill) {
+        const ep = easeOutBack(clamp((t - tSlipEarthPill) / 0.22, 0, 1));
         const eSx = W / 2 + (COL_X - EARTH_R - camX) * camZoom;
         const eSy = H / 2 + (slipEarthY - camY) * camZoom;
         svgEl('line', { x1: 356, y1: eSy, x2: eSx - 6, y2: eSy, stroke: '#38E8FF', 'stroke-width': 3, opacity: clamp(ep, 0, 1) }, overlaySvg);
         svgEl('circle', { cx: eSx - 6, cy: eSy, r: 5, fill: '#38E8FF', opacity: clamp(ep, 0, 1) }, overlaySvg);
         placePill(pills.slipEarth, 352, eSy, ep, 1, 1, 0.5);
       }
-      if (t >= 20.52) {
-        const lp = easeOutBack(clamp((t - 20.52) / 0.24, 0, 1));
+      if (t >= tSlipLeftover) {
+        const lp = easeOutBack(clamp((t - tSlipLeftover) / 0.24, 0, 1));
         const rSx = W / 2 + (COL_X + 34 - camX) * camZoom;
         const rSy = H / 2 + (spareBotY - 2.5 - camY) * camZoom;
+        // Clean vertical drop from bottom edge of lower sliver so polyline NEVER crosses "+2.320 km"!
         svgEl('polyline', {
-          points: `${rSx + 4},${rSy} ${rSx + 30},${rSy} ${rSx + 44},${rSy + 78} 596,${rSy + 78}`,
+          points: `${rSx - 12},${rSy + 10} ${rSx - 12},${rSy + 80} 596,${rSy + 80}`,
           fill: 'none', stroke: '#3CF2A0', 'stroke-width': 3, opacity: clamp(lp, 0, 1),
         }, overlaySvg);
-        svgEl('circle', { cx: rSx + 4, cy: rSy, r: 5, fill: '#3CF2A0', opacity: clamp(lp, 0, 1) }, overlaySvg);
-        placePill(pills.slipLeftover, 600, rSy + 78, lp, 1, 0, 0.5);
+        svgEl('circle', { cx: rSx - 12, cy: rSy + 10, r: 5, fill: '#3CF2A0', opacity: clamp(lp, 0, 1) }, overlaySvg);
+        placePill(pills.slipLeftover, 600, rSy + 80, lp, 1, 0, 0.5);
+      }
+      // Crisp emerald pill micro-labels (+2.320 km top & bottom) for razor-sharp mobile legibility!
+      if (t >= tSplitLabels) {
+        const sp = smooth((t - tSplitLabels) / 0.22);
+        const rightX = Math.min(732, W / 2 + (COL_X + 44 - camX) * camZoom);
+        const topY = H / 2 + ((spareTopY + slipEarthTop) / 2 - camY) * camZoom;
+        const botY = H / 2 + ((slipEarthBot + spareBotY) / 2 - camY) * camZoom;
+        for (const ty of [topY, botY]) {
+          const g = svgEl('g', { opacity: sp.toFixed(2) }, overlaySvg);
+          svgEl('rect', {
+            x: rightX - 10, y: ty - 17, width: 150, height: 34, rx: 8,
+            fill: 'rgba(8, 34, 24, 0.92)', stroke: '#3CF2A0', 'stroke-width': 1.8,
+          }, g);
+          const tx = svgEl('text', {
+            x: rightX + 65, y: ty + 7, 'text-anchor': 'middle', fill: '#3CF2A0',
+            'font-family': 'JetBrains Mono, monospace', 'font-weight': 700, 'font-size': 21,
+          }, g);
+          tx.textContent = '+2.320 km';
+        }
       }
       footnote.style.opacity = '0.78';
 
     // =========================================================================
-    // SHOT 6: COSMIC PULL-BACK + SUMMARY CARD + SEAMLESS LOOP TO FRAME 0 (21.85 - 26.80s)
+    // SHOT 6: COSMIC PULL-BACK + SUMMARY CARD + SEAMLESS LOOP TO FRAME 0
     // =========================================================================
     } else {
-      activeShot = t >= 26.58 ? '06b_seamless_loop_whip' : '06_cosmic_pullback_loop';
-      const lt = t - 21.85;
-      const pullP = easeOutCubic(clamp(lt / 1.35, 0, 1));
-      const loopWhip = t >= 26.58 ? easeInOutCubic((t - 26.58) / 0.22) : 0;
+      const loopWhipStart = config.timeline.transitions.loopWhipBack.start;
+      activeShot = t >= loopWhipStart ? '06b_seamless_loop_whip' : '06_cosmic_pullback_loop';
+      const lt = t - T_SLIP_END;
+      const pullP = easeOutCubic(clamp(lt / 0.95, 0, 1));
+      const loopWhip = t >= loopWhipStart ? easeInOutCubic((t - loopWhipStart) / Math.max(0.05, config.video.duration - loopWhipStart)) : 0;
+      const tSumIn = cues.summaryIn ?? 31.10;
+      const tSumOut = cues.summaryOut ?? 32.50;
 
-      const camZoom = lerp(3.45, 0.84, pullP);
+      const camZoom = lerp(3.62, 0.84, pullP);
       const camX = lerp(COL_X + 10, 532, pullP);
-      const camY = lerp(slipEarthY - 6, 931, pullP);
+      const camY = lerp(slipEarthY - 6, 902, pullP);
 
       drawBackground(t, (camX - W / 2) * 0.5, -lt * 18);
 
-      if (t < 25.32) {
+      // Seamless overlap: retract planets OUT while Earth & Moon simultaneously grow to Frame 0!
+      if (t < T_RETRACT + 0.55) {
         ctx.save();
         ctx.translate(W / 2, H / 2);
         ctx.scale(camZoom, camZoom);
         ctx.translate(-camX, -camY);
 
         renderColumnPlanets(t, {
-          mode: t >= 24.75 ? 'retract' : 'pullback',
+          mode: t >= T_RETRACT ? 'retract' : 'pullback',
           zoom: camZoom,
           camX,
           camY,
-          showLabels: pullP > 0.72 && t < 24.75,
-          showRail: t < 25.20,
+          showLabels: pullP > 0.72 && t < T_RETRACT,
+          showRail: t < T_RETRACT + 0.05,
           railColor: '#3CF2A0',
           fillKm: astro.eightPlanetsSumKm,
-          showEarthSlip: true,
+          showEarthSlip: t < T_RETRACT + 0.35,
           slipProgress: 1,
         });
         ctx.restore();
-      } else {
-        // 25.32 -> 26.80s: Smooth seamless morph into EXACT Frame 0 positions & upright rotation (0.00 rad)!
-        const morph = easeInOutCubic(clamp((t - 25.32) / 1.48, 0, 1));
+      }
+      if (t >= T_MORPH) {
+        // Seamless morph into EXACT Frame 0 positions & upright rotation (0.00 rad) on final frame!
+        const morph = easeOutCubic(clamp((t - T_MORPH) / Math.max(0.1, T_MORPH_END - T_MORPH), 0, 1));
         const ex = lerp(W / 2 + (COL_X - 532) * 0.84, 486, morph);
-        const ey = lerp(H / 2 + (EARTH_Y - 931) * 0.84, 520, morph);
+        const ey = lerp(H / 2 + (EARTH_Y - 902) * 0.84, 520, morph);
         const er = lerp(EARTH_R * 0.84, 102, morph);
         const mx = lerp(W / 2 + (COL_X - 532) * 0.84, 486, morph);
-        const my = lerp(H / 2 + (MOON_Y - 931) * 0.84, 890, morph);
+        const my = lerp(H / 2 + (MOON_Y - 902) * 0.84, 890, morph);
         const mr = lerp(MOON_R * 0.84, 34, morph);
         const eRot = lerp(t * 0.04, 0, smooth(morph));
         const mRot = lerp(-0.1, -0.05, smooth(morph));
@@ -1108,22 +1294,31 @@ async function boot() {
           ctx.fill();
           ctx.restore();
         }
+        // Subtle radial orbital halo during morph (replaces jarring horizontal whipStreak box seam!)
+        if (morph > 0.15 && morph < 0.92) {
+          const hp = Math.sin(((morph - 0.15) / 0.77) * Math.PI);
+          ctx.save();
+          ctx.strokeStyle = `rgba(56, 232, 255, ${(hp * 0.30).toFixed(3)})`;
+          ctx.lineWidth = 3;
+          ctx.setLineDash([10, 12]);
+          ctx.beginPath();
+          ctx.arc(486, (ey + my) * 0.5, lerp(240, 185, morph), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
         drawPlanet(ctx, planetLib, 'earth', ex, ey, er, { rotation: eRot });
         drawPlanet(ctx, planetLib, 'moon', mx, my, mr, { rotation: mRot });
       }
 
-      // Summary card pops cleanly at top during pullback hold (23.15 -> 25.15s)
-      if (t >= 23.10 && t <= 25.30) {
-        const sIn = smooth((t - 23.10) / 0.28);
-        const sOut = smooth((t - 24.95) / 0.30);
+      // Summary card pops cleanly at top during pullback hold
+      if (t >= tSumIn && t <= tSumOut + 0.30) {
+        const sIn = smooth((t - tSumIn) / 0.28);
+        const sOut = smooth((t - tSumOut) / 0.28);
         const so = sIn * (1 - sOut);
         summaryCard.style.opacity = so.toFixed(3);
         summaryCard.style.transform = `scale(${lerp(0.92, 1.0, easeOutBack(sIn)).toFixed(3)})`;
       }
-      if (loopWhip > 0.01) {
-        whipStreak.style.opacity = (Math.sin(loopWhip * Math.PI) * 0.45).toFixed(3);
-      }
-      footnote.style.opacity = t < 25.60 ? '0.78' : '0';
+      footnote.style.opacity = t < T_MORPH + 0.35 ? '0.78' : '0';
     }
 
     drawVignette();

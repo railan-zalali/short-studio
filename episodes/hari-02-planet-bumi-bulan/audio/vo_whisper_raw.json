@@ -1,0 +1,880 @@
+{
+  "unbiased": [
+    {
+      "start": 0.0,
+      "end": 0.52,
+      "word": "Semua",
+      "prob": 0.987
+    },
+    {
+      "start": 0.52,
+      "end": 0.9,
+      "word": "planet",
+      "prob": 0.955
+    },
+    {
+      "start": 0.9,
+      "end": 1.14,
+      "word": "di",
+      "prob": 0.971
+    },
+    {
+      "start": 1.14,
+      "end": 1.38,
+      "word": "Tata",
+      "prob": 0.889
+    },
+    {
+      "start": 1.38,
+      "end": 1.86,
+      "word": "Suria,",
+      "prob": 0.916
+    },
+    {
+      "start": 2.06,
+      "end": 2.46,
+      "word": "ternyata",
+      "prob": 0.989
+    },
+    {
+      "start": 2.46,
+      "end": 2.86,
+      "word": "muat",
+      "prob": 0.947
+    },
+    {
+      "start": 2.86,
+      "end": 3.08,
+      "word": "kalau",
+      "prob": 0.912
+    },
+    {
+      "start": 3.08,
+      "end": 3.66,
+      "word": "dijajarkan",
+      "prob": 0.952
+    },
+    {
+      "start": 3.66,
+      "end": 3.98,
+      "word": "di",
+      "prob": 0.977
+    },
+    {
+      "start": 3.98,
+      "end": 4.3,
+      "word": "antara",
+      "prob": 0.825
+    },
+    {
+      "start": 4.3,
+      "end": 4.68,
+      "word": "bumi",
+      "prob": 0.983
+    },
+    {
+      "start": 4.68,
+      "end": 4.86,
+      "word": "dan",
+      "prob": 0.996
+    },
+    {
+      "start": 4.86,
+      "end": 5.3,
+      "word": "bulan.",
+      "prob": 0.985
+    },
+    {
+      "start": 5.96,
+      "end": 6.46,
+      "word": "Terdengar",
+      "prob": 0.855
+    },
+    {
+      "start": 6.46,
+      "end": 7.02,
+      "word": "mustahil",
+      "prob": 0.916
+    },
+    {
+      "start": 7.02,
+      "end": 7.2,
+      "word": "buat",
+      "prob": 0.999
+    },
+    {
+      "start": 7.2,
+      "end": 7.44,
+      "word": "kamu",
+      "prob": 0.975
+    },
+    {
+      "start": 7.44,
+      "end": 7.7,
+      "word": "kan?",
+      "prob": 0.915
+    },
+    {
+      "start": 8.34,
+      "end": 8.84,
+      "word": "Apalagi",
+      "prob": 0.983
+    },
+    {
+      "start": 8.84,
+      "end": 9.14,
+      "word": "lebar",
+      "prob": 0.781
+    },
+    {
+      "start": 9.14,
+      "end": 9.42,
+      "word": "jupiter",
+      "prob": 0.813
+    },
+    {
+      "start": 9.42,
+      "end": 9.86,
+      "word": "saja",
+      "prob": 0.917
+    },
+    {
+      "start": 9.86,
+      "end": 10.24,
+      "word": "11",
+      "prob": 0.625
+    },
+    {
+      "start": 10.24,
+      "end": 10.52,
+      "word": "kali",
+      "prob": 0.87
+    },
+    {
+      "start": 10.52,
+      "end": 10.94,
+      "word": "bumi.",
+      "prob": 0.995
+    },
+    {
+      "start": 11.52,
+      "end": 11.84,
+      "word": "Tapi",
+      "prob": 0.992
+    },
+    {
+      "start": 11.84,
+      "end": 12.04,
+      "word": "saat",
+      "prob": 0.985
+    },
+    {
+      "start": 12.04,
+      "end": 12.42,
+      "word": "bulan",
+      "prob": 0.992
+    },
+    {
+      "start": 12.42,
+      "end": 12.6,
+      "word": "di",
+      "prob": 0.737
+    },
+    {
+      "start": 12.6,
+      "end": 12.82,
+      "word": "titik",
+      "prob": 0.988
+    },
+    {
+      "start": 12.82,
+      "end": 13.44,
+      "word": "terjauhnya,",
+      "prob": 0.969
+    },
+    {
+      "start": 13.94,
+      "end": 14.32,
+      "word": "jaraknya",
+      "prob": 0.987
+    },
+    {
+      "start": 14.32,
+      "end": 14.64,
+      "word": "tembus",
+      "prob": 0.929
+    },
+    {
+      "start": 14.64,
+      "end": 15.66,
+      "word": "405",
+      "prob": 0.78
+    },
+    {
+      "start": 15.66,
+      "end": 16.24,
+      "word": ".500",
+      "prob": 0.813
+    },
+    {
+      "start": 16.24,
+      "end": 16.78,
+      "word": "km.",
+      "prob": 0.705
+    },
+    {
+      "start": 17.8,
+      "end": 18.54,
+      "word": "Kalau",
+      "prob": 0.934
+    },
+    {
+      "start": 18.54,
+      "end": 19.28,
+      "word": "diametertujuh",
+      "prob": 0.657
+    },
+    {
+      "start": 19.28,
+      "end": 19.54,
+      "word": "planet",
+      "prob": 0.964
+    },
+    {
+      "start": 19.54,
+      "end": 19.82,
+      "word": "lain",
+      "prob": 1.0
+    },
+    {
+      "start": 19.82,
+      "end": 20.56,
+      "word": "dijumlahkan,",
+      "prob": 0.8
+    },
+    {
+      "start": 20.98,
+      "end": 21.44,
+      "word": "totalnya",
+      "prob": 0.984
+    },
+    {
+      "start": 21.44,
+      "end": 21.68,
+      "word": "cuma",
+      "prob": 0.991
+    },
+    {
+      "start": 21.68,
+      "end": 22.84,
+      "word": "380",
+      "prob": 0.961
+    },
+    {
+      "start": 22.84,
+      "end": 23.24,
+      "word": ".000",
+      "prob": 0.898
+    },
+    {
+      "start": 23.24,
+      "end": 23.6,
+      "word": "km.",
+      "prob": 0.919
+    },
+    {
+      "start": 24.52,
+      "end": 25.12,
+      "word": "Bahkan",
+      "prob": 0.994
+    },
+    {
+      "start": 25.12,
+      "end": 25.46,
+      "word": "kembaran",
+      "prob": 0.728
+    },
+    {
+      "start": 25.46,
+      "end": 25.76,
+      "word": "bumi",
+      "prob": 0.994
+    },
+    {
+      "start": 25.76,
+      "end": 25.98,
+      "word": "kamu",
+      "prob": 0.946
+    },
+    {
+      "start": 25.98,
+      "end": 26.24,
+      "word": "pun",
+      "prob": 0.999
+    },
+    {
+      "start": 26.24,
+      "end": 26.5,
+      "word": "masih",
+      "prob": 0.986
+    },
+    {
+      "start": 26.5,
+      "end": 26.8,
+      "word": "muat",
+      "prob": 0.989
+    },
+    {
+      "start": 26.8,
+      "end": 27.02,
+      "word": "ikut",
+      "prob": 0.998
+    },
+    {
+      "start": 27.02,
+      "end": 27.4,
+      "word": "menyelip,",
+      "prob": 0.888
+    },
+    {
+      "start": 27.72,
+      "end": 27.94,
+      "word": "dengan",
+      "prob": 0.991
+    },
+    {
+      "start": 27.94,
+      "end": 28.32,
+      "word": "sisa",
+      "prob": 0.948
+    },
+    {
+      "start": 28.32,
+      "end": 28.6,
+      "word": "4",
+      "prob": 0.339
+    },
+    {
+      "start": 28.6,
+      "end": 28.9,
+      "word": ".000",
+      "prob": 0.967
+    },
+    {
+      "start": 28.9,
+      "end": 29.22,
+      "word": "km",
+      "prob": 0.93
+    },
+    {
+      "start": 29.22,
+      "end": 29.56,
+      "word": "lebih.",
+      "prob": 0.988
+    },
+    {
+      "start": 30.28,
+      "end": 30.96,
+      "word": "Jadi",
+      "prob": 0.712
+    },
+    {
+      "start": 30.96,
+      "end": 31.36,
+      "word": "ruang",
+      "prob": 0.969
+    },
+    {
+      "start": 31.36,
+      "end": 31.64,
+      "word": "kosong",
+      "prob": 0.991
+    },
+    {
+      "start": 31.64,
+      "end": 31.88,
+      "word": "langit",
+      "prob": 0.89
+    },
+    {
+      "start": 31.88,
+      "end": 32.22,
+      "word": "malam",
+      "prob": 0.994
+    },
+    {
+      "start": 32.22,
+      "end": 32.6,
+      "word": "segila",
+      "prob": 0.906
+    },
+    {
+      "start": 32.6,
+      "end": 32.88,
+      "word": "itu,",
+      "prob": 0.991
+    },
+    {
+      "start": 33.1,
+      "end": 33.46,
+      "word": "sampai",
+      "prob": 0.946
+    },
+    {
+      "start": 33.46,
+      "end": 33.82,
+      "word": "sampai.",
+      "prob": 0.987
+    }
+  ],
+  "aligned": [
+    {
+      "start": 0.04,
+      "end": 0.52,
+      "word": "Semua",
+      "prob": 0.987,
+      "start_raw": 0.0,
+      "rmsOnsetVerified": true
+    },
+    {
+      "start": 0.52,
+      "end": 0.9,
+      "word": "planet",
+      "prob": 0.955
+    },
+    {
+      "start": 0.9,
+      "end": 1.14,
+      "word": "di",
+      "prob": 0.971
+    },
+    {
+      "start": 1.14,
+      "end": 1.38,
+      "word": "tata",
+      "prob": 0.316
+    },
+    {
+      "start": 1.38,
+      "end": 1.86,
+      "word": "surya",
+      "prob": 0.116
+    },
+    {
+      "start": 1.86,
+      "end": 2.46,
+      "word": "ernyata",
+      "prob": 0.585
+    },
+    {
+      "start": 2.46,
+      "end": 2.86,
+      "word": "muat",
+      "prob": 0.968
+    },
+    {
+      "start": 2.86,
+      "end": 3.08,
+      "word": "kalau",
+      "prob": 0.914
+    },
+    {
+      "start": 3.08,
+      "end": 3.66,
+      "word": "dijajarkan",
+      "prob": 0.952
+    },
+    {
+      "start": 3.66,
+      "end": 3.98,
+      "word": "di",
+      "prob": 0.984
+    },
+    {
+      "start": 3.98,
+      "end": 4.3,
+      "word": "antara",
+      "prob": 0.802
+    },
+    {
+      "start": 4.3,
+      "end": 4.62,
+      "word": "Bumi",
+      "prob": 0.49
+    },
+    {
+      "start": 4.62,
+      "end": 4.86,
+      "word": "dan",
+      "prob": 0.992
+    },
+    {
+      "start": 4.86,
+      "end": 5.3,
+      "word": "Bulan.",
+      "prob": 0.771
+    },
+    {
+      "start": 6.1,
+      "end": 6.46,
+      "word": "Terdengar",
+      "prob": 0.845,
+      "start_raw": 5.94,
+      "rmsOnsetVerified": true
+    },
+    {
+      "start": 6.46,
+      "end": 7.02,
+      "word": "mustahil",
+      "prob": 0.918
+    },
+    {
+      "start": 7.02,
+      "end": 7.2,
+      "word": "buat",
+      "prob": 0.999
+    },
+    {
+      "start": 7.2,
+      "end": 7.44,
+      "word": "kamu,",
+      "prob": 0.965
+    },
+    {
+      "start": 7.7,
+      "end": 7.7,
+      "word": "kan?",
+      "prob": 0.985
+    },
+    {
+      "start": 8.38,
+      "end": 8.84,
+      "word": "Apalagi",
+      "prob": 0.981,
+      "start_raw": 8.34,
+      "rmsOnsetVerified": true
+    },
+    {
+      "start": 8.84,
+      "end": 9.14,
+      "word": "lebar",
+      "prob": 0.772
+    },
+    {
+      "start": 9.14,
+      "end": 9.34,
+      "word": "Jupiter",
+      "prob": 0.027
+    },
+    {
+      "start": 9.34,
+      "end": 9.88,
+      "word": "saja",
+      "prob": 0.759
+    },
+    {
+      "start": 9.88,
+      "end": 10.32,
+      "word": "sebelas",
+      "prob": 0.105
+    },
+    {
+      "start": 10.32,
+      "end": 10.52,
+      "word": "kali",
+      "prob": 0.822
+    },
+    {
+      "start": 10.52,
+      "end": 10.86,
+      "word": "Bumi.",
+      "prob": 0.909
+    },
+    {
+      "start": 11.63,
+      "end": 11.84,
+      "word": "Tapi",
+      "prob": 0.993,
+      "start_raw": 11.5,
+      "rmsOnsetVerified": true
+    },
+    {
+      "start": 11.84,
+      "end": 12.04,
+      "word": "saat",
+      "prob": 0.987
+    },
+    {
+      "start": 12.04,
+      "end": 12.42,
+      "word": "Bulan",
+      "prob": 0.684
+    },
+    {
+      "start": 12.42,
+      "end": 12.6,
+      "word": "di",
+      "prob": 0.574
+    },
+    {
+      "start": 12.6,
+      "end": 12.82,
+      "word": "titik",
+      "prob": 0.498
+    },
+    {
+      "start": 12.82,
+      "end": 13.44,
+      "word": "terjauhnya,",
+      "prob": 0.745
+    },
+    {
+      "start": 13.96,
+      "end": 14.32,
+      "word": "jaraknya",
+      "prob": 0.982
+    },
+    {
+      "start": 14.32,
+      "end": 14.64,
+      "word": "tembus",
+      "prob": 0.364
+    },
+    {
+      "start": 14.64,
+      "end": 15.66,
+      "word": "405",
+      "prob": 0.728
+    },
+    {
+      "start": 15.66,
+      "end": 16.24,
+      "word": ".500",
+      "prob": 0.799
+    },
+    {
+      "start": 16.24,
+      "end": 16.88,
+      "word": "kilometer.",
+      "prob": 0.126
+    },
+    {
+      "start": 17.76,
+      "end": 18.48,
+      "word": "Kalau",
+      "prob": 0.898
+    },
+    {
+      "start": 18.48,
+      "end": 18.8,
+      "word": "diameter",
+      "prob": 0.043
+    },
+    {
+      "start": 18.8,
+      "end": 19.28,
+      "word": "ujuh",
+      "prob": 0.041
+    },
+    {
+      "start": 19.28,
+      "end": 19.54,
+      "word": "planet",
+      "prob": 0.932
+    },
+    {
+      "start": 19.54,
+      "end": 19.8,
+      "word": "lain",
+      "prob": 0.999
+    },
+    {
+      "start": 19.8,
+      "end": 20.56,
+      "word": "dijumlahkan,",
+      "prob": 0.793
+    },
+    {
+      "start": 21.04,
+      "end": 21.44,
+      "word": "totalnya",
+      "prob": 0.958,
+      "start_raw": 20.98,
+      "rmsOnsetVerified": true
+    },
+    {
+      "start": 21.44,
+      "end": 21.68,
+      "word": "cuma",
+      "prob": 0.977
+    },
+    {
+      "start": 21.68,
+      "end": 22.76,
+      "word": "380",
+      "prob": 0.961
+    },
+    {
+      "start": 22.76,
+      "end": 23.24,
+      "word": ".000",
+      "prob": 0.933
+    },
+    {
+      "start": 23.24,
+      "end": 23.66,
+      "word": "kilometer.",
+      "prob": 0.675
+    },
+    {
+      "start": 24.64,
+      "end": 25.12,
+      "word": "Bahkan",
+      "prob": 0.995,
+      "start_raw": 24.48,
+      "rmsOnsetVerified": true
+    },
+    {
+      "start": 25.12,
+      "end": 25.46,
+      "word": "kembaran",
+      "prob": 0.716
+    },
+    {
+      "start": 25.46,
+      "end": 25.72,
+      "word": "Bumi",
+      "prob": 0.869
+    },
+    {
+      "start": 25.72,
+      "end": 25.98,
+      "word": "kamu",
+      "prob": 0.866
+    },
+    {
+      "start": 25.98,
+      "end": 26.22,
+      "word": "pun",
+      "prob": 0.999
+    },
+    {
+      "start": 26.22,
+      "end": 26.5,
+      "word": "masih",
+      "prob": 0.979
+    },
+    {
+      "start": 26.5,
+      "end": 26.8,
+      "word": "muat",
+      "prob": 0.989
+    },
+    {
+      "start": 26.8,
+      "end": 27.02,
+      "word": "ikut",
+      "prob": 0.997
+    },
+    {
+      "start": 27.02,
+      "end": 27.42,
+      "word": "menyelip,",
+      "prob": 0.899
+    },
+    {
+      "start": 27.78,
+      "end": 27.94,
+      "word": "dengan",
+      "prob": 0.987,
+      "start_raw": 27.72,
+      "rmsOnsetVerified": true
+    },
+    {
+      "start": 27.94,
+      "end": 28.32,
+      "word": "sisa",
+      "prob": 0.945
+    },
+    {
+      "start": 28.32,
+      "end": 28.6,
+      "word": "4",
+      "prob": 0.352
+    },
+    {
+      "start": 28.6,
+      "end": 28.88,
+      "word": ".000",
+      "prob": 0.947
+    },
+    {
+      "start": 28.88,
+      "end": 29.26,
+      "word": "kilometer",
+      "prob": 0.733
+    },
+    {
+      "start": 29.26,
+      "end": 29.56,
+      "word": "lebih.",
+      "prob": 0.983
+    },
+    {
+      "start": 30.32,
+      "end": 30.96,
+      "word": "Jadi",
+      "prob": 0.712
+    },
+    {
+      "start": 30.96,
+      "end": 31.36,
+      "word": "ruang",
+      "prob": 0.969
+    },
+    {
+      "start": 31.36,
+      "end": 31.64,
+      "word": "kosong",
+      "prob": 0.991
+    },
+    {
+      "start": 31.64,
+      "end": 31.88,
+      "word": "langit",
+      "prob": 0.89
+    },
+    {
+      "start": 31.88,
+      "end": 32.22,
+      "word": "malam",
+      "prob": 0.994
+    },
+    {
+      "start": 32.22,
+      "end": 32.6,
+      "word": "segila",
+      "prob": 0.906
+    },
+    {
+      "start": 32.6,
+      "end": 32.88,
+      "word": "itu,",
+      "prob": 0.991
+    },
+    {
+      "start": 33.23,
+      "end": 33.46,
+      "word": "sampai",
+      "prob": 0.946,
+      "start_raw": 33.16,
+      "rmsOnsetVerified": true
+    },
+    {
+      "start": 33.46,
+      "end": 34.06,
+      "word": "-sampai...",
+      "prob": 0.582
+    }
+  ]
+}

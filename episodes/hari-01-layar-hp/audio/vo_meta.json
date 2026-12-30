@@ -1,0 +1,138 @@
+{
+  "source": "vo-hari-01-layar-hp.wav",
+  "source_duration": 30.491,
+  "output_duration": 27.801,
+  "trimmed_seconds": 2.87,
+  "tail_pad_sec": 0.18,
+  "time_stretch": 1.0,
+  "keep_ranges_raw": [
+    [
+      0.21,
+      11.6
+    ],
+    [
+      13.12,
+      18.16
+    ],
+    [
+      18.64,
+      26.24
+    ],
+    [
+      26.9,
+      30.491
+    ]
+  ],
+  "speech_first_onset": 0.06,
+  "speech_last_offset": 27.49,
+  "dead_tail": 0.311,
+  "word_count": 74,
+  "words_per_sec_speech": 2.7,
+  "words_per_sec_total": 2.66,
+  "silences_ge_018": [
+    {
+      "start": 1.82,
+      "end": 2.09,
+      "dur": 0.27
+    },
+    {
+      "start": 3.55,
+      "end": 4.1,
+      "dur": 0.55
+    },
+    {
+      "start": 5.82,
+      "end": 6.15,
+      "dur": 0.33
+    },
+    {
+      "start": 9.2,
+      "end": 9.5,
+      "dur": 0.3
+    },
+    {
+      "start": 11.24,
+      "end": 11.66,
+      "dur": 0.42
+    },
+    {
+      "start": 12.38,
+      "end": 12.63,
+      "dur": 0.25
+    },
+    {
+      "start": 14.51,
+      "end": 14.78,
+      "dur": 0.27
+    },
+    {
+      "start": 16.31,
+      "end": 16.91,
+      "dur": 0.6
+    },
+    {
+      "start": 18.01,
+      "end": 18.4,
+      "dur": 0.39
+    },
+    {
+      "start": 20.84,
+      "end": 21.16,
+      "dur": 0.32
+    },
+    {
+      "start": 23.9,
+      "end": 24.47,
+      "dur": 0.57
+    },
+    {
+      "start": 25.22,
+      "end": 25.5,
+      "dur": 0.28
+    },
+    {
+      "start": 27.49,
+      "end": 27.8,
+      "dur": 0.31
+    }
+  ],
+  "required_keywords_missing": [],
+  "transcript": "Layar hape kamu tahan palu di tengah, tapi pecah jatuh setinggi lutut. Ini bukan karena kacanya murahan, kaca hape modern justru dikeraskan dengan tekanan luar superpadat, biar tahan gores dan benturan rata. Masalahnya, kalau yang kena duluan itu sudut tipisnya atau satu butir pasir tajam. Pelindung tekanannya jebol, tegangan yang tadinya mengunci kaca malah meledak luar dan retaknya menjalar hampir 1500 meter per detik. Kalau hape jatuh, kamu tim casing tebal atau nekat polosan.",
+  "whisper_segments": [
+    {
+      "start": 0.0,
+      "end": 3.6,
+      "text": "Layar hape kamu tahan palu di tengah, tapi pecah jatuh setinggi lutut."
+    },
+    {
+      "start": 3.94,
+      "end": 9.3,
+      "text": "Ini bukan karena kacanya murahan, kaca hape modern justru dikeraskan dengan tekanan luar superpadat,"
+    },
+    {
+      "start": 9.36,
+      "end": 11.14,
+      "text": "biar tahan gores dan benturan rata."
+    },
+    {
+      "start": 11.68,
+      "end": 16.28,
+      "text": "Masalahnya, kalau yang kena duluan itu sudut tipisnya atau satu butir pasir tajam."
+    },
+    {
+      "start": 16.86,
+      "end": 20.82,
+      "text": "Pelindung tekanannya jebol, tegangan yang tadinya mengunci kaca malah meledak luar"
+    },
+    {
+      "start": 20.82,
+      "end": 24.0,
+      "text": "dan retaknya menjalar hampir 1500 meter per detik."
+    },
+    {
+      "start": 24.36,
+      "end": 27.44,
+      "text": "Kalau hape jatuh, kamu tim casing tebal atau nekat polosan."
+    }
+  ]
+}

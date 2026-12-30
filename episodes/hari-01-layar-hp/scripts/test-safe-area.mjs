@@ -62,8 +62,16 @@ async function main() {
     };
 
     const times = wordsRef.captions.flatMap((c) => [c.start + 0.08, (c.start + c.end) / 2, c.end - 0.06]);
-    times.push(5.4, 7.8, 12.8, 22.95, 25.4, 26.2);
+    times.push(5.35, 8.2, 14.1, 23.45, 26.15, 27.05);
 
+    const cdp = await page.context().newCDPSession(page);
+    await page.setViewportSize({ width: cfg.video.width, height: cfg.video.height });
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: cfg.video.width,
+      height: cfg.video.height,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
     const res = await page.evaluate(({ times, safe }) => {
       const stage = document.getElementById('stage').getBoundingClientRect();
       const violations = [];
@@ -94,23 +102,23 @@ async function main() {
         window.renderAt(t);
         const cap = document.getElementById('caption');
         if ((cap.textContent || '').trim()) checkEl(t, `cap: ${cap.textContent}`, cap);
-        if (t > 4.6 && t < 5.75) {
+        if (t > 4.5 && t < 5.9) {
           checkEl(t, 'bd-header', document.getElementById('bd-header'));
           document.querySelectorAll('.bd-lb').forEach((el, i) => checkEl(t, `bd-lb-${i + 1}`, el));
         }
-        if (t > 7.4 && t < 8.2) {
+        if (t > 8.0 && t < 8.6) {
           checkEl(t, 'slice-badge-top', document.getElementById('slice-badge-top'));
           checkEl(t, 'slice-badge-mid', document.getElementById('slice-badge-mid'));
           checkEl(t, 'slice-caliper', document.getElementById('slice-caliper'));
         }
-        if (t > 12.6 && t < 13.2) checkEl(t, 'slice-corner-alert', document.getElementById('slice-corner-alert'));
-        if (t > 22.8 && t < 23.2) {
+        if (t > 13.86 && t < 14.5) checkEl(t, 'slice-corner-alert', document.getElementById('slice-corner-alert'));
+        if (t > 23.38 && t < 23.9) {
           checkEl(t, 'graph-title', document.getElementById('graph-title'));
           checkEl(t, 'graph-num-wrap', document.getElementById('graph-num-wrap'));
           checkEl(t, 'graph-dist-card', document.getElementById('graph-dist-card'));
           checkEl(t, 'graph-note', document.getElementById('graph-note'));
         }
-        if (t > 25.0 && t < 26.5) {
+        if (t > 25.8 && t < 27.3) {
           checkEl(t, 'cta-left', document.getElementById('cta-left'));
           checkEl(t, 'cta-right', document.getElementById('cta-right'));
         }

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hari 05 — Kenapa Charge HP 0–80% Ngebut, 20% Terakhir Lemot?</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./src/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="scene-canvas" width="1080" height="1920"></canvas>
+
+    <!-- Subtle kinetic whip wash & dendrite impact flash (never dip-to-black) -->
+    <div id="whip-overlay"></div>
+    <div id="impact-flash"></div>
+
+    <!-- Shot 1: Hook Diegetic Fast-Charge Status Chip -->
+    <div id="hook-chip">
+      <span class="hc-dot" id="hc-dot"></span>
+      <span id="hc-text">FAST CHARGE · CC MODE</span>
+    </div>
+
+    <!-- Shot 2: Ported /graph CC-CV Power & Voltage Curve Insert (strict safe box R<=84%) -->
+    <div id="graph-layer">
+      <div id="graph-bg-grid"></div>
+      <div id="graph-kicker">PROTOKOL CC-CV · BATERAI LI-ION</div>
+      <div id="graph-title">ARUS DIREM DI 80%</div>
+      <div id="graph-num-wrap">
+        <span id="graph-num">0</span>
+        <span id="graph-unit">%</span>
+        <span id="graph-watt-pill">65 W · CC</span>
+      </div>
+      <svg id="graph-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="ccArea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38E8FF" stop-opacity="0.30" />
+            <stop offset="100%" stop-color="#38E8FF" stop-opacity="0.02" />
+          </linearGradient>
+        </defs>
+        <!-- Hairline gridlines drawing left-to-right (/graph port) -->
+        <line id="gg-2" class="g-grid" x1="88" y1="684" x2="88" y2="684" stroke-width="2" />
+        <line id="gg-1" class="g-grid" x1="88" y1="874" x2="88" y2="874" stroke-width="2" />
+        <line id="gg-0" class="g-base" x1="88" y1="1064" x2="88" y2="1064" stroke-width="2.5" />
+
+        <!-- 80% CC -> CV threshold dashed line -->
+        <line id="g-split-line" x1="650" y1="670" x2="650" y2="1064" stroke="#FF4B4B" stroke-width="2.8" stroke-dasharray="8 8" opacity="0" />
+        <rect id="g-split-bg" x="578" y="622" width="144" height="36" rx="18" fill="#FF4B4B" opacity="0" />
+        <text id="g-split-lbl" x="650" y="647" text-anchor="middle" fill="#FFFFFF" font-family="JB" font-size="20" font-weight="700" opacity="0">BATAS 80%</text>
+
+        <!-- Voltage ceiling & current labels (shortened cleanly away from 80% bend!) -->
+        <text id="g-volt-lbl" x="870" y="714" text-anchor="end" fill="#FFD147" font-family="JB" font-size="20" font-weight="700" opacity="0">4,35 V LOCK</text>
+        <text id="g-curr-lbl" x="88" y="662" text-anchor="start" fill="#38E8FF" font-family="JB" font-size="20" font-weight="700" opacity="0">ARUS / DAYA (WATT)</text>
+
+        <!-- X-axis labels -->
+        <g id="g-xlabels">
+          <text class="g-mo" x="88" y="1108" text-anchor="start">0%</text>
+          <text class="g-mo" x="369" y="1108" text-anchor="middle">40%</text>
+          <text class="g-mo" x="650" y="1108" text-anchor="middle" fill="#FF9292">80%</text>
+          <text class="g-mo" x="872" y="1108" text-anchor="end">100%</text>
+        </g>
+
+        <!-- Area + Twin CC-CV Catmull-Rom Curves -->
+        <path id="graph-area" fill="url(#ccArea)" opacity="0" />
+        <path id="graph-volt-line" fill="none" stroke="#FFD147" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8" />
+        <path id="graph-line" fill="none" stroke="#38E8FF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+
+        <line id="graph-drop" x1="0" y1="0" x2="0" y2="0" stroke="#38E8FF" stroke-width="2.5" stroke-dasharray="4 9" opacity="0" />
+        <circle id="graph-halo" r="14" fill="#FF4B4B" opacity="0" />
+        <circle id="graph-tip" r="13" fill="#FFFFFF" stroke="#38E8FF" stroke-width="5" opacity="0" />
+        <circle id="graph-vtip" r="9" fill="#FFD147" stroke="#152236" stroke-width="3" opacity="0" />
+      </svg>
+      <div id="graph-foot-card">
+        <div class="gf-col">
+          <div class="gf-tag" style="color:#38E8FF">0–80% · CONSTANT CURRENT</div>
+          <div class="gf-val">Arus gas penuh</div>
+        </div>
+        <div class="gf-sep"></div>
+        <div class="gf-col">
+          <div class="gf-tag" style="color:#FF6B6B">80–100% · CONSTANT VOLTAGE</div>
+          <div class="gf-val">Arus mengerem tajam</div>
+        </div>
+      </div>
+      <div id="graph-note">*Kurva CC-CV ilustratif baterai smartphone · batas sel ~4,2–4,4 V</div>
+    </div>
+
+    <!-- Shot 3: Diegetic Cell Breakdown Leader Lines & Right-Column Labels (R<=84%) -->
+    <div id="breakdown-layer">
+      <div id="bd-header"><b>SEL LI-ION</b> / <span>LAPISAN INTERNAL</span></div>
+      <svg id="bd-leads" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+      <div id="bd-labels"></div>
+    </div>
+
+    <!-- Shot 4/5: Ion Intercalation & Graphite Crowd HUD Chips -->
+    <div id="ion-hud">
+      <div class="ih-pill" id="ih-mode">
+        <span class="ih-dot"></span>
+        <span id="ih-mode-txt">SLOT GRAFIT · KOSONG</span>
+      </div>
+      <div class="ih-meter" id="ih-meter">
+        <div class="ih-mlbl">KAPASITAS ANODA</div>
+        <div class="ih-bar"><div id="ih-bar-fill"></div></div>
+        <div class="ih-mval" id="ih-mval">28%</div>
+      </div>
+    </div>
+
+    <!-- Shot 6: Hero Dendrite Threat & 12 um Separator Caliper -->
+    <div id="dendrite-layer">
+      <div id="den-alert">⚠ RISIKO DENDRIT LITIUM</div>
+      <div id="cal-sep">
+        <div class="cal-tbar cyan"></div>
+        <div class="cal-tcap left cyan"></div>
+        <div class="cal-tcap right cyan"></div>
+        <div class="cal-pill cyan">← TEBAL 12 µm →</div>
+      </div>
+      <div id="cal-gap">
+        <div class="cal-hbar red"></div>
+        <div class="cal-pill red">JARAK ±1 µm!</div>
+      </div>
+    </div>
+
+    <!-- Shot 7: Dual Hero Debate CTA -->
+    <div id="cta-layer">
+      <div class="cta-pill" id="cta-left">
+        <div class="cta-tag">TIM A · AWET</div>
+        <div class="cta-name">CABUT 80%</div>
+      </div>
+      <div id="cta-vs">VS</div>
+      <div class="cta-pill" id="cta-right">
+        <div class="cta-tag">TIM B · MAKS</div>
+        <div class="cta-name">WAJIB 100%</div>
+      </div>
+    </div>
+
+    <!-- Subtle simulation note (non-obtrusive micro-text) -->
+    <div id="micro-note">*Visualisasi mikroskopis skala ilustratif</div>
+
+    <!-- Subtle soft bottom scrim so kinetic captions stay razor-sharp over bright 3D geometry -->
+    <div id="caption-scrim"></div>
+
+    <!-- Universal Safe-Area Kinetic Caption (L>=6%, R<=84%, T>=14%, B<=78%) -->
+    <div id="caption-wrap">
+      <div id="caption"></div>
+    </div>
+
+    <!-- Safe-area debug overlay (?safe=1) -->
+    <div id="safe-debug">
+      <div id="safe-box"></div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

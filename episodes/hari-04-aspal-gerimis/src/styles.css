@@ -1,0 +1,450 @@
+@font-face { font-family: 'Montserrat'; font-weight: 800; src: url('../fonts/montserrat-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 500; src: url('../fonts/inter-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 600; src: url('../fonts/inter-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 700; src: url('../fonts/inter-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'InterTight'; font-weight: 800; src: url('../fonts/inter-tight-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JB'; font-weight: 500; src: url('../fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; src: url('../fonts/poppins-latin-600-normal.woff2') format('woff2'); }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: #1d2838;
+}
+
+#stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(180deg, #27374d 0%, #1c2736 100%);
+}
+
+#scene-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 1920px;
+  display: block;
+}
+
+#whip-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, rgba(180,220,255,0) 0%, rgba(210,235,255,0.28) 50%, rgba(180,220,255,0) 100%);
+}
+
+#impact-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 58%, rgba(255,244,218,0.68) 0%, rgba(56,232,255,0.26) 42%, rgba(255,255,255,0) 74%);
+}
+
+#rain-lens-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 20% 24%, rgba(220,244,255,0.16) 0px, rgba(220,244,255,0) 22px),
+    radial-gradient(circle at 76% 36%, rgba(255,220,160,0.12) 0px, rgba(255,220,160,0) 28px),
+    radial-gradient(circle at 18% 66%, rgba(200,235,255,0.14) 0px, rgba(200,235,255,0) 32px),
+    radial-gradient(circle at 78% 72%, rgba(220,240,255,0.12) 0px, rgba(220,240,255,0) 24px);
+}
+
+/* Status chip (Shots 1 & 2) — strictly inside L>=65, R<=907, T>=269 */
+.status-chip {
+  position: absolute;
+  left: 74px;
+  top: 314px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: rgba(18, 26, 38, 0.86);
+  border: 2px solid rgba(255, 75, 75, 0.82);
+  font: 700 22px 'JB', monospace;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+  opacity: 0;
+  white-space: nowrap;
+}
+
+.status-chip .chip-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #FF4B4B;
+}
+
+.status-chip.cyan { border-color: rgba(56, 232, 255, 0.85); }
+.status-chip.cyan .chip-dot { background: #38E8FF; }
+.status-chip.gold { border-color: rgba(255, 209, 71, 0.88); }
+.status-chip.gold .chip-dot { background: #FFD147; }
+
+/* Shot 3 / 4 Pore & Buoyancy overlay (inside strict safe box) */
+#pore-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+#pore-arrows {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.pore-pill {
+  position: absolute;
+  left: 74px;
+  font: 700 22px 'JB', monospace;
+  letter-spacing: 0.05em;
+  padding: 11px 20px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+  opacity: 0;
+}
+
+.pore-pill.gold {
+  top: 312px;
+  color: #1c1404;
+  background: #FFD147;
+}
+
+.pore-pill.cyan {
+  top: 382px;
+  color: #071923;
+  background: #38E8FF;
+}
+
+.pore-pill.slate {
+  top: 312px;
+  color: #FFFFFF;
+  background: rgba(24, 34, 48, 0.90);
+  border: 2px solid #FFD147;
+}
+
+.pore-pill.red {
+  top: 312px;
+  color: #FFFFFF;
+  background: #E83838;
+}
+
+#pore-wash-chip {
+  top: 312px;
+}
+
+/* Shot 5 Hero Contact Patch warning chip */
+#slip-badge {
+  position: absolute;
+  left: 74px;
+  top: 300px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: rgba(220, 42, 42, 0.94);
+  border: 2px solid rgba(255, 220, 120, 0.85);
+  font: 700 22px 'JB', monospace;
+  letter-spacing: 0.07em;
+  color: #FFFFFF;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  white-space: nowrap;
+}
+
+/* Shot 6 Editorial /graph Friction Coefficient Insert (strict safe box x=[65..907], y=[269..1498]) */
+#graph-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(168deg, #16202e 0%, #202d3f 54%, #17202c 100%);
+}
+
+#graph-backdrop {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  background:
+    linear-gradient(132deg, transparent 38%, rgba(56, 232, 255, 0.22) 38.3%, transparent 38.7%),
+    radial-gradient(circle at 24% 72%, rgba(255, 75, 75, 0.25) 0%, transparent 48%),
+    radial-gradient(circle at 78% 28%, rgba(255, 209, 71, 0.18) 0%, transparent 45%);
+}
+
+#graph-kicker {
+  position: absolute;
+  left: 86px;
+  top: 292px;
+  font: 500 21px 'JB', monospace;
+  letter-spacing: 0.14em;
+  color: #38E8FF;
+}
+
+#graph-title {
+  position: absolute;
+  left: 86px;
+  top: 332px;
+  font: 800 35px/1.06 'Montserrat', sans-serif;
+  letter-spacing: -0.015em;
+  color: #F4F7FC;
+  white-space: nowrap;
+}
+
+#graph-sub {
+  position: absolute;
+  left: 86px;
+  top: 382px;
+  font: 500 21px 'Inter', sans-serif;
+  color: #A8B6CA;
+  white-space: nowrap;
+}
+
+#graph-num-wrap {
+  position: absolute;
+  left: 84px;
+  top: 434px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+#graph-num {
+  font: 800 132px/1 'InterTight', sans-serif;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  color: #FFD147;
+}
+
+#graph-unit {
+  font: 800 50px/1 'Montserrat', sans-serif;
+  color: #A8B6CA;
+}
+
+#graph-state {
+  margin-left: 8px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font: 700 22px 'JB', monospace;
+  letter-spacing: 0.08em;
+  color: #1c1404;
+  background: #FFD147;
+  align-self: center;
+}
+
+#graph-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.g-grid { stroke: rgba(255, 255, 255, 0.14); }
+.g-base { stroke: rgba(255, 255, 255, 0.45); }
+.g-mo { font: 500 20px 'JB', monospace; fill: #A8B6CA; }
+.g-yl { font: 600 20px 'JB', monospace; fill: #CBD6E6; }
+.g-ref { font: 600 19px 'JB', monospace; letter-spacing: 0.03em; }
+.g-tag { font: 700 21px 'JB', monospace; letter-spacing: 0.04em; }
+
+#graph-bars-card {
+  position: absolute;
+  left: 86px;
+  top: 1126px;
+  width: 786px;
+  padding: 18px 24px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.gb-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.gb-name {
+  width: 98px;
+  font: 600 20px 'JB', monospace;
+  color: #DCE6F2;
+}
+
+.gb-track {
+  flex: 1;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.gb-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+}
+
+.gb-fill.gold { background: linear-gradient(90deg, #E8B120, #FFD147); }
+.gb-fill.red { background: linear-gradient(90deg, #D92B2B, #FF5A5A); }
+.gb-fill.cyan { background: linear-gradient(90deg, #1BA6D8, #38E8FF); }
+
+.gb-val {
+  width: 62px;
+  text-align: right;
+  font: 700 22px 'JB', monospace;
+  color: #FFD147;
+}
+.gb-val.red { color: #FF5E5E; }
+.gb-val.cyan { color: #38E8FF; }
+
+#graph-note {
+  position: absolute;
+  left: 86px;
+  top: 1278px;
+  width: 786px;
+  font: 500 17px 'Inter', sans-serif;
+  color: #8E9EB4;
+}
+
+/* Shot 7 Dual Debate CTA Pills (inside strict safe box L>=65..R<=907) */
+#cta-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.cta-pill {
+  position: absolute;
+  top: 306px;
+  width: 344px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(18, 26, 38, 0.88);
+  border: 2.5px solid rgba(255, 255, 255, 0.24);
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
+}
+
+#cta-left { left: 74px; }
+#cta-right { left: 552px; }
+
+.cta-tag {
+  font: 500 19px 'JB', monospace;
+  letter-spacing: 0.12em;
+  color: #A8B6CA;
+}
+
+.cta-name {
+  margin-top: 4px;
+  font: 800 28px/1.08 'Montserrat', sans-serif;
+  color: #FFFFFF;
+}
+
+.cta-pill.active-cyan {
+  border-color: #38E8FF;
+  background: rgba(10, 32, 46, 0.94);
+}
+.cta-pill.active-cyan .cta-name { color: #38E8FF; }
+
+.cta-pill.active-gold {
+  border-color: #FFD147;
+  background: rgba(38, 30, 10, 0.94);
+}
+.cta-pill.active-gold .cta-name { color: #FFD147; }
+
+#cta-vs {
+  position: absolute;
+  left: 442px;
+  top: 326px;
+  width: 86px;
+  text-align: center;
+  font: 800 34px 'Montserrat', sans-serif;
+  color: #FFD147;
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+}
+
+/* Universal Safe-Area Kinetic Caption (centered in x=[65..907], center=486px; y bottom <= 1498px) */
+#caption-wrap {
+  position: absolute;
+  left: 68px;
+  width: 836px;
+  top: 1326px;
+  height: 158px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+#caption {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  max-width: 828px;
+  padding: 10px 20px;
+  font: 800 60px/1.05 'Montserrat', sans-serif;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+  transform-origin: center center;
+  opacity: 0;
+}
+
+#caption .tok {
+  color: #FFFFFF;
+  -webkit-text-stroke: 3px rgba(10, 14, 22, 0.90);
+  paint-order: stroke fill;
+  text-shadow:
+    0 5px 0 rgba(8, 12, 20, 0.65),
+    0 10px 24px rgba(0, 0, 0, 0.48);
+}
+
+#caption .tok.c-gold { color: #FFD147; }
+#caption .tok.c-red { color: #FF4B4B; }
+#caption .tok.c-cyan { color: #38E8FF; }
+
+#micro-note {
+  position: absolute;
+  left: 74px;
+  top: 274px;
+  font: 500 17px 'Inter', sans-serif;
+  color: rgba(255, 255, 255, 0.72);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+}
+
+#safe-debug {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+#safe-debug.on { display: block; }
+#safe-box {
+  position: absolute;
+  left: 64.8px;
+  top: 268.8px;
+  width: 842.4px;
+  height: 1228.8px;
+  border: 3px dashed rgba(255, 75, 75, 0.90);
+}

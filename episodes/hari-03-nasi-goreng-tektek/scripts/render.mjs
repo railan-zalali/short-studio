@@ -22,6 +22,7 @@ const getOpt = (prefix, fallback = null) => {
 
 const isStills = has('--stills');
 const showSafe = has('--safe');
+const skipAudio = has('--skip-audio');
 const forceSoftware = has('--software');
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'config.json'), 'utf8'));
 const W = cfg.video.width;
@@ -29,31 +30,33 @@ const H = cfg.video.height;
 const FPS = Number(getOpt('--fps=', String(cfg.video.fps)));
 const DURATION = cfg.video.duration;
 
+// Deliverables placed directly at episode root (sejajar pola Hari 1 & Hari 2)
 const OUT_DIR = path.join(ROOT, 'output');
 const STILLS_DIR = path.join(OUT_DIR, 'stills');
-const STEM_PATH = path.join(OUT_DIR, 'stem-musik-sfx.wav');
-const VIDEO_PATH = path.join(OUT_DIR, getOpt('--out=', 'hari-03-nasi-goreng-tektek.mp4'));
-const CONTACT_PATH = path.join(OUT_DIR, 'contact-sheet.jpg');
+const STEM_PATH = path.join(ROOT, 'stem-musik-sfx.wav');
+const VIDEO_PATH = path.join(ROOT, getOpt('--out=', 'hari-03-nasi-goreng-tektek.mp4'));
+const CONTACT_PATH = path.join(ROOT, 'contact-sheet.jpg');
 const TMP_DIR = path.join(ROOT, '.tmp-render');
 
 const DEFAULT_STILLS = [
   { name: '01_hook_frame0',      t: 0.00 },
-  { name: '02_hook_follow',      t: 0.55 },
-  { name: '03_hook_settle',      t: 1.85 },
-  { name: '04_ots_gerobak',      t: 3.15 },
-  { name: '05_macro_bumbu',      t: 5.35 },
-  { name: '06_jet_burner_rise',  t: 8.10 },
-  { name: '07_jet_300c_peak',    t: 9.25 },
-  { name: '08_home_stove_wet',   t: 11.65 },
-  { name: '09_side_toss_arc',    t: 14.35 },
-  { name: '10_ecu_oil_mist',     t: 16.45 },
-  { name: '11_vacuum_pre_ign',   t: 17.24 },
-  { name: '12_hero_hitstop',     t: 17.34 },
-  { name: '13_hero_flame_halo',  t: 18.10 },
-  { name: '14_wok_hei_smoke',    t: 19.85 },
-  { name: '15_breakdown_mid',    t: 22.10 },
-  { name: '16_breakdown_full',   t: 23.60 },
-  { name: '17_cta_api_bumbu',    t: 27.10 },
+  { name: '02_hook_follow',      t: 0.65 },
+  { name: '03_hook_surge2',      t: 2.05 },
+  { name: '04_ots_gerobak',      t: 3.30 },
+  { name: '05_macro_bumbu',      t: 7.20 },
+  { name: '06_jet_burner_rise',  t: 10.75 },
+  { name: '07_jet_300c_peak',    t: 12.25 },
+  { name: '08_home_stove_wet',   t: 15.10 },
+  { name: '09_prep_nah',         t: 17.65 },
+  { name: '10_side_toss_arc',    t: 20.55 },
+  { name: '11_ecu_oil_mist',     t: 23.30 },
+  { name: '12_vacuum_pre_ign',   t: 24.94 },
+  { name: '13_hero_hitstop',     t: 25.04 },
+  { name: '14_hero_flame_halo',  t: 26.25 },
+  { name: '15_wok_hei_smoke',    t: 27.55 },
+  { name: '16_breakdown_mid',    t: 28.85 },
+  { name: '17_breakdown_all5',   t: 30.05 },
+  { name: '18_cta_api_bumbu',    t: 34.75 },
 ];
 
 function findBrowser() {
@@ -80,11 +83,9 @@ async function launchBrowser(exe, useSoftware) {
   const glArgs = useSoftware
     ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
     : ['--use-gl=angle', '--use-angle=d3d11', '--enable-webgl', '--enable-gpu-rasterization', '--ignore-gpu-blocklist'];
-  return chromium.launchPersistentContext(path.join(TMP_DIR, 'profile'), {
+  const browser = await chromium.launch({
     headless: true,
     executablePath: exe,
-    viewport: { width: W, height: H },
-    deviceScaleFactor: 1,
     args: [
       ...glArgs,
       '--window-size=1200,2100',
@@ -97,22 +98,35 @@ async function launchBrowser(exe, useSoftware) {
       '--mute-audio',
     ],
   });
+  const context = await browser.newContext({
+    viewport: { width: W, height: H },
+    deviceScaleFactor: 1,
+  });
+  return { browser, context };
 }
 
 function buildContactSheet(videoPath, outPath) {
-  // Clean 4x4 sequential keyframe sheet sampled across the full 28s video
-  const res = spawnSync(
-    'ffmpeg',
-    [
-      '-y', '-v', 'error',
-      '-i', videoPath,
-      '-vf', `fps=16/${DURATION},scale=360:640,tile=4x4:padding=8:margin=8:color=0x0d121a`,
-      '-frames:v', '1',
-      '-q:v', '3',
-      outPath,
-    ],
-    { encoding: 'utf8' }
-  );
+  // Curated 4x4 sequential keyframe sheet extracted directly from the final MP4
+  const sheetTimes = [
+    0.00, 0.65, 2.05, 3.30,
+    7.20, 10.75, 12.25, 15.10,
+    17.65, 20.55, 23.30, 25.04,
+    26.25, 27.55, 29.10, 34.75,
+  ];
+  const sheetDir = path.join(TMP_DIR, 'sheet');
+  fs.mkdirSync(sheetDir, { recursive: true });
+  const args = ['-y', '-v', 'error'];
+  sheetTimes.forEach((st, idx) => {
+    const kPath = path.join(sheetDir, `k${idx}.png`);
+    spawnSync('ffmpeg', ['-y', '-v', 'error', '-ss', String(st), '-i', videoPath, '-frames:v', '1', kPath]);
+    args.push('-i', kPath);
+  });
+  const filterStr =
+    sheetTimes.map((_, i) => `[${i}:v]scale=360:640[v${i}]`).join(';') + ';' +
+    sheetTimes.map((_, i) => `[v${i}]`).join('') +
+    'xstack=inputs=16:layout=0_0|360_0|720_0|1080_0|0_640|360_640|720_640|1080_640|0_1280|360_1280|720_1280|1080_1280|0_1920|360_1920|720_1920|1080_1920[out]';
+  args.push('-filter_complex', filterStr, '-map', '[out]', '-q:v', '3', outPath);
+  const res = spawnSync('ffmpeg', args, { encoding: 'utf8' });
   if (res.status !== 0) console.warn('contact-sheet warning:', res.stderr);
 }
 
@@ -124,6 +138,7 @@ async function main() {
   fs.mkdirSync(TMP_DIR, { recursive: true });
 
   const { server, url } = await startStaticServer(ROOT, 0);
+  let browser;
   let context;
   const pageErrors = [];
   const consoleErrors = [];
@@ -131,17 +146,18 @@ async function main() {
   try {
     let useSoftware = forceSoftware;
     try {
-      context = await launchBrowser(exe, useSoftware);
+      ({ browser, context } = await launchBrowser(exe, useSoftware));
     } catch (err) {
       if (useSoftware) throw err;
       console.warn('GPU launch failed, falling back to SwiftShader:', err.message);
       useSoftware = true;
-      context = await launchBrowser(exe, true);
+      ({ browser, context } = await launchBrowser(exe, true));
     }
 
-    const page = context.pages()[0] || (await context.newPage());
+    const page = await context.newPage();
     page.on('pageerror', (e) => pageErrors.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
+    page.on('crash', () => console.error('PAGE CRASHED during render!'));
 
     const query = `render=1${showSafe ? '&safe=1' : ''}`;
     await page.goto(`${url}/index.html?${query}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
@@ -157,23 +173,37 @@ async function main() {
     console.log(`WebGL (${useSoftware ? 'software' : 'gpu'}): ${glInfo}`);
 
     const cdp = await page.context().newCDPSession(page);
-    await cdp.send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false });
+    await page.setViewportSize({ width: W, height: H });
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: W,
+      height: H,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
 
     async function captureFrame(t, fmt = 'png') {
       const meta = await page.evaluate(
         (ts) => new Promise((resolve) => {
           const info = window.renderAt(ts);
-          requestAnimationFrame(() => requestAnimationFrame(() => resolve(info)));
+          requestAnimationFrame(() => resolve(info));
         }),
         t
       );
       const { data } = await cdp.send('Page.captureScreenshot', {
         format: fmt,
-        ...(fmt === 'jpeg' ? { quality: 95 } : { optimizeForSpeed: true }),
         captureBeyondViewport: true,
         clip: { x: 0, y: 0, width: W, height: H, scale: 1 },
+        ...(fmt === 'jpeg' ? { quality: 95 } : { optimizeForSpeed: true }),
       });
-      return { buf: Buffer.from(data, 'base64'), meta };
+      const buf = Buffer.from(data, 'base64');
+      if (t === 0 && fmt === 'png' && buf.length > 24) {
+        const pw = buf.readUInt32BE(16);
+        const ph = buf.readUInt32BE(20);
+        if (pw !== W || ph !== H) {
+          throw new Error(`Captured PNG size mismatch: got ${pw}x${ph}, expected ${W}x${H}`);
+        }
+      }
+      return { buf, meta };
     }
 
     if (isStills) {
@@ -192,10 +222,47 @@ async function main() {
       return;
     }
 
-    // Full MP4 render (stem audio + locked 30 fps H.264 yuv420p +faststart)
-    console.log('Generating normalized 48 kHz stereo music + 3-layer SFX stem...');
-    const stemInfo = generateStem(STEM_PATH);
-    console.log(`  stem: ${stemInfo.outPath} (${(stemInfo.bytes / 1024 / 1024).toFixed(2)} MB)`);
+    // Full MP4 render (Pass-2 re-renders video+captions cleanly; optional --vo= mixes VO + sidechain-ducked stem!)
+    if (!skipAudio || !fs.existsSync(STEM_PATH)) {
+      console.log('Generating normalized 48 kHz stereo music + 3-layer SFX stem...');
+      const stemInfo = generateStem(STEM_PATH);
+      console.log(`  stem: ${stemInfo.outPath} (${(stemInfo.bytes / 1024 / 1024).toFixed(2)} MB)`);
+    } else {
+      console.log(`Reusing existing stem: ${STEM_PATH}`);
+    }
+
+    const voOpt = getOpt('--vo=', null);
+    let audioPath = STEM_PATH;
+    if (voOpt) {
+      const voFull = path.isAbsolute(voOpt) ? voOpt : path.join(ROOT, voOpt);
+      if (!fs.existsSync(voFull)) throw new Error(`VO file not found: ${voFull}`);
+      const mixedWav = path.join(TMP_DIR, 'mixed_vo_bed.wav');
+      const mixPre = path.join(TMP_DIR, 'mixed_pre.wav');
+      console.log(`Mixing VO (${voFull}) with sidechain-ducked stem (${STEM_PATH})...`);
+      // Target VO prominence +6..+9 dB over ducked music bed (+7.4 dB measured), keeping Hero Ignition SFX punchy (~-14 dB)!
+      const fcMix =
+        `[0:a]volume=0.85[bed];` +
+        `[1:a]highpass=f=65,volume=1.08,asplit=2[vo][sc];` +
+        `[bed][sc]sidechaincompress=threshold=0.035:ratio=3.0:attack=12:release=170[duck];` +
+        `[duck][vo]amix=inputs=2:duration=first:normalize=0,apad,atrim=0:${DURATION.toFixed(4)}[aout]`;
+      const m1 = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', STEM_PATH, '-i', voFull, '-filter_complex', fcMix, '-map', '[aout]', '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', mixPre], { encoding: 'utf8' });
+      if (m1.status !== 0) throw new Error(`VO mix failed: ${m1.stderr}`);
+
+      // Two-pass linear loudnorm targeting -14.0 LUFS, TP=-2.1 dBTP (leaves headroom so AAC <= -1.5 dBTP!)
+      const p1 = spawnSync('ffmpeg', ['-y', '-hide_banner', '-i', mixPre, '-af', 'loudnorm=I=-14.0:TP=-2.1:LRA=10:print_format=json', '-f', 'null', '-'], { encoding: 'utf8' });
+      let af = 'loudnorm=I=-14.0:TP=-2.1:LRA=10';
+      const mm = (p1.stderr || '').match(/\{[\s\S]*?"output_thresh"[\s\S]*?\}/);
+      if (mm) {
+        try {
+          const st = JSON.parse(mm[0]);
+          af = `loudnorm=I=-14.0:TP=-2.1:LRA=10:measured_I=${st.input_i}:measured_TP=${st.input_tp}:measured_LRA=${st.input_lra}:measured_thresh=${st.input_thresh}:offset=${st.target_offset}:linear=true`;
+        } catch {}
+      }
+      const p2 = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', mixPre, '-af', af, '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', mixedWav], { encoding: 'utf8' });
+      if (p2.status !== 0) throw new Error(`Mixed loudnorm failed: ${p2.stderr}`);
+      audioPath = mixedWav;
+      console.log(`  mixed master: ${mixedWav}`);
+    }
 
     const totalFrames = Math.round(DURATION * FPS);
     const ffArgs = [
@@ -204,17 +271,16 @@ async function main() {
       '-framerate', String(FPS),
       '-c:v', 'png',
       '-i', '-',
-      '-i', STEM_PATH,
+      '-i', audioPath,
       '-c:v', 'libx264',
       '-preset', 'medium',
       '-crf', '17',
       '-pix_fmt', 'yuv420p',
       '-r', String(FPS),
       '-c:a', 'aac',
-      '-b:a', '192k',
+      '-b:a', '256k',
       '-ar', '48000',
       '-ac', '2',
-      '-af', 'loudnorm=I=-14:TP=-2.2:LRA=10',
       '-shortest',
       '-movflags', '+faststart',
       VIDEO_PATH,
@@ -242,6 +308,12 @@ async function main() {
     ff.stdin.end();
     await ffClose;
 
+    const decCheck = spawnSync('ffmpeg', ['-v', 'error', '-i', VIDEO_PATH, '-f', 'null', '-'], { encoding: 'utf8' });
+    if (decCheck.status !== 0 || (decCheck.stderr && decCheck.stderr.trim())) {
+      throw new Error(`MP4 decode verification failed (code=${decCheck.status}): ${decCheck.stderr}`);
+    }
+    console.log('Decode check: PASS (0 errors)');
+
     buildContactSheet(VIDEO_PATH, CONTACT_PATH);
     console.log(`Contact sheet: ${CONTACT_PATH}`);
     if (pageErrors.length || consoleErrors.length) {
@@ -249,10 +321,14 @@ async function main() {
     }
     const stat = fs.statSync(VIDEO_PATH);
     console.log(`\nDONE! ${VIDEO_PATH} (${(stat.size / 1024 / 1024).toFixed(2)} MB) in ${((Date.now() - tWall) / 1000).toFixed(1)}s`);
+  } catch (err) {
+    console.error('RENDER INNER ERROR:', err);
+    throw err;
   } finally {
     if (context) await context.close().catch(() => {});
+    if (browser) await browser.close().catch(() => {});
     server.close();
-    fs.rmSync(TMP_DIR, { recursive: true, force: true });
+    try { fs.rmSync(TMP_DIR, { recursive: true, force: true }); } catch {}
   }
 }
 

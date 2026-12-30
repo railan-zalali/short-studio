@@ -1,0 +1,71 @@
+{
+  "probe": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "nb_frames": "966"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "1511"
+      }
+    ],
+    "format": {
+      "duration": "32.200000",
+      "size": "18005070",
+      "bit_rate": "4473309"
+    }
+  },
+  "faststart": {
+    "ok": true,
+    "leading_atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ]
+  },
+  "decode_errors": "",
+  "loudness": {
+    "integrated_lufs": -14.0,
+    "true_peak_dbtp": -2.2,
+    "lra_lu": 2.6,
+    "max_volume_db": -2.2,
+    "mean_volume_db": -16.0
+  },
+  "vacuum_check_stem": {
+    "pre_db": -9.77,
+    "vacuum_db": -33.71,
+    "hit_db": -10.16,
+    "drop_db": -23.94,
+    "jump_db": 23.55
+  },
+  "whisper_final_mp4": {
+    "transcript": "Ngecas hape kamu dari 0-80% ngebut banget, kok 20% terakhirnya lama minta ampun? Ini bukan akal-akalan pabrik, tapi sistem penyelamat baterai lithium ion. Saat masih kosong, arus penuh bebas memompak ion masuk kecelah grafit. Tapi lewat 80%, slot parkirnya penuh sesak. Kalau arus tetap dipaksin ngebut, ionnya malah menumpuk jadi jarum logam tajam yang bisa menusuk membran tipis 12 mikron. Kalau kamu sendiri, tim cabut cas di 80% atau wajib 100%.",
+    "exact_hits": [
+      "80",
+      "20",
+      "baterai",
+      "arus",
+      "grafit",
+      "jarum",
+      "logam",
+      "membran",
+      "12",
+      "mikron",
+      "100"
+    ],
+    "exact_misses": []
+  }
+}

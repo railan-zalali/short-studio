@@ -1,0 +1,518 @@
+{
+  "raw_duration": 31.771,
+  "raw_sr": 24000,
+  "transcript": "Jarum suntik doktor langsung bikin kamu meringis, tapi kok gigitan nyamuk nggak kerasa sama sekali? Karena mulut nyamuk ternyata bukan satu jarum, tapi enam pisau bendah mikro. Saat mendarati kulit kamu, sarung luarnya menakuk buat menyangga. Lalu dua pisau bergerigi halusnya menggerigaji kulit 15 kali per detik, dengan gaya cuma 18 mikro nyuton, 100 ribu kali lebih ringan dari jarum medis, sampai sarap nyerik kamu gagal mendeteksi. Jujur, yang paling bikin kamu emosi itu bekas gatalnya atau suara berdengungnya.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.3,
+      "text": "Jarum suntik doktor langsung bikin kamu meringis, tapi kok gigitan nyamuk nggak kerasa sama sekali?"
+    },
+    {
+      "start": 5.88,
+      "end": 10.54,
+      "text": "Karena mulut nyamuk ternyata bukan satu jarum, tapi enam pisau bendah mikro."
+    },
+    {
+      "start": 11.02,
+      "end": 14.46,
+      "text": "Saat mendarati kulit kamu, sarung luarnya menakuk buat menyangga."
+    },
+    {
+      "start": 14.88,
+      "end": 18.74,
+      "text": "Lalu dua pisau bergerigi halusnya menggerigaji kulit 15 kali per detik,"
+    },
+    {
+      "start": 18.94,
+      "end": 23.94,
+      "text": "dengan gaya cuma 18 mikro nyuton, 100 ribu kali lebih ringan dari jarum medis,"
+    },
+    {
+      "start": 24.08,
+      "end": 26.34,
+      "text": "sampai sarap nyerik kamu gagal mendeteksi."
+    },
+    {
+      "start": 26.34,
+      "end": 31.42,
+      "text": "Jujur, yang paling bikin kamu emosi itu bekas gatalnya atau suara berdengungnya."
+    }
+  ],
+  "words": [
+    {
+      "start": 0.0,
+      "end": 0.52,
+      "word": "Jarum",
+      "prob": 0.787
+    },
+    {
+      "start": 0.52,
+      "end": 0.84,
+      "word": "suntik",
+      "prob": 0.945
+    },
+    {
+      "start": 0.84,
+      "end": 1.2,
+      "word": "doktor",
+      "prob": 0.73
+    },
+    {
+      "start": 1.2,
+      "end": 1.64,
+      "word": "langsung",
+      "prob": 0.984
+    },
+    {
+      "start": 1.64,
+      "end": 1.94,
+      "word": "bikin",
+      "prob": 0.989
+    },
+    {
+      "start": 1.94,
+      "end": 2.16,
+      "word": "kamu",
+      "prob": 0.979
+    },
+    {
+      "start": 2.16,
+      "end": 2.7,
+      "word": "meringis,",
+      "prob": 0.786
+    },
+    {
+      "start": 2.94,
+      "end": 3.32,
+      "word": "tapi",
+      "prob": 0.975
+    },
+    {
+      "start": 3.32,
+      "end": 3.54,
+      "word": "kok",
+      "prob": 0.993
+    },
+    {
+      "start": 3.54,
+      "end": 3.94,
+      "word": "gigitan",
+      "prob": 0.93
+    },
+    {
+      "start": 3.94,
+      "end": 4.26,
+      "word": "nyamuk",
+      "prob": 0.876
+    },
+    {
+      "start": 4.26,
+      "end": 4.44,
+      "word": "nggak",
+      "prob": 0.425
+    },
+    {
+      "start": 4.44,
+      "end": 4.8,
+      "word": "kerasa",
+      "prob": 0.974
+    },
+    {
+      "start": 4.8,
+      "end": 4.96,
+      "word": "sama",
+      "prob": 0.99
+    },
+    {
+      "start": 4.96,
+      "end": 5.3,
+      "word": "sekali?",
+      "prob": 0.995
+    },
+    {
+      "start": 5.88,
+      "end": 6.2,
+      "word": "Karena",
+      "prob": 0.959
+    },
+    {
+      "start": 6.2,
+      "end": 6.84,
+      "word": "mulut",
+      "prob": 0.932
+    },
+    {
+      "start": 6.84,
+      "end": 7.16,
+      "word": "nyamuk",
+      "prob": 0.994
+    },
+    {
+      "start": 7.16,
+      "end": 7.6,
+      "word": "ternyata",
+      "prob": 0.992
+    },
+    {
+      "start": 7.6,
+      "end": 7.84,
+      "word": "bukan",
+      "prob": 0.992
+    },
+    {
+      "start": 7.84,
+      "end": 8.16,
+      "word": "satu",
+      "prob": 0.972
+    },
+    {
+      "start": 8.16,
+      "end": 8.56,
+      "word": "jarum,",
+      "prob": 0.98
+    },
+    {
+      "start": 8.78,
+      "end": 9.16,
+      "word": "tapi",
+      "prob": 0.993
+    },
+    {
+      "start": 9.16,
+      "end": 9.54,
+      "word": "enam",
+      "prob": 0.534
+    },
+    {
+      "start": 9.54,
+      "end": 9.9,
+      "word": "pisau",
+      "prob": 0.852
+    },
+    {
+      "start": 9.9,
+      "end": 10.16,
+      "word": "bendah",
+      "prob": 0.803
+    },
+    {
+      "start": 10.16,
+      "end": 10.54,
+      "word": "mikro.",
+      "prob": 0.951
+    },
+    {
+      "start": 11.02,
+      "end": 11.3,
+      "word": "Saat",
+      "prob": 0.988
+    },
+    {
+      "start": 11.3,
+      "end": 11.66,
+      "word": "mendarati",
+      "prob": 0.835
+    },
+    {
+      "start": 11.66,
+      "end": 11.92,
+      "word": "kulit",
+      "prob": 0.997
+    },
+    {
+      "start": 11.92,
+      "end": 12.2,
+      "word": "kamu,",
+      "prob": 0.989
+    },
+    {
+      "start": 12.64,
+      "end": 12.88,
+      "word": "sarung",
+      "prob": 0.957
+    },
+    {
+      "start": 12.88,
+      "end": 13.2,
+      "word": "luarnya",
+      "prob": 0.969
+    },
+    {
+      "start": 13.2,
+      "end": 13.66,
+      "word": "menakuk",
+      "prob": 0.851
+    },
+    {
+      "start": 13.66,
+      "end": 13.98,
+      "word": "buat",
+      "prob": 0.986
+    },
+    {
+      "start": 13.98,
+      "end": 14.46,
+      "word": "menyangga.",
+      "prob": 0.748
+    },
+    {
+      "start": 14.88,
+      "end": 15.26,
+      "word": "Lalu",
+      "prob": 0.99
+    },
+    {
+      "start": 15.26,
+      "end": 15.44,
+      "word": "dua",
+      "prob": 0.786
+    },
+    {
+      "start": 15.44,
+      "end": 15.76,
+      "word": "pisau",
+      "prob": 0.996
+    },
+    {
+      "start": 15.76,
+      "end": 16.06,
+      "word": "bergerigi",
+      "prob": 0.874
+    },
+    {
+      "start": 16.06,
+      "end": 16.64,
+      "word": "halusnya",
+      "prob": 0.991
+    },
+    {
+      "start": 16.64,
+      "end": 17.1,
+      "word": "menggerigaji",
+      "prob": 0.7
+    },
+    {
+      "start": 17.1,
+      "end": 17.44,
+      "word": "kulit",
+      "prob": 0.999
+    },
+    {
+      "start": 17.44,
+      "end": 17.72,
+      "word": "15",
+      "prob": 0.871
+    },
+    {
+      "start": 17.72,
+      "end": 18.18,
+      "word": "kali",
+      "prob": 0.806
+    },
+    {
+      "start": 18.18,
+      "end": 18.34,
+      "word": "per",
+      "prob": 0.983
+    },
+    {
+      "start": 18.34,
+      "end": 18.74,
+      "word": "detik,",
+      "prob": 0.976
+    },
+    {
+      "start": 18.94,
+      "end": 19.26,
+      "word": "dengan",
+      "prob": 0.996
+    },
+    {
+      "start": 19.26,
+      "end": 19.62,
+      "word": "gaya",
+      "prob": 0.921
+    },
+    {
+      "start": 19.62,
+      "end": 19.92,
+      "word": "cuma",
+      "prob": 0.935
+    },
+    {
+      "start": 19.92,
+      "end": 20.34,
+      "word": "18",
+      "prob": 0.864
+    },
+    {
+      "start": 20.34,
+      "end": 20.9,
+      "word": "mikro",
+      "prob": 0.556
+    },
+    {
+      "start": 20.9,
+      "end": 21.28,
+      "word": "nyuton,",
+      "prob": 0.632
+    },
+    {
+      "start": 21.62,
+      "end": 21.94,
+      "word": "100",
+      "prob": 0.906
+    },
+    {
+      "start": 21.94,
+      "end": 22.34,
+      "word": "ribu",
+      "prob": 0.934
+    },
+    {
+      "start": 22.34,
+      "end": 22.54,
+      "word": "kali",
+      "prob": 0.957
+    },
+    {
+      "start": 22.54,
+      "end": 22.82,
+      "word": "lebih",
+      "prob": 0.998
+    },
+    {
+      "start": 22.82,
+      "end": 23.14,
+      "word": "ringan",
+      "prob": 0.973
+    },
+    {
+      "start": 23.14,
+      "end": 23.3,
+      "word": "dari",
+      "prob": 0.991
+    },
+    {
+      "start": 23.3,
+      "end": 23.56,
+      "word": "jarum",
+      "prob": 0.961
+    },
+    {
+      "start": 23.56,
+      "end": 23.94,
+      "word": "medis,",
+      "prob": 0.897
+    },
+    {
+      "start": 24.08,
+      "end": 24.48,
+      "word": "sampai",
+      "prob": 0.955
+    },
+    {
+      "start": 24.48,
+      "end": 24.82,
+      "word": "sarap",
+      "prob": 0.769
+    },
+    {
+      "start": 24.82,
+      "end": 25.04,
+      "word": "nyerik",
+      "prob": 0.778
+    },
+    {
+      "start": 25.04,
+      "end": 25.32,
+      "word": "kamu",
+      "prob": 0.922
+    },
+    {
+      "start": 25.32,
+      "end": 25.8,
+      "word": "gagal",
+      "prob": 0.919
+    },
+    {
+      "start": 25.8,
+      "end": 26.34,
+      "word": "mendeteksi.",
+      "prob": 0.952
+    },
+    {
+      "start": 26.34,
+      "end": 27.46,
+      "word": "Jujur,",
+      "prob": 0.842
+    },
+    {
+      "start": 27.88,
+      "end": 27.96,
+      "word": "yang",
+      "prob": 0.989
+    },
+    {
+      "start": 27.96,
+      "end": 28.2,
+      "word": "paling",
+      "prob": 0.975
+    },
+    {
+      "start": 28.2,
+      "end": 28.52,
+      "word": "bikin",
+      "prob": 0.994
+    },
+    {
+      "start": 28.52,
+      "end": 28.68,
+      "word": "kamu",
+      "prob": 0.984
+    },
+    {
+      "start": 28.68,
+      "end": 29.02,
+      "word": "emosi",
+      "prob": 0.975
+    },
+    {
+      "start": 29.02,
+      "end": 29.28,
+      "word": "itu",
+      "prob": 0.99
+    },
+    {
+      "start": 29.28,
+      "end": 29.6,
+      "word": "bekas",
+      "prob": 0.931
+    },
+    {
+      "start": 29.6,
+      "end": 30.02,
+      "word": "gatalnya",
+      "prob": 0.673
+    },
+    {
+      "start": 30.02,
+      "end": 30.46,
+      "word": "atau",
+      "prob": 0.98
+    },
+    {
+      "start": 30.46,
+      "end": 30.86,
+      "word": "suara",
+      "prob": 0.978
+    },
+    {
+      "start": 30.86,
+      "end": 31.42,
+      "word": "berdengungnya.",
+      "prob": 0.796
+    }
+  ]
+}

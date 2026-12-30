@@ -62,18 +62,18 @@
     height: 1920px;
   }
 
-  /* Crisp DOM HUD cards strictly inside L>=65 (6%), R<=907 (84%), T>=269 (14%), B<=1498 (78%) */
+  /* Crisp DOM HUD cards strictly inside L>=65 (6%), R<=860 (<80%), T>=269 (14%), B<=1498 (78%) */
   #hud-badges {
     position: absolute;
-    left: 78px;
-    width: 816px;
+    left: 72px;
+    width: 786px;
     top: 300px;
     pointer-events: none;
     z-index: 9;
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    gap: 24px;
+    gap: 20px;
   }
   .hud-card {
     display: none;
@@ -154,31 +154,38 @@
   }
   .bd-lb {
     position: absolute;
-    width: 332px;
+    width: 320px;
     opacity: 0;
     font-family: 'Inter', sans-serif;
   }
   .bd-lb .n {
-    font: 500 22px 'JB', monospace;
+    font: 700 23px 'JB', monospace;
     letter-spacing: 0.08em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
   }
   .bd-lb .t {
     margin-top: 3px;
     font: 700 30px/1.08 'Inter', sans-serif;
     color: #f8fafc;
     letter-spacing: -0.01em;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.72);
   }
   .bd-lb .s {
     margin-top: 4px;
-    font: 500 19px 'JB', monospace;
-    color: #d5dde8;
+    font: 500 21px 'JB', monospace;
+    color: #e6edf6;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+  }
+  .bd-lb.is-focus .t {
+    color: #ffffff;
+    text-shadow: 0 0 16px rgba(255, 255, 255, 0.35), 0 2px 12px rgba(0, 0, 0, 0.8);
   }
 
   /* Lower-third kinetic caption strictly inside L>=65 (6%), R<=907 (84%), T>=269 (14%), B<=1498 (78%) */
   #cap-wrap {
     position: absolute;
     left: 68px;
-    width: 836px;
+    width: 800px;
     bottom: 458px;
     display: flex;
     justify-content: center;
@@ -187,21 +194,22 @@
     z-index: 12;
   }
   #cap {
-    max-width: 786px;
-    padding: 8px 14px;
+    max-width: 760px;
+    padding: 12px 30px;
     text-align: center;
     font-family: 'Cap', sans-serif;
     font-weight: 800;
-    font-size: 62px;
+    font-size: 58px;
     line-height: 1.08;
     letter-spacing: -0.5px;
     text-transform: uppercase;
     color: #FFFFFF;
     paint-order: stroke fill;
-    -webkit-text-stroke: 6.5px rgba(8, 12, 20, 0.88);
+    -webkit-text-stroke: 7.5px rgba(5, 8, 15, 0.94);
+    background: radial-gradient(ellipse at center, rgba(5, 8, 15, 0.58) 0%, rgba(5, 8, 15, 0.28) 62%, rgba(5, 8, 15, 0) 88%);
     text-shadow:
-      0 4px 12px rgba(0, 0, 0, 0.65),
-      0 10px 28px rgba(0, 0, 0, 0.45);
+      0 3px 10px rgba(0, 0, 0, 0.90),
+      0 8px 28px rgba(0, 0, 0, 0.72);
     transform-origin: center bottom;
     white-space: normal;
   }

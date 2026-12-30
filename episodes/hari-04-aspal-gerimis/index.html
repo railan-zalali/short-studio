@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hari 04 — Kenapa Aspal Paling Licin di 10 Menit Pertama Gerimis?</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./src/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="scene-canvas" width="1080" height="1920"></canvas>
+
+    <!-- Subtle kinetic whip wash & crisp impact flash (zero dip-to-black!) -->
+    <div id="whip-overlay"></div>
+    <div id="impact-flash"></div>
+    <div id="rain-lens-overlay"></div>
+
+    <!-- Shot 1 / 2 status badge chips (strict safe zone L>=65, R<=907, T>=269, B<=1498) -->
+    <div id="hud-chip" class="status-chip">
+      <span class="chip-dot"></span>
+      <span id="hud-chip-text">GERIMIS · MENIT 0–10</span>
+    </div>
+
+    <!-- Shot 3 / 4 Diegetic Cross-Section & Buoyancy Density Callouts -->
+    <div id="pore-layer">
+      <div id="pore-badge-top" class="pore-pill gold">OLI · 0,88 g/cm³ (LEBIH RINGAN)</div>
+      <div id="pore-badge-bot" class="pore-pill cyan">AIR · 1,00 g/cm³ (TENGGELAM)</div>
+      <div id="pore-badge-dry" class="pore-pill slate">PORI ASPAL · OLI + DEBU KARET</div>
+      <div id="pore-badge-slip" class="pore-pill red">EMULSI OLI-AIR · LICIN!</div>
+      <div id="pore-wash-chip" class="pore-pill cyan">ALIRAN BELUM CUKUP MEMBILAS</div>
+      <svg id="pore-arrows" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <!-- Upward buoyancy arrows (oil rising) -->
+        <g id="buoy-arrows" opacity="0">
+          <path d="M 320 1040 L 320 820 M 300 852 L 320 820 L 340 852" stroke="#FFD147" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 520 1060 L 520 800 M 500 832 L 520 800 L 540 832" stroke="#FFD147" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 720 1030 L 720 830 M 700 862 L 720 830 L 740 862" stroke="#FFD147" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <!-- Weak stalled horizontal wash arrows -->
+        <g id="wash-arrows" opacity="0">
+          <path d="M 210 890 L 360 890 M 332 872 L 360 890 L 332 908" stroke="#38E8FF" stroke-width="5" stroke-dasharray="10 8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 480 915 L 605 915 M 580 899 L 605 915 L 580 931" stroke="#38E8FF" stroke-width="5" stroke-dasharray="10 8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Shot 5 Hero Contact-Patch Slip Warning Chip -->
+    <div id="slip-badge">
+      <span class="sb-icon">⚠</span>
+      <span>TRACTION LOSS · FILM TIPIS</span>
+    </div>
+
+    <!-- Shot 6 Editorial /graph Friction Coefficient Insert (strict safe box!) -->
+    <div id="graph-layer">
+      <div id="graph-backdrop"></div>
+      <div id="graph-kicker">REKAYASA GESEK JALAN RAYA</div>
+      <div id="graph-title">KOEFISIEN GESEK BAN (µ)</div>
+      <div id="graph-sub">Kering → 10 mnt gerimis → hujan deras 20+ mnt</div>
+      <div id="graph-num-wrap">
+        <span id="graph-num">0,80</span>
+        <span id="graph-unit">µ</span>
+        <span id="graph-state">KERING</span>
+      </div>
+      <svg id="graph-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <!-- Subtle danger band (ice-like friction 0.15 - 0.25) -->
+        <rect id="g-ice-band" x="92" y="950" width="772" height="106" fill="rgba(255,75,75,0.16)" opacity="0" />
+        <line id="g-ice-line" x1="92" y1="950" x2="864" y2="950" stroke="#FF4B4B" stroke-width="2" stroke-dasharray="8 8" opacity="0" />
+        <text id="g-ice-lbl" class="g-ref" x="858" y="938" text-anchor="end" fill="#FF6B6B" opacity="0">ZONA LICIN ES · ~0,15–0,25</text>
+
+        <line id="gg-3" class="g-grid" x1="92" y1="650" x2="92" y2="650" stroke-width="1.8" />
+        <line id="gg-2" class="g-grid" x1="92" y1="790" x2="92" y2="790" stroke-width="1.8" />
+        <line id="gg-1" class="g-grid" x1="92" y1="930" x2="92" y2="930" stroke-width="1.8" />
+        <line id="gg-0" class="g-base" x1="92" y1="1070" x2="92" y2="1070" stroke-width="2.5" />
+
+        <g id="graph-ylabels"></g>
+        <g id="graph-xlabels"></g>
+
+        <defs>
+          <linearGradient id="muGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#FFD147" />
+            <stop offset="30%" stop-color="#FF4B4B" />
+            <stop offset="56%" stop-color="#FF4B4B" />
+            <stop offset="82%" stop-color="#38E8FF" />
+            <stop offset="100%" stop-color="#38E8FF" />
+          </linearGradient>
+          <linearGradient id="muArea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF4B4B" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#1e2a3a" stop-opacity="0.02" />
+          </linearGradient>
+        </defs>
+
+        <path id="graph-area" fill="url(#muArea)" opacity="0" />
+        <path id="graph-line" fill="none" stroke="url(#muGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+        <circle id="graph-low-halo" r="14" fill="#FF4B4B" opacity="0" />
+        <circle id="graph-low-dot" r="9" fill="#FF4B4B" stroke="#FFFFFF" stroke-width="3" opacity="0" />
+        <circle id="graph-tip" r="12" fill="#FFFFFF" stroke="#FFD147" stroke-width="5" opacity="0" />
+        <text id="g-min-tag" class="g-tag" x="430" y="1028" text-anchor="middle" fill="#FF6B6B" opacity="0">0,20 · 10 MNT</text>
+        <text id="g-rec-tag" class="g-tag" x="858" y="810" text-anchor="end" fill="#38E8FF" opacity="0">0,50 · TERBILAS</text>
+      </svg>
+
+      <div id="graph-bars-card">
+        <div class="gb-row">
+          <span class="gb-name">Kering</span>
+          <div class="gb-track"><div class="gb-fill gold" id="gb-dry"></div></div>
+          <span class="gb-val">0,80</span>
+        </div>
+        <div class="gb-row">
+          <span class="gb-name">Gerimis</span>
+          <div class="gb-track"><div class="gb-fill red" id="gb-driz"></div></div>
+          <span class="gb-val red">0,20</span>
+        </div>
+        <div class="gb-row">
+          <span class="gb-name">Deras</span>
+          <div class="gb-track"><div class="gb-fill cyan" id="gb-heavy"></div></div>
+          <span class="gb-val cyan">0,50</span>
+        </div>
+      </div>
+
+      <div id="graph-note">*Ilustrasi tren µ jalan raya: kering 0,70–0,85 · film oli 0,15–0,30 · hujan deras 0,40–0,55</div>
+    </div>
+
+    <!-- Shot 7 Dual Debate CTA Pills (strict safe area!) -->
+    <div id="cta-layer">
+      <div class="cta-pill" id="cta-left">
+        <div class="cta-tag">TIM A</div>
+        <div class="cta-name">MENEPI DULU</div>
+      </div>
+      <div class="cta-pill" id="cta-right">
+        <div class="cta-tag">TIM B</div>
+        <div class="cta-name">LANJUT PELAN?</div>
+      </div>
+      <div id="cta-vs">VS</div>
+    </div>
+
+    <!-- Universal safe-area kinetic caption -->
+    <div id="caption-wrap">
+      <div id="caption"></div>
+    </div>
+
+    <!-- Subtle top-left disclaimer micro-text -->
+    <div id="micro-note">*Simulasi visual fisika ban & aspal</div>
+
+    <!-- Safe-area debug overlay (?safe=1) -->
+    <div id="safe-debug">
+      <div id="safe-box"></div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

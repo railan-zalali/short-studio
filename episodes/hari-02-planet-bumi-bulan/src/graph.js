@@ -231,6 +231,7 @@ export function createGraphInsert(svgEl, config) {
   // Comparison mini-tag (appears right before zoom-through!)
   const spareHint = el('g', { opacity: 0 }, orb);
   el('rect', { x: 158, y: 1206, width: 656, height: 38, rx: 10, fill: 'rgba(60, 242, 160, 0.14)', stroke: 'rgba(60, 242, 160, 0.45)', 'stroke-width': 1.2 }, spareHint);
+  const spareHintBgPulse = el('rect', { x: 158, y: 1206, width: 0, height: 38, rx: 10, fill: 'rgba(60, 242, 160, 0.24)' }, spareHint);
   el('text', {
     x: 486, y: 1231,
     'text-anchor': 'middle',
@@ -242,22 +243,34 @@ export function createGraphInsert(svgEl, config) {
 
   return {
     update(t) {
-      // Shot 3 active: 8.40s .. 13.72s
-      const local = t - 8.50;
-      const inP = smooth((t - 8.38) / 0.20);
-      const outP = smooth((t - 13.52) / 0.20);
+      // Shot 3 active (config-driven from config.timeline)
+      const bGraph = config.timeline.beats.find((b) => b.id === 'graph_orbit');
+      const tStart = bGraph ? bGraph.start : 11.48;
+      const tEnd = bGraph ? bGraph.end : 17.85;
+      const cues = config.timeline.cues || {};
+      const drawStart = cues.graphDrawStart ?? (tStart + 0.48);
+      const drawDur = cues.graphDrawDur ?? 3.40;
+      const avgTime = cues.graphAvgLine ?? (tStart + 1.95);
+      const landTime = cues.graphLand ?? (drawStart + drawDur);
+      const orbInTime = cues.graphOrbitIn ?? (tStart + 0.65);
+      const hintInTime = cues.graphHintIn ?? (landTime + 0.45);
+
+      const local = t - tStart;
+      const inP = smooth((t - (tStart - 0.12)) / 0.20);
+      const outP = smooth((t - (tEnd - 0.18)) / 0.20);
       const vis = inP * (1 - outP);
       const layer = svgEl.parentElement;
       layer.style.opacity = vis.toFixed(3);
       if (vis <= 0.002) return;
 
-      // Subtle kinetic slide-in on arrival + zoom-through on exit
-      const scale = (0.94 + 0.06 * easeOutBack(Math.min(1, Math.max(0, (t - 8.38) / 0.34)))) * (1 + 0.55 * outP * outP);
+      // Subtle kinetic slide-in on arrival + gentle alive push-in on hold + zoom-through on exit
+      const holdZoom = t > landTime ? smooth((t - landTime) / Math.max(0.5, tEnd - landTime)) * 0.042 : 0;
+      const scale = (0.94 + 0.06 * easeOutBack(Math.min(1, Math.max(0, (t - (tStart - 0.12)) / 0.34)))) * (1 + holdZoom) * (1 + 0.55 * outP * outP);
       layer.style.transform = `scale(${scale.toFixed(4)})`;
       layer.style.transformOrigin = '486px 760px';
 
-      // Axes draw in (0.0 -> 0.45s)
-      const axP = smooth(local / 0.40);
+      // Axes draw in (0.0 -> 0.42s)
+      const axP = smooth(local / 0.42);
       baseLine.setAttribute('x2', (X0 + (X1 - X0) * axP).toFixed(1));
       gridLines.forEach(({ l, t: tx }, i) => {
         const gp = smooth((local - i * 0.06) / 0.38);
@@ -268,8 +281,8 @@ export function createGraphInsert(svgEl, config) {
         lbl.setAttribute('opacity', smooth((local - 0.12 - i * 0.04) / 0.28).toFixed(2));
       });
 
-      // Smooth curve draw (0.28 -> 3.55s, i.e., 8.78s -> 12.05s)
-      const drawP = easeInOutCubic((local - 0.28) / 3.25);
+      // Smooth curve draw synchronized to VO ("jaraknya tembus 405.500 km")
+      const drawP = easeInOutCubic((t - drawStart) / drawDur);
       const q = drawP * L;
       lineEl.setAttribute('stroke-dashoffset', (L - q).toFixed(1));
       const pt = lineEl.getPointAtLength(Math.max(0.01, q));
@@ -287,16 +300,17 @@ export function createGraphInsert(svgEl, config) {
       numEl.textContent = `${fmtId(shownKm)} km`;
       numEl.setAttribute('fill', drawP >= 0.98 ? '#FFD147' : '#38E8FF');
 
-      // Average line appears at 10.90s (local 2.40s)
-      const avgP = smooth((t - 10.90) / 0.28);
+      // Average line appears on VO "terjauhnya" / crossing average
+      const avgP = smooth((t - avgTime) / 0.28);
       avgGroup.setAttribute('opacity', avgP.toFixed(2));
 
-      // Apogee landing halo + vertical drop line at 12.05s (local 3.55s)
-      const landT = (t - 12.05) / 0.65;
+      // Apogee landing halo + vertical drop line + gentle alive pulse while VO finishes "kilometer"
+      const landT = (t - landTime) / 0.65;
       if (landT > 0) {
         const lp = Math.min(1, landT);
-        halo.setAttribute('r', (14 + 54 * (1 - Math.pow(1 - lp, 3))).toFixed(1));
-        halo.setAttribute('opacity', (0.42 * (1 - lp)).toFixed(3));
+        const pulse = landT > 1 ? 0.5 + 0.5 * Math.sin((t - landTime) * 7.5) : 0;
+        halo.setAttribute('r', (landT > 1 ? 19 + 11 * pulse : 14 + 54 * (1 - Math.pow(1 - lp, 3))).toFixed(1));
+        halo.setAttribute('opacity', (landT > 1 ? 0.28 + 0.18 * pulse : 0.44 * (1 - lp)).toFixed(3));
         maxGroup.setAttribute('opacity', Math.min(1, landT * 3).toFixed(2));
         statusPill.setAttribute('opacity', Math.min(1, landT * 3.5).toFixed(2));
         const dp = smooth(landT / 0.5);
@@ -309,8 +323,8 @@ export function createGraphInsert(svgEl, config) {
         dropLine.setAttribute('opacity', '0');
       }
 
-      // Mini elliptical orbit schematic animates throughout (fade in at 9.10s, Moon travels Perigee -> Apogee!)
-      const orbVis = smooth((t - 9.05) / 0.35);
+      // Mini elliptical orbit schematic animates throughout (Moon travels Perigee -> Apogee!)
+      const orbVis = smooth((t - orbInTime) / 0.35);
       orb.setAttribute('opacity', orbVis.toFixed(2));
       const ang = Math.PI - drawP * Math.PI; // PI (left perigee) -> 0 (right apogee)
       const mx = 486 + Math.cos(ang) * 242;
@@ -319,7 +333,11 @@ export function createGraphInsert(svgEl, config) {
       orbitMoon.setAttribute('cy', my.toFixed(1));
       apoBar.setAttribute('x2', Math.max(ocx + 26, mx - 14).toFixed(1));
       apoBar.setAttribute('y2', my.toFixed(1));
-      spareHint.setAttribute('opacity', smooth((t - 12.40) / 0.35).toFixed(2));
+      spareHint.setAttribute('opacity', smooth((t - hintInTime) / 0.35).toFixed(2));
+      const sweepP = Math.max(0, Math.min(1, (t - (hintInTime + 0.10)) / 1.15));
+      spareHintBgPulse.setAttribute('width', (656 * easeInOutCubic(sweepP)).toFixed(1));
+      const badgePulse = landT > 0.3 ? 1 + 0.045 * Math.sin((t - landTime) * 6.5) : 1;
+      statusPill.setAttribute('transform', `translate(265 527) scale(${badgePulse.toFixed(3)}) translate(-265 -527)`);
     },
   };
 }

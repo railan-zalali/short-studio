@@ -85,12 +85,12 @@ async function main() {
       };
 
       const times = window.CAPTIONS.flatMap((c) => [c.start + 0.06, (c.start + c.end) / 2, c.end - 0.06]);
-      times.push(0.0, 5.2, 9.2, 11.6, 19.9, 21.5, 22.8, 23.8, 26.8, 27.4, window.DURATION);
+      times.push(0.0, 6.8, 12.2, 14.8, 27.5, 28.4, 29.1, 30.2, 33.4, 34.7, window.DURATION);
       for (const t of times) {
         window.renderAt(t);
         if ((cap.textContent || '').trim()) checkEl(t, `CAP:${cap.textContent}`, cap);
         hudCards.forEach((el) => checkEl(t, `HUD:${el.id}`, el));
-        if (t >= 20.8 && t <= 24.4) {
+        if (t >= 28.0 && t <= 30.85) {
           checkEl(t, 'BD_HEADER', bdHd);
           bdLabs.forEach((el, i) => checkEl(t, `BD_LABEL_${i + 1}`, el));
         }

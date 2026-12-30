@@ -1,0 +1,165 @@
+{
+  "source": "vo-hari-02-planet.wav",
+  "timed": "vo_timed.wav",
+  "sourceDuration": 34.171,
+  "timedDuration": 34.2,
+  "trimLeadSec": 0.11,
+  "stretchFactor": 1.0,
+  "firstOnset": 0.04,
+  "lastOffset": 34.02,
+  "deadTail": 0.18,
+  "sfxPocket": {
+    "start": 23.81,
+    "end": 24.63,
+    "dur": 0.82,
+    "minDb": -65.1,
+    "meanDb": -59.0
+  },
+  "pauses": [
+    {
+      "start": 1.9,
+      "end": 2.08,
+      "dur": 0.18,
+      "minDb": -68.3,
+      "meanDb": -57.6
+    },
+    {
+      "start": 5.31,
+      "end": 6.1,
+      "dur": 0.79,
+      "minDb": -71.2,
+      "meanDb": -63.4
+    },
+    {
+      "start": 7.77,
+      "end": 8.38,
+      "dur": 0.61,
+      "minDb": -67.7,
+      "meanDb": -59.9
+    },
+    {
+      "start": 10.96,
+      "end": 11.63,
+      "dur": 0.67,
+      "minDb": -65.8,
+      "meanDb": -59.6
+    },
+    {
+      "start": 13.57,
+      "end": 13.91,
+      "dur": 0.34,
+      "minDb": -64.5,
+      "meanDb": -57.4
+    },
+    {
+      "start": 17.05,
+      "end": 18.23,
+      "dur": 1.18,
+      "minDb": -70.4,
+      "meanDb": -54.4
+    },
+    {
+      "start": 20.68,
+      "end": 21.04,
+      "dur": 0.36,
+      "minDb": -63.1,
+      "meanDb": -58.2
+    },
+    {
+      "start": 23.81,
+      "end": 24.63,
+      "dur": 0.82,
+      "minDb": -65.1,
+      "meanDb": -59.0
+    },
+    {
+      "start": 27.49,
+      "end": 27.75,
+      "dur": 0.26,
+      "minDb": -59.8,
+      "meanDb": -55.7
+    },
+    {
+      "start": 29.67,
+      "end": 30.34,
+      "dur": 0.67,
+      "minDb": -66.4,
+      "meanDb": -56.3
+    },
+    {
+      "start": 30.35,
+      "end": 30.74,
+      "dur": 0.39,
+      "minDb": -62.6,
+      "meanDb": -51.6
+    },
+    {
+      "start": 32.95,
+      "end": 33.23,
+      "dur": 0.28,
+      "minDb": -72.6,
+      "meanDb": -63.7
+    },
+    {
+      "start": 34.02,
+      "end": 34.2,
+      "dur": 0.18,
+      "minDb": -240.0,
+      "meanDb": -189.3
+    }
+  ],
+  "rmsCorrections": [
+    {
+      "idx": 0,
+      "word": "Semua",
+      "whisper": 0.0,
+      "rms": 0.04
+    },
+    {
+      "idx": 14,
+      "word": "Terdengar",
+      "whisper": 5.94,
+      "rms": 6.1
+    },
+    {
+      "idx": 19,
+      "word": "Apalagi",
+      "whisper": 8.34,
+      "rms": 8.38
+    },
+    {
+      "idx": 26,
+      "word": "Tapi",
+      "whisper": 11.5,
+      "rms": 11.63
+    },
+    {
+      "idx": 43,
+      "word": "totalnya",
+      "whisper": 20.98,
+      "rms": 21.04
+    },
+    {
+      "idx": 48,
+      "word": "Bahkan",
+      "whisper": 24.48,
+      "rms": 24.64
+    },
+    {
+      "idx": 57,
+      "word": "dengan",
+      "whisper": 27.72,
+      "rms": 27.78
+    },
+    {
+      "idx": 70,
+      "word": "sampai",
+      "whisper": 33.16,
+      "rms": 33.23
+    }
+  ],
+  "unbiasedTranscript": "Semua planet di Tata Suria, ternyata muat kalau dijajarkan di antara bumi dan bulan. Terdengar mustahil buat kamu kan? Apalagi lebar jupiter saja 11 kali bumi. Tapi saat bulan di titik terjauhnya, jaraknya tembus 405.500 km. Kalau diametertujuh planet lain dijumlahkan, totalnya cuma 380.000 km. Bahkan kembaran bumi kamu pun masih muat ikut menyelip, dengan sisa 4.000 km lebih. Jadi ruang kosong langit malam segila itu, sampai sampai.",
+  "alignedTranscript": "Semua planet di tata surya ernyata muat kalau dijajarkan di antara Bumi dan Bulan. Terdengar mustahil buat kamu, kan? Apalagi lebar Jupiter saja sebelas kali Bumi. Tapi saat Bulan di titik terjauhnya, jaraknya tembus 405.500 kilometer. Kalau diameter ujuh planet lain dijumlahkan, totalnya cuma 380.000 kilometer. Bahkan kembaran Bumi kamu pun masih muat ikut menyelip, dengan sisa 4.000 kilometer lebih. Jadi ruang kosong langit malam segila itu, sampai-sampai...",
+  "wordCount": 72,
+  "wordsPerSec": 2.12
+}

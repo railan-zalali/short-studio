@@ -1,0 +1,908 @@
+{
+  "unbiased": [
+    {
+      "start": 0.0,
+      "end": 0.46,
+      "word": "Bali",
+      "prob": 0.817
+    },
+    {
+      "start": 0.46,
+      "end": 0.76,
+      "word": "ke",
+      "prob": 0.941
+    },
+    {
+      "start": 0.76,
+      "end": 1.16,
+      "word": "Lombok",
+      "prob": 0.857
+    },
+    {
+      "start": 1.16,
+      "end": 1.4,
+      "word": "cuma",
+      "prob": 0.939
+    },
+    {
+      "start": 1.4,
+      "end": 1.88,
+      "word": "35",
+      "prob": 0.991
+    },
+    {
+      "start": 1.88,
+      "end": 2.3,
+      "word": "km,",
+      "prob": 0.589
+    },
+    {
+      "start": 2.88,
+      "end": 3.38,
+      "word": "tapi",
+      "prob": 0.988
+    },
+    {
+      "start": 3.38,
+      "end": 3.8,
+      "word": "kenapa",
+      "prob": 0.992
+    },
+    {
+      "start": 3.8,
+      "end": 4.06,
+      "word": "hewan",
+      "prob": 0.861
+    },
+    {
+      "start": 4.06,
+      "end": 4.2,
+      "word": "yang",
+      "prob": 0.99
+    },
+    {
+      "start": 4.2,
+      "end": 4.4,
+      "word": "kamu",
+      "prob": 0.977
+    },
+    {
+      "start": 4.4,
+      "end": 4.74,
+      "word": "lihat",
+      "prob": 0.987
+    },
+    {
+      "start": 4.74,
+      "end": 5.12,
+      "word": "kayak",
+      "prob": 0.63
+    },
+    {
+      "start": 5.12,
+      "end": 5.44,
+      "word": "beda",
+      "prob": 0.99
+    },
+    {
+      "start": 5.44,
+      "end": 5.76,
+      "word": "planet?",
+      "prob": 0.939
+    },
+    {
+      "start": 6.28,
+      "end": 6.62,
+      "word": "Burung",
+      "prob": 0.937
+    },
+    {
+      "start": 6.62,
+      "end": 6.78,
+      "word": "pun",
+      "prob": 0.959
+    },
+    {
+      "start": 6.78,
+      "end": 7.08,
+      "word": "sanggup",
+      "prob": 0.939
+    },
+    {
+      "start": 7.08,
+      "end": 7.36,
+      "word": "terbang",
+      "prob": 0.996
+    },
+    {
+      "start": 7.36,
+      "end": 7.74,
+      "word": "lewat,",
+      "prob": 0.994
+    },
+    {
+      "start": 8.0,
+      "end": 8.32,
+      "word": "tapi",
+      "prob": 0.994
+    },
+    {
+      "start": 8.32,
+      "end": 8.64,
+      "word": "tetap",
+      "prob": 0.983
+    },
+    {
+      "start": 8.64,
+      "end": 8.82,
+      "word": "nggak",
+      "prob": 0.457
+    },
+    {
+      "start": 8.82,
+      "end": 9.3,
+      "word": "nyebrang.",
+      "prob": 0.778
+    },
+    {
+      "start": 9.66,
+      "end": 10.38,
+      "word": "Rahasianya",
+      "prob": 0.903
+    },
+    {
+      "start": 10.38,
+      "end": 10.58,
+      "word": "ada",
+      "prob": 0.993
+    },
+    {
+      "start": 10.58,
+      "end": 10.74,
+      "word": "di",
+      "prob": 0.987
+    },
+    {
+      "start": 10.74,
+      "end": 10.94,
+      "word": "zaman",
+      "prob": 0.956
+    },
+    {
+      "start": 10.94,
+      "end": 11.44,
+      "word": "S20",
+      "prob": 0.61
+    },
+    {
+      "start": 11.44,
+      "end": 11.82,
+      "word": "ribu",
+      "prob": 0.761
+    },
+    {
+      "start": 11.82,
+      "end": 12.0,
+      "word": "tahun",
+      "prob": 0.999
+    },
+    {
+      "start": 12.0,
+      "end": 12.42,
+      "word": "lalu,",
+      "prob": 0.998
+    },
+    {
+      "start": 12.82,
+      "end": 13.12,
+      "word": "saat",
+      "prob": 0.98
+    },
+    {
+      "start": 13.12,
+      "end": 13.48,
+      "word": "laut",
+      "prob": 0.936
+    },
+    {
+      "start": 13.48,
+      "end": 13.92,
+      "word": "dunia",
+      "prob": 0.991
+    },
+    {
+      "start": 13.92,
+      "end": 14.34,
+      "word": "turun",
+      "prob": 0.995
+    },
+    {
+      "start": 14.34,
+      "end": 14.98,
+      "word": "120",
+      "prob": 0.993
+    },
+    {
+      "start": 14.98,
+      "end": 15.34,
+      "word": "m.",
+      "prob": 0.356
+    },
+    {
+      "start": 16.26,
+      "end": 16.98,
+      "word": "Sumatra,",
+      "prob": 0.843
+    },
+    {
+      "start": 17.68,
+      "end": 17.98,
+      "word": "Jawa,",
+      "prob": 0.936
+    },
+    {
+      "start": 18.46,
+      "end": 19.1,
+      "word": "Kalimantan,",
+      "prob": 0.977
+    },
+    {
+      "start": 19.6,
+      "end": 19.84,
+      "word": "sampai",
+      "prob": 0.987
+    },
+    {
+      "start": 19.84,
+      "end": 20.28,
+      "word": "Bali",
+      "prob": 0.995
+    },
+    {
+      "start": 20.28,
+      "end": 20.62,
+      "word": "kering",
+      "prob": 0.986
+    },
+    {
+      "start": 20.62,
+      "end": 21.02,
+      "word": "menyatu",
+      "prob": 0.888
+    },
+    {
+      "start": 21.02,
+      "end": 21.3,
+      "word": "sama",
+      "prob": 0.925
+    },
+    {
+      "start": 21.3,
+      "end": 21.58,
+      "word": "benua",
+      "prob": 0.85
+    },
+    {
+      "start": 21.58,
+      "end": 21.9,
+      "word": "Asia.",
+      "prob": 0.911
+    },
+    {
+      "start": 22.52,
+      "end": 22.84,
+      "word": "Tapi",
+      "prob": 0.988
+    },
+    {
+      "start": 22.84,
+      "end": 23.2,
+      "word": "selat",
+      "prob": 0.897
+    },
+    {
+      "start": 23.2,
+      "end": 23.62,
+      "word": "Lombok",
+      "prob": 0.975
+    },
+    {
+      "start": 23.62,
+      "end": 23.98,
+      "word": "adalah",
+      "prob": 0.877
+    },
+    {
+      "start": 23.98,
+      "end": 24.48,
+      "word": "jurang",
+      "prob": 0.833
+    },
+    {
+      "start": 24.48,
+      "end": 24.74,
+      "word": "laut",
+      "prob": 0.978
+    },
+    {
+      "start": 24.74,
+      "end": 25.14,
+      "word": "sedalam",
+      "prob": 0.681
+    },
+    {
+      "start": 25.14,
+      "end": 25.6,
+      "word": "300",
+      "prob": 0.994
+    },
+    {
+      "start": 25.6,
+      "end": 25.96,
+      "word": "m",
+      "prob": 0.672
+    },
+    {
+      "start": 25.96,
+      "end": 26.6,
+      "word": "berarus",
+      "prob": 0.678
+    },
+    {
+      "start": 26.6,
+      "end": 27.02,
+      "word": "ganas",
+      "prob": 0.787
+    },
+    {
+      "start": 27.02,
+      "end": 27.22,
+      "word": "yang",
+      "prob": 0.996
+    },
+    {
+      "start": 27.22,
+      "end": 27.42,
+      "word": "tak",
+      "prob": 0.954
+    },
+    {
+      "start": 27.42,
+      "end": 27.7,
+      "word": "pernah",
+      "prob": 0.999
+    },
+    {
+      "start": 27.7,
+      "end": 28.0,
+      "word": "kering.",
+      "prob": 0.998
+    },
+    {
+      "start": 28.0,
+      "end": 28.76,
+      "word": "Tempo",
+      "prob": 0.712
+    },
+    {
+      "start": 28.76,
+      "end": 28.92,
+      "word": "Ip",
+      "prob": 0.4
+    },
+    {
+      "start": 28.92,
+      "end": 29.1,
+      "word": "ini",
+      "prob": 0.942
+    },
+    {
+      "start": 29.1,
+      "end": 29.62,
+      "word": "mempelanus",
+      "prob": 0.606
+    },
+    {
+      "start": 29.62,
+      "end": 29.96,
+      "word": "sandara",
+      "prob": 0.599
+    },
+    {
+      "start": 29.96,
+      "end": 30.16,
+      "word": "sampai",
+      "prob": 0.945
+    },
+    {
+      "start": 30.16,
+      "end": 30.56,
+      "word": "sekarang.",
+      "prob": 0.999
+    },
+    {
+      "start": 30.9,
+      "end": 31.38,
+      "word": "Makanya.",
+      "prob": 0.941
+    }
+  ],
+  "aligned": [
+    {
+      "start": 0.0,
+      "end": 0.46,
+      "word": "Bali",
+      "prob": 0.817
+    },
+    {
+      "start": 0.46,
+      "end": 0.76,
+      "word": "ke",
+      "prob": 0.941
+    },
+    {
+      "start": 0.76,
+      "end": 1.16,
+      "word": "Lombok",
+      "prob": 0.857
+    },
+    {
+      "start": 1.16,
+      "end": 1.4,
+      "word": "cuma",
+      "prob": 0.939
+    },
+    {
+      "start": 1.4,
+      "end": 1.64,
+      "word": "tiga",
+      "prob": 0.209
+    },
+    {
+      "start": 1.64,
+      "end": 1.86,
+      "word": "puluh",
+      "prob": 0.758
+    },
+    {
+      "start": 1.86,
+      "end": 2.04,
+      "word": "lima",
+      "prob": 0.638
+    },
+    {
+      "start": 2.04,
+      "end": 2.36,
+      "word": "kilometer,",
+      "prob": 0.58
+    },
+    {
+      "start": 2.36,
+      "end": 3.4,
+      "word": "tapi",
+      "prob": 0.415
+    },
+    {
+      "start": 3.4,
+      "end": 3.8,
+      "word": "kenapa",
+      "prob": 0.989
+    },
+    {
+      "start": 3.8,
+      "end": 4.06,
+      "word": "hewan",
+      "prob": 0.851
+    },
+    {
+      "start": 4.06,
+      "end": 4.2,
+      "word": "yang",
+      "prob": 0.98
+    },
+    {
+      "start": 4.2,
+      "end": 4.4,
+      "word": "kamu",
+      "prob": 0.968
+    },
+    {
+      "start": 4.4,
+      "end": 4.74,
+      "word": "lihat",
+      "prob": 0.942
+    },
+    {
+      "start": 4.74,
+      "end": 5.12,
+      "word": "kayak",
+      "prob": 0.554
+    },
+    {
+      "start": 5.12,
+      "end": 5.44,
+      "word": "beda",
+      "prob": 0.985
+    },
+    {
+      "start": 5.44,
+      "end": 5.76,
+      "word": "planet?",
+      "prob": 0.928
+    },
+    {
+      "start": 6.28,
+      "end": 6.62,
+      "word": "Burung",
+      "prob": 0.935
+    },
+    {
+      "start": 6.62,
+      "end": 6.78,
+      "word": "pun",
+      "prob": 0.948
+    },
+    {
+      "start": 6.78,
+      "end": 7.08,
+      "word": "sanggup",
+      "prob": 0.935
+    },
+    {
+      "start": 7.08,
+      "end": 7.36,
+      "word": "terbang",
+      "prob": 0.515
+    },
+    {
+      "start": 7.36,
+      "end": 7.74,
+      "word": "lewat,",
+      "prob": 0.988
+    },
+    {
+      "start": 8.01,
+      "end": 8.34,
+      "word": "tapi",
+      "prob": 0.751,
+      "start_raw": 8.0
+    },
+    {
+      "start": 8.34,
+      "end": 8.62,
+      "word": "tetap",
+      "prob": 0.512
+    },
+    {
+      "start": 8.62,
+      "end": 8.8,
+      "word": "enggak",
+      "prob": 0.515
+    },
+    {
+      "start": 8.8,
+      "end": 9.3,
+      "word": "nyebrang!",
+      "prob": 0.777
+    },
+    {
+      "start": 9.7,
+      "end": 10.38,
+      "word": "Rahasianya",
+      "prob": 0.851
+    },
+    {
+      "start": 10.38,
+      "end": 10.58,
+      "word": "ada",
+      "prob": 0.942
+    },
+    {
+      "start": 10.58,
+      "end": 10.74,
+      "word": "di",
+      "prob": 0.985
+    },
+    {
+      "start": 10.74,
+      "end": 11.0,
+      "word": "Zaman",
+      "prob": 0.504
+    },
+    {
+      "start": 11.0,
+      "end": 11.22,
+      "word": "Es",
+      "prob": 0.003
+    },
+    {
+      "start": 11.22,
+      "end": 11.4,
+      "word": "dua",
+      "prob": 0.004
+    },
+    {
+      "start": 11.4,
+      "end": 11.6,
+      "word": "puluh",
+      "prob": 0.997
+    },
+    {
+      "start": 11.6,
+      "end": 11.82,
+      "word": "ribu",
+      "prob": 0.983
+    },
+    {
+      "start": 11.82,
+      "end": 12.08,
+      "word": "tahun",
+      "prob": 0.509
+    },
+    {
+      "start": 12.08,
+      "end": 12.42,
+      "word": "lalu,",
+      "prob": 0.996
+    },
+    {
+      "start": 12.87,
+      "end": 13.12,
+      "word": "saat",
+      "prob": 0.574,
+      "start_raw": 12.82
+    },
+    {
+      "start": 13.12,
+      "end": 13.48,
+      "word": "laut",
+      "prob": 0.925
+    },
+    {
+      "start": 13.48,
+      "end": 13.92,
+      "word": "dunia",
+      "prob": 0.99
+    },
+    {
+      "start": 13.92,
+      "end": 14.34,
+      "word": "turun",
+      "prob": 0.408
+    },
+    {
+      "start": 14.34,
+      "end": 14.76,
+      "word": "seratus",
+      "prob": 0.522
+    },
+    {
+      "start": 14.76,
+      "end": 15.0,
+      "word": "dua",
+      "prob": 0.905
+    },
+    {
+      "start": 15.0,
+      "end": 15.16,
+      "word": "puluh",
+      "prob": 0.999
+    },
+    {
+      "start": 15.16,
+      "end": 15.42,
+      "word": "meter.",
+      "prob": 0.963
+    },
+    {
+      "start": 16.55,
+      "end": 17.22,
+      "word": "Sumatera,",
+      "prob": 0.712,
+      "start_raw": 16.54
+    },
+    {
+      "start": 17.57,
+      "end": 17.96,
+      "word": "Jawa,",
+      "prob": 0.851,
+      "start_raw": 17.56
+    },
+    {
+      "start": 18.46,
+      "end": 19.1,
+      "word": "Kalimantan,",
+      "prob": 0.974
+    },
+    {
+      "start": 19.53,
+      "end": 19.84,
+      "word": "sampai",
+      "prob": 0.775,
+      "start_raw": 19.5
+    },
+    {
+      "start": 19.84,
+      "end": 20.26,
+      "word": "Bali",
+      "prob": 0.991
+    },
+    {
+      "start": 20.26,
+      "end": 20.62,
+      "word": "kering",
+      "prob": 0.976
+    },
+    {
+      "start": 20.62,
+      "end": 21.02,
+      "word": "menyatu",
+      "prob": 0.918
+    },
+    {
+      "start": 21.02,
+      "end": 21.3,
+      "word": "sama",
+      "prob": 0.989
+    },
+    {
+      "start": 21.3,
+      "end": 21.58,
+      "word": "benua",
+      "prob": 0.891
+    },
+    {
+      "start": 21.58,
+      "end": 21.92,
+      "word": "Asia,",
+      "prob": 0.899
+    },
+    {
+      "start": 22.6,
+      "end": 22.86,
+      "word": "tapi",
+      "prob": 0.707,
+      "start_raw": 22.2
+    },
+    {
+      "start": 22.86,
+      "end": 23.2,
+      "word": "Selat",
+      "prob": 0.497
+    },
+    {
+      "start": 23.2,
+      "end": 23.62,
+      "word": "Lombok",
+      "prob": 0.978
+    },
+    {
+      "start": 23.62,
+      "end": 23.96,
+      "word": "adalah",
+      "prob": 0.804
+    },
+    {
+      "start": 23.96,
+      "end": 24.48,
+      "word": "jurang",
+      "prob": 0.81
+    },
+    {
+      "start": 24.48,
+      "end": 24.74,
+      "word": "laut",
+      "prob": 0.98
+    },
+    {
+      "start": 24.74,
+      "end": 25.16,
+      "word": "sedalam",
+      "prob": 0.545
+    },
+    {
+      "start": 25.16,
+      "end": 25.48,
+      "word": "tiga",
+      "prob": 0.057
+    },
+    {
+      "start": 25.48,
+      "end": 25.78,
+      "word": "ratus",
+      "prob": 0.983
+    },
+    {
+      "start": 25.78,
+      "end": 26.0,
+      "word": "meter",
+      "prob": 0.432
+    },
+    {
+      "start": 26.0,
+      "end": 26.56,
+      "word": "berarus",
+      "prob": 0.575
+    },
+    {
+      "start": 26.56,
+      "end": 27.04,
+      "word": "ganas",
+      "prob": 0.741
+    },
+    {
+      "start": 27.04,
+      "end": 27.2,
+      "word": "yang",
+      "prob": 0.988
+    },
+    {
+      "start": 27.2,
+      "end": 27.46,
+      "word": "tak",
+      "prob": 0.018
+    },
+    {
+      "start": 27.46,
+      "end": 27.68,
+      "word": "pernah",
+      "prob": 0.999
+    },
+    {
+      "start": 27.68,
+      "end": 28.04,
+      "word": "kering!",
+      "prob": 0.994
+    },
+    {
+      "start": 28.49,
+      "end": 28.72,
+      "word": "Tembok",
+      "prob": 0.435,
+      "start_raw": 28.36
+    },
+    {
+      "start": 28.72,
+      "end": 28.9,
+      "word": "gaib",
+      "prob": 0.349
+    },
+    {
+      "start": 28.9,
+      "end": 29.1,
+      "word": "ini",
+      "prob": 0.96
+    },
+    {
+      "start": 29.1,
+      "end": 29.48,
+      "word": "membelah",
+      "prob": 0.325
+    },
+    {
+      "start": 29.48,
+      "end": 29.94,
+      "word": "Nusantara",
+      "prob": 0.746
+    },
+    {
+      "start": 29.94,
+      "end": 30.16,
+      "word": "sampai",
+      "prob": 0.708
+    },
+    {
+      "start": 30.16,
+      "end": 30.56,
+      "word": "sekarang,",
+      "prob": 0.999
+    },
+    {
+      "start": 31.05,
+      "end": 31.66,
+      "word": "makanya...",
+      "prob": 0.649,
+      "start_raw": 30.9
+    }
+  ]
+}

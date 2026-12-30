@@ -1,11 +1,12 @@
-// Deterministic Playwright image2pipe -> FFmpeg renderer for Hari 01 (1080x1920 @ 30fps, H.264 yuv420p +faststart).
-// Zero downloads, zero root edits — uses workspace playwright-core & Three.js via read-only server mapping.
+// Deterministic Playwright image2pipe -> FFmpeg renderer for Hari 01 Pass-2 + VO
+// Outputs hari-01-layar-hp-vo.mp4 (NEVER overwrites pass-1 hari-01-layar-hp.mp4!).
+// Includes Windows viewport lock (Emulation.setDeviceMetricsOverride + frame-0 PNG header assertion).
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { spawn, spawnSync } from 'node:child_process';
 import { startStaticServer, EPISODE_ROOT, WORKSPACE_ROOT } from './serve.mjs';
-import { generateAudioStem } from './generate-audio.mjs';
+import { generateAudioBundle } from './generate-audio.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(path.join(WORKSPACE_ROOT, 'node_modules', 'playwright-core'));
@@ -19,34 +20,41 @@ const TOTAL_FRAMES = Math.round(DURATION * FPS);
 
 const args = process.argv.slice(2);
 const has = (f) => args.includes(f);
+const getOpt = (prefix, fallback) => {
+  const found = args.find((a) => a.startsWith(prefix));
+  return found ? found.slice(prefix.length) : fallback;
+};
+
 const isStills = has('--stills');
 const showSafe = has('--safe');
 const forceSoftware = has('--software');
 const skipAudio = has('--skip-audio');
+const outName = getOpt('--out=', 'hari-01-layar-hp-vo.mp4');
 
 const TMP_DIR = path.join(EPISODE_ROOT, '.tmp-render');
-const STILLS_DIR = path.join(EPISODE_ROOT, 'stills-preview');
-const STEM_PATH = path.join(EPISODE_ROOT, 'stem-musik-sfx.wav');
-const VIDEO_PATH = path.join(EPISODE_ROOT, 'hari-01-layar-hp.mp4');
+const STILLS_DIR = path.join(EPISODE_ROOT, 'stills-vo');
+const MIX_PATH = path.join(EPISODE_ROOT, 'audio', 'mix-final.wav');
+const VIDEO_PATH = path.join(EPISODE_ROOT, outName);
 const SHEET_PATH = path.join(EPISODE_ROOT, 'contact-sheet.jpg');
 
+// Keyframes aligned to retimed VO shots (27.80s)
 const PREVIEW_SHOTS = [
   { name: '01_hook_f0', t: 0.00 },
-  { name: '02_hook_hitstop', t: 0.75 },
-  { name: '03_hammer_hit', t: 1.50 },
-  { name: '04_knee_drop', t: 3.15 },
-  { name: '05_knee_impact', t: 3.96 },
-  { name: '06_breakdown', t: 5.45 },
-  { name: '07_slice_laser', t: 6.75 },
-  { name: '08_slice_labels', t: 7.90 },
-  { name: '09_flat_indenter', t: 9.28 },
-  { name: '10_corner_vuln', t: 12.85 },
-  { name: '11_sand_macro', t: 15.10 },
-  { name: '12_breach_boom', t: 15.92 },
-  { name: '13_shard_cascade', t: 18.45 },
-  { name: '14_graph_mid', t: 21.40 },
-  { name: '15_graph_land', t: 23.05 },
-  { name: '16_cta_split', t: 25.45 },
+  { name: '02_hook_hitstop', t: 0.61 },
+  { name: '03_hammer_hit', t: 1.14 },
+  { name: '04_knee_drop', t: 2.75 },
+  { name: '05_knee_impact', t: 3.40 },
+  { name: '06_breakdown', t: 5.35 },
+  { name: '07_slice_laser', t: 6.85 },
+  { name: '08_slice_labels', t: 8.20 },
+  { name: '09_flat_indenter', t: 9.88 },
+  { name: '10_corner_vuln', t: 14.05 },
+  { name: '11_sand_macro', t: 15.88 },
+  { name: '12_breach_boom', t: 16.70 },
+  { name: '13_shard_cascade', t: 19.35 },
+  { name: '14_graph_mid', t: 22.45 },
+  { name: '15_graph_land', t: 23.55 },
+  { name: '16_cta_split', t: 26.25 },
 ];
 
 function findBrowserExecutable() {
@@ -65,8 +73,8 @@ function findBrowserExecutable() {
   candidates.push(
     'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
     'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
-    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
-    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe'
+    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
   );
   return candidates.find((p) => p && fs.existsSync(p)) || null;
 }
@@ -82,6 +90,8 @@ async function launchBrowser(exe, useSoftware) {
     deviceScaleFactor: 1,
     args: [
       ...glArgs,
+      '--window-size=1200,2100',
+      '--force-device-scale-factor=1',
       '--disable-dev-shm-usage',
       '--no-first-run',
       '--no-default-browser-check',
@@ -97,6 +107,10 @@ async function main() {
   const exe = findBrowserExecutable();
   if (!exe) throw new Error('No Chrome/Chromium/Edge binary found.');
   if (spawnSync('ffmpeg', ['-version']).status !== 0) throw new Error('FFmpeg not found on PATH.');
+
+  if (path.resolve(VIDEO_PATH) === path.resolve(EPISODE_ROOT, 'hari-01-layar-hp.mp4')) {
+    throw new Error('Refusing to overwrite pass-1 hari-01-layar-hp.mp4!');
+  }
 
   fs.mkdirSync(TMP_DIR, { recursive: true });
   process.env.TMP = TMP_DIR;
@@ -135,6 +149,15 @@ async function main() {
     console.log(`WebGL (${useSoftware ? 'software' : 'gpu'}): ${glInfo}`);
 
     const cdp = await page.context().newCDPSession(page);
+    await page.setViewportSize({ width: W, height: H });
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: W,
+      height: H,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    const vpCheck = await page.evaluate(() => ({ w: window.innerWidth, h: window.innerHeight }));
+    console.log(`Viewport locked: ${vpCheck.w}x${vpCheck.h}`);
 
     async function captureFrame(t, fmt = 'png') {
       const info = await page.evaluate(
@@ -144,9 +167,19 @@ async function main() {
         }),
         t
       );
-      const opts = fmt === 'jpeg' ? { format: 'jpeg', quality: 95 } : { format: 'png', optimizeForSpeed: true };
+      const opts = fmt === 'jpeg'
+        ? { format: 'jpeg', quality: 95, captureBeyondViewport: true, clip: { x: 0, y: 0, width: W, height: H, scale: 1 } }
+        : { format: 'png', optimizeForSpeed: true, captureBeyondViewport: true, clip: { x: 0, y: 0, width: W, height: H, scale: 1 } };
       const { data } = await cdp.send('Page.captureScreenshot', opts);
-      return { buf: Buffer.from(data, 'base64'), info };
+      const buf = Buffer.from(data, 'base64');
+      if (t === 0 && fmt === 'png' && buf.length > 24) {
+        const pw = buf.readUInt32BE(16);
+        const ph = buf.readUInt32BE(20);
+        if (pw !== W || ph !== H) {
+          throw new Error(`Frame 0 PNG size mismatch: got ${pw}x${ph}, expected ${W}x${H}`);
+        }
+      }
+      return { buf, info };
     }
 
     if (isStills) {
@@ -154,30 +187,25 @@ async function main() {
       console.log(`Capturing ${PREVIEW_SHOTS.length} preview stills to ${STILLS_DIR}...`);
       for (const s of PREVIEW_SHOTS) {
         const { buf, info } = await captureFrame(s.t, 'png');
-        const out = path.join(STILLS_DIR, `${s.name}.png`);
-        fs.writeFileSync(out, buf);
+        fs.writeFileSync(path.join(STILLS_DIR, `${s.name}.png`), buf);
         console.log(`  [${s.name}] t=${s.t.toFixed(2)}s shot=${info.shot} cap="${info.caption}"`);
       }
-      // Build 4x4 contact sheet from preview stills
       const tileArgs = ['-y', '-v', 'error'];
       for (const s of PREVIEW_SHOTS) tileArgs.push('-i', path.join(STILLS_DIR, `${s.name}.png`));
       const filterStr =
-        PREVIEW_SHOTS.map((_, i) => `[${i}:v]scale=270:480[v${i}]`).join(';') +
-        ';' +
+        PREVIEW_SHOTS.map((_, i) => `[${i}:v]scale=270:480[v${i}]`).join(';') + ';' +
         PREVIEW_SHOTS.map((_, i) => `[v${i}]`).join('') +
         'xstack=inputs=16:layout=0_0|270_0|540_0|810_0|0_480|270_480|540_480|810_480|0_960|270_960|540_960|810_960|0_1440|270_1440|540_1440|810_1440[out]';
-      tileArgs.push('-filter_complex', filterStr, '-map', '[out]', '-q:v', '3', SHEET_PATH);
-      if (spawnSync('ffmpeg', tileArgs, { stdio: 'inherit' }).status === 0) {
-        console.log(`Contact sheet saved: ${SHEET_PATH}`);
-      }
+      tileArgs.push('-filter_complex', filterStr, '-map', '[out]', '-q:v', '3', path.join(STILLS_DIR, 'preview-sheet.jpg'));
+      spawnSync('ffmpeg', tileArgs, { stdio: 'inherit' });
       if (pageErrors.length || consoleErrors.length) console.warn('Browser errors:', { pageErrors, consoleErrors });
       return;
     }
 
-    if (!skipAudio || !fs.existsSync(STEM_PATH)) {
-      console.log('Generating normalized 48 kHz stereo music+SFX stem...');
-      const aInfo = generateAudioStem(STEM_PATH);
-      console.log(`  stem: ${aInfo.outPath} (${(aInfo.bytes / 1024 / 1024).toFixed(2)} MB)`);
+    if (!skipAudio || !fs.existsSync(MIX_PATH)) {
+      console.log('Generating retimed stems + VO-ducked normalized mix...');
+      const aInfo = generateAudioBundle();
+      console.log(`  mix: ${aInfo.mixFinalPath} (${(aInfo.bytesMix / 1024 / 1024).toFixed(2)} MB, VO-over-Music=+${aInfo.snrDb} dB)`);
     }
 
     const ffArgs = [
@@ -186,7 +214,7 @@ async function main() {
       '-framerate', String(FPS),
       '-c:v', 'png',
       '-i', '-',
-      '-i', STEM_PATH,
+      '-i', MIX_PATH,
       '-map', '0:v:0',
       '-map', '1:a:0',
       '-c:v', 'libx264',
@@ -194,7 +222,6 @@ async function main() {
       '-crf', '17',
       '-pix_fmt', 'yuv420p',
       '-r', String(FPS),
-      '-af', 'volume=-0.9dB',
       '-c:a', 'aac',
       '-b:a', '256k',
       '-ar', '48000',
@@ -228,8 +255,8 @@ async function main() {
 
     if (pageErrors.length || consoleErrors.length) console.warn('Browser errors:', { pageErrors, consoleErrors });
 
-    // Rebuild final 4x4 contact sheet directly from encoded MP4 at exact keyframe timestamps!
-    const sheetTimes = [0.0, 0.75, 1.50, 3.15, 3.96, 5.45, 6.75, 7.90, 9.28, 12.85, 15.10, 15.92, 18.45, 21.40, 23.05, 25.45];
+    // Rebuild contact-sheet.jpg directly from final encoded MP4!
+    const sheetTimes = PREVIEW_SHOTS.map((s) => s.t);
     const tmpSheetDir = path.join(TMP_DIR, 'sheet');
     fs.mkdirSync(tmpSheetDir, { recursive: true });
     sheetTimes.forEach((st, idx) => {

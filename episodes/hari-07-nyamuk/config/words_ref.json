@@ -1,0 +1,285 @@
+{
+  "schema": "hari-07-vo-rms-v1",
+  "sourceAudio": "episodes/vo-hari-07-nyamuk.wav",
+  "timedAudio": "audio/vo_timed.wav",
+  "timeStretch": 1.0,
+  "duration": 31.6,
+  "lastSpeechEnd": 31.315,
+  "deadTailSec": 0.285,
+  "captions": [
+    {
+      "start": 0.055,
+      "end": 1.040,
+      "tokens": [
+        { "text": "JARUM", "color": "white" },
+        { "text": "SUNTIK", "color": "white" },
+        { "text": "DOKTER", "color": "gold" }
+      ]
+    },
+    {
+      "start": 1.040,
+      "end": 1.760,
+      "tokens": [
+        { "text": "LANGSUNG", "color": "white" },
+        { "text": "BIKIN", "color": "white" }
+      ]
+    },
+    {
+      "start": 1.760,
+      "end": 2.660,
+      "tokens": [
+        { "text": "KAMU", "color": "white" },
+        { "text": "MERINGIS", "color": "red" }
+      ]
+    },
+    {
+      "start": 2.855,
+      "end": 3.360,
+      "tokens": [
+        { "text": "TAPI", "color": "white" },
+        { "text": "KOK", "color": "white" }
+      ]
+    },
+    {
+      "start": 3.360,
+      "end": 4.130,
+      "tokens": [
+        { "text": "GIGITAN", "color": "white" },
+        { "text": "NYAMUK", "color": "gold" }
+      ]
+    },
+    {
+      "start": 4.130,
+      "end": 4.780,
+      "tokens": [
+        { "text": "NGGAK", "color": "cyan" },
+        { "text": "KERASA", "color": "cyan" }
+      ]
+    },
+    {
+      "start": 4.780,
+      "end": 5.380,
+      "tokens": [
+        { "text": "SAMA", "color": "white" },
+        { "text": "SEKALI?", "color": "white" }
+      ]
+    },
+    {
+      "start": 5.815,
+      "end": 6.995,
+      "tokens": [
+        { "text": "MULUT", "color": "white" },
+        { "text": "NYAMUK", "color": "gold" }
+      ]
+    },
+    {
+      "start": 6.995,
+      "end": 7.660,
+      "tokens": [
+        { "text": "TERNYATA", "color": "white" }
+      ]
+    },
+    {
+      "start": 7.660,
+      "end": 8.520,
+      "tokens": [
+        { "text": "BUKAN", "color": "red" },
+        { "text": "1", "color": "red" },
+        { "text": "JARUM!", "color": "red" }
+      ]
+    },
+    {
+      "start": 8.675,
+      "end": 9.720,
+      "tokens": [
+        { "text": "TAPI", "color": "white" },
+        { "text": "6", "color": "gold" },
+        { "text": "PISAU", "color": "gold" }
+      ]
+    },
+    {
+      "start": 9.720,
+      "end": 10.500,
+      "tokens": [
+        { "text": "BEDAH", "color": "cyan" },
+        { "text": "MIKRO!", "color": "cyan" }
+      ]
+    },
+    {
+      "start": 10.845,
+      "end": 11.480,
+      "tokens": [
+        { "text": "SAAT", "color": "white" },
+        { "text": "MENDARAT", "color": "white" }
+      ]
+    },
+    {
+      "start": 11.480,
+      "end": 12.220,
+      "tokens": [
+        { "text": "DI", "color": "white" },
+        { "text": "KULIT", "color": "gold" },
+        { "text": "KAMU", "color": "white" }
+      ]
+    },
+    {
+      "start": 12.465,
+      "end": 13.020,
+      "tokens": [
+        { "text": "SARUNG", "color": "white" },
+        { "text": "LUARNYA", "color": "cyan" }
+      ]
+    },
+    {
+      "start": 13.020,
+      "end": 13.565,
+      "tokens": [
+        { "text": "MENEKUK", "color": "gold" }
+      ]
+    },
+    {
+      "start": 13.565,
+      "end": 14.420,
+      "tokens": [
+        { "text": "BUAT", "color": "white" },
+        { "text": "MENYANGGA", "color": "white" }
+      ]
+    },
+    {
+      "start": 14.815,
+      "end": 15.580,
+      "tokens": [
+        { "text": "LALU", "color": "white" },
+        { "text": "2", "color": "gold" },
+        { "text": "PISAU", "color": "gold" }
+      ]
+    },
+    {
+      "start": 15.580,
+      "end": 16.460,
+      "tokens": [
+        { "text": "BERGERIGI", "color": "gold" },
+        { "text": "HALUSNYA", "color": "white" }
+      ]
+    },
+    {
+      "start": 16.460,
+      "end": 17.285,
+      "tokens": [
+        { "text": "MENGGERGAJI", "color": "gold" },
+        { "text": "KULIT", "color": "white" }
+      ]
+    },
+    {
+      "start": 17.285,
+      "end": 18.600,
+      "tokens": [
+        { "text": "15", "color": "cyan" },
+        { "text": "KALI/DTK", "color": "cyan" }
+      ]
+    },
+    {
+      "start": 18.830,
+      "end": 19.740,
+      "tokens": [
+        { "text": "DENGAN", "color": "white" },
+        { "text": "GAYA", "color": "white" },
+        { "text": "CUMA", "color": "white" }
+      ]
+    },
+    {
+      "start": 19.740,
+      "end": 21.180,
+      "tokens": [
+        { "text": "18", "color": "cyan" },
+        { "text": "MIKRONEWTON", "color": "cyan" }
+      ]
+    },
+    {
+      "start": 21.500,
+      "end": 22.360,
+      "tokens": [
+        { "text": "100.000×", "color": "gold" }
+      ]
+    },
+    {
+      "start": 22.360,
+      "end": 23.120,
+      "tokens": [
+        { "text": "LEBIH", "color": "white" },
+        { "text": "RINGAN", "color": "cyan" }
+      ]
+    },
+    {
+      "start": 23.120,
+      "end": 23.860,
+      "tokens": [
+        { "text": "JARUM", "color": "white" },
+        { "text": "MEDIS", "color": "red" }
+      ]
+    },
+    {
+      "start": 24.015,
+      "end": 25.140,
+      "tokens": [
+        { "text": "SARAF", "color": "white" },
+        { "text": "NYERI", "color": "cyan" },
+        { "text": "KAMU", "color": "white" }
+      ]
+    },
+    {
+      "start": 25.140,
+      "end": 26.260,
+      "tokens": [
+        { "text": "GAGAL", "color": "red" },
+        { "text": "DETEKSI!", "color": "red" }
+      ]
+    },
+    {
+      "start": 26.880,
+      "end": 27.660,
+      "tokens": [
+        { "text": "JUJUR,", "color": "gold" }
+      ]
+    },
+    {
+      "start": 27.660,
+      "end": 28.500,
+      "tokens": [
+        { "text": "PALING", "color": "white" },
+        { "text": "BIKIN", "color": "white" }
+      ]
+    },
+    {
+      "start": 28.500,
+      "end": 29.100,
+      "tokens": [
+        { "text": "EMOSI", "color": "red" },
+        { "text": "ITU", "color": "white" }
+      ]
+    },
+    {
+      "start": 29.100,
+      "end": 29.880,
+      "tokens": [
+        { "text": "BEKAS", "color": "white" },
+        { "text": "GATALNYA", "color": "red" }
+      ]
+    },
+    {
+      "start": 29.880,
+      "end": 30.680,
+      "tokens": [
+        { "text": "ATAU", "color": "white" },
+        { "text": "SUARA", "color": "white" }
+      ]
+    },
+    {
+      "start": 30.680,
+      "end": 31.420,
+      "tokens": [
+        { "text": "BERDENGUNGNYA?", "color": "gold" }
+      ]
+    }
+  ]
+}

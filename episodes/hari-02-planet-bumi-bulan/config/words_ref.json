@@ -1,203 +1,351 @@
 {
-  "schema": "short-studio.words_ref.v1",
+  "schema": "short-studio.words_ref.v2",
   "episodeId": "hari-02-planet-bumi-bulan",
-  "status": "estimated_no_vo",
-  "voiceoverNote": "Estimasi ~2.9 kata/dtk dari naskah acuan BRIEF-HARI-02.md. Ketika VO asli direkam, ganti array `beats` dengan output faster-whisper word timestamps — tanpa perlu mengubah kode scene/animasi.",
-  "scriptVo": "Semua planet di tata surya ternyata muat kalau dijajarkan di antara Bumi dan Bulan. Terdengar mustahil, kan? Apalagi Jupiter saja ukurannya ratusan kali Bumi. Tapi jarak terjauh Bumi ke Bulan itu sekitar empat ratus lima ribu lima ratus kilometer. Kalau tujuh planet lain dijumlahkan diameternya, totalnya cuma tiga ratus delapan puluh ribu kilometer. [JEDA SFX 0.50s] Bahkan Bumi pun masih muat menyelip! Jadi ruang kosong langit itu jauh lebih gila dari yang kita kira, sampai...",
+  "status": "synced_vo_rms_verified",
+  "sourceAudio": "audio/vo_timed.wav",
+  "rawSourceAudio": "../vo-hari-02-planet.wav",
+  "stretchFactor": 1.0,
+  "trimLeadSec": 0.11,
+  "voiceoverNote": "Synced 1.00x (zero time-stretch) dari episodes/vo-hari-02-planet.wav via faster-whisper small (language='id') + koreksi onset/offset RMS 10 ms (-42/-38 dB). Toleransi sinkronisasi caption <= ±0,06 dtk.",
+  "scriptVo": "Semua planet di tata surya ternyata muat kalau dijajarkan di antara Bumi dan Bulan. Terdengar mustahil buat kamu, kan? Apalagi lebar Jupiter saja sebelas kali Bumi. Tapi saat Bulan di titik terjauhnya, jaraknya tembus empat ratus lima ribu lima ratus kilometer. Kalau diameter tujuh planet lain dijumlahkan, totalnya cuma tiga ratus delapan puluh ribu kilometer. Bahkan kembaran Bumi kamu pun masih muat ikut menyelip, dengan sisa empat ribu kilometer lebih. Jadi ruang kosong langit malam segila itu, sampai-sampai...",
   "colorTokens": {
     "white": "#FFFFFF",
     "cyan": "#38E8FF",
     "gold": "#FFD147",
     "red": "#FF4B4B"
   },
-  "lastWordEnd": 26.56,
-  "videoEnd": 26.80,
+  "sfxPocket": {
+    "start": 23.81,
+    "vacuumStart": 19.995,
+    "vacuumEnd": 20.08,
+    "end": 24.63,
+    "label": "neptune_spare_room_reveal_and_jupiter_vacuum_lock"
+  },
+  "lastWordEnd": 34.02,
+  "videoEnd": 34.2,
+  "deadTail": 0.18,
   "beats": [
     {
-      "start": 0.00,
-      "end": 1.05,
+      "id": 1,
+      "start": 0.0,
+      "end": 1.1,
       "tokens": [
-        { "text": "SEMUA PLANET", "color": "cyan", "start": 0.00, "end": 0.72 },
-        { "text": "DI", "color": "white", "start": 0.72, "end": 1.05 }
+        { "text": "SEMUA PLANET", "color": "cyan", "start": 0.04, "end": 0.9 },
+        { "text": "DI", "color": "white", "start": 0.9, "end": 1.1 }
       ]
     },
     {
-      "start": 1.05,
-      "end": 2.02,
+      "id": 2,
+      "start": 1.1,
+      "end": 1.94,
       "tokens": [
-        { "text": "TATA SURYA", "color": "white", "start": 1.05, "end": 2.02 }
+        { "text": "TATA SURYA", "color": "white", "start": 1.14, "end": 1.9 }
       ]
     },
     {
-      "start": 2.02,
+      "id": 3,
+      "start": 2.08,
       "end": 2.86,
       "tokens": [
-        { "text": "TERNYATA", "color": "white", "start": 2.02, "end": 2.45 },
-        { "text": "MUAT", "color": "cyan", "start": 2.45, "end": 2.86 }
+        { "text": "TERNYATA", "color": "white", "start": 2.08, "end": 2.46 },
+        { "text": "MUAT", "color": "cyan", "start": 2.46, "end": 2.86 }
       ]
     },
     {
+      "id": 4,
       "start": 2.86,
-      "end": 3.74,
+      "end": 3.66,
       "tokens": [
-        { "text": "DIJAJARKAN", "color": "white", "start": 2.86, "end": 3.45 },
-        { "text": "ANTARA", "color": "white", "start": 3.45, "end": 3.74 }
+        { "text": "KALAU", "color": "white", "start": 2.86, "end": 3.08 },
+        { "text": "DIJAJARKAN", "color": "white", "start": 3.08, "end": 3.66 }
       ]
     },
     {
-      "start": 3.74,
-      "end": 4.66,
+      "id": 5,
+      "start": 3.66,
+      "end": 4.3,
       "tokens": [
-        { "text": "BUMI & BULAN", "color": "gold", "start": 3.74, "end": 4.66 }
+        { "text": "DI ANTARA", "color": "white", "start": 3.66, "end": 4.3 }
       ]
     },
     {
-      "start": 4.76,
-      "end": 5.75,
+      "id": 6,
+      "start": 4.3,
+      "end": 5.32,
       "tokens": [
-        { "text": "TERDENGAR", "color": "white", "start": 4.76, "end": 5.20 },
-        { "text": "MUSTAHIL?", "color": "red", "start": 5.20, "end": 5.75 }
+        { "text": "BUMI", "color": "cyan", "start": 4.3, "end": 4.62 },
+        { "text": "& BULAN!", "color": "gold", "start": 4.62, "end": 5.31 }
       ]
     },
     {
-      "start": 5.78,
-      "end": 6.72,
+      "id": 7,
+      "start": 6.1,
+      "end": 7.02,
       "tokens": [
-        { "text": "APALAGI", "color": "white", "start": 5.78, "end": 6.18 },
-        { "text": "JUPITER", "color": "gold", "start": 6.18, "end": 6.72 }
+        { "text": "TERDENGAR", "color": "white", "start": 6.1, "end": 6.46 },
+        { "text": "MUSTAHIL", "color": "red", "start": 6.46, "end": 7.02 }
       ]
     },
     {
-      "start": 6.72,
-      "end": 7.56,
+      "id": 8,
+      "start": 7.02,
+      "end": 7.8,
       "tokens": [
-        { "text": "UKURANNYA", "color": "white", "start": 6.72, "end": 7.18 },
-        { "text": "RATUSAN", "color": "red", "start": 7.18, "end": 7.56 }
+        { "text": "BUAT KAMU,", "color": "white", "start": 7.02, "end": 7.44 },
+        { "text": "KAN?", "color": "gold", "start": 7.44, "end": 7.77 }
       ]
     },
     {
-      "start": 7.56,
-      "end": 8.42,
+      "id": 9,
+      "start": 8.38,
+      "end": 9.14,
       "tokens": [
-        { "text": "KALI", "color": "white", "start": 7.56, "end": 7.90 },
-        { "text": "BUMI", "color": "cyan", "start": 7.90, "end": 8.42 }
+        { "text": "APALAGI", "color": "white", "start": 8.38, "end": 8.84 },
+        { "text": "LEBAR", "color": "white", "start": 8.84, "end": 9.14 }
       ]
     },
     {
-      "start": 8.58,
-      "end": 9.52,
+      "id": 10,
+      "start": 9.14,
+      "end": 9.88,
       "tokens": [
-        { "text": "TAPI", "color": "white", "start": 8.58, "end": 8.86 },
-        { "text": "JARAK", "color": "white", "start": 8.86, "end": 9.16 },
-        { "text": "TERJAUH", "color": "cyan", "start": 9.16, "end": 9.52 }
+        { "text": "JUPITER", "color": "gold", "start": 9.14, "end": 9.48 },
+        { "text": "SAJA", "color": "white", "start": 9.48, "end": 9.88 }
       ]
     },
     {
-      "start": 9.52,
-      "end": 10.52,
+      "id": 11,
+      "start": 9.88,
+      "end": 10.96,
       "tokens": [
-        { "text": "BUMI KE BULAN", "color": "white", "start": 9.52, "end": 10.52 }
+        { "text": "11×", "color": "gold", "start": 9.88, "end": 10.32 },
+        { "text": "LEBAR BUMI", "color": "cyan", "start": 10.32, "end": 10.96 }
       ]
     },
     {
-      "start": 10.52,
-      "end": 11.35,
+      "id": 12,
+      "start": 11.63,
+      "end": 12.42,
       "tokens": [
-        { "text": "SEKITAR", "color": "white", "start": 10.52, "end": 11.02 },
-        { "text": "APOGEE", "color": "cyan", "start": 11.02, "end": 11.35 }
+        { "text": "TAPI SAAT", "color": "white", "start": 11.63, "end": 12.04 },
+        { "text": "BULAN", "color": "gold", "start": 12.04, "end": 12.42 }
       ]
     },
     {
-      "start": 11.35,
-      "end": 13.56,
+      "id": 13,
+      "start": 12.42,
+      "end": 13.57,
       "tokens": [
-        { "text": "405.500 KM", "color": "gold", "start": 11.35, "end": 13.56 }
+        { "text": "DI TITIK", "color": "white", "start": 12.42, "end": 12.82 },
+        { "text": "TERJAUHNYA", "color": "cyan", "start": 12.82, "end": 13.57 }
       ]
     },
     {
-      "start": 13.76,
-      "end": 14.95,
+      "id": 14,
+      "start": 13.91,
+      "end": 14.64,
       "tokens": [
-        { "text": "7 PLANET", "color": "cyan", "start": 13.76, "end": 14.42 },
-        { "text": "LAIN", "color": "white", "start": 14.42, "end": 14.95 }
+        { "text": "JARAKNYA", "color": "white", "start": 13.91, "end": 14.32 },
+        { "text": "TEMBUS", "color": "white", "start": 14.32, "end": 14.64 }
       ]
     },
     {
-      "start": 14.95,
-      "end": 16.05,
+      "id": 15,
+      "start": 14.64,
+      "end": 17.05,
       "tokens": [
-        { "text": "DIJUMLAHKAN", "color": "white", "start": 14.95, "end": 15.55 },
-        { "text": "DIAMETERNYA", "color": "white", "start": 15.55, "end": 16.05 }
+        { "text": "405.500 KM", "color": "gold", "start": 14.64, "end": 17.05 }
       ]
     },
     {
-      "start": 16.05,
-      "end": 16.92,
+      "id": 16,
+      "start": 18.23,
+      "end": 19.28,
       "tokens": [
-        { "text": "TOTALNYA", "color": "white", "start": 16.05, "end": 16.48 },
-        { "text": "CUMA", "color": "white", "start": 16.48, "end": 16.92 }
+        { "text": "KALAU DIAMETER", "color": "white", "start": 18.23, "end": 18.8 },
+        { "text": "7", "color": "cyan", "start": 18.8, "end": 19.28 }
       ]
     },
     {
-      "start": 16.92,
-      "end": 18.82,
+      "id": 17,
+      "start": 19.28,
+      "end": 20.68,
       "tokens": [
-        { "text": "380.000 KM", "color": "gold", "start": 16.92, "end": 18.82 }
+        { "text": "PLANET LAIN", "color": "cyan", "start": 19.28, "end": 19.8 },
+        { "text": "DIJUMLAHKAN", "color": "white", "start": 19.8, "end": 20.68 }
       ]
     },
     {
-      "start": 19.38,
-      "end": 20.15,
+      "id": 18,
+      "start": 21.04,
+      "end": 21.68,
       "tokens": [
-        { "text": "BAHKAN", "color": "white", "start": 19.38, "end": 19.72 },
-        { "text": "BUMI PUN", "color": "gold", "start": 19.72, "end": 20.15 }
+        { "text": "TOTALNYA", "color": "white", "start": 21.04, "end": 21.44 },
+        { "text": "CUMA", "color": "white", "start": 21.44, "end": 21.68 }
       ]
     },
     {
-      "start": 20.15,
-      "end": 21.78,
+      "id": 19,
+      "start": 21.68,
+      "end": 23.81,
       "tokens": [
-        { "text": "MASIH MUAT", "color": "cyan", "start": 20.15, "end": 21.05 },
-        { "text": "MENYELIP!", "color": "white", "start": 21.05, "end": 21.78 }
+        { "text": "380.000 KM", "color": "gold", "start": 21.68, "end": 23.81 }
       ]
     },
     {
-      "start": 21.95,
-      "end": 23.08,
+      "id": 20,
+      "start": 24.63,
+      "end": 25.72,
       "tokens": [
-        { "text": "JADI", "color": "white", "start": 21.95, "end": 22.30 },
-        { "text": "RUANG KOSONG", "color": "cyan", "start": 22.30, "end": 23.08 }
+        { "text": "BAHKAN", "color": "white", "start": 24.63, "end": 25.12 },
+        { "text": "KEMBARAN BUMI", "color": "gold", "start": 25.12, "end": 25.72 }
       ]
     },
     {
-      "start": 23.08,
-      "end": 24.08,
+      "id": 21,
+      "start": 25.72,
+      "end": 26.22,
       "tokens": [
-        { "text": "LANGIT ITU", "color": "white", "start": 23.08, "end": 24.08 }
+        { "text": "KAMU PUN", "color": "white", "start": 25.72, "end": 26.22 }
       ]
     },
     {
-      "start": 24.08,
-      "end": 25.12,
+      "id": 22,
+      "start": 26.22,
+      "end": 26.82,
       "tokens": [
-        { "text": "JAUH", "color": "white", "start": 24.08, "end": 24.48 },
-        { "text": "LEBIH GILA", "color": "red", "start": 24.48, "end": 25.12 }
+        { "text": "MASIH MUAT", "color": "cyan", "start": 26.22, "end": 26.82 }
       ]
     },
     {
-      "start": 25.12,
-      "end": 26.02,
+      "id": 23,
+      "start": 26.82,
+      "end": 27.5,
       "tokens": [
-        { "text": "DARI YANG", "color": "white", "start": 25.12, "end": 25.56 },
-        { "text": "KITA KIRA", "color": "white", "start": 25.56, "end": 26.02 }
+        { "text": "IKUT", "color": "white", "start": 26.82, "end": 27.02 },
+        { "text": "MENYELIP!", "color": "gold", "start": 27.02, "end": 27.49 }
       ]
     },
     {
-      "start": 26.02,
-      "end": 26.56,
+      "id": 24,
+      "start": 27.75,
+      "end": 27.96,
       "tokens": [
-        { "text": "SAMPAI...", "color": "cyan", "start": 26.02, "end": 26.56 }
+        { "text": "DENGAN", "color": "white", "start": 27.75, "end": 27.96 }
+      ]
+    },
+    {
+      "id": 25,
+      "start": 27.96,
+      "end": 29.67,
+      "tokens": [
+        { "text": "SISA 4.640 KM", "color": "cyan", "start": 27.96, "end": 29.26 },
+        { "text": "LEBIH!", "color": "white", "start": 29.26, "end": 29.67 }
+      ]
+    },
+    {
+      "id": 26,
+      "start": 30.74,
+      "end": 31.64,
+      "tokens": [
+        { "text": "JADI", "color": "white", "start": 30.74, "end": 30.96 },
+        { "text": "RUANG KOSONG", "color": "cyan", "start": 30.96, "end": 31.64 }
+      ]
+    },
+    {
+      "id": 27,
+      "start": 31.64,
+      "end": 32.22,
+      "tokens": [
+        { "text": "LANGIT MALAM", "color": "white", "start": 31.64, "end": 32.22 }
+      ]
+    },
+    {
+      "id": 28,
+      "start": 32.22,
+      "end": 32.95,
+      "tokens": [
+        { "text": "SEGILA", "color": "red", "start": 32.22, "end": 32.6 },
+        { "text": "ITU,", "color": "white", "start": 32.6, "end": 32.95 }
+      ]
+    },
+    {
+      "id": 29,
+      "start": 33.23,
+      "end": 34.04,
+      "tokens": [
+        { "text": "SAMPAI-SAMPAI...", "color": "cyan", "start": 33.23, "end": 34.02 }
       ]
     }
+  ],
+  "words": [
+    { "word": "Semua", "start": 0.04, "end": 0.52, "rmsOnsetVerified": true },
+    { "word": "planet", "start": 0.52, "end": 0.9, "rmsOnsetVerified": false },
+    { "word": "di", "start": 0.9, "end": 1.14, "rmsOnsetVerified": false },
+    { "word": "tata", "start": 1.14, "end": 1.38, "rmsOnsetVerified": false },
+    { "word": "surya", "start": 1.38, "end": 1.9, "rmsOnsetVerified": true },
+    { "word": "ternyata", "start": 2.08, "end": 2.46, "rmsOnsetVerified": true },
+    { "word": "muat", "start": 2.46, "end": 2.86, "rmsOnsetVerified": false },
+    { "word": "kalau", "start": 2.86, "end": 3.08, "rmsOnsetVerified": false },
+    { "word": "dijajarkan", "start": 3.08, "end": 3.66, "rmsOnsetVerified": false },
+    { "word": "di", "start": 3.66, "end": 3.98, "rmsOnsetVerified": false },
+    { "word": "antara", "start": 3.98, "end": 4.3, "rmsOnsetVerified": false },
+    { "word": "Bumi", "start": 4.3, "end": 4.62, "rmsOnsetVerified": false },
+    { "word": "dan", "start": 4.62, "end": 4.86, "rmsOnsetVerified": false },
+    { "word": "Bulan.", "start": 4.86, "end": 5.31, "rmsOnsetVerified": true },
+    { "word": "Terdengar", "start": 6.1, "end": 6.46, "rmsOnsetVerified": true },
+    { "word": "mustahil", "start": 6.46, "end": 7.02, "rmsOnsetVerified": false },
+    { "word": "buat", "start": 7.02, "end": 7.2, "rmsOnsetVerified": false },
+    { "word": "kamu,", "start": 7.2, "end": 7.44, "rmsOnsetVerified": false },
+    { "word": "kan?", "start": 7.44, "end": 7.77, "rmsOnsetVerified": true },
+    { "word": "Apalagi", "start": 8.38, "end": 8.84, "rmsOnsetVerified": true },
+    { "word": "lebar", "start": 8.84, "end": 9.14, "rmsOnsetVerified": false },
+    { "word": "Jupiter", "start": 9.14, "end": 9.48, "rmsOnsetVerified": false },
+    { "word": "saja", "start": 9.48, "end": 9.88, "rmsOnsetVerified": false },
+    { "word": "sebelas", "start": 9.88, "end": 10.32, "rmsOnsetVerified": false },
+    { "word": "kali", "start": 10.32, "end": 10.52, "rmsOnsetVerified": false },
+    { "word": "Bumi.", "start": 10.52, "end": 10.96, "rmsOnsetVerified": true },
+    { "word": "Tapi", "start": 11.63, "end": 11.84, "rmsOnsetVerified": true },
+    { "word": "saat", "start": 11.84, "end": 12.04, "rmsOnsetVerified": false },
+    { "word": "Bulan", "start": 12.04, "end": 12.42, "rmsOnsetVerified": false },
+    { "word": "di", "start": 12.42, "end": 12.6, "rmsOnsetVerified": false },
+    { "word": "titik", "start": 12.6, "end": 12.82, "rmsOnsetVerified": false },
+    { "word": "terjauhnya,", "start": 12.82, "end": 13.57, "rmsOnsetVerified": true },
+    { "word": "jaraknya", "start": 13.91, "end": 14.32, "rmsOnsetVerified": true },
+    { "word": "tembus", "start": 14.32, "end": 14.64, "rmsOnsetVerified": false },
+    { "word": "405.500", "start": 14.64, "end": 16.24, "rmsOnsetVerified": false },
+    { "word": "kilometer.", "start": 16.24, "end": 17.05, "rmsOnsetVerified": true },
+    { "word": "Kalau", "start": 18.23, "end": 18.48, "rmsOnsetVerified": true },
+    { "word": "diameter", "start": 18.48, "end": 18.8, "rmsOnsetVerified": false },
+    { "word": "tujuh", "start": 18.8, "end": 19.28, "rmsOnsetVerified": false },
+    { "word": "planet", "start": 19.28, "end": 19.54, "rmsOnsetVerified": false },
+    { "word": "lain", "start": 19.54, "end": 19.8, "rmsOnsetVerified": false },
+    { "word": "dijumlahkan,", "start": 19.8, "end": 20.68, "rmsOnsetVerified": true },
+    { "word": "totalnya", "start": 21.04, "end": 21.44, "rmsOnsetVerified": true },
+    { "word": "cuma", "start": 21.44, "end": 21.68, "rmsOnsetVerified": false },
+    { "word": "380.000", "start": 21.68, "end": 23.24, "rmsOnsetVerified": false },
+    { "word": "kilometer.", "start": 23.24, "end": 23.81, "rmsOnsetVerified": true },
+    { "word": "Bahkan", "start": 24.63, "end": 25.12, "rmsOnsetVerified": true },
+    { "word": "kembaran", "start": 25.12, "end": 25.46, "rmsOnsetVerified": false },
+    { "word": "Bumi", "start": 25.46, "end": 25.72, "rmsOnsetVerified": false },
+    { "word": "kamu", "start": 25.72, "end": 25.98, "rmsOnsetVerified": false },
+    { "word": "pun", "start": 25.98, "end": 26.22, "rmsOnsetVerified": false },
+    { "word": "masih", "start": 26.22, "end": 26.5, "rmsOnsetVerified": false },
+    { "word": "muat", "start": 26.5, "end": 26.8, "rmsOnsetVerified": false },
+    { "word": "ikut", "start": 26.8, "end": 27.02, "rmsOnsetVerified": false },
+    { "word": "menyelip,", "start": 27.02, "end": 27.49, "rmsOnsetVerified": true },
+    { "word": "dengan", "start": 27.75, "end": 27.94, "rmsOnsetVerified": true },
+    { "word": "sisa", "start": 27.94, "end": 28.32, "rmsOnsetVerified": false },
+    { "word": "4.000", "start": 28.32, "end": 28.88, "rmsOnsetVerified": false },
+    { "word": "kilometer", "start": 28.88, "end": 29.26, "rmsOnsetVerified": false },
+    { "word": "lebih.", "start": 29.26, "end": 29.67, "rmsOnsetVerified": true },
+    { "word": "Jadi", "start": 30.74, "end": 30.96, "rmsOnsetVerified": true },
+    { "word": "ruang", "start": 30.96, "end": 31.36, "rmsOnsetVerified": false },
+    { "word": "kosong", "start": 31.36, "end": 31.64, "rmsOnsetVerified": false },
+    { "word": "langit", "start": 31.64, "end": 31.88, "rmsOnsetVerified": false },
+    { "word": "malam", "start": 31.88, "end": 32.22, "rmsOnsetVerified": false },
+    { "word": "segila", "start": 32.22, "end": 32.6, "rmsOnsetVerified": false },
+    { "word": "itu,", "start": 32.6, "end": 32.95, "rmsOnsetVerified": true },
+    { "word": "sampai-sampai...", "start": 33.23, "end": 34.02, "rmsOnsetVerified": true }
   ]
 }

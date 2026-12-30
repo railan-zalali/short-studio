@@ -108,24 +108,34 @@ export function generateAudioStem(outPath = STEM_OUT) {
   const sr = config.audio.sampleRate || 48000;
   const dur = config.video.duration;
   const total = Math.ceil(dur * sr);
-  const vac = config.timeline.vacuumBeat; // 15.095 -> 15.175 (80 ms!)
+  const vac = config.timeline.vacuumBeat;
+  const beats = Object.fromEntries((config.timeline.beats || []).map((b) => [b.id, b]));
+  const cues = config.timeline.cues || {};
+
+  const tJupStart = beats.jupiter_shock ? beats.jupiter_shock.start : 6.00;
+  const tGraphStart = beats.graph_orbit ? beats.graph_orbit.start : 11.48;
+  const tStackStart = beats.planet_stack ? beats.planet_stack.start : 17.85;
+  const tSlipStart = beats.earth_slip ? beats.earth_slip.start : 24.50;
+  const tLoopStart = beats.pullback_loop ? beats.pullback_loop.start : 30.25;
+  const jupLockEv = (config.audio.events || []).find((e) => e.type === 'jupiter_lock');
+  const tJupLock = jupLockEv ? jupLockEv.t : vac.end + 0.005;
 
   const musL = new Float32Array(total);
   const musR = new Float32Array(total);
   const sfxL = new Float32Array(total);
   const sfxR = new Float32Array(total);
 
-  // Exact 80ms Pre-Impact Vacuum envelope!
+  // Exact pre-impact Vacuum envelope (config-driven!)
   function vacuumEnv(t) {
     if (t >= vac.start && t <= vac.end) {
       const fi = clamp((t - vac.start) / 0.015, 0, 1);
       const fo = clamp((vac.end - t) / 0.008, 0, 1);
-      return 1.0 - 0.955 * Math.min(fi, fo); // ~ -27 dB sharp drop!
+      return 1.0 - 0.965 * Math.min(fi, fo); // ~ -29 dB sharp drop!
     }
     return 1.0;
   }
 
-  // --- 1. Dynamic Cosmic Underscore Bed (Kurzgesagt atmospheric synth arc!) ---
+  // --- 1. Dynamic Cosmic Underscore Bed (config-driven arc synced to VO beats!) ---
   const bpm = 118;
   const stepDur = 60 / bpm / 2; // 8th-note cosmic arpeggio
   const arpFltL = makeFilter();
@@ -133,21 +143,21 @@ export function generateAudioStem(outPath = STEM_OUT) {
   const hatFlt = makeFilter();
 
   // Chord progression following visual narrative arc:
-  // Dm (Hook) -> Bb (Jupiter colossal!) -> F/C (Graph wonder) -> Dm/G (Stack buildup) -> Fmaj7 (Earth fits!) -> Dm (Loop resolve)
+  // Dm (Hook) -> Bb (Jupiter colossal!) -> C/F (Graph wonder) -> Dm (Riser->Stack) -> Fmaj7 (Earth fits!) -> Dm (Loop resolve)
   function chordAt(t) {
-    if (t < 4.70) return { root: 73.42, tones: [293.66, 349.23, 440.0, 523.25], energy: 0.72 }; // Dm7
-    if (t < 8.50) return { root: 58.27, tones: [233.08, 293.66, 349.23, 466.16], energy: 0.84 }; // Bbmaj7 (huge!)
-    if (t < 13.70) return { root: 65.41, tones: [261.63, 329.63, 392.0, 493.88], energy: 0.68 }; // C/F curiosity
-    if (t < 15.18) return { root: 73.42, tones: [293.66, 349.23, 440.0, 587.33], energy: 0.96 }; // Riser build
-    if (t < 19.35) return { root: 73.42, tones: [293.66, 392.0, 440.0, 587.33], energy: 0.90 };  // Majestic stack
-    if (t < 21.85) return { root: 87.31, tones: [349.23, 440.0, 523.25, 659.25], energy: 1.00 }; // Fmaj7 euphoria!
-    return { root: 73.42, tones: [293.66, 349.23, 440.0, 523.25], energy: 0.86 };                // Loops seamlessly into Dm7!
+    if (t < tJupStart) return { root: 73.42, tones: [293.66, 349.23, 440.0, 523.25], energy: 0.70 }; // Dm7
+    if (t < tGraphStart) return { root: 58.27, tones: [233.08, 293.66, 349.23, 466.16], energy: 0.80 }; // Bbmaj7
+    if (t < tStackStart) return { root: 65.41, tones: [261.63, 329.63, 392.0, 493.88], energy: 0.66 }; // C/F curiosity
+    if (t < tJupLock) return { root: 73.42, tones: [293.66, 349.23, 440.0, 587.33], energy: 0.92 }; // Riser build
+    if (t < tSlipStart) return { root: 73.42, tones: [293.66, 392.0, 440.0, 587.33], energy: 0.86 }; // Majestic stack
+    if (t < tLoopStart) return { root: 87.31, tones: [349.23, 440.0, 523.25, 659.25], energy: 0.96 }; // Fmaj7 euphoria!
+    return { root: 73.42, tones: [293.66, 349.23, 440.0, 523.25], energy: 0.80 }; // Loops seamlessly into Dm7!
   }
 
   for (let i = 0; i < total; i++) {
     const t = i / sr;
     const ch = chordAt(t);
-    const fadeIn = Math.min(1, t / 0.08);
+    const fadeIn = Math.min(1, t / 0.06);
     // Crisp loop fade right on last 0.06s so seamless wrap never clicks
     const fadeOut = t > dur - 0.06 ? Math.max(0, (dur - t) / 0.06) : 1;
     const env = fadeIn * fadeOut * vacuumEnv(t);
@@ -155,42 +165,49 @@ export function generateAudioStem(outPath = STEM_OUT) {
     // Warm sub drone (stereo detuned fundamental + octave)
     const sub = Math.sin(2 * Math.PI * ch.root * t) * 0.145;
     const padL = (
-      Math.sin(2 * Math.PI * ch.tones[0] * 0.5 * t) * 0.06 +
-      Math.sin(2 * Math.PI * ch.tones[1] * 0.5 * t + 0.4) * 0.045 +
-      Math.sin(2 * Math.PI * ch.tones[2] * 0.5 * t + 1.1) * 0.032
+      Math.sin(2 * Math.PI * ch.tones[0] * 0.5 * t) * 0.055 +
+      Math.sin(2 * Math.PI * ch.tones[1] * 0.5 * t + 0.4) * 0.042 +
+      Math.sin(2 * Math.PI * ch.tones[2] * 0.5 * t + 1.1) * 0.028
     );
     const padR = (
-      Math.sin(2 * Math.PI * ch.tones[0] * 0.5015 * t + 0.2) * 0.06 +
-      Math.sin(2 * Math.PI * ch.tones[1] * 0.4985 * t + 0.7) * 0.045 +
-      Math.sin(2 * Math.PI * ch.tones[3] * 0.501 * t + 1.5) * 0.030
+      Math.sin(2 * Math.PI * ch.tones[0] * 0.5015 * t + 0.2) * 0.055 +
+      Math.sin(2 * Math.PI * ch.tones[1] * 0.4985 * t + 0.7) * 0.042 +
+      Math.sin(2 * Math.PI * ch.tones[3] * 0.501 * t + 1.5) * 0.026
     );
 
-    // Muted silky marimba/synth arpeggio (low-passed so zero interference with future VO!)
+    // Muted silky marimba/synth arpeggio (low-passed so zero interference with VO!)
     const sIdx = Math.floor(t / stepDur);
     const sDt = t - sIdx * stepDur;
     const sPos = sDt / stepDur;
     const nPat = [0, 2, 1, 3, 0, 2, 3, 1];
     const nf = ch.tones[nPat[sIdx % nPat.length]];
-    const arpRaw = (Math.sin(2 * Math.PI * nf * sDt) + 0.25 * Math.sin(2 * Math.PI * nf * 2 * sDt)) * Math.exp(-sPos * 9.5);
-    const arpL = arpFltL.lp2(arpRaw, 0.26) * 0.085 * ch.energy * (sIdx % 2 === 0 ? 1.0 : 0.65);
-    const arpR = arpFltR.lp2(arpRaw, 0.24) * 0.085 * ch.energy * (sIdx % 2 === 1 ? 1.0 : 0.65);
+    const arpRaw = (Math.sin(2 * Math.PI * nf * sDt) + 0.20 * Math.sin(2 * Math.PI * nf * 2 * sDt)) * Math.exp(-sPos * 9.5);
+    const arpL = arpFltL.lp2(arpRaw, 0.22) * 0.080 * ch.energy * (sIdx % 2 === 0 ? 1.0 : 0.65);
+    const arpR = arpFltR.lp2(arpRaw, 0.20) * 0.080 * ch.energy * (sIdx % 2 === 1 ? 1.0 : 0.65);
 
-    // Soft heartbeat sub-kick on beat 1 & 3 (gives modern Shorts drive!)
+    // Soft heartbeat sub-kick on beat 1 & 3 (muted cleanly around vacuumBeat!)
     let kick = 0;
-    if (sIdx % 4 === 0 && (t < 15.05 || t >= 15.18)) {
+    if (sIdx % 4 === 0 && (t < vac.start - 0.05 || t >= tJupLock)) {
       const kDt = sDt;
-      kick = Math.sin(2 * Math.PI * (42 + 64 * Math.exp(-kDt * 24)) * kDt) * Math.exp(-kDt * 15) * 0.145 * ch.energy;
+      kick = Math.sin(2 * Math.PI * (42 + 64 * Math.exp(-kDt * 24)) * kDt) * Math.exp(-kDt * 15) * 0.140 * ch.energy;
     }
 
     // Gentle airy pulse tick on off-beats
-    const hat = sIdx % 2 === 1 ? hatFlt.hp(rand(), 0.74) * Math.exp(-sPos * 28) * 0.018 * ch.energy : 0;
+    const hat = sIdx % 2 === 1 ? hatFlt.hp(rand(), 0.74) * Math.exp(-sPos * 28) * 0.015 * ch.energy : 0;
 
     musL[i] = (sub + padL * 0.95 + arpL + kick + hat * 0.85) * env;
     musR[i] = (sub + padR * 0.95 + arpR + kick + hat * 1.0) * env;
   }
 
-  // Apply lush stereo shimmer reverb ONLY to music bed (keeps SFX punchy & transient-tight!)
-  const [verbL, verbR] = applyCosmicVerb(musL, musR, sr);
+  // Silence any lingering shimmer reverb inside the vacuum beat too!
+  const [rawVerbL, rawVerbR] = applyCosmicVerb(musL, musR, sr);
+  const verbL = new Float32Array(total);
+  const verbR = new Float32Array(total);
+  for (let i = 0; i < total; i++) {
+    const ve = vacuumEnv(i / sr);
+    verbL[i] = rawVerbL[i] * ve;
+    verbR[i] = rawVerbR[i] * ve;
+  }
 
   // --- 2. Cinema-Grade 3-Layer SFX Events ---
   const addPanned = (tStart, durS, pan, fn) => {

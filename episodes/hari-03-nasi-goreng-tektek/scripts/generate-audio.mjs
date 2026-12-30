@@ -10,8 +10,9 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const CFG_PATH = path.join(ROOT, 'config', 'config.json');
-const RAW_WAV = path.join(ROOT, 'output', '.stem-raw.wav');
-const STEM_OUT = path.join(ROOT, 'output', 'stem-musik-sfx.wav');
+const RAW_WAV = path.join(ROOT, '.tmp-stem-raw.wav');
+const STEM_OUT = path.join(ROOT, 'stem-musik-sfx.wav');
+const STEM_MIRROR = path.join(ROOT, 'output', 'stem-musik-sfx.wav');
 
 const clamp = (x, a = -1, b = 1) => Math.min(b, Math.max(a, x));
 
@@ -86,6 +87,17 @@ export function generateStem(outPath = STEM_OUT) {
   const VACUUM_WINDOWS = cfg.audio.vacuumWindows || [];
   const SFX_EVENTS = cfg.sfxEvents || [];
   const BPM = cfg.audio.bpm || 124;
+  const sById = Object.fromEntries((cfg.shots || []).map((s) => [s.id, s]));
+  const tS1End = sById.s01_hook_follow?.end ?? 2.66;
+  const tS3End = sById.s03_not_seasoning?.end ?? 9.26;
+  const tS4End = sById.s04_jet_300c?.end ?? 13.34;
+  const tS5End = sById.s05_home_stove?.end ?? 16.95;
+  const tS7End = sById.s07_ecu_oil_mist?.end ?? 24.99;
+  const tS8End = sById.s08_hero_wok_hei?.end ?? 27.96;
+  const tS9End = sById.s09_breakdown_heat?.end ?? 30.92;
+  const vacStart = VACUUM_WINDOWS[0]?.[0] ?? 24.90;
+  const pckStart = (cfg.audio.sfxPocket?.start ?? vacStart) - 0.02;
+  const pckEnd = (cfg.audio.sfxPocket?.end ?? tS7End + 0.40) + 0.09;
 
   const left = new Float32Array(TOTAL);
   const right = new Float32Array(TOTAL);
@@ -137,27 +149,27 @@ export function generateStem(outPath = STEM_OUT) {
     const fadeIn = Math.min(1, t / 0.08);
     const fadeOut = t > DURATION - 0.22 ? Math.max(0, (DURATION - t) / 0.22) : 1;
     const vac = vacuumEnv(t);
-    // Keep music subdued around SFX pocket (17.30-17.75) so raw flame roar hits massively!
-    const pocketDuck = (t >= 17.28 && t <= 17.85) ? 0.32 : 1.0;
+    // Keep music subdued around SFX pocket so raw flame roar hits massively!
+    const pocketDuck = (t >= pckStart && t <= pckEnd) ? 0.28 : 1.0;
     const env = fadeIn * fadeOut * vac * pocketDuck;
 
     const root =
-      t < 6.80 ? 73.42 :   // D2 Hook / Bumbu debunk
-      t < 10.20 ? 87.31 :  // F2 Jet burner heat climb
-      t < 13.40 ? 65.41 :  // C2 Flat home stove contrast
-      t < 17.30 ? 82.41 :  // E2 Rising toss tension
-      t < 20.70 ? 73.42 :  // D2 Hero Wok Hei groove
-      t < 24.55 ? 65.41 :  // C2 Crisp Breakdown analysis
+      t < tS3End ? 73.42 : // D2 Hook / Bumbu debunk
+      t < tS4End ? 87.31 : // F2 Jet burner heat climb
+      t < tS5End ? 65.41 : // C2 Flat home stove contrast
+      t < tS7End ? 82.41 : // E2 Rising toss tension
+      t < tS8End ? 73.42 : // D2 Hero Wok Hei groove
+      t < tS9End ? 65.41 : // C2 Crisp Breakdown analysis
       73.42;               // D2 Debate CTA resolution
 
     const intensity =
-      t < 2.35 ? 0.88 :
-      t < 6.80 ? 0.72 :
-      t < 10.20 ? 0.96 :
-      t < 13.40 ? 0.42 :   // noticeably flat & drained on home stove shot!
-      t < 17.21 ? 0.82 + 0.38 * ((t - 13.40) / 3.81) :
-      t < 20.70 ? 0.98 :
-      t < 24.55 ? 0.66 :
+      t < tS1End ? 0.88 :
+      t < tS3End ? 0.72 :
+      t < tS4End ? 0.96 :
+      t < tS5End ? 0.42 : // noticeably flat & drained on home stove shot!
+      t < vacStart ? 0.80 + 0.40 * ((t - tS5End) / Math.max(0.1, vacStart - tS5End)) :
+      t < tS8End ? 0.98 :
+      t < tS9End ? 0.66 :
       0.84;
 
     const stepIdx = Math.floor(t / subStep);
@@ -169,19 +181,19 @@ export function generateStem(outPath = STEM_OUT) {
 
     // Tight modern kick on quarter-note beats
     let kick = 0;
-    if (stepIdx % 2 === 0 && !(t >= 10.20 && t < 13.40 && stepIdx % 4 === 2)) {
+    if (stepIdx % 2 === 0 && !(t >= tS4End && t < tS5End && stepIdx % 4 === 2)) {
       kick = Math.sin(2 * Math.PI * (110 * Math.exp(-kDt * 24) + 46) * kDt) * Math.exp(-kDt * 18) * 0.125 * intensity * env;
     }
 
-    // Subtle plucked synth motif carved out of the 1-3kHz vocal pocket so future VO cuts right through!
+    // Subtle plucked synth motif carved out of the 1-3kHz vocal pocket so VO cuts right through!
     const nFreq = scale[pattern[stepIdx % pattern.length]];
-    const pluck = (Math.sin(2 * Math.PI * nFreq * t) * 0.7 + Math.sin(2 * Math.PI * nFreq * 2 * t) * 0.25) * Math.exp(-stepPos * 9.5) * 0.048 * intensity * env;
+    const pluck = (Math.sin(2 * Math.PI * nFreq * t) * 0.7 + Math.sin(2 * Math.PI * nFreq * 2 * t) * 0.25) * Math.exp(-stepPos * 9.5) * 0.044 * intensity * env;
 
     // Signature "tek-tek" subtle metallic-wood rim tick (syncopated on off-beats!)
     let tek = 0;
-    if (t < 10.20 || (t >= 13.40 && t < 17.20) || t >= 24.55) {
+    if (t < tS4End || (t >= tS5End && t < vacStart) || t >= tS9End) {
       if (stepIdx % 4 === 1 || stepIdx % 8 === 7) {
-        tek = (Math.sin(2 * Math.PI * 860 * kDt) * 0.55 + Math.sin(2 * Math.PI * 1490 * kDt) * 0.35) * Math.exp(-kDt * 58) * 0.028 * intensity * env;
+        tek = (Math.sin(2 * Math.PI * 860 * kDt) * 0.55 + Math.sin(2 * Math.PI * 1490 * kDt) * 0.35) * Math.exp(-kDt * 58) * 0.026 * intensity * env;
       }
     }
 
@@ -366,6 +378,11 @@ export function generateStem(outPath = STEM_OUT) {
   fs.rmSync(RAW_WAV, { force: true });
   if (pass2.status !== 0) {
     throw new Error(`FFmpeg stem normalization failed: ${pass2.stderr}`);
+  }
+  // Keep output/stem-musik-sfx.wav mirrored so any legacy preview script stays consistent
+  if (path.resolve(outPath) !== path.resolve(STEM_MIRROR)) {
+    fs.mkdirSync(path.dirname(STEM_MIRROR), { recursive: true });
+    fs.copyFileSync(outPath, STEM_MIRROR);
   }
   const bytes = fs.statSync(outPath).size;
   return { outPath, duration: DURATION, sampleRate: SR, bytes };
