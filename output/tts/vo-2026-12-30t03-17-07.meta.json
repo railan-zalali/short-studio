@@ -1,0 +1,65 @@
+{
+  "fileName": "vo-2026-12-30t03-17-07.wav",
+  "filePath": "D:\\Railan\\apl\\short-studio\\output\\tts\\vo-2026-12-30t03-17-07.wav",
+  "createdAt": "2026-12-30T03:17:07.501Z",
+  "engine": "gemini",
+  "voice": "Puck",
+  "geminiModel": "gemini-2.5-flash-preview-tts",
+  "takeMode": "single-take",
+  "rate": null,
+  "pitch": null,
+  "phoneticApplied": [],
+  "scriptId": "",
+  "title": "",
+  "isLoop": true,
+  "totalWords": 68,
+  "actualWps": 2.38,
+  "targetWps": 2.35,
+  "leadSilenceSec": 0.05,
+  "tailSec": 0.12,
+  "sfxPocketRange": null,
+  "keywords": [],
+  "highlights": [],
+  "beats": [
+    {
+      "index": 1,
+      "label": "Hook",
+      "style": "Urgent, sharp, punchy 4-word opener, crisp close-mic hit.",
+      "transcript": "Gerimis tipis lebih mematikan."
+    },
+    {
+      "index": 2,
+      "label": "Setup",
+      "style": "Confident smart-friend explainer, steady energetic pace, crisp consonants.",
+      "transcript": "Jalan aspal paling licin justru bukan saat hujan deras, tapi sepuluh menit pertama gerimis! Selama cuaca kering, pori aspal menimbun oli mesin dan debu karet ban."
+    },
+    {
+      "index": 3,
+      "label": "Pre-Impact",
+      "style": "Leaning in closer, tension rising, slight hold on the final word before the drop.",
+      "transcript": "Begitu rintik pertama turun, airnya belum cukup membilas. Karena lebih ringan, oli justru terangkat mengapung,"
+    },
+    {
+      "index": 4,
+      "label": "Post-Impact / Twist",
+      "style": "Sudden burst of alarm and clarity, energetic delivery, crisp impact consonants.",
+      "transcript": "membentuk lapisan licin seperti sabun yang bikin daya cengkeram ban anjlok drastis dalam sekejap!"
+    },
+    {
+      "index": 5,
+      "label": "Loop",
+      "style": "Smooth forward-leaning warning, suspended upward pitch flowing directly into Beat 1.",
+      "transcript": "Makanya jangan pernah tertipu hujan kecil, karena bagi pemotor..."
+    }
+  ],
+  "cleanTranscript": "Gerimis tipis lebih mematikan. Jalan aspal paling licin justru bukan saat hujan deras, tapi sepuluh menit pertama gerimis! Selama cuaca kering, pori aspal menimbun oli mesin dan debu karet ban. Begitu rintik pertama turun, airnya belum cukup membilas. Karena lebih ringan, oli justru terangkat mengapung,\n\nmembentuk lapisan licin seperti sabun yang bikin daya cengkeram ban anjlok drastis dalam sekejap! Makanya jangan pernah tertipu hujan kecil, karena bagi pemotor...",
+  "metrics": {
+    "durationSec": 28.718,
+    "sizeBytes": 2756980,
+    "sampleRate": 48000,
+    "channels": 1,
+    "codec": "pcm_s16le",
+    "meanDb": -15.4,
+    "maxDb": 0
+  }
+}

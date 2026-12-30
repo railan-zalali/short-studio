@@ -72,7 +72,7 @@ async function main() {
     };
 
     const times = wordsRef.captions.flatMap((c) => [c.start + 0.08, (c.start + c.end) / 2, Math.max(c.start + 0.02, c.end - 0.05)]);
-    times.push(0.8, 2.7, 4.2, 6.8, 9.5, 11.2, 16.0, 19.2, 22.8, 25.4, 26.9, 27.15, 29.0, 30.2, 31.4);
+    times.push(0.0, 0.8, 3.2, 6.8, 9.2, 11.2, 14.5, 17.2, 19.8, 22.4, 23.18, 24.1, 25.5, 26.8, 27.9, 28.32, 28.467);
 
     const res = await page.evaluate(({ times, safe }) => {
       const stage = document.getElementById('stage').getBoundingClientRect();
@@ -103,17 +103,24 @@ async function main() {
       const checkIds = [
         'hud-chip', 'pore-badge-top', 'pore-badge-bot', 'pore-badge-dry',
         'pore-wash-chip', 'slip-badge', 'graph-kicker', 'graph-title', 'graph-sub',
-        'graph-num-wrap', 'graph-bars-card', 'graph-note', 'cta-left', 'cta-right', 'cta-vs',
+        'graph-num-wrap', 'graph-bars-card', 'graph-note', 'loop-cta-card',
       ];
       for (const t of times) {
         window.renderAt(t);
         const cap = document.getElementById('caption');
         if ((cap.textContent || '').trim()) checkEl(t, `cap: ${cap.textContent}`, cap);
         for (const id of checkIds) {
-          if (id.startsWith('graph-') && (t < 24.48 || t >= 27.58)) continue;
-          if (id.startsWith('cta-') && t < 27.58) continue;
-          if (id.startsWith('pore-') && (t < 8.28 || t >= 21.40)) continue;
+          if (id.startsWith('graph-') && (t < 21.70 || t >= 24.48)) continue;
+          if (id === 'loop-cta-card' && t < 24.48) continue;
+          if (id.startsWith('pore-') && (t < 8.20 || t >= 18.76)) continue;
           checkEl(t, id, document.getElementById(id));
+        }
+        // Assert clean Frame N-1 / seam handoff: NO caption or CTA visible >= 28.32s!
+        if (t >= 28.32) {
+          const ctaOp = parseFloat(getComputedStyle(document.getElementById('loop-cta-card')).opacity);
+          const capOp = parseFloat(getComputedStyle(cap).opacity);
+          if (ctaOp > 0.01) violations.push({ t, name: 'loop-cta-card seam leak', ov: [`opacity=${ctaOp}`] });
+          if (capOp > 0.01) violations.push({ t, name: 'caption seam leak', ov: [`opacity=${capOp}`] });
         }
       }
       return { checked, violations };

@@ -406,10 +406,13 @@ export function createLiveBatteryScreen() {
     ctx.restore();
 
     // "80%" marker badge neatly centered inside battery shell (never clipped by bezel!)
-    ctx.fillStyle = isWarn ? '#FF4B4B' : '#FFD147';
+    ctx.fillStyle = isWarn ? '#CC1E1E' : '#FFD147';
     ctx.beginPath();
     ctx.roundRect(bx + bw - 146, by + 18 + (bh - 36) * 0.20 - 22, 128, 44, 22);
     ctx.fill();
+    ctx.strokeStyle = isWarn ? '#FFE5E5' : '#181406';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
     ctx.fillStyle = isWarn ? '#FFFFFF' : '#181406';
     ctx.font = '800 24px JB, monospace';
     ctx.fillText('BATAS 80', bx + bw - 82, by + 18 + (bh - 36) * 0.20 + 8);

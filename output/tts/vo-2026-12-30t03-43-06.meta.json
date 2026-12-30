@@ -1,0 +1,65 @@
+{
+  "fileName": "vo-2026-12-30t03-43-06.wav",
+  "filePath": "D:\\Railan\\apl\\short-studio\\output\\tts\\vo-2026-12-30t03-43-06.wav",
+  "createdAt": "2026-12-30T03:43:07.120Z",
+  "engine": "gemini",
+  "voice": "Puck",
+  "geminiModel": "gemini-2.5-flash-preview-tts",
+  "takeMode": "single-take",
+  "rate": null,
+  "pitch": null,
+  "phoneticApplied": [],
+  "scriptId": "",
+  "title": "",
+  "isLoop": true,
+  "totalWords": 70,
+  "actualWps": 2.54,
+  "targetWps": 2.35,
+  "leadSilenceSec": 0.05,
+  "tailSec": 0.12,
+  "sfxPocketRange": null,
+  "keywords": [],
+  "highlights": [],
+  "beats": [
+    {
+      "index": 1,
+      "label": "Hook",
+      "style": "Firm myth-buster opener, sharp punch on both contrasting words.",
+      "transcript": "Ringsek bukan berarti ringkih."
+    },
+    {
+      "index": 2,
+      "label": "Setup",
+      "style": "Street-smart authority, brisk pace, firm emphasis on chest impact danger.",
+      "transcript": "Banyak yang bilang mobil sekarang kaleng kerupuk karena tabrakan ringan langsung penyok! Padahal bodi kaku mobil tua justru berbahaya, karena guncangan benturannya langsung menghantam dada penumpang."
+    },
+    {
+      "index": 3,
+      "label": "Pre-Impact",
+      "style": "Focused engineering suspense, building momentum toward the accordion fold.",
+      "transcript": "Makanya moncong mobil modern sengaja dirancang melipat terukur saat menabrak, mengulur waktu benturan lima kali"
+    },
+    {
+      "index": 4,
+      "label": "Post-Impact / Twist",
+      "style": "Empowering engineering awe, crisp landing on boron steel safety cell.",
+      "transcript": "lebih lama, sementara kabin kamu dilindungi sangkar baja boron super keras yang tetap utuh kokoh!"
+    },
+    {
+      "index": 5,
+      "label": "Loop",
+      "style": "Assured forward-leaning conclusion, suspended upward pitch flowing directly into Beat 1.",
+      "transcript": "Jadi saat melihat moncong mobil hancur demi nyawa, ingat bahwa..."
+    }
+  ],
+  "cleanTranscript": "Ringsek bukan berarti ringkih. Banyak yang bilang mobil sekarang kaleng kerupuk karena tabrakan ringan langsung penyok! Padahal bodi kaku mobil tua justru berbahaya, karena guncangan benturannya langsung menghantam dada penumpang. Makanya moncong mobil modern sengaja dirancang melipat terukur saat menabrak, mengulur waktu benturan lima kali\n\nlebih lama, sementara kabin kamu dilindungi sangkar baja boron super keras yang tetap utuh kokoh! Jadi saat melihat moncong mobil hancur demi nyawa, ingat bahwa...",
+  "metrics": {
+    "durationSec": 27.714,
+    "sizeBytes": 2660596,
+    "sampleRate": 48000,
+    "channels": 1,
+    "codec": "pcm_s16le",
+    "meanDb": -19.1,
+    "maxDb": -0.8
+  }
+}

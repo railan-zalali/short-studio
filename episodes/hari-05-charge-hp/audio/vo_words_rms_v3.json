@@ -1,0 +1,826 @@
+{
+  "source_file": "episodes/vo-baru-hari-05-charge-hp.wav",
+  "source_duration": 28.4824,
+  "timed_duration": 28.3,
+  "total_frames_30fps": 849,
+  "lead_trim_sec": 0.05,
+  "time_stretch": 1.0,
+  "speech_first_onset": 0.02,
+  "speech_last_offset": 28.29,
+  "tail_silence_sec": 0.01,
+  "seam_silence_sec": 0.03,
+  "word_count": 70,
+  "words_per_sec": 2.48,
+  "transcript": "Dua puluh persen terakhir lemot. Ngecas HP sampai 80 persen ngebut banget, tapi sisanya lama minta ampun. Ini bukan akal-akalan pabrik, melainkan sistem penyelamat baterai litium ion kamu. Saat masih loong, arus besar bebas mendorong ion masuk celah grafit. Kalau lewat batasnya tetap dipaksa, ionnya menumpuk jadi jaramelogam tajam yang bisa menusuk membran pelindung super tipis di dalam baterai. Jadi jangan salahkan adapternya lagi, karena demi keselamatan baterai mu,",
+  "pauses_42db": [
+    [
+      2.05,
+      2.675,
+      0.625
+    ],
+    [
+      4.825,
+      5.17,
+      0.345
+    ],
+    [
+      6.91,
+      7.09,
+      0.18
+    ],
+    [
+      7.24,
+      7.44,
+      0.2
+    ],
+    [
+      8.895,
+      9.28,
+      0.385
+    ],
+    [
+      12.195,
+      12.865,
+      0.67
+    ],
+    [
+      13.9,
+      14.16,
+      0.26
+    ],
+    [
+      16.54,
+      17.215,
+      0.675
+    ],
+    [
+      18.905,
+      19.235,
+      0.33
+    ],
+    [
+      23.905,
+      24.615,
+      0.71
+    ],
+    [
+      26.585,
+      26.725,
+      0.14
+    ]
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.12,
+      "text": "Dua puluh persen terakhir lemot."
+    },
+    {
+      "start": 2.52,
+      "end": 6.82,
+      "text": "Ngecas HP sampai 80 persen ngebut banget, tapi sisanya lama minta ampun."
+    },
+    {
+      "start": 7.34,
+      "end": 8.86,
+      "text": "Ini bukan akal-akalan pabrik,"
+    },
+    {
+      "start": 9.3,
+      "end": 12.08,
+      "text": "melainkan sistem penyelamat baterai litium ion kamu."
+    },
+    {
+      "start": 12.82,
+      "end": 16.46,
+      "text": "Saat masih loong, arus besar bebas mendorong ion masuk celah grafit."
+    },
+    {
+      "start": 17.06,
+      "end": 18.86,
+      "text": "Kalau lewat batasnya tetap dipaksa,"
+    },
+    {
+      "start": 19.26,
+      "end": 21.88,
+      "text": "ionnya menumpuk jadi jaramelogam tajam yang bisa menusuk"
+    },
+    {
+      "start": 21.88,
+      "end": 23.88,
+      "text": "membran pelindung super tipis di dalam baterai."
+    },
+    {
+      "start": 24.46,
+      "end": 26.28,
+      "text": "Jadi jangan salahkan adapternya lagi,"
+    },
+    {
+      "start": 26.68,
+      "end": 28.14,
+      "text": "karena demi keselamatan baterai mu,"
+    }
+  ],
+  "words": [
+    {
+      "idx": 0,
+      "word": "Dua",
+      "w_start": 0.0,
+      "w_end": 0.26,
+      "start": 0.02,
+      "end": 0.26,
+      "delta_ms": 20.0,
+      "prob": 0.466
+    },
+    {
+      "idx": 1,
+      "word": "puluh",
+      "w_start": 0.26,
+      "w_end": 0.52,
+      "start": 0.26,
+      "end": 0.52,
+      "delta_ms": 0.0,
+      "prob": 0.987
+    },
+    {
+      "idx": 2,
+      "word": "persen",
+      "w_start": 0.52,
+      "w_end": 0.8,
+      "start": 0.52,
+      "end": 0.8,
+      "delta_ms": 0.0,
+      "prob": 0.975
+    },
+    {
+      "idx": 3,
+      "word": "terakhir",
+      "w_start": 0.8,
+      "w_end": 1.34,
+      "start": 0.8,
+      "end": 1.34,
+      "delta_ms": 0.0,
+      "prob": 0.968
+    },
+    {
+      "idx": 4,
+      "word": "lemot.",
+      "w_start": 1.34,
+      "w_end": 2.12,
+      "start": 1.34,
+      "end": 2.05,
+      "delta_ms": 0.0,
+      "prob": 0.771
+    },
+    {
+      "idx": 5,
+      "word": "Ngecas",
+      "w_start": 2.52,
+      "w_end": 2.92,
+      "start": 2.675,
+      "end": 2.92,
+      "delta_ms": 155.0,
+      "prob": 0.845
+    },
+    {
+      "idx": 6,
+      "word": "HP",
+      "w_start": 2.92,
+      "w_end": 3.24,
+      "start": 2.92,
+      "end": 3.24,
+      "delta_ms": 0.0,
+      "prob": 0.855
+    },
+    {
+      "idx": 7,
+      "word": "sampai",
+      "w_start": 3.24,
+      "w_end": 3.46,
+      "start": 3.24,
+      "end": 3.46,
+      "delta_ms": 0.0,
+      "prob": 0.958
+    },
+    {
+      "idx": 8,
+      "word": "80",
+      "w_start": 3.46,
+      "w_end": 3.84,
+      "start": 3.46,
+      "end": 3.84,
+      "delta_ms": 0.0,
+      "prob": 0.874
+    },
+    {
+      "idx": 9,
+      "word": "persen",
+      "w_start": 3.84,
+      "w_end": 4.22,
+      "start": 3.84,
+      "end": 4.22,
+      "delta_ms": 0.0,
+      "prob": 0.664
+    },
+    {
+      "idx": 10,
+      "word": "ngebut",
+      "w_start": 4.22,
+      "w_end": 4.4,
+      "start": 4.22,
+      "end": 4.4,
+      "delta_ms": 0.0,
+      "prob": 0.887
+    },
+    {
+      "idx": 11,
+      "word": "banget,",
+      "w_start": 4.4,
+      "w_end": 4.76,
+      "start": 4.4,
+      "end": 4.76,
+      "delta_ms": 0.0,
+      "prob": 0.997
+    },
+    {
+      "idx": 12,
+      "word": "tapi",
+      "w_start": 5.08,
+      "w_end": 5.5,
+      "start": 5.17,
+      "end": 5.5,
+      "delta_ms": 90.0,
+      "prob": 0.974
+    },
+    {
+      "idx": 13,
+      "word": "sisanya",
+      "w_start": 5.5,
+      "w_end": 5.88,
+      "start": 5.5,
+      "end": 5.88,
+      "delta_ms": 0.0,
+      "prob": 0.88
+    },
+    {
+      "idx": 14,
+      "word": "lama",
+      "w_start": 5.88,
+      "w_end": 6.08,
+      "start": 5.88,
+      "end": 6.08,
+      "delta_ms": 0.0,
+      "prob": 0.804
+    },
+    {
+      "idx": 15,
+      "word": "minta",
+      "w_start": 6.08,
+      "w_end": 6.34,
+      "start": 6.08,
+      "end": 6.34,
+      "delta_ms": 0.0,
+      "prob": 0.997
+    },
+    {
+      "idx": 16,
+      "word": "ampun.",
+      "w_start": 6.34,
+      "w_end": 6.82,
+      "start": 6.34,
+      "end": 6.82,
+      "delta_ms": 0.0,
+      "prob": 0.982
+    },
+    {
+      "idx": 17,
+      "word": "Ini",
+      "w_start": 7.34,
+      "w_end": 7.64,
+      "start": 7.445,
+      "end": 7.64,
+      "delta_ms": 105.0,
+      "prob": 0.987
+    },
+    {
+      "idx": 18,
+      "word": "bukan",
+      "w_start": 7.64,
+      "w_end": 7.96,
+      "start": 7.64,
+      "end": 7.96,
+      "delta_ms": 0.0,
+      "prob": 0.949
+    },
+    {
+      "idx": 19,
+      "word": "akal",
+      "w_start": 7.96,
+      "w_end": 8.22,
+      "start": 7.96,
+      "end": 8.22,
+      "delta_ms": 0.0,
+      "prob": 0.601
+    },
+    {
+      "idx": 20,
+      "word": "-akalan",
+      "w_start": 8.22,
+      "w_end": 8.4,
+      "start": 8.22,
+      "end": 8.4,
+      "delta_ms": 0.0,
+      "prob": 0.76
+    },
+    {
+      "idx": 21,
+      "word": "pabrik,",
+      "w_start": 8.4,
+      "w_end": 8.86,
+      "start": 8.4,
+      "end": 8.86,
+      "delta_ms": 0.0,
+      "prob": 0.929
+    },
+    {
+      "idx": 22,
+      "word": "melainkan",
+      "w_start": 9.3,
+      "w_end": 9.88,
+      "start": 9.3,
+      "end": 9.88,
+      "delta_ms": 0.0,
+      "prob": 0.833
+    },
+    {
+      "idx": 23,
+      "word": "sistem",
+      "w_start": 9.88,
+      "w_end": 10.26,
+      "start": 9.88,
+      "end": 10.26,
+      "delta_ms": 0.0,
+      "prob": 0.985
+    },
+    {
+      "idx": 24,
+      "word": "penyelamat",
+      "w_start": 10.26,
+      "w_end": 10.76,
+      "start": 10.305,
+      "end": 10.76,
+      "delta_ms": 45.0,
+      "prob": 0.89
+    },
+    {
+      "idx": 25,
+      "word": "baterai",
+      "w_start": 10.76,
+      "w_end": 11.16,
+      "start": 10.76,
+      "end": 11.16,
+      "delta_ms": 0.0,
+      "prob": 0.781
+    },
+    {
+      "idx": 26,
+      "word": "litium",
+      "w_start": 11.16,
+      "w_end": 11.5,
+      "start": 11.16,
+      "end": 11.5,
+      "delta_ms": 0.0,
+      "prob": 0.637
+    },
+    {
+      "idx": 27,
+      "word": "ion",
+      "w_start": 11.5,
+      "w_end": 11.7,
+      "start": 11.5,
+      "end": 11.7,
+      "delta_ms": 0.0,
+      "prob": 0.619
+    },
+    {
+      "idx": 28,
+      "word": "kamu.",
+      "w_start": 11.7,
+      "w_end": 12.08,
+      "start": 11.7,
+      "end": 12.08,
+      "delta_ms": 0.0,
+      "prob": 0.965
+    },
+    {
+      "idx": 29,
+      "word": "Saat",
+      "w_start": 12.82,
+      "w_end": 13.14,
+      "start": 12.865,
+      "end": 13.14,
+      "delta_ms": 45.0,
+      "prob": 0.982
+    },
+    {
+      "idx": 30,
+      "word": "masih",
+      "w_start": 13.14,
+      "w_end": 13.36,
+      "start": 13.14,
+      "end": 13.36,
+      "delta_ms": 0.0,
+      "prob": 0.975
+    },
+    {
+      "idx": 31,
+      "word": "loong,",
+      "w_start": 13.36,
+      "w_end": 13.8,
+      "start": 13.36,
+      "end": 13.8,
+      "delta_ms": 0.0,
+      "prob": 0.331
+    },
+    {
+      "idx": 32,
+      "word": "arus",
+      "w_start": 14.12,
+      "w_end": 14.4,
+      "start": 14.165,
+      "end": 14.4,
+      "delta_ms": 45.0,
+      "prob": 0.878
+    },
+    {
+      "idx": 33,
+      "word": "besar",
+      "w_start": 14.4,
+      "w_end": 14.64,
+      "start": 14.4,
+      "end": 14.64,
+      "delta_ms": 0.0,
+      "prob": 0.993
+    },
+    {
+      "idx": 34,
+      "word": "bebas",
+      "w_start": 14.64,
+      "w_end": 15.06,
+      "start": 14.64,
+      "end": 15.06,
+      "delta_ms": 0.0,
+      "prob": 0.932
+    },
+    {
+      "idx": 35,
+      "word": "mendorong",
+      "w_start": 15.06,
+      "w_end": 15.42,
+      "start": 15.06,
+      "end": 15.42,
+      "delta_ms": 0.0,
+      "prob": 0.962
+    },
+    {
+      "idx": 36,
+      "word": "ion",
+      "w_start": 15.42,
+      "w_end": 15.6,
+      "start": 15.42,
+      "end": 15.6,
+      "delta_ms": 0.0,
+      "prob": 0.844
+    },
+    {
+      "idx": 37,
+      "word": "masuk",
+      "w_start": 15.6,
+      "w_end": 15.86,
+      "start": 15.6,
+      "end": 15.86,
+      "delta_ms": 0.0,
+      "prob": 0.995
+    },
+    {
+      "idx": 38,
+      "word": "celah",
+      "w_start": 15.86,
+      "w_end": 16.12,
+      "start": 15.86,
+      "end": 16.12,
+      "delta_ms": 0.0,
+      "prob": 0.857
+    },
+    {
+      "idx": 39,
+      "word": "grafit.",
+      "w_start": 16.12,
+      "w_end": 16.46,
+      "start": 16.12,
+      "end": 16.46,
+      "delta_ms": 0.0,
+      "prob": 0.659
+    },
+    {
+      "idx": 40,
+      "word": "Kalau",
+      "w_start": 17.06,
+      "w_end": 17.4,
+      "start": 17.215,
+      "end": 17.4,
+      "delta_ms": 155.0,
+      "prob": 0.782
+    },
+    {
+      "idx": 41,
+      "word": "lewat",
+      "w_start": 17.4,
+      "w_end": 17.7,
+      "start": 17.4,
+      "end": 17.7,
+      "delta_ms": 0.0,
+      "prob": 0.998
+    },
+    {
+      "idx": 42,
+      "word": "batasnya",
+      "w_start": 17.7,
+      "w_end": 18.08,
+      "start": 17.7,
+      "end": 18.08,
+      "delta_ms": 0.0,
+      "prob": 0.824
+    },
+    {
+      "idx": 43,
+      "word": "tetap",
+      "w_start": 18.08,
+      "w_end": 18.34,
+      "start": 18.08,
+      "end": 18.34,
+      "delta_ms": 0.0,
+      "prob": 0.994
+    },
+    {
+      "idx": 44,
+      "word": "dipaksa,",
+      "w_start": 18.34,
+      "w_end": 18.86,
+      "start": 18.35,
+      "end": 18.86,
+      "delta_ms": 10.0,
+      "prob": 0.886
+    },
+    {
+      "idx": 45,
+      "word": "ionnya",
+      "w_start": 19.26,
+      "w_end": 19.6,
+      "start": 19.26,
+      "end": 19.6,
+      "delta_ms": 0.0,
+      "prob": 0.966
+    },
+    {
+      "idx": 46,
+      "word": "menumpuk",
+      "w_start": 19.6,
+      "w_end": 20.02,
+      "start": 19.6,
+      "end": 20.02,
+      "delta_ms": 0.0,
+      "prob": 0.894
+    },
+    {
+      "idx": 47,
+      "word": "jadi",
+      "w_start": 20.02,
+      "w_end": 20.2,
+      "start": 20.02,
+      "end": 20.2,
+      "delta_ms": 0.0,
+      "prob": 0.978
+    },
+    {
+      "idx": 48,
+      "word": "jaramelogam",
+      "w_start": 20.2,
+      "w_end": 20.76,
+      "start": 20.2,
+      "end": 20.76,
+      "delta_ms": 0.0,
+      "prob": 0.617
+    },
+    {
+      "idx": 49,
+      "word": "tajam",
+      "w_start": 20.76,
+      "w_end": 21.18,
+      "start": 20.76,
+      "end": 21.18,
+      "delta_ms": 0.0,
+      "prob": 0.928
+    },
+    {
+      "idx": 50,
+      "word": "yang",
+      "w_start": 21.18,
+      "w_end": 21.3,
+      "start": 21.18,
+      "end": 21.3,
+      "delta_ms": 0.0,
+      "prob": 0.992
+    },
+    {
+      "idx": 51,
+      "word": "bisa",
+      "w_start": 21.3,
+      "w_end": 21.48,
+      "start": 21.3,
+      "end": 21.48,
+      "delta_ms": 0.0,
+      "prob": 0.998
+    },
+    {
+      "idx": 52,
+      "word": "menusuk",
+      "w_start": 21.48,
+      "w_end": 21.88,
+      "start": 21.48,
+      "end": 21.88,
+      "delta_ms": 0.0,
+      "prob": 0.921
+    },
+    {
+      "idx": 53,
+      "word": "membran",
+      "w_start": 21.88,
+      "w_end": 22.2,
+      "start": 21.89,
+      "end": 22.2,
+      "delta_ms": 10.0,
+      "prob": 0.667
+    },
+    {
+      "idx": 54,
+      "word": "pelindung",
+      "w_start": 22.2,
+      "w_end": 22.52,
+      "start": 22.2,
+      "end": 22.52,
+      "delta_ms": 0.0,
+      "prob": 0.904
+    },
+    {
+      "idx": 55,
+      "word": "super",
+      "w_start": 22.52,
+      "w_end": 22.76,
+      "start": 22.52,
+      "end": 22.76,
+      "delta_ms": 0.0,
+      "prob": 0.846
+    },
+    {
+      "idx": 56,
+      "word": "tipis",
+      "w_start": 22.76,
+      "w_end": 23.14,
+      "start": 22.76,
+      "end": 23.14,
+      "delta_ms": 0.0,
+      "prob": 0.953
+    },
+    {
+      "idx": 57,
+      "word": "di",
+      "w_start": 23.14,
+      "w_end": 23.28,
+      "start": 23.14,
+      "end": 23.28,
+      "delta_ms": 0.0,
+      "prob": 0.92
+    },
+    {
+      "idx": 58,
+      "word": "dalam",
+      "w_start": 23.28,
+      "w_end": 23.4,
+      "start": 23.28,
+      "end": 23.4,
+      "delta_ms": 0.0,
+      "prob": 0.998
+    },
+    {
+      "idx": 59,
+      "word": "baterai.",
+      "w_start": 23.4,
+      "w_end": 23.88,
+      "start": 23.4,
+      "end": 23.88,
+      "delta_ms": 0.0,
+      "prob": 0.906
+    },
+    {
+      "idx": 60,
+      "word": "Jadi",
+      "w_start": 24.46,
+      "w_end": 24.92,
+      "start": 24.625,
+      "end": 24.92,
+      "delta_ms": 165.0,
+      "prob": 0.975
+    },
+    {
+      "idx": 61,
+      "word": "jangan",
+      "w_start": 24.92,
+      "w_end": 25.14,
+      "start": 24.92,
+      "end": 25.14,
+      "delta_ms": 0.0,
+      "prob": 0.722
+    },
+    {
+      "idx": 62,
+      "word": "salahkan",
+      "w_start": 25.14,
+      "w_end": 25.54,
+      "start": 25.14,
+      "end": 25.54,
+      "delta_ms": 0.0,
+      "prob": 0.935
+    },
+    {
+      "idx": 63,
+      "word": "adapternya",
+      "w_start": 25.54,
+      "w_end": 25.96,
+      "start": 25.54,
+      "end": 25.96,
+      "delta_ms": 0.0,
+      "prob": 0.782
+    },
+    {
+      "idx": 64,
+      "word": "lagi,",
+      "w_start": 25.96,
+      "w_end": 26.28,
+      "start": 25.96,
+      "end": 26.28,
+      "delta_ms": 0.0,
+      "prob": 0.999
+    },
+    {
+      "idx": 65,
+      "word": "karena",
+      "w_start": 26.68,
+      "w_end": 26.9,
+      "start": 26.725,
+      "end": 26.9,
+      "delta_ms": 45.0,
+      "prob": 0.996
+    },
+    {
+      "idx": 66,
+      "word": "demi",
+      "w_start": 26.9,
+      "w_end": 27.16,
+      "start": 26.9,
+      "end": 27.16,
+      "delta_ms": 0.0,
+      "prob": 0.941
+    },
+    {
+      "idx": 67,
+      "word": "keselamatan",
+      "w_start": 27.16,
+      "w_end": 27.58,
+      "start": 27.16,
+      "end": 27.58,
+      "delta_ms": 0.0,
+      "prob": 0.917
+    },
+    {
+      "idx": 68,
+      "word": "baterai",
+      "w_start": 27.58,
+      "w_end": 28.0,
+      "start": 27.58,
+      "end": 28.0,
+      "delta_ms": 0.0,
+      "prob": 0.923
+    },
+    {
+      "idx": 69,
+      "word": "mu,",
+      "w_start": 28.0,
+      "w_end": 28.14,
+      "start": 28.0,
+      "end": 28.14,
+      "delta_ms": 0.0,
+      "prob": 0.434
+    }
+  ]
+}

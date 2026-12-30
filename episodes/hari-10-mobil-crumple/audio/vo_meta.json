@@ -1,0 +1,78 @@
+{
+  "source": "vo-baru-hari-10-mobil-crumple.wav",
+  "source_duration": 27.7137,
+  "output_duration": 27.6,
+  "total_frames_30fps": 828,
+  "time_stretch": 1.0,
+  "lead_trim_sec": 0.05,
+  "pocket_split_raw_sec": 17.7,
+  "pocket_insert_sec": 0.05,
+  "lead_silence_sec": 0.02,
+  "speech_last_offset": 27.57,
+  "tail_silence_sec": 0.03,
+  "seam_silence_sec": 0.05,
+  "pauses_ge_140ms": [
+    [
+      1.44,
+      1.97,
+      0.53
+    ],
+    [
+      3.99,
+      4.35,
+      0.36
+    ],
+    [
+      5.87,
+      6.62,
+      0.75
+    ],
+    [
+      7.28,
+      7.43,
+      0.15
+    ],
+    [
+      9.39,
+      9.93,
+      0.54
+    ],
+    [
+      12.73,
+      13.49,
+      0.76
+    ],
+    [
+      14.1,
+      14.29,
+      0.19
+    ],
+    [
+      17.53,
+      17.98,
+      0.45
+    ],
+    [
+      19.99,
+      20.25,
+      0.26
+    ],
+    [
+      24.01,
+      24.38,
+      0.37
+    ],
+    [
+      26.62,
+      26.81,
+      0.19
+    ]
+  ],
+  "unbiased_transcript": "Ringsak bukan berarti rinkih. Banyak yang bilang mobil sekarang kalian kerupuk, karena tabrakan ringan langsung penyok. Padahal, bodi kaku mobil tua justru berbahaya, karena guncangan benturannya langsung menghantam dada penumpang. Makanya, moncong mobil modern sengaja dirancang melipat rukur saat menabrak. Mengulur waktu benturan lima kali lebih lama, sementara kabin kamu dilindungi sangkar baja boron super keras yang tetap utuh kokoh. Jadi saat melihat moncong mobil hancur deminyawa, ingat bahwa...",
+  "keywords_missing_unbiased": [
+    "ringsek",
+    "ringkih"
+  ],
+  "word_count": 69,
+  "words_per_sec": 2.5
+}

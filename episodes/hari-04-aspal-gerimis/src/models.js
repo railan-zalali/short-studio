@@ -195,12 +195,14 @@ export function createStreetWorld() {
 }
 
 // Parametric smooth loft generator for studio-grade sculpted fuel tanks & aerodynamic tail cowls!
-function buildLoftedShell(stations, radialSegs = 28) {
-  // Each station: { z, yBot, yTop, halfW, shoulderPow, kneeCut }
+function buildLoftedShell(stations, radialSegs = 32, capEnds = true) {
+  // Each station: { z, yBot, yTop, halfW, shoulderPow, kneeCut, spineRidge }
   const rows = stations.length;
   const cols = radialSegs + 1;
-  const positions = new Float32Array(rows * cols * 3);
-  const uvs = new Float32Array(rows * cols * 2);
+  const baseVerts = rows * cols;
+  const totalVerts = capEnds ? baseVerts + 2 : baseVerts;
+  const positions = new Float32Array(totalVerts * 3);
+  const uvs = new Float32Array(totalVerts * 2);
   const indices = [];
 
   for (let r = 0; r < rows; r++) {
@@ -213,14 +215,17 @@ function buildLoftedShell(stations, radialSegs = 28) {
       const theta = u * Math.PI * 2; // 0 = top (+Y), pi/2 = right (+X), pi = bottom (-Y)
       const sinT = Math.sin(theta);
       const cosT = Math.cos(theta);
-      // Super-ellipse shaping with sculpted muscular tank shoulders & slight knee indent!
-      const p = s.shoulderPow || 2.1;
+      const p = s.shoulderPow || 2.0;
       let rx = Math.sign(sinT) * Math.pow(Math.abs(sinT), 2 / p) * s.halfW;
       let ry = Math.sign(cosT) * Math.pow(Math.abs(cosT), 2 / p) * hHalf;
       // Subtle athletic knee grip concavity along lower side flanks
-      if (s.kneeCut && cosT < 0.15 && cosT > -0.75) {
-        const pinch = Math.sin(((cosT + 0.75) / 0.90) * Math.PI) * s.kneeCut;
+      if (s.kneeCut && cosT < 0.22 && cosT > -0.78) {
+        const pinch = Math.sin(((cosT + 0.78) / 1.0) * Math.PI) * s.kneeCut;
         rx *= 1 - pinch;
+      }
+      // Subtle sculpted centerline ridge along top crown
+      if (s.spineRidge && cosT > 0.72) {
+        ry += Math.pow((cosT - 0.72) / 0.28, 2) * s.spineRidge;
       }
       const idx = (r * cols + c) * 3;
       positions[idx] = rx;
@@ -239,6 +244,30 @@ function buildLoftedShell(stations, radialSegs = 28) {
       const d = (r + 1) * cols + c;
       const e = d + 1;
       indices.push(a, d, b, b, d, e);
+    }
+  }
+
+  if (capEnds) {
+    const s0 = stations[0];
+    const sN = stations[rows - 1];
+    const cStart = baseVerts;
+    const cEnd = baseVerts + 1;
+    positions[cStart * 3] = 0;
+    positions[cStart * 3 + 1] = (s0.yBot + s0.yTop) * 0.5;
+    positions[cStart * 3 + 2] = s0.z;
+    uvs[cStart * 2] = 0.5;
+    uvs[cStart * 2 + 1] = 0.0;
+
+    positions[cEnd * 3] = 0;
+    positions[cEnd * 3 + 1] = (sN.yBot + sN.yTop) * 0.5;
+    positions[cEnd * 3 + 2] = sN.z;
+    uvs[cEnd * 2] = 0.5;
+    uvs[cEnd * 2 + 1] = 1.0;
+
+    for (let c = 0; c < cols - 1; c++) {
+      indices.push(cStart, c, c + 1);
+      const lastRow = (rows - 1) * cols;
+      indices.push(cEnd, lastRow + c + 1, lastRow + c);
     }
   }
 
@@ -290,42 +319,44 @@ export function createRiderRig() {
   torsoPivot.rotation.x = -0.44; // athletic streetfighter forward lean toward handlebars (-Z)!
   riderRoot.add(torsoPivot);
 
-  // Sculpted armored riding jacket torso (tapered athletic chest + aerodynamic speed hump!)
+  // Smooth lofted athletic riding jacket torso (tapered waist, rounded shoulders, organic back!)
   const torsoGeo = buildLoftedShell([
-    { z: -0.02, yBot: 0.00, yTop: 0.18, halfW: 0.17, shoulderPow: 2.3 },
-    { z: -0.03, yBot: 0.16, yTop: 0.36, halfW: 0.20, shoulderPow: 2.4 },
-    { z: -0.03, yBot: 0.34, yTop: 0.56, halfW: 0.25, shoulderPow: 2.6 },
-    { z: -0.01, yBot: 0.52, yTop: 0.64, halfW: 0.22, shoulderPow: 2.4 },
-  ], 24);
-  // Flip torso height vertically (stations used z as -depth, rotate upright along Y!)
-  const chestShape = new THREE.Shape();
-  chestShape.moveTo(-0.18, 0.0);
-  chestShape.quadraticCurveTo(-0.26, 0.32, -0.25, 0.56);
-  chestShape.quadraticCurveTo(0.0, 0.65, 0.25, 0.56);
-  chestShape.quadraticCurveTo(0.26, 0.32, 0.18, 0.0);
-  chestShape.closePath();
-  const chestGeo = new THREE.ExtrudeGeometry(chestShape, {
-    depth: 0.20,
-    bevelEnabled: true,
-    bevelThickness: 0.095,
-    bevelSize: 0.055,
-    bevelSegments: 5,
-  });
-  chestGeo.translate(0, 0, -0.10);
-  const torsoMesh = new THREE.Mesh(chestGeo, jacketMat);
+    { z: -0.02, yBot: -0.10, yTop: 0.10, halfW: 0.145, shoulderPow: 1.95 },
+    { z:  0.07, yBot: -0.13, yTop: 0.13, halfW: 0.185, shoulderPow: 2.0 },
+    { z:  0.19, yBot: -0.15, yTop: 0.15, halfW: 0.215, shoulderPow: 2.05 },
+    { z:  0.34, yBot: -0.16, yTop: 0.165, halfW: 0.245, shoulderPow: 2.1 },
+    { z:  0.48, yBot: -0.155, yTop: 0.165, halfW: 0.265, shoulderPow: 2.05 },
+    { z:  0.58, yBot: -0.13, yTop: 0.135, halfW: 0.23, shoulderPow: 1.95 },
+    { z:  0.64, yBot: -0.095, yTop: 0.095, halfW: 0.145, shoulderPow: 1.85 },
+  ], 32, true);
+  // Orient loft axis (+Z) upright along (+Y) so chest faces -Z and back faces +Z
+  torsoGeo.rotateX(-Math.PI / 2);
+  const torsoMesh = new THREE.Mesh(torsoGeo, jacketMat);
   torsoMesh.castShadow = true;
   torsoPivot.add(torsoMesh);
-  void torsoGeo;
 
-  // Reflective cyan high-vis rain stripe across upper back & shoulders
-  const backStripe = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.032, 0.024), jacketHiVisMat);
-  backStripe.position.set(0, 0.46, 0.198);
-  torsoPivot.add(backStripe);
+  // Curved reflective high-vis rain chevron strip hugging upper back contour!
+  const hiVisArc = new THREE.Mesh(
+    new THREE.TorusGeometry(0.185, 0.015, 8, 22, 1.48),
+    jacketHiVisMat
+  );
+  hiVisArc.rotation.x = Math.PI / 2;
+  hiVisArc.rotation.z = 0.83;
+  hiVisArc.position.set(0, 0.45, -0.005);
+  hiVisArc.scale.set(1.06, 0.92, 1.0);
+  torsoPivot.add(hiVisArc);
 
-  // Sleek low-profile aerodynamic spine hump
-  const backHump = new THREE.Mesh(new THREE.SphereGeometry(0.13, 18, 14), armorMat);
-  backHump.scale.set(0.95, 1.25, 0.46);
-  backHump.position.set(0, 0.44, 0.155);
+  // Sleek low-profile aerodynamic spine hump seamlessly blended onto upper back
+  const backHumpGeo = buildLoftedShell([
+    { z: -0.08, yBot: -0.04, yTop: 0.04, halfW: 0.055, shoulderPow: 1.8 },
+    { z:  0.04, yBot: -0.075, yTop: 0.08, halfW: 0.105, shoulderPow: 1.9 },
+    { z:  0.18, yBot: -0.085, yTop: 0.09, halfW: 0.118, shoulderPow: 1.9 },
+    { z:  0.30, yBot: -0.055, yTop: 0.055, halfW: 0.078, shoulderPow: 1.8 },
+  ], 22, true);
+  backHumpGeo.rotateX(-Math.PI / 2);
+  const backHump = new THREE.Mesh(backHumpGeo, armorMat);
+  backHump.position.set(0, 0.30, 0.125);
+  backHump.scale.set(1.0, 1.0, 0.68);
   torsoPivot.add(backHump);
 
   // Raised armored collar completely concealing neck joint!
@@ -741,54 +772,59 @@ export function createMotorcycleRig({ compact = false, paintColor = 0x2a568a, ac
   // ------------------------------------------------------------------
   // 3. SMOOTH LOFTED SCULPTED FUEL TANK, SHROUDS, ERGONOMIC SEAT & TAIL COWL
   // ------------------------------------------------------------------
-  // True multi-station curved sport-naked fuel tank (ZERO boxy slab corners!)
+  // High-resolution 15-station sculpted sport-naked teardrop fuel tank (closed smooth caps + knee pockets!)
   const tankGeo = buildLoftedShell([
-    { z: -0.92, yBot: 1.18, yTop: 1.32, halfW: 0.15, shoulderPow: 2.0 },
-    { z: -1.06, yBot: 1.14, yTop: 1.46, halfW: 0.24, shoulderPow: 2.2, kneeCut: 0.16 },
-    { z: -1.24, yBot: 1.12, yTop: 1.60, halfW: 0.30, shoulderPow: 2.4, kneeCut: 0.18 },
-    { z: -1.42, yBot: 1.12, yTop: 1.66, halfW: 0.33, shoulderPow: 2.5, kneeCut: 0.10 },
-    { z: -1.58, yBot: 1.14, yTop: 1.62, halfW: 0.30, shoulderPow: 2.3 },
-    { z: -1.72, yBot: 1.18, yTop: 1.52, halfW: 0.22, shoulderPow: 2.1 },
-    { z: -1.80, yBot: 1.24, yTop: 1.44, halfW: 0.14, shoulderPow: 1.9 },
-  ], 32);
+    { z: -0.92, yBot: 1.20, yTop: 1.29, halfW: 0.115, shoulderPow: 1.85 },
+    { z: -0.98, yBot: 1.18, yTop: 1.36, halfW: 0.165, shoulderPow: 1.92, kneeCut: 0.12 },
+    { z: -1.06, yBot: 1.15, yTop: 1.44, halfW: 0.215, shoulderPow: 1.98, kneeCut: 0.20, spineRidge: 0.014 },
+    { z: -1.14, yBot: 1.13, yTop: 1.52, halfW: 0.258, shoulderPow: 2.04, kneeCut: 0.22, spineRidge: 0.020 },
+    { z: -1.22, yBot: 1.12, yTop: 1.59, halfW: 0.292, shoulderPow: 2.06, kneeCut: 0.18, spineRidge: 0.022 },
+    { z: -1.30, yBot: 1.12, yTop: 1.635, halfW: 0.314, shoulderPow: 2.04, kneeCut: 0.12, spineRidge: 0.020 },
+    { z: -1.38, yBot: 1.12, yTop: 1.66, halfW: 0.324, shoulderPow: 2.00, kneeCut: 0.06, spineRidge: 0.016 },
+    { z: -1.46, yBot: 1.125, yTop: 1.66, halfW: 0.320, shoulderPow: 1.98, spineRidge: 0.014 },
+    { z: -1.54, yBot: 1.135, yTop: 1.64, halfW: 0.302, shoulderPow: 1.95, spineRidge: 0.010 },
+    { z: -1.62, yBot: 1.15, yTop: 1.60, halfW: 0.270, shoulderPow: 1.92 },
+    { z: -1.69, yBot: 1.175, yTop: 1.545, halfW: 0.225, shoulderPow: 1.88 },
+    { z: -1.75, yBot: 1.21, yTop: 1.49, halfW: 0.175, shoulderPow: 1.85 },
+    { z: -1.80, yBot: 1.255, yTop: 1.43, halfW: 0.118, shoulderPow: 1.80 },
+    { z: -1.835, yBot: 1.295, yTop: 1.385, halfW: 0.068, shoulderPow: 1.75 },
+  ], 44, true);
   const tank = new THREE.Mesh(tankGeo, bodyPaintMat);
   tank.castShadow = true;
   tank.receiveShadow = true;
   leanPivot.add(tank);
 
-  // Subtle brushed-aluminum fuel cap flush on tank crown
-  const fuelCap = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.072, 0.024, 18), aluMat);
-  fuelCap.position.set(0, 1.665, -1.42);
-  fuelCap.rotation.x = 0.08;
+  // Brushed-aluminum recessed center fuel cap flush on tank crown
+  const fuelCapRing = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.078, 0.018, 22), matteTrimMat);
+  fuelCapRing.position.set(0, 1.668, -1.42);
+  fuelCapRing.rotation.x = 0.06;
+  leanPivot.add(fuelCapRing);
+  const fuelCap = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.058, 0.022, 22), aluMat);
+  fuelCap.position.set(0, 1.672, -1.42);
+  fuelCap.rotation.x = 0.06;
   leanPivot.add(fuelCap);
 
-  // Swept aerodynamic boomerang radiator shrouds flanking sculpted tank!
-  const shroudShape = new THREE.Shape();
-  shroudShape.moveTo(0.0, 0.0);
-  shroudShape.quadraticCurveTo(0.32, 0.16, 0.62, 0.08);
-  shroudShape.quadraticCurveTo(0.46, -0.14, 0.22, -0.26);
-  shroudShape.lineTo(-0.04, -0.16);
-  shroudShape.closePath();
-  const shroudGeo = new THREE.ExtrudeGeometry(shroudShape, {
-    depth: 0.045,
-    bevelEnabled: true,
-    bevelThickness: 0.018,
-    bevelSize: 0.016,
-    bevelSegments: 3,
-  });
-  shroudGeo.rotateY(Math.PI / 2);
-  [-0.295, 0.295].forEach((sx) => {
+  // Sleek contoured lower-side radiator intake fairings tucked snugly along tank flanks!
+  const shroudGeo = buildLoftedShell([
+    { z:  0.00, yBot: -0.05, yTop: 0.06, halfW: 0.018, shoulderPow: 1.9 },
+    { z: -0.14, yBot: -0.11, yTop: 0.09, halfW: 0.032, shoulderPow: 2.0 },
+    { z: -0.32, yBot: -0.16, yTop: 0.07, halfW: 0.036, shoulderPow: 2.0 },
+    { z: -0.48, yBot: -0.12, yTop: 0.04, halfW: 0.026, shoulderPow: 1.9 },
+    { z: -0.58, yBot: -0.05, yTop: 0.02, halfW: 0.014, shoulderPow: 1.8 },
+  ], 18, true);
+  [-1, 1].forEach((sgn) => {
     const shroud = new THREE.Mesh(shroudGeo, bodyPaintMat);
-    shroud.position.set(sx - 0.022, 1.38, -1.24);
-    shroud.rotation.y = sx > 0 ? -0.14 : 0.14;
-    shroud.rotation.x = 0.12;
+    shroud.position.set(sgn * 0.285, 1.38, -1.30);
+    shroud.rotation.y = sgn * -0.12;
+    shroud.rotation.x = 0.14;
+    shroud.rotation.z = sgn * 0.18;
     shroud.castShadow = true;
     leanPivot.add(shroud);
 
-    const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.036, 0.48), accentMat);
-    stripe.position.set(sx * 1.12, 1.39, -1.48);
-    stripe.rotation.y = sx > 0 ? -0.14 : 0.14;
-    stripe.rotation.x = 0.20;
+    const stripe = new THREE.Mesh(new THREE.CapsuleGeometry(0.012, 0.36, 4, 10), accentMat);
+    stripe.rotation.x = Math.PI / 2 - 0.18;
+    stripe.rotation.z = sgn * -0.12;
+    stripe.position.set(sgn * 0.312, 1.37, -1.52);
     leanPivot.add(stripe);
   });
 
@@ -979,17 +1015,32 @@ export function createMotorcycleRig({ compact = false, paintColor = 0x2a568a, ac
   lcd.rotation.x = -0.35;
   steerTurnGroup.add(lcd);
 
-  const mask = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.24), bodyPaintMat);
-  mask.position.set(0, -0.06, -0.22);
-  mask.rotation.x = -0.22;
+  // Sculpted streetfighter LED headlight nacelle (ZERO flat box!) + twin DRL brows + projector lens
+  const maskGeo = buildLoftedShell([
+    { z: -0.09, yBot: -0.16, yTop: 0.15, halfW: 0.20, shoulderPow: 1.9 },
+    { z: -0.20, yBot: -0.18, yTop: 0.13, halfW: 0.215, shoulderPow: 1.85 },
+    { z: -0.31, yBot: -0.14, yTop: 0.07, halfW: 0.175, shoulderPow: 1.8 },
+    { z: -0.37, yBot: -0.09, yTop: 0.01, halfW: 0.105, shoulderPow: 1.75 },
+  ], 26, true);
+  const mask = new THREE.Mesh(maskGeo, bodyPaintMat);
+  mask.position.set(0, -0.05, 0);
+  mask.rotation.x = -0.18;
   mask.castShadow = true;
   steerTurnGroup.add(mask);
 
   const hlMat = new THREE.MeshBasicMaterial({ color: 0xfff6dc });
-  const headlight = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.13, 0.045), hlMat);
-  headlight.position.set(0, -0.09, -0.34);
-  headlight.rotation.x = -0.22;
-  steerTurnGroup.add(headlight);
+  const projLens = new THREE.Mesh(new THREE.SphereGeometry(0.072, 18, 14), hlMat);
+  projLens.scale.set(1.18, 0.85, 0.55);
+  projLens.position.set(0, -0.085, -0.335);
+  steerTurnGroup.add(projLens);
+
+  [-1, 1].forEach((sgn) => {
+    const drl = new THREE.Mesh(new THREE.CapsuleGeometry(0.014, 0.10, 4, 8), hlMat);
+    drl.position.set(sgn * 0.115, -0.015, -0.305);
+    drl.rotation.z = sgn * 1.18;
+    drl.rotation.y = sgn * 0.35;
+    steerTurnGroup.add(drl);
+  });
 
   // Subtle projected warm headlight pool on wet road straight ahead (-Z)
   const headBeamMat = new THREE.MeshBasicMaterial({

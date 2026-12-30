@@ -29,32 +29,32 @@ const isStills = has('--stills');
 const showSafe = has('--safe');
 const forceSoftware = has('--software');
 const skipAudio = has('--skip-audio');
-const outName = getOpt('--out=', 'hari-01-layar-hp-vo.mp4');
+const outName = getOpt('--out=', 'hari-01-layar-hp-final.mp4');
 
 const TMP_DIR = path.join(EPISODE_ROOT, '.tmp-render');
-const STILLS_DIR = path.join(EPISODE_ROOT, 'stills-vo');
+const STILLS_DIR = path.join(EPISODE_ROOT, 'stills-final');
 const MIX_PATH = path.join(EPISODE_ROOT, 'audio', 'mix-final.wav');
 const VIDEO_PATH = path.join(EPISODE_ROOT, outName);
-const SHEET_PATH = path.join(EPISODE_ROOT, 'contact-sheet.jpg');
+const SHEET_PATH = path.join(EPISODE_ROOT, 'contact-sheet-final.jpg');
 
-// Keyframes aligned to retimed VO shots (27.80s)
+// Keyframes aligned to FINAL v3 Infinite Loop timeline (26.90s = 807 frames)
 const PREVIEW_SHOTS = [
-  { name: '01_hook_f0', t: 0.00 },
-  { name: '02_hook_hitstop', t: 0.61 },
-  { name: '03_hammer_hit', t: 1.14 },
-  { name: '04_knee_drop', t: 2.75 },
-  { name: '05_knee_impact', t: 3.40 },
-  { name: '06_breakdown', t: 5.35 },
-  { name: '07_slice_laser', t: 6.85 },
-  { name: '08_slice_labels', t: 8.20 },
-  { name: '09_flat_indenter', t: 9.88 },
-  { name: '10_corner_vuln', t: 14.05 },
-  { name: '11_sand_macro', t: 15.88 },
-  { name: '12_breach_boom', t: 16.70 },
-  { name: '13_shard_cascade', t: 19.35 },
-  { name: '14_graph_mid', t: 22.45 },
-  { name: '15_graph_land', t: 23.55 },
-  { name: '16_cta_split', t: 26.25 },
+  { name: '01_hammer_hook_f0', t: 0.00 },
+  { name: '02_hammer_strike', t: 0.39 },
+  { name: '03_corner_hit', t: 1.63 },
+  { name: '04_bench_bounce', t: 3.98 },
+  { name: '05_knee_drop', t: 5.55 },
+  { name: '06_knee_impact', t: 6.16 },
+  { name: '07_breakdown', t: 8.35 },
+  { name: '08_slice_laser', t: 9.45 },
+  { name: '09_slice_labels', t: 10.25 },
+  { name: '10_flat_indenter', t: 11.55 },
+  { name: '11_corner_vuln', t: 13.75 },
+  { name: '12_sand_macro', t: 16.05 },
+  { name: '13_breach_ribbon', t: 16.95 },
+  { name: '14_shard_cascade', t: 19.35 },
+  { name: '15_graph_land', t: 23.15 },
+  { name: '16_cta_loop', t: 24.75 },
 ];
 
 function findBrowserExecutable() {
@@ -108,8 +108,11 @@ async function main() {
   if (!exe) throw new Error('No Chrome/Chromium/Edge binary found.');
   if (spawnSync('ffmpeg', ['-version']).status !== 0) throw new Error('FFmpeg not found on PATH.');
 
-  if (path.resolve(VIDEO_PATH) === path.resolve(EPISODE_ROOT, 'hari-01-layar-hp.mp4')) {
-    throw new Error('Refusing to overwrite pass-1 hari-01-layar-hp.mp4!');
+  if (
+    path.resolve(VIDEO_PATH) === path.resolve(EPISODE_ROOT, 'hari-01-layar-hp.mp4') ||
+    path.resolve(VIDEO_PATH) === path.resolve(EPISODE_ROOT, 'hari-01-layar-hp-vo.mp4')
+  ) {
+    throw new Error('Refusing to overwrite legacy pass-1/pass-2 MP4!');
   }
 
   fs.mkdirSync(TMP_DIR, { recursive: true });
@@ -208,6 +211,7 @@ async function main() {
       console.log(`  mix: ${aInfo.mixFinalPath} (${(aInfo.bytesMix / 1024 / 1024).toFixed(2)} MB, VO-over-Music=+${aInfo.snrDb} dB)`);
     }
 
+    const exactStr = (TOTAL_FRAMES / FPS).toFixed(6);
     const ffArgs = [
       '-y', '-v', 'error',
       '-f', 'image2pipe',
@@ -217,6 +221,9 @@ async function main() {
       '-i', MIX_PATH,
       '-map', '0:v:0',
       '-map', '1:a:0',
+      '-frames:v', String(TOTAL_FRAMES),
+      '-t', exactStr,
+      '-af', `apad=whole_dur=${exactStr},atrim=0:${exactStr},asetpts=PTS-STARTPTS`,
       '-c:v', 'libx264',
       '-preset', 'medium',
       '-crf', '17',
@@ -226,7 +233,6 @@ async function main() {
       '-b:a', '256k',
       '-ar', '48000',
       '-ac', '2',
-      '-t', String(DURATION),
       '-movflags', '+faststart',
       VIDEO_PATH,
     ];

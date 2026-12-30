@@ -1,0 +1,65 @@
+{
+  "fileName": "vo-2026-12-30t03-39-38.wav",
+  "filePath": "D:\\Railan\\apl\\short-studio\\output\\tts\\vo-2026-12-30t03-39-38.wav",
+  "createdAt": "2026-12-30T03:39:38.323Z",
+  "engine": "gemini",
+  "voice": "Puck",
+  "geminiModel": "gemini-2.5-flash-preview-tts",
+  "takeMode": "single-take",
+  "rate": null,
+  "pitch": null,
+  "phoneticApplied": [],
+  "scriptId": "",
+  "title": "",
+  "isLoop": true,
+  "totalWords": 71,
+  "actualWps": 2.64,
+  "targetWps": 2.35,
+  "leadSilenceSec": 0.05,
+  "tailSec": 0.12,
+  "sfxPocketRange": null,
+  "keywords": [],
+  "highlights": [],
+  "beats": [
+    {
+      "index": 1,
+      "label": "Hook",
+      "style": "Punchy paradox opener, sharp contrast between hammer and knee height.",
+      "transcript": "Tahan palu, pecah setinggi lutut."
+    },
+    {
+      "index": 2,
+      "label": "Setup",
+      "style": "Confident smart-friend tone, crisp articulation on tempered glass pressure.",
+      "transcript": "Kok bisa layar ha-pe kamu tahan dipukul rata di tengah, tapi retak jatuh dari kantong celana? Kacanya memang dikeraskan dengan kulit tekanan luar super padat."
+    },
+    {
+      "index": 3,
+      "label": "Pre-Impact",
+      "style": "Leaning in closer, suspense tightening on the quartz sand grain before the cut.",
+      "transcript": "Masalahnya, kalau yang menghantam duluan itu sudut tipisnya, atau sebutir pasir kuarsa tajam di lantai,"
+    },
+    {
+      "index": 4,
+      "label": "Post-Impact / Twist",
+      "style": "Explosive energetic reveal, sharp consonants on the crack velocity.",
+      "transcript": "kulit pelindungnya jebol! Tegangan yang mengunci kaca meledak keluar, merambatkan retakan hingga seribu lima ratus meter per detik!"
+    },
+    {
+      "index": 5,
+      "label": "Loop",
+      "style": "Crisp forward-leaning thesis bridge, suspended upward pitch straight into Beat 1.",
+      "transcript": "Itulah kenapa tanpa pelindung sudut, kaca sekuat ini..."
+    }
+  ],
+  "cleanTranscript": "Tahan palu, pecah setinggi lutut. Kok bisa layar ha-pe kamu tahan dipukul rata di tengah, tapi retak jatuh dari kantong celana? Kacanya memang dikeraskan dengan kulit tekanan luar super padat. Masalahnya, kalau yang menghantam duluan itu sudut tipisnya, atau sebutir pasir kuarsa tajam di lantai,\n\nkulit pelindungnya jebol! Tegangan yang mengunci kaca meledak keluar, merambatkan retakan hingga seribu lima ratus meter per detik! Itulah kenapa tanpa pelindung sudut, kaca sekuat ini...",
+  "metrics": {
+    "durationSec": 27.083,
+    "sizeBytes": 2600074,
+    "sampleRate": 48000,
+    "channels": 1,
+    "codec": "pcm_s16le",
+    "meanDb": -19.8,
+    "maxDb": -0.2
+  }
+}

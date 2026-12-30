@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>short-studio — TTS Bahasa Indonesia (VO v2)</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121826;
+      --panel-2: #171f31;
+      --border: #24304a;
+      --text: #eef3ff;
+      --muted: #93a4c4;
+      --gold: #ffd147;
+      --cyan: #38e8ff;
+      --red: #ff4b4b;
+      --green: #3ddc84;
+      --accent: #38e8ff;
+      --radius: 12px;
+      --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(255, 209, 71, 0.6);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .brand span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .steps-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .step-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .step-pill strong { color: var(--gold); margin-right: 4px; }
+
+    .env-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+    }
+    .badge {
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .badge.ok { border-color: rgba(61, 220, 132, 0.45); color: var(--green); background: rgba(61, 220, 132, 0.08); }
+    .badge.warn { border-color: rgba(255, 209, 71, 0.45); color: var(--gold); background: rgba(255, 209, 71, 0.08); }
+    .badge.err { border-color: rgba(255, 75, 75, 0.5); color: var(--red); background: rgba(255, 75, 75, 0.1); }
+    .badge.info { border-color: rgba(56, 232, 255, 0.45); color: var(--cyan); background: rgba(56, 232, 255, 0.08); }
+
+    .layout {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px 22px 42px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(360px, 0.88fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--cyan);
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    select, input[type="text"], input[type="password"], input[type="number"], textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--cyan);
+    }
+    textarea#scriptInput {
+      min-height: 290px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    textarea#stylePrompt {
+      min-height: 78px;
+      font-size: 12px;
+      resize: vertical;
+    }
+
+    button, .btn-link {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: transform 0.08s, border-color 0.15s, background 0.15s;
+    }
+    button:hover:not(:disabled), .btn-link:hover {
+      border-color: var(--cyan);
+      background: #1e2940;
+    }
+    button:active:not(:disabled) { transform: scale(0.985); }
+    button:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ffd147, #ffb020);
+      color: #0b0f17;
+      border-color: #ffd147;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 12px 18px;
+      width: 100%;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #ffe075, #ffc040);
+      border-color: #ffe075;
+    }
+
+    .btn-download {
+      background: rgba(56, 232, 255, 0.14);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .btn-download:hover {
+      background: rgba(56, 232, 255, 0.24);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .btn-danger {
+      border-color: rgba(255, 75, 75, 0.35);
+      color: #ff8b8b;
+      padding: 5px 9px;
+      font-size: 11.5px;
+    }
+    .btn-danger:hover { border-color: var(--red); background: rgba(255, 75, 75, 0.15); }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (max-width: 640px) {
+      .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    .metric-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .metric-label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .metric-val { font-size: 15px; font-weight: 700; margin-top: 2px; }
+    .metric-val.ok { color: var(--green); }
+    .metric-val.warn { color: var(--gold); }
+    .metric-val.err { color: var(--red); }
+
+    .alert-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .alert {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .alert.err { border-color: rgba(255, 75, 75, 0.5); color: #ffb4b4; background: rgba(255, 75, 75, 0.09); }
+    .alert.warn { border-color: rgba(255, 209, 71, 0.45); color: #ffe799; background: rgba(255, 209, 71, 0.08); }
+    .alert.ok { border-color: rgba(61, 220, 132, 0.45); color: #a7f3c9; background: rgba(61, 220, 132, 0.08); }
+
+    .beats-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .beat-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+    .beat-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .beat-style {
+      font-size: 11px;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 3px;
+    }
+    .pocket-divider {
+      border: 1px dashed rgba(56, 232, 255, 0.55);
+      background: rgba(56, 232, 255, 0.08);
+      color: var(--cyan);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .waveform-wrap {
+      position: relative;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin: 12px 0;
+    }
+    canvas#waveform {
+      width: 100%;
+      height: 86px;
+      display: block;
+      cursor: pointer;
+    }
+    audio#audioPlayer {
+      width: 100%;
+      margin-top: 8px;
+      height: 38px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+    .history-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .history-meta { min-width: 0; }
+    .history-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .history-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .kw-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #1a2438;
+      border: 1px solid var(--cyan);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .muted-note { font-size: 11.5px; color: var(--muted); margin: 4px 0 0; }
+    .hidden { display: none !important; }
+    details summary { cursor: pointer; font-size: 12px; color: var(--muted); font-weight: 600; user-select: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <h1>short-studio TTS Indonesia</h1>
+        <span>Selaras VO v2 · 2,35 kata/dtk · 48 kHz Mono Studio WAV</span>
+      </div>
+    </div>
+
+    <div class="steps-bar">
+      <span class="step-pill"><strong>1</strong>Paste / Pilih Script</span>
+      <span>→</span>
+      <span class="step-pill"><strong>2</strong>Generate Audio</span>
+      <span>→</span>
+      <span class="step-pill"><strong>3</strong>Play &amp; Download</span>
+    </div>
+
+    <div class="env-badges" id="envBadges">
+      <span class="badge">Memuat status...</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- KOLOM KIRI: PASTE & PENYESUAIAN SCRIPT VO v2 -->
+    <section>
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">1. Paste Naskah atau Pilih dari SCRIPT-VO-14-HARI.md</h2>
+          <div class="row">
+            <button type="button" class="btn-ghost" id="btnClear">Kosongkan (Paste Baru)</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 10px;">
+          <label class="field">
+            Preset 14 Episode (Live dari docs/SCRIPT-VO-14-HARI.md)
+            <select id="scriptPreset">
+              <option value="">-- Paste naskah baru atau pilih episode --</option>
+            </select>
+          </label>
+          <label class="field">
+            Nama File Output (.wav / .mp3)
+            <input type="text" id="filenameInput" placeholder="vo-hari-08-jakarta-tenggelam" />
+          </label>
+        </div>
+
+        <label class="field">
+          Tempel Script VO v2 (format [BEAT 1] / STYLE: / TRANSCRIPT: / SFX_POCKET:) atau teks Bahasa Indonesia bebas
+          <textarea id="scriptInput" spellcheck="false" placeholder="Paste di sini...&#10;&#10;Contoh format VO v2:&#10;[BEAT 1 — Hook]&#10;STYLE: Punchy 4-word opener&#10;TRANSCRIPT: Gerimis tipis lebih mematikan.&#10;&#10;SFX_POCKET: 0.45 detik&#10;...&#10;&#10;Atau cukup tempel paragraf Bahasa Indonesia biasa!"></textarea>
+        </label>
+
+        <div class="row" style="margin-top: 10px;">
+          <button type="button" id="btnApplyPhonetic">Terapkan Kamus Fonetik (§0.C)</button>
+          <button type="button" id="btnStripTags">Bersihkan Tag &lt;...&gt;</button>
+          <button type="button" class="btn-ghost" id="btnCopyClean">Salin Teks Bersih</button>
+          <button type="button" class="btn-ghost" id="btnCopyStyle">Salin Base Style Prompt</button>
+        </div>
+
+        <!-- Metrik Linter VO v2 Live -->
+        <div class="metrics-strip">
+          <div class="metric-box">
+            <div class="metric-label">Total Kata</div>
+            <div class="metric-val" id="mWords">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Hook Beat 1</div>
+            <div class="metric-val" id="mHook">0 kata</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">SFX Pocket</div>
+            <div class="metric-val" id="mPocket">-</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Angka Lisan</div>
+            <div class="metric-val" id="mNumbers">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Est. Durasi</div>
+            <div class="metric-val" id="mEst">0.0s</div>
+          </div>
+        </div>
+
+        <div class="alert-list" id="lintAlerts"></div>
+      </div>
+
+      <!-- Preview Parsing Beat & Arahan Sutradara -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Preview Teks yang Dibacakan (Label Sutradara Otomatis Dibuang)</h2>
+          <span class="badge info" id="modeBadge">Menunggu teks</span>
+        </div>
+        <div class="beats-list" id="beatsPreview">
+          <div class="muted-note">Tempel naskah di atas untuk melihat pemecahan 5-beat dan titik SFX_POCKET secara otomatis.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KOLOM KANAN: ENGINE, GENERATE, PLAY & DOWNLOAD -->
+    <section>
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">2. Pengaturan Suara &amp; Generate</h2>
+          <span class="badge" id="endingBadge">Pola: CTA (tail 0,28s)</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 10px;">
+          <label class="field">
+            Engine TTS
+            <select id="engineSelect">
+              <option value="edge">Edge Neural ID (Gratis · Langsung Jalan)</option>
+              <option value="gemini">Gemini 2.5 TTS (Resmi Channel · Voice Puck)</option>
+            </select>
+          </label>
+          <label class="field">
+            Suara (Voice)
+            <select id="voiceSelect"></select>
+          </label>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 10px;">
+          <label class="field">
+            Mode Rekam
+            <select id="takeModeSelect">
+              <option value="split-pocket">Single-Take + Pocket Presisi</option>
+              <option value="single-take">Single-Take Utuh (1 Take)</option>
+              <option value="per-beat">Per-Beat (5 Segmen)</option>
+            </select>
+          </label>
+          <label class="field">
+            SFX_POCKET (dtk, ≤0.45)
+            <input type="number" id="pocketInput" min="0" max="1.2" step="0.05" placeholder="auto" />
+          </label>
+          <label class="field">
+            Dead-Tail (dtk)
+            <input type="number" id="tailInput" min="0.05" max="0.8" step="0.02" placeholder="auto" />
+          </label>
+        </div>
+
+        <!-- Opsi Khusus Edge Neural -->
+        <div id="edgeControls" class="grid-2" style="margin-bottom: 10px;">
+          <label class="field">
+            Kecepatan Bicara (Edge)
+            <select id="rateSelect">
+              <option value="-10%">-10% (Santai)</option>
+              <option value="-5%">-5% (Agak Santai)</option>
+              <option value="+0%" selected>+0% (Natural ~2,35 kata/dtk)</option>
+              <option value="+5%">+5% (Sedikit Cepat)</option>
+              <option value="+10%">+10% (Cepat Shorts)</option>
+              <option value="+15%">+15% (Sangat Cepat)</option>
+            </select>
+          </label>
+          <label class="field">
+            Nada Suara / Pitch (Edge)
+            <select id="pitchSelect">
+              <option value="-4Hz">-4Hz (Lebih Dalam)</option>
+              <option value="-2Hz">-2Hz (Sedikit Dalam)</option>
+              <option value="+0Hz" selected>+0Hz (Natural)</option>
+              <option value="+2Hz">+2Hz (Lebih Cerah)</option>
+              <option value="+4Hz">+4Hz (Antusias)</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Opsi Khusus Gemini TTS -->
+        <div id="geminiControls" class="hidden" style="margin-bottom: 10px;">
+          <div class="grid-2" style="margin-bottom: 8px;">
+            <label class="field">
+              Model Gemini TTS
+              <select id="geminiModelSelect">
+                <option value="gemini-2.5-flash-preview-tts">gemini-2.5-flash-preview-tts (Cepat)</option>
+                <option value="gemini-2.5-pro-preview-tts">gemini-2.5-pro-preview-tts (Pro)</option>
+              </select>
+            </label>
+            <label class="field">
+              Gemini API Key <span id="serverKeyNote" style="color:var(--green);font-weight:500;"></span>
+              <input type="password" id="geminiApiKey" placeholder="AIza... (tersimpan lokal di browser)" />
+            </label>
+          </div>
+          <details>
+            <summary>Base Style Prompt Gemini TTS (§0.A)</summary>
+            <textarea id="stylePrompt" style="margin-top:6px;"></textarea>
+          </details>
+        </div>
+
+        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:12px;cursor:pointer;">
+          <input type="checkbox" id="autoPhoneticCheck" />
+          Otomatis terapkan Kamus Fonetik (§0.C) saat Generate
+        </label>
+
+        <button type="button" class="btn-primary" id="btnGenerate">
+          ⚡ Generate Audio VO Sekarang (Ctrl+Enter)
+        </button>
+        <p class="muted-note" id="genStatus">Siap generate. Output otomatis berformat WAV 48 kHz mono PCM 16-bit (1,00× zero stretch).</p>
+      </div>
+
+      <!-- HASIL AUDIO, WAVEFORM & DOWNLOAD -->
+      <div class="card" id="resultCard">
+        <div class="card-header">
+          <h2 class="card-title">3. Preview &amp; Download</h2>
+          <span class="badge ok hidden" id="resultFileBadge"></span>
+        </div>
+
+        <div id="emptyResultNote" class="muted-note">
+          Hasil audio, waveform + penanda zona <code>SFX_POCKET</code>, tombol Download WAV/MP3, dan Audit Whisper akan muncul di sini setelah Anda klik <strong>Generate</strong>.
+        </div>
+
+        <div id="resultContent" class="hidden">
+          <div class="waveform-wrap">
+            <canvas id="waveform" width="600" height="86"></canvas>
+            <audio id="audioPlayer" controls preload="metadata"></audio>
+          </div>
+
+          <div class="result-grid">
+            <div class="metric-box">
+              <div class="metric-label">Durasi Nyata</div>
+              <div class="metric-val" id="rDur">-</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Laju Aktual (Target 2,35)</div>
+              <div class="metric-val" id="rWps">-</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">SFX Pocket Aktual</div>
+              <div class="metric-val" id="rPocket">-</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Peak / Format</div>
+              <div class="metric-val" id="rSpec">-</div>
+            </div>
+          </div>
+
+          <div class="row" style="margin-bottom: 10px;">
+            <a class="btn-link btn-download" id="dlWavLink" href="#" download>⬇ Download WAV (48 kHz)</a>
+            <a class="btn-link" id="dlMp3Link" href="#" download>⬇ Download MP3</a>
+            <button type="button" id="btnSaveEpisode">💾 Simpan ke episodes/</button>
+          </div>
+
+          <div style="border-top: 1px solid var(--border); padding-top: 10px; margin-top: 8px;">
+            <div class="row" style="justify-content: space-between;">
+              <button type="button" id="btnWhisper">🎙 Audit Whisper &amp; Buat words_ref.json (v2)</button>
+              <a class="btn-link btn-download hidden" id="dlWordsRefLink" href="#" download>⬇ Download words_ref.json</a>
+            </div>
+            <div id="whisperResult" class="hidden" style="margin-top: 10px;">
+              <div class="alert" id="whisperTranscriptBox"></div>
+              <div class="kw-grid" id="whisperKeywords"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIWAYAT OUTPUT/TTS -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Riwayat Generate (output/tts/)</h2>
+          <button type="button" class="btn-ghost" id="btnRefreshHistory">Refresh</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="muted-note">Belum ada file audio tersimpan.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const state = {
+      bootstrap: null,
+      parsed: null,
+      currentMeta: null,
+      parseTimer: null,
+      audioCtx: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg, ms = 2600) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), ms);
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+        ...opts,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    function populateVoices() {
+      const engine = $('engineSelect').value;
+      const list = engine === 'gemini' ? state.bootstrap.geminiVoices : state.bootstrap.edgeVoices;
+      const sel = $('voiceSelect');
+      sel.innerHTML = '';
+      for (const v of list) {
+        const opt = document.createElement('option');
+        opt.value = v.id;
+        opt.textContent = v.label;
+        if (v.default) opt.selected = true;
+        sel.appendChild(opt);
+      }
+
+      $('edgeControls').classList.toggle('hidden', engine !== 'edge');
+      $('geminiControls').classList.toggle('hidden', engine !== 'gemini');
+
+      // Rekomendasi mode default per engine sesuai AUDIT-SUTRADARA.md
+      if (engine === 'gemini' && $('takeModeSelect').value === 'split-pocket') {
+        $('takeModeSelect').value = 'single-take';
+      } else if (engine === 'edge' && $('takeModeSelect').value === 'single-take') {
+        $('takeModeSelect').value = 'split-pocket';
+      }
+    }
+
+    function renderEnvBadges(env) {
+      const el = $('envBadges');
+      const items = [
+        { label: env.edgeTts ? 'Edge ID: Siap' : 'Edge ID: Tidak ada', cls: env.edgeTts ? 'ok' : 'err' },
+        { label: env.geminiKeyConfigured ? 'Gemini Key: Env OK' : 'Gemini: Butuh API Key', cls: env.geminiKeyConfigured ? 'ok' : 'warn' },
+        { label: env.ffmpeg ? 'FFmpeg: OK' : 'FFmpeg: Hilang', cls: env.ffmpeg ? 'ok' : 'err' },
+        { label: env.whisper ? 'Whisper: Siap' : 'Whisper: Off', cls: env.whisper ? 'ok' : 'warn' },
+      ];
+      el.innerHTML = items.map((i) => `<span class="badge ${i.cls}">${i.label}</span>`).join('');
+      if (env.geminiKeyConfigured) {
+        $('serverKeyNote').textContent = '(sudah terpasang di server)';
+      }
+    }
+
+    function renderParsed(parsed) {
+      state.parsed = parsed;
+      const l = parsed.lint;
+
+      $('mWords').textContent = l.totalWords;
+      $('mWords').className = 'metric-val ' + (l.totalWords === 0 ? '' : (l.totalWords >= 68 && l.totalWords <= 80 ? 'ok' : 'warn'));
+
+      $('mHook').textContent = `${l.hookWords} kata (${l.estHookSec}s)`;
+      $('mHook').className = 'metric-val ' + (l.hookWords === 0 ? '' : (l.hookWords <= 5 ? 'ok' : 'err'));
+
+      $('mPocket').textContent = l.sfxPocketSec !== null ? `${l.sfxPocketSec.toFixed(2)}s` : 'Tidak ada';
+      $('mPocket').className = 'metric-val ' + (l.sfxPocketSec === null ? 'warn' : (l.sfxPocketSec <= 0.45 ? 'ok' : 'err'));
+
+      $('mNumbers').textContent = `${l.numberPhrases} frasa`;
+      $('mNumbers').className = 'metric-val ' + (l.numberPhrases <= 2 ? 'ok' : 'warn');
+
+      $('mEst').textContent = `${l.estSec.toFixed(1)}s`;
+      $('mEst').className = 'metric-val info';
+
+      $('endingBadge').textContent = parsed.isLoop
+        ? `Pola: Seamless Loop (tail ${l.tailSec}s)`
+        : `Pola: CTA (tail ${l.tailSec}s)`;
+      $('endingBadge').className = 'badge ' + (parsed.isLoop ? 'info' : '');
+
+      $('modeBadge').textContent = parsed.modeDetected === 'script_v2'
+        ? `Terdeteksi: Script VO v2 (${parsed.beats.length} Beat)`
+        : `Terdeteksi: Teks Bebas (${parsed.beats.length} Bagian)`;
+
+      // Alerts & Phonetic Hints
+      const alerts = [];
+      for (const e of l.errors) alerts.push(`<div class="alert err">✖ ${escapeHtml(e)}</div>`);
+      for (const w of l.warnings) alerts.push(`<div class="alert warn">⚠ ${escapeHtml(w)}</div>`);
+      if (parsed.phoneticHints && parsed.phoneticHints.length) {
+        const list = parsed.phoneticHints.map((h) => `<strong>${escapeHtml(h.from)}</strong> → <code>${escapeHtml(h.to)}</code>`).join(' · ');
+        alerts.push(`<div class="alert warn">💡 Saran Kamus Fonetik §0.C: ${list}</div>`);
+      }
+      if (!l.errors.length && !l.warnings.length && l.totalWords > 0) {
+        alerts.push(`<div class="alert ok">✓ LOLOS Linter VO v2 (68–80 kata, Split Hook ≤5 kata, Pocket ≤0,45s, 0 tag terlarang).</div>`);
+      }
+      $('lintAlerts').innerHTML = alerts.join('');
+
+      // Preview Beats
+      const preview = $('beatsPreview');
+      if (!parsed.beats.length) {
+        preview.innerHTML = '<div class="muted-note">Belum ada teks ucapan terdeteksi.</div>';
+        return;
+      }
+
+      const chunks = [];
+      parsed.beats.forEach((b, idx) => {
+        const wc = b.transcript.trim() ? b.transcript.trim().split(/\s+/).length : 0;
+        chunks.push(`
+          <div class="beat-item">
+            <div class="beat-head">
+              <span>BEAT ${b.index} — ${escapeHtml(b.label)}</span>
+              <span>${wc} kata</span>
+            </div>
+            ${b.style ? `<div class="beat-style">STYLE: ${escapeHtml(b.style)}</div>` : ''}
+            <div>${escapeHtml(b.transcript)}</div>
+          </div>
+        `);
+        if (parsed.sfxPocketAfterBeat === idx + 1 && parsed.sfxPocketSec) {
+          chunks.push(`<div class="pocket-divider">⚡ SFX_POCKET: ${parsed.sfxPocketSec.toFixed(2)} detik ${parsed.anchorWord ? `(jangkar @${escapeHtml(parsed.anchorWord)})` : ''}</div>`);
+        }
+      });
+      preview.innerHTML = chunks.join('');
+    }
+
+    async function scheduleParse() {
+      clearTimeout(state.parseTimer);
+      state.parseTimer = setTimeout(async () => {
+        try {
+          const { parsed } = await api('/api/parse', {
+            method: 'POST',
+            body: JSON.stringify({ rawText: $('scriptInput').value }),
+          });
+          renderParsed(parsed);
+        } catch (err) {
+          console.error(err);
+        }
+      }, 140);
+    }
+
+    async function drawWaveform(audioUrl, sfxPocketRange, durationSec) {
+      const canvas = $('waveform');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.clientWidth * (window.devicePixelRatio || 1);
+      const h = canvas.height = 86 * (window.devicePixelRatio || 1);
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#0b0f17';
+      ctx.fillRect(0, 0, w, h);
+
+      try {
+        const res = await fetch(audioUrl);
+        const buf = await res.arrayBuffer();
+        if (!state.audioCtx) state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const audioBuf = await state.audioCtx.decodeAudioData(buf.slice(0));
+        const ch = audioBuf.getChannelData(0);
+        const bars = Math.floor(w / 3);
+        const step = Math.max(1, Math.floor(ch.length / bars));
+        const mid = h / 2;
+
+        // Zona SFX_POCKET
+        if (sfxPocketRange && durationSec > 0) {
+          const x0 = (sfxPocketRange.start / durationSec) * w;
+          const x1 = (sfxPocketRange.end / durationSec) * w;
+          ctx.fillStyle = 'rgba(255, 209, 71, 0.22)';
+          ctx.fillRect(x0, 0, Math.max(4, x1 - x0), h);
+          ctx.strokeStyle = '#ffd147';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(x0, 0); ctx.lineTo(x0, h);
+          ctx.moveTo(x1, 0); ctx.lineTo(x1, h);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = '#38e8ff';
+        for (let i = 0; i < bars; i++) {
+          let peak = 0;
+          const start = i * step;
+          for (let j = 0; j < step; j += 4) {
+            const v = Math.abs(ch[start + j] || 0);
+            if (v > peak) peak = v;
+          }
+          const barH = Math.max(2, peak * (h * 0.88));
+          ctx.fillRect(i * 3, mid - barH / 2, 2, barH);
+        }
+      } catch (err) {
+        ctx.fillStyle = '#93a4c4';
+        ctx.font = '13px sans-serif';
+        ctx.fillText('Waveform siap diputar lewat player di bawah.', 14, h / 2);
+      }
+    }
+
+    function showResult(data) {
+      const m = data.meta;
+      state.currentMeta = m;
+
+      $('emptyResultNote').classList.add('hidden');
+      $('resultContent').classList.remove('hidden');
+      $('resultFileBadge').textContent = m.fileName;
+      $('resultFileBadge').classList.remove('hidden');
+
+      $('audioPlayer').src = data.audioUrl;
+      $('dlWavLink').href = data.downloadWavUrl;
+      $('dlWavLink').setAttribute('download', m.fileName);
+      $('dlMp3Link').href = data.downloadMp3Url;
+      $('dlMp3Link').setAttribute('download', m.fileName.replace(/\.wav$/i, '.mp3'));
+
+      $('rDur').textContent = `${m.metrics.durationSec.toFixed(2)} dtk`;
+      $('rWps').textContent = `${m.actualWps} kata/dtk`;
+      $('rWps').className = 'metric-val ' + (Math.abs(m.actualWps - 2.35) <= 0.35 ? 'ok' : 'warn');
+      $('rPocket').textContent = m.sfxPocketRange
+        ? `${m.sfxPocketRange.start}s – ${m.sfxPocketRange.end}s (${m.sfxPocketRange.duration}s)`
+        : 'Single-Take (alami)';
+      $('rSpec').textContent = `${m.metrics.maxDb ?? '-'} dB · ${Math.round(m.metrics.sampleRate / 1000)}kHz`;
+
+      $('whisperResult').classList.add('hidden');
+      $('dlWordsRefLink').classList.add('hidden');
+
+      drawWaveform(data.audioUrl, m.sfxPocketRange, m.metrics.durationSec);
+    }
+
+    function renderHistory(history) {
+      const el = $('historyList');
+      if (!history || !history.length) {
+        el.innerHTML = '<div class="muted-note">Belum ada file audio di output/tts/.</div>';
+        return;
+      }
+      el.innerHTML = history.map((h) => {
+        const enc = encodeURIComponent(h.fileName);
+        const dur = h.durationSec !== null ? `${h.durationSec.toFixed(2)}s` : '-';
+        const wps = h.actualWps !== null ? ` · ${h.actualWps} k/s` : '';
+        return `
+          <div class="history-item">
+            <div class="history-meta">
+              <div class="history-name" title="${escapeHtml(h.fileName)}">${escapeHtml(h.fileName)}</div>
+              <div class="history-sub">${escapeHtml(h.engine)} · ${escapeHtml(h.voice)} · ${dur}${wps}</div>
+            </div>
+            <div class="row" style="gap:6px;flex-shrink:0;">
+              <button type="button" class="btn-ghost" data-play="${escapeHtml(h.fileName)}">▶</button>
+              <a class="btn-link btn-ghost" href="/api/audio/${enc}?download=1" download="${escapeHtml(h.fileName)}">WAV</a>
+              <a class="btn-link btn-ghost" href="/api/audio/${enc}?format=mp3&download=1" download="${escapeHtml(h.fileName.replace(/\.wav$/i, '.mp3'))}">MP3</a>
+              <button type="button" class="btn-danger" data-del="${escapeHtml(h.fileName)}">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      el.querySelectorAll('[data-play]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const fname = btn.dataset.play;
+          const item = history.find((x) => x.fileName === fname);
+          const enc = encodeURIComponent(fname);
+          showResult({
+            audioUrl: `/api/audio/${enc}?t=${Date.now()}`,
+            downloadWavUrl: `/api/audio/${enc}?download=1`,
+            downloadMp3Url: `/api/audio/${enc}?format=mp3&download=1`,
+            meta: {
+              fileName: fname,
+              actualWps: item?.actualWps ?? 0,
+              sfxPocketRange: item?.sfxPocketRange || null,
+              metrics: { durationSec: item?.durationSec ?? 0, sampleRate: 48000, maxDb: '-' },
+            },
+          });
+          $('audioPlayer').play().catch(() => {});
+        });
+      });
+
+      el.querySelectorAll('[data-del]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const fname = btn.dataset.del;
+          try {
+            const res = await api(`/api/history/${encodeURIComponent(fname)}`, { method: 'DELETE' });
+            renderHistory(res.history);
+            showToast(`Dihapus: ${fname}`);
+          } catch (err) {
+            showToast(`Gagal hapus: ${err.message}`);
+          }
+        });
+      });
+    }
+
+    async function doGenerate() {
+      const rawText = $('scriptInput').value.trim();
+      if (!rawText) {
+        showToast('Tempel naskah VO dulu di kolom kiri.');
+        $('scriptInput').focus();
+        return;
+      }
+
+      const engine = $('engineSelect').value;
+      const geminiApiKey = $('geminiApiKey').value.trim();
+      if (engine === 'gemini' && geminiApiKey) {
+        localStorage.setItem('short_studio_gemini_key', geminiApiKey);
+      }
+
+      const btn = $('btnGenerate');
+      btn.disabled = true;
+      btn.textContent = '⏳ Sedang generate audio VO...';
+      $('genStatus').textContent = `Memproses via ${engine === 'gemini' ? 'Gemini TTS' : 'Edge Neural ID'} + FFmpeg 48 kHz...`;
+
+      try {
+        const data = await api('/api/generate', {
+          method: 'POST',
+          body: JSON.stringify({
+            rawText,
+            engine,
+            voice: $('voiceSelect').value,
+            geminiModel: $('geminiModelSelect').value,
+            geminiApiKey,
+            stylePrompt: $('stylePrompt').value,
+            takeMode: $('takeModeSelect').value,
+            rate: $('rateSelect').value,
+            pitch: $('pitchSelect').value,
+            applyPhonetics: $('autoPhoneticCheck').checked,
+            sfxPocketOverride: $('pocketInput').value !== '' ? Number($('pocketInput').value) : null,
+            deadTailOverride: $('tailInput').value !== '' ? Number($('tailInput').value) : null,
+            filename: $('filenameInput').value.trim(),
+          }),
+        });
+
+        showResult(data);
+        renderHistory(data.history);
+        $('genStatus').textContent = `Berhasil! ${data.meta.fileName} (${data.meta.metrics.durationSec}s · ${data.meta.actualWps} kata/dtk) siap diputar & didownload.`;
+        showToast(`Audio siap: ${data.meta.fileName}`);
+      } catch (err) {
+        $('genStatus').textContent = `Gagal: ${err.message}`;
+        showToast(`Error: ${err.message}`, 4200);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '⚡ Generate Audio VO Sekarang (Ctrl+Enter)';
+      }
+    }
+
+    async function init() {
+      const data = await api('/api/bootstrap');
+      state.bootstrap = data;
+
+      renderEnvBadges(data.env);
+      $('stylePrompt').value = data.baseStylePrompt;
+
+      // Jika server punya GEMINI_API_KEY, default tetap bisa pilih Gemini; jika belum, default Edge agar langsung jalan!
+      if (data.env.geminiKeyConfigured) {
+        $('engineSelect').value = 'gemini';
+      } else {
+        $('engineSelect').value = 'edge';
+      }
+      const savedKey = localStorage.getItem('short_studio_gemini_key');
+      if (savedKey) $('geminiApiKey').value = savedKey;
+
+      populateVoices();
+
+      // Isi dropdown 14 episode dari SCRIPT-VO-14-HARI.md
+      const sel = $('scriptPreset');
+      const sorted = [...data.scripts].sort((a, b) => (a.day ?? 99) - (b.day ?? 99));
+      for (const s of sorted) {
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        const dayStr = s.day ? `Hari ${String(s.day).padStart(2, '0')}` : 'Script';
+        opt.textContent = `${dayStr} · #${s.id} — ${s.title} (${s.lint.totalWords} kata)`;
+        sel.appendChild(opt);
+      }
+
+      renderHistory(data.history);
+
+      // Event listeners
+      $('engineSelect').addEventListener('change', populateVoices);
+      $('scriptInput').addEventListener('input', scheduleParse);
+      $('scriptInput').addEventListener('paste', scheduleParse);
+
+      $('scriptPreset').addEventListener('change', () => {
+        const id = $('scriptPreset').value;
+        if (!id) return;
+        const found = state.bootstrap.scripts.find((s) => s.id === id);
+        if (!found) return;
+        $('scriptInput').value = found.fullSection;
+        $('filenameInput').value = found.suggestedFilename;
+        $('pocketInput').value = '';
+        $('tailInput').value = '';
+        scheduleParse();
+        showToast(`Dimuat: Script #${found.id} (${found.episodeId})`);
+      });
+
+      $('btnClear').addEventListener('click', () => {
+        $('scriptPreset').value = '';
+        $('scriptInput').value = '';
+        $('filenameInput').value = '';
+        $('pocketInput').value = '';
+        $('tailInput').value = '';
+        scheduleParse();
+        $('scriptInput').focus();
+      });
+
+      $('btnApplyPhonetic').addEventListener('click', async () => {
+        const res = await api('/api/phonetic', {
+          method: 'POST',
+          body: JSON.stringify({ rawText: $('scriptInput').value }),
+        });
+        $('scriptInput').value = res.text;
+        scheduleParse();
+        showToast(res.applied.length ? `Diubah: ${res.applied.join(', ')}` : 'Tidak ada kata yang perlu diubah.');
+      });
+
+      $('btnStripTags').addEventListener('click', () => {
+        $('scriptInput').value = $('scriptInput').value.replace(/<[^>]+>/g, '');
+        scheduleParse();
+        showToast('Tag <...> dibersihkan.');
+      });
+
+      $('btnCopyClean').addEventListener('click', async () => {
+        const txt = state.parsed?.cleanSingleTakeText || '';
+        if (!txt) return showToast('Belum ada teks bersih.');
+        await navigator.clipboard.writeText(txt);
+        showToast('Teks bersih (tanpa label) disalin ke clipboard!');
+      });
+
+      $('btnCopyStyle').addEventListener('click', async () => {
+        await navigator.clipboard.writeText($('stylePrompt').value);
+        showToast('Base Style Prompt Gemini TTS disalin!');
+      });
+
+      $('btnGenerate').addEventListener('click', doGenerate);
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          doGenerate();
+        }
+      });
+
+      $('waveform').addEventListener('click', (e) => {
+        const audio = $('audioPlayer');
+        if (!audio.duration) return;
+        const rect = e.target.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        audio.currentTime = ratio * audio.duration;
+      });
+
+      $('btnSaveEpisode').addEventListener('click', async () => {
+        if (!state.currentMeta) return;
+        try {
+          const res = await api('/api/save-episode', {
+            method: 'POST',
+            body: JSON.stringify({
+              fileName: state.currentMeta.fileName,
+              targetName: state.currentMeta.fileName,
+            }),
+          });
+          showToast(`Tersimpan ke ${res.savedPath}`);
+        } catch (err) {
+          showToast(`Gagal simpan: ${err.message}`);
+        }
+      });
+
+      $('btnWhisper').addEventListener('click', async () => {
+        if (!state.currentMeta) return;
+        const btn = $('btnWhisper');
+        btn.disabled = true;
+        btn.textContent = '⏳ Menjalankan faster-whisper + RMS -42 dB...';
+        try {
+          const audit = await api('/api/whisper', {
+            method: 'POST',
+            body: JSON.stringify({ fileName: state.currentMeta.fileName }),
+          });
+          $('whisperResult').classList.remove('hidden');
+          const box = $('whisperTranscriptBox');
+          box.className = 'alert ' + (audit.keywordsPass ? 'ok' : 'warn');
+          box.innerHTML = `<strong>Transkrip Whisper (${audit.wordCount} kata):</strong><br/>${escapeHtml(audit.transcript)}`;
+
+          const kwEl = $('whisperKeywords');
+          if (audit.keywordChecks.length) {
+            kwEl.innerHTML = audit.keywordChecks
+              .map((k) => `<span class="badge ${k.found ? 'ok' : 'err'}">${k.found ? '✓' : '✖'} ${escapeHtml(k.keyword)}</span>`)
+              .join('');
+          } else {
+            kwEl.innerHTML = '<span class="muted-note">Tidak ada daftar Kata Kunci Wajib pada naskah bebas ini.</span>';
+          }
+
+          const dl = $('dlWordsRefLink');
+          dl.href = audit.downloadWordsRefUrl;
+          dl.setAttribute('download', audit.wordsRefFileName);
+          dl.classList.remove('hidden');
+          showToast(audit.keywordsPass ? 'Whisper 100% PASS! words_ref.json siap.' : `Whisper selesai (${audit.keywordsMissing.length} kata kunci meleset).`);
+        } catch (err) {
+          showToast(`Whisper error: ${err.message}`, 4200);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '🎙 Audit Whisper & Buat words_ref.json (v2)';
+        }
+      });
+
+      $('btnRefreshHistory').addEventListener('click', async () => {
+        const res = await api('/api/history');
+        renderHistory(res.history);
+      });
+    }
+
+    init().catch((err) => {
+      showToast(`Gagal inisialisasi: ${err.message}`, 5000);
+    });
+  </script>
+</body>
+</html>

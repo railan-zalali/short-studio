@@ -1,4 +1,4 @@
-// Main WebGL + DOM overlay renderer for Hari 04 (Aspal Paling Licin di 10 Menit Pertama Gerimis).
+// Main WebGL + DOM overlay renderer for Hari 04 (Aspal Paling Licin di 10 Menit Pertama Gerimis — v3 Infinite Loop).
 // Strictly deterministic window.renderAt(t) driven by config/config.json & RMS-aligned config/words_ref.json.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -111,9 +111,7 @@ const poreWash = document.getElementById('pore-wash-chip');
 const buoyArrows = document.getElementById('buoy-arrows');
 const washArrows = document.getElementById('wash-arrows');
 const slipBadge = document.getElementById('slip-badge');
-const ctaLayer = document.getElementById('cta-layer');
-const ctaLeft = document.getElementById('cta-left');
-const ctaRight = document.getElementById('cta-right');
+const loopCtaCard = document.getElementById('loop-cta-card');
 const microNote = document.getElementById('micro-note');
 const captionEl = document.getElementById('caption');
 
@@ -142,7 +140,7 @@ const gbHeavy = document.getElementById('gb-heavy');
 const G_X0 = 98;
 const G_X1 = 858;
 const G_Y0 = 1070; // mu = 0.00
-const G_Y1 = 650;  // mu = 0.95 (so 0.80 sits nicely high!)
+const G_Y1 = 650;  // mu = 0.95
 const MU_MAX = 0.95;
 
 const rawPts = cfg.graph.points;
@@ -151,7 +149,6 @@ const gPts = rawPts.map((pt) => [
   G_Y0 - (pt.mu / MU_MAX) * (G_Y0 - G_Y1),
 ]);
 
-// Smooth Catmull-Rom to cubic bezier SVG path
 function buildSmoothPath(points) {
   let d = `M ${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
   for (let i = 0; i < points.length - 1; i++) {
@@ -175,15 +172,14 @@ const gLen = gLine.getTotalLength();
 gLine.setAttribute('stroke-dasharray', `${gLen.toFixed(1)} ${gLen.toFixed(1)}`);
 gLine.setAttribute('stroke-dashoffset', gLen.toFixed(1));
 
-// Populate X labels & subtle Y tick labels
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const gXLabels = document.getElementById('graph-xlabels');
 [
-  { x: 0.00, txt: 'Kering' },
+  { x: 0.0, txt: 'Kering' },
   { x: 0.28, txt: '3 mnt' },
   { x: 0.44, txt: '10 mnt' },
   { x: 0.72, txt: '15 mnt' },
-  { x: 1.00, txt: '20+ mnt' },
+  { x: 1.0, txt: '20+ mnt' },
 ].forEach((lb) => {
   const el = document.createElementNS(SVG_NS, 'text');
   el.setAttribute('class', 'g-mo');
@@ -196,9 +192,9 @@ const gXLabels = document.getElementById('graph-xlabels');
 
 const gYLabels = document.getElementById('graph-ylabels');
 [
-  { mu: 0.80, y: G_Y0 - (0.80 / MU_MAX) * (G_Y0 - G_Y1) },
-  { mu: 0.50, y: G_Y0 - (0.50 / MU_MAX) * (G_Y0 - G_Y1) },
-  { mu: 0.20, y: G_Y0 - (0.20 / MU_MAX) * (G_Y0 - G_Y1) },
+  { mu: 0.8, y: G_Y0 - (0.8 / MU_MAX) * (G_Y0 - G_Y1) },
+  { mu: 0.5, y: G_Y0 - (0.5 / MU_MAX) * (G_Y0 - G_Y1) },
+  { mu: 0.2, y: G_Y0 - (0.2 / MU_MAX) * (G_Y0 - G_Y1) },
 ].forEach((yt) => {
   const el = document.createElementNS(SVG_NS, 'text');
   el.setAttribute('class', 'g-yl');
@@ -208,17 +204,16 @@ const gYLabels = document.getElementById('graph-ylabels');
   gYLabels.appendChild(el);
 });
 
-// Position ice zone band exact to 0.15 - 0.25 mu
-const yIceTop = G_Y0 - (0.25 / MU_MAX) * (G_Y0 - G_Y1);
-const yIceBot = G_Y0 - (0.12 / MU_MAX) * (G_Y0 - G_Y1);
-gIceBand.setAttribute('y', yIceTop.toFixed(1));
-gIceBand.setAttribute('height', (yIceBot - yIceTop).toFixed(1));
-gIceLine.setAttribute('y1', yIceTop.toFixed(1));
-gIceLine.setAttribute('y2', yIceTop.toFixed(1));
+// Position emulsion danger zone band exact to 0.15 - 0.30 mu (NO ice claim per AUDIT-SUTRADARA!)
+const yZoneTop = G_Y0 - (0.30 / MU_MAX) * (G_Y0 - G_Y1);
+const yZoneBot = G_Y0 - (0.15 / MU_MAX) * (G_Y0 - G_Y1);
+gIceBand.setAttribute('y', yZoneTop.toFixed(1));
+gIceBand.setAttribute('height', (yZoneBot - yZoneTop).toFixed(1));
+gIceLine.setAttribute('y1', yZoneTop.toFixed(1));
+gIceLine.setAttribute('y2', yZoneTop.toFixed(1));
 gIceLbl.setAttribute('x', '858');
-gIceLbl.setAttribute('y', (yIceTop + 26).toFixed(1));
+gIceLbl.setAttribute('y', (yZoneTop - 10).toFixed(1));
 
-// Position 10 mnt low dot & recovery tag cleanly away from axis & curve!
 const lowPt = gPts[3];
 gLowDot.setAttribute('cx', lowPt[0].toFixed(1));
 gLowDot.setAttribute('cy', lowPt[1].toFixed(1));
@@ -229,22 +224,22 @@ gRecTag.setAttribute('x', (recPt[0] - 6).toFixed(1));
 gRecTag.setAttribute('y', (recPt[1] - 24).toFixed(1));
 
 function updateGraph(lt) {
-  const gDraw = smooth(0.02, 0.36, lt);
+  const gDraw = smooth(0.02, 0.32, lt);
   [gg0, gg1, gg2, gg3].forEach((ln) => ln.setAttribute('x2', (92 + (864 - 92) * gDraw).toFixed(1)));
 
-  const iceA = smooth(0.28, 0.62, lt);
-  gIceBand.setAttribute('opacity', iceA.toFixed(2));
-  gIceLine.setAttribute('opacity', iceA.toFixed(2));
-  gIceLbl.setAttribute('opacity', iceA.toFixed(2));
+  const zA = smooth(0.24, 0.55, lt);
+  gIceBand.setAttribute('opacity', zA.toFixed(2));
+  gIceLine.setAttribute('opacity', zA.toFixed(2));
+  gIceLbl.setAttribute('opacity', zA.toFixed(2));
 
-  // Curve timing synced right to VO:
-  //   0.00-0.55s -> dry 0.80
-  //   0.55-1.67s -> PLUNGES violently to 0.20 right on "anjlok drastis!" (25.40 - 26.34s!)
-  //   1.67-2.72s -> climbs cleanly back to 0.50 ("dalam sekejap!" -> 20+ mnt terbilas!)
+  // Synced straight to new VO (s06 starts 21.70s):
+  //   0.00-0.45s (21.70-22.15): dry 0.80 ("daya cengkeram ban")
+  //   0.45-1.48s (22.15-23.18): PLUNGES to 0.20 ("anjlok drastis!")
+  //   1.48-2.42s (23.18-24.12): recovers to 0.50 ("dalam sekejap!")
   let p = 0;
-  if (lt < 0.50) p = smooth(0.08, 0.50, lt) * 0.14;
-  else if (lt < 1.72) p = lerp(0.14, 0.48, smooth(0.50, 1.72, lt));
-  else p = lerp(0.48, 1.00, smooth(1.72, 2.68, lt));
+  if (lt < 0.45) p = smooth(0.06, 0.45, lt) * 0.14;
+  else if (lt < 1.48) p = lerp(0.14, 0.48, smooth(0.45, 1.48, lt));
+  else p = lerp(0.48, 1.0, smooth(1.48, 2.42, lt));
 
   const q = p * gLen;
   gLine.setAttribute('stroke-dashoffset', (gLen - q).toFixed(1));
@@ -254,8 +249,7 @@ function updateGraph(lt) {
   gTip.setAttribute('opacity', p > 0 ? '1' : '0');
   gArea.setAttribute('opacity', clamp(p * 1.2).toFixed(2));
 
-  // Calculate live µ readout directly from curve Y!
-  const muVal = clamp(((G_Y0 - pt.y) / (G_Y0 - G_Y1)) * MU_MAX, 0.20, 0.80);
+  const muVal = clamp(((G_Y0 - pt.y) / (G_Y0 - G_Y1)) * MU_MAX, 0.2, 0.8);
   gNum.textContent = muVal.toFixed(2).replace('.', ',');
   if (p < 0.24) {
     gNum.style.color = '#FFD147';
@@ -266,7 +260,7 @@ function updateGraph(lt) {
   } else if (p < 0.72) {
     gNum.style.color = '#FF4B4B';
     gTip.setAttribute('stroke', '#FF4B4B');
-    gState.textContent = 'LICIN EKSTREM';
+    gState.textContent = 'LICIN EMULSI';
     gState.style.background = '#FF4B4B';
     gState.style.color = '#FFFFFF';
   } else {
@@ -277,11 +271,10 @@ function updateGraph(lt) {
     gState.style.color = '#071923';
   }
 
-  // Danger halo pulse at 0.20 minimum
-  const hitLow = smooth(1.62, 1.85, lt);
+  const hitLow = smooth(1.38, 1.58, lt);
   gLowDot.setAttribute('opacity', hitLow.toFixed(2));
   gMinTag.setAttribute('opacity', hitLow.toFixed(2));
-  const haloP = clamp((lt - 1.65) / 0.65);
+  const haloP = clamp((lt - 1.42) / 0.58);
   if (haloP > 0 && haloP < 1) {
     gLowHalo.setAttribute('cx', lowPt[0].toFixed(1));
     gLowHalo.setAttribute('cy', lowPt[1].toFixed(1));
@@ -291,15 +284,14 @@ function updateGraph(lt) {
     gLowHalo.setAttribute('opacity', '0');
   }
 
-  gRecTag.setAttribute('opacity', smooth(2.38, 2.70, lt).toFixed(2));
+  gRecTag.setAttribute('opacity', smooth(2.12, 2.42, lt).toFixed(2));
 
-  // Comparison bar fills
-  gbDry.style.width = `${(smooth(0.15, 0.70, lt) * 80).toFixed(1)}%`;
-  gbDriz.style.width = `${(smooth(1.00, 1.72, lt) * 20).toFixed(1)}%`;
-  gbHeavy.style.width = `${(smooth(1.85, 2.65, lt) * 50).toFixed(1)}%`;
+  gbDry.style.width = `${(smooth(0.12, 0.60, lt) * 80).toFixed(1)}%`;
+  gbDriz.style.width = `${(smooth(0.88, 1.48, lt) * 20).toFixed(1)}%`;
+  gbHeavy.style.width = `${(smooth(1.62, 2.40, lt) * 50).toFixed(1)}%`;
 }
 
-// Kinetic Caption Renderer (spring pop 0.86 -> 1.05 -> 1.0 in 0.11s, 1-3 words, exact sync!)
+// Kinetic Caption Renderer (spring pop 0.86 -> 1.05 -> 1.0 in 0.11s, 1-3 words, clean fade before seam!)
 let lastCapKey = '';
 function updateCaption(t) {
   const active = wordsRef.captions.find((c) => t >= c.start && t < c.end);
@@ -319,15 +311,20 @@ function updateCaption(t) {
   const age = t - active.start;
   let scale = 1.0;
   if (age < 0.065) {
-    scale = 0.86 + (age / 0.065) * 0.19; // 0.86 -> 1.05
+    scale = 0.86 + (age / 0.065) * 0.19;
   } else if (age < 0.12) {
-    scale = 1.05 - ((age - 0.065) / 0.055) * 0.05; // 1.05 -> 1.00
+    scale = 1.05 - ((age - 0.065) / 0.055) * 0.05;
+  }
+  // Gentle fade-out on the final loop caption so seam into Frame 0 has zero hard pop!
+  let alpha = 1.0;
+  if (active.end >= cfg.video.duration - 0.30) {
+    alpha = 1 - smooth(active.end - 0.10, active.end, t);
   }
   const charLen = active.tokens.map((x) => x.text).join(' ').length;
   const fSize = charLen > 17 ? 46 : charLen > 14 ? 52 : charLen > 11 ? 56 : 62;
   captionEl.style.fontSize = `${fSize}px`;
   captionEl.style.transform = `scale(${scale.toFixed(4)})`;
-  captionEl.style.opacity = '1';
+  captionEl.style.opacity = alpha.toFixed(3);
   return active.tokens.map((x) => x.text).join(' ');
 }
 
@@ -335,8 +332,7 @@ window.renderAt = function renderAt(t) {
   const tt = clamp(t, 0, cfg.video.duration);
   const ui = evaluateScene(tt, state);
 
-  // Reset spray mesh Z translation outside Shot 7
-  if (ui.shotId !== 's07_cta_debate') spraySys.mesh.position.z = 0;
+  if (ui.shotId !== 's07_loop_ride') spraySys.mesh.position.z = 0;
 
   renderer.render(scene, camera);
 
@@ -364,9 +360,11 @@ window.renderAt = function renderAt(t) {
   graphLayer.style.opacity = ui.graphAlpha.toFixed(3);
   if (ui.graphAlpha > 0.01) updateGraph(ui.graphLocalT);
 
-  ctaLayer.style.opacity = ui.ctaAlpha.toFixed(3);
-  ctaLeft.classList.toggle('active-cyan', ui.ctaActive === 1);
-  ctaRight.classList.toggle('active-gold', ui.ctaActive === 2);
+  loopCtaCard.style.opacity = ui.ctaAlpha.toFixed(3);
+  if (ui.ctaAlpha > 0.01) {
+    const s = 0.92 + 0.08 * ui.ctaPop;
+    loopCtaCard.style.transform = `translateY(${((1 - ui.ctaPop) * 14).toFixed(1)}px) scale(${s.toFixed(3)})`;
+  }
 
   microNote.style.opacity = ui.microNote.toFixed(3);
 

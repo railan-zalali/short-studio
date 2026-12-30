@@ -1,0 +1,65 @@
+{
+  "fileName": "vo-2026-12-30t03-44-38.wav",
+  "filePath": "D:\\Railan\\apl\\short-studio\\output\\tts\\vo-2026-12-30t03-44-38.wav",
+  "createdAt": "2026-12-30T03:44:39.044Z",
+  "engine": "gemini",
+  "voice": "Puck",
+  "geminiModel": "gemini-2.5-flash-preview-tts",
+  "takeMode": "single-take",
+  "rate": null,
+  "pitch": null,
+  "phoneticApplied": [],
+  "scriptId": "",
+  "title": "",
+  "isLoop": true,
+  "totalWords": 70,
+  "actualWps": 2.14,
+  "targetWps": 2.35,
+  "leadSilenceSec": 0.05,
+  "tailSec": 0.12,
+  "sfxPocketRange": null,
+  "keywords": [],
+  "highlights": [],
+  "beats": [
+    {
+      "index": 1,
+      "label": "Hook",
+      "style": "Wonder-struck, crisp 5-word geographic opener.",
+      "transcript": "Bali dan Lombok beda dunia."
+    },
+    {
+      "index": 2,
+      "label": "Setup",
+      "style": "Brisk storyteller pace, vivid pronunciation of the Ice Age sea-level drop.",
+      "transcript": "Jaraknya cuma tiga puluh lima kilometer, tapi hewannya kayak beda planet! Rahasianya terjadi di Zaman Es, saat air laut dunia surut drastis lebih dari seratus meter."
+    },
+    {
+      "index": 3,
+      "label": "Pre-Impact",
+      "style": "Rising geographic suspense, leaning in right before the deep trench reveal.",
+      "transcript": "Sumatera, Jawa, Kalimantan, sampai Bali mengering menyatu jadi daratan Asia. Tapi di sebelah timurnya,"
+    },
+    {
+      "index": 4,
+      "label": "Post-Impact / Twist",
+      "style": "Dramatic stunned reveal, deep chesty resonance on the abyssal strait.",
+      "transcript": "Selat Lombok adalah jurang laut curam berarus ganas yang tidak pernah mengering sedikit pun sejak dulu!"
+    },
+    {
+      "index": 5,
+      "label": "Loop",
+      "style": "Smooth, forward-leaning bridge with suspended upward pitch flowing straight into Beat 1.",
+      "transcript": "Tembok laut purba itu tetap bertahan sampai sekarang, makanya..."
+    }
+  ],
+  "cleanTranscript": "Bali dan Lombok beda dunia. Jaraknya cuma tiga puluh lima kilometer, tapi hewannya kayak beda planet! Rahasianya terjadi di Zaman Es, saat air laut dunia surut drastis lebih dari seratus meter. Sumatera, Jawa, Kalimantan, sampai Bali mengering menyatu jadi daratan Asia. Tapi di sebelah timurnya,\n\nSelat Lombok adalah jurang laut curam berarus ganas yang tidak pernah mengering sedikit pun sejak dulu! Tembok laut purba itu tetap bertahan sampai sekarang, makanya...",
+  "metrics": {
+    "durationSec": 32.877,
+    "sizeBytes": 3156312,
+    "sampleRate": 48000,
+    "channels": 1,
+    "codec": "pcm_s16le",
+    "meanDb": -18.2,
+    "maxDb": -2.6
+  }
+}

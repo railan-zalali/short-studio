@@ -1,0 +1,817 @@
+{
+  "source_file": "episodes/vo-baru-hari-07-nyamuk.wav",
+  "source_duration": 28.1307,
+  "timed_duration": 27.966667,
+  "total_frames_30fps": 839,
+  "trimmed_lead_sec": 0.05,
+  "tail_end_src_sec": 28.016667,
+  "time_stretch": 1.0,
+  "speech_first_onset": 0.02,
+  "speech_last_offset": 27.945,
+  "dead_tail_sec": 0.022,
+  "seam_silence_sec": 0.042,
+  "word_count": 70,
+  "words_per_sec": 2.5,
+  "transcript": "Nyamuk nggak punya jarum. Jarum suntik doktor bikin kamu langsung meringis, tapi gigitan nyamuk sering nggak kerasa. Soalnya, mulut nyamuk bukan jarum tunggal, melahinkan enam pisau bedah mikro. Saat mendarat di kulit kamu, sarung luarnya menekuk jadi penyangga, lalu sepasang bilah bergeriginya menggergaji halus. Dengan gaya puluhan hibu kali lebih ringan dari jarum medis, sampai sarap nyari kamu gagal mendeteksi. Jadi saat gatelnya baru terasa belakangan, ingat baik-baik kalau...",
+  "pauses_42db": [
+    [
+      1.515,
+      1.91,
+      0.395
+    ],
+    [
+      4.175,
+      4.43,
+      0.255
+    ],
+    [
+      6.31,
+      6.84,
+      0.53
+    ],
+    [
+      8.875,
+      9.24,
+      0.365
+    ],
+    [
+      11.115,
+      11.72,
+      0.605
+    ],
+    [
+      12.965,
+      13.27,
+      0.305
+    ],
+    [
+      14.96,
+      15.385,
+      0.425
+    ],
+    [
+      16.915,
+      17.2,
+      0.285
+    ],
+    [
+      18.21,
+      19.125,
+      0.915
+    ],
+    [
+      21.74,
+      22.04,
+      0.3
+    ],
+    [
+      23.945,
+      24.615,
+      0.67
+    ],
+    [
+      26.44,
+      26.695,
+      0.255
+    ]
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.12,
+      "text": "Nyamuk nggak punya jarum. Jarum suntik doktor bikin kamu langsung meringis,"
+    },
+    {
+      "start": 4.38,
+      "end": 8.8,
+      "text": "tapi gigitan nyamuk sering nggak kerasa. Soalnya, mulut nyamuk bukan jarum tunggal,"
+    },
+    {
+      "start": 9.26,
+      "end": 12.84,
+      "text": "melahinkan enam pisau bedah mikro. Saat mendarat di kulit kamu,"
+    },
+    {
+      "start": 13.32,
+      "end": 18.18,
+      "text": "sarung luarnya menekuk jadi penyangga, lalu sepasang bilah bergeriginya menggergaji halus."
+    },
+    {
+      "start": 19.02,
+      "end": 21.72,
+      "text": "Dengan gaya puluhan hibu kali lebih ringan dari jarum medis,"
+    },
+    {
+      "start": 21.98,
+      "end": 23.88,
+      "text": "sampai sarap nyari kamu gagal mendeteksi."
+    },
+    {
+      "start": 24.48,
+      "end": 27.94,
+      "text": "Jadi saat gatelnya baru terasa belakangan, ingat baik-baik kalau..."
+    }
+  ],
+  "words": [
+    {
+      "idx": 0,
+      "word": "Nyamuk",
+      "w_start": 0.0,
+      "w_end": 0.48,
+      "start": 0.025,
+      "end": 0.48,
+      "delta_ms": 25.0,
+      "prob": 0.877
+    },
+    {
+      "idx": 1,
+      "word": "nggak",
+      "w_start": 0.48,
+      "w_end": 0.72,
+      "start": 0.58,
+      "end": 0.72,
+      "delta_ms": 100.0,
+      "prob": 0.426
+    },
+    {
+      "idx": 2,
+      "word": "punya",
+      "w_start": 0.72,
+      "w_end": 0.96,
+      "start": 0.72,
+      "end": 0.96,
+      "delta_ms": 0.0,
+      "prob": 0.998
+    },
+    {
+      "idx": 3,
+      "word": "jarum.",
+      "w_start": 0.96,
+      "w_end": 1.44,
+      "start": 0.96,
+      "end": 1.44,
+      "delta_ms": 0.0,
+      "prob": 0.969
+    },
+    {
+      "idx": 4,
+      "word": "Jarum",
+      "w_start": 1.86,
+      "w_end": 2.18,
+      "start": 1.91,
+      "end": 2.18,
+      "delta_ms": 50.0,
+      "prob": 0.96
+    },
+    {
+      "idx": 5,
+      "word": "suntik",
+      "w_start": 2.18,
+      "w_end": 2.44,
+      "start": 2.18,
+      "end": 2.44,
+      "delta_ms": 0.0,
+      "prob": 0.973
+    },
+    {
+      "idx": 6,
+      "word": "doktor",
+      "w_start": 2.44,
+      "w_end": 2.86,
+      "start": 2.465,
+      "end": 2.86,
+      "delta_ms": 25.0,
+      "prob": 0.69
+    },
+    {
+      "idx": 7,
+      "word": "bikin",
+      "w_start": 2.86,
+      "w_end": 3.2,
+      "start": 2.86,
+      "end": 3.2,
+      "delta_ms": 0.0,
+      "prob": 0.99
+    },
+    {
+      "idx": 8,
+      "word": "kamu",
+      "w_start": 3.2,
+      "w_end": 3.4,
+      "start": 3.2,
+      "end": 3.4,
+      "delta_ms": 0.0,
+      "prob": 0.973
+    },
+    {
+      "idx": 9,
+      "word": "langsung",
+      "w_start": 3.4,
+      "w_end": 3.66,
+      "start": 3.4,
+      "end": 3.66,
+      "delta_ms": 0.0,
+      "prob": 0.996
+    },
+    {
+      "idx": 10,
+      "word": "meringis,",
+      "w_start": 3.66,
+      "w_end": 4.12,
+      "start": 3.66,
+      "end": 4.12,
+      "delta_ms": 0.0,
+      "prob": 0.886
+    },
+    {
+      "idx": 11,
+      "word": "tapi",
+      "w_start": 4.38,
+      "w_end": 4.78,
+      "start": 4.435,
+      "end": 4.78,
+      "delta_ms": 55.0,
+      "prob": 0.986
+    },
+    {
+      "idx": 12,
+      "word": "gigitan",
+      "w_start": 4.78,
+      "w_end": 5.14,
+      "start": 4.78,
+      "end": 5.14,
+      "delta_ms": 0.0,
+      "prob": 0.911
+    },
+    {
+      "idx": 13,
+      "word": "nyamuk",
+      "w_start": 5.14,
+      "w_end": 5.5,
+      "start": 5.14,
+      "end": 5.5,
+      "delta_ms": 0.0,
+      "prob": 0.991
+    },
+    {
+      "idx": 14,
+      "word": "sering",
+      "w_start": 5.5,
+      "w_end": 5.74,
+      "start": 5.5,
+      "end": 5.74,
+      "delta_ms": 0.0,
+      "prob": 0.98
+    },
+    {
+      "idx": 15,
+      "word": "nggak",
+      "w_start": 5.74,
+      "w_end": 5.86,
+      "start": 5.74,
+      "end": 5.86,
+      "delta_ms": 0.0,
+      "prob": 0.717
+    },
+    {
+      "idx": 16,
+      "word": "kerasa.",
+      "w_start": 5.86,
+      "w_end": 6.32,
+      "start": 5.86,
+      "end": 6.32,
+      "delta_ms": 0.0,
+      "prob": 0.946
+    },
+    {
+      "idx": 17,
+      "word": "Soalnya,",
+      "w_start": 6.72,
+      "w_end": 7.22,
+      "start": 6.845,
+      "end": 7.22,
+      "delta_ms": 125.0,
+      "prob": 0.974
+    },
+    {
+      "idx": 18,
+      "word": "mulut",
+      "w_start": 7.48,
+      "w_end": 7.7,
+      "start": 7.48,
+      "end": 7.7,
+      "delta_ms": 0.0,
+      "prob": 0.989
+    },
+    {
+      "idx": 19,
+      "word": "nyamuk",
+      "w_start": 7.7,
+      "w_end": 7.96,
+      "start": 7.71,
+      "end": 7.96,
+      "delta_ms": 10.0,
+      "prob": 0.989
+    },
+    {
+      "idx": 20,
+      "word": "bukan",
+      "w_start": 7.96,
+      "w_end": 8.18,
+      "start": 7.965,
+      "end": 8.18,
+      "delta_ms": 5.0,
+      "prob": 0.986
+    },
+    {
+      "idx": 21,
+      "word": "jarum",
+      "w_start": 8.18,
+      "w_end": 8.44,
+      "start": 8.18,
+      "end": 8.44,
+      "delta_ms": 0.0,
+      "prob": 0.993
+    },
+    {
+      "idx": 22,
+      "word": "tunggal,",
+      "w_start": 8.44,
+      "w_end": 8.8,
+      "start": 8.44,
+      "end": 8.8,
+      "delta_ms": 0.0,
+      "prob": 0.874
+    },
+    {
+      "idx": 23,
+      "word": "melahinkan",
+      "w_start": 9.26,
+      "w_end": 9.78,
+      "start": 9.26,
+      "end": 9.78,
+      "delta_ms": 0.0,
+      "prob": 0.716
+    },
+    {
+      "idx": 24,
+      "word": "enam",
+      "w_start": 9.78,
+      "w_end": 10.16,
+      "start": 9.9,
+      "end": 10.16,
+      "delta_ms": 120.0,
+      "prob": 0.675
+    },
+    {
+      "idx": 25,
+      "word": "pisau",
+      "w_start": 10.16,
+      "w_end": 10.5,
+      "start": 10.16,
+      "end": 10.5,
+      "delta_ms": 0.0,
+      "prob": 0.919
+    },
+    {
+      "idx": 26,
+      "word": "bedah",
+      "w_start": 10.5,
+      "w_end": 10.74,
+      "start": 10.5,
+      "end": 10.74,
+      "delta_ms": 0.0,
+      "prob": 0.871
+    },
+    {
+      "idx": 27,
+      "word": "mikro.",
+      "w_start": 10.74,
+      "w_end": 11.06,
+      "start": 10.74,
+      "end": 11.06,
+      "delta_ms": 0.0,
+      "prob": 0.964
+    },
+    {
+      "idx": 28,
+      "word": "Saat",
+      "w_start": 11.7,
+      "w_end": 11.98,
+      "start": 11.725,
+      "end": 11.98,
+      "delta_ms": 25.0,
+      "prob": 0.992
+    },
+    {
+      "idx": 29,
+      "word": "mendarat",
+      "w_start": 11.98,
+      "w_end": 12.26,
+      "start": 11.985,
+      "end": 12.26,
+      "delta_ms": 5.0,
+      "prob": 0.592
+    },
+    {
+      "idx": 30,
+      "word": "di",
+      "w_start": 12.26,
+      "w_end": 12.38,
+      "start": 12.26,
+      "end": 12.38,
+      "delta_ms": 0.0,
+      "prob": 0.997
+    },
+    {
+      "idx": 31,
+      "word": "kulit",
+      "w_start": 12.38,
+      "w_end": 12.56,
+      "start": 12.395,
+      "end": 12.56,
+      "delta_ms": 15.0,
+      "prob": 0.991
+    },
+    {
+      "idx": 32,
+      "word": "kamu,",
+      "w_start": 12.56,
+      "w_end": 12.84,
+      "start": 12.585,
+      "end": 12.84,
+      "delta_ms": 25.0,
+      "prob": 0.98
+    },
+    {
+      "idx": 33,
+      "word": "sarung",
+      "w_start": 13.32,
+      "w_end": 13.56,
+      "start": 13.32,
+      "end": 13.56,
+      "delta_ms": 0.0,
+      "prob": 0.922
+    },
+    {
+      "idx": 34,
+      "word": "luarnya",
+      "w_start": 13.56,
+      "w_end": 13.86,
+      "start": 13.56,
+      "end": 13.86,
+      "delta_ms": 0.0,
+      "prob": 0.978
+    },
+    {
+      "idx": 35,
+      "word": "menekuk",
+      "w_start": 13.86,
+      "w_end": 14.24,
+      "start": 13.86,
+      "end": 14.24,
+      "delta_ms": 0.0,
+      "prob": 0.88
+    },
+    {
+      "idx": 36,
+      "word": "jadi",
+      "w_start": 14.24,
+      "w_end": 14.44,
+      "start": 14.24,
+      "end": 14.44,
+      "delta_ms": 0.0,
+      "prob": 0.987
+    },
+    {
+      "idx": 37,
+      "word": "penyangga,",
+      "w_start": 14.44,
+      "w_end": 14.92,
+      "start": 14.44,
+      "end": 14.92,
+      "delta_ms": 0.0,
+      "prob": 0.842
+    },
+    {
+      "idx": 38,
+      "word": "lalu",
+      "w_start": 15.3,
+      "w_end": 15.64,
+      "start": 15.385,
+      "end": 15.64,
+      "delta_ms": 85.0,
+      "prob": 0.997
+    },
+    {
+      "idx": 39,
+      "word": "sepasang",
+      "w_start": 15.64,
+      "w_end": 16.04,
+      "start": 15.64,
+      "end": 16.04,
+      "delta_ms": 0.0,
+      "prob": 0.974
+    },
+    {
+      "idx": 40,
+      "word": "bilah",
+      "w_start": 16.04,
+      "w_end": 16.26,
+      "start": 16.04,
+      "end": 16.26,
+      "delta_ms": 0.0,
+      "prob": 0.788
+    },
+    {
+      "idx": 41,
+      "word": "bergeriginya",
+      "w_start": 16.26,
+      "w_end": 16.86,
+      "start": 16.26,
+      "end": 16.86,
+      "delta_ms": 0.0,
+      "prob": 0.948
+    },
+    {
+      "idx": 42,
+      "word": "menggergaji",
+      "w_start": 16.86,
+      "w_end": 17.7,
+      "start": 17.2,
+      "end": 17.7,
+      "delta_ms": 340.0,
+      "prob": 0.866
+    },
+    {
+      "idx": 43,
+      "word": "halus.",
+      "w_start": 17.7,
+      "w_end": 18.18,
+      "start": 17.7,
+      "end": 18.18,
+      "delta_ms": 0.0,
+      "prob": 0.992
+    },
+    {
+      "idx": 44,
+      "word": "Dengan",
+      "w_start": 19.02,
+      "w_end": 19.38,
+      "start": 19.125,
+      "end": 19.38,
+      "delta_ms": 105.0,
+      "prob": 0.99
+    },
+    {
+      "idx": 45,
+      "word": "gaya",
+      "w_start": 19.38,
+      "w_end": 19.58,
+      "start": 19.38,
+      "end": 19.58,
+      "delta_ms": 0.0,
+      "prob": 0.819
+    },
+    {
+      "idx": 46,
+      "word": "puluhan",
+      "w_start": 19.58,
+      "w_end": 19.96,
+      "start": 19.58,
+      "end": 19.96,
+      "delta_ms": 0.0,
+      "prob": 0.993
+    },
+    {
+      "idx": 47,
+      "word": "hibu",
+      "w_start": 19.96,
+      "w_end": 20.2,
+      "start": 19.96,
+      "end": 20.2,
+      "delta_ms": 0.0,
+      "prob": 0.705
+    },
+    {
+      "idx": 48,
+      "word": "kali",
+      "w_start": 20.2,
+      "w_end": 20.38,
+      "start": 20.2,
+      "end": 20.38,
+      "delta_ms": 0.0,
+      "prob": 0.989
+    },
+    {
+      "idx": 49,
+      "word": "lebih",
+      "w_start": 20.38,
+      "w_end": 20.6,
+      "start": 20.38,
+      "end": 20.6,
+      "delta_ms": 0.0,
+      "prob": 0.988
+    },
+    {
+      "idx": 50,
+      "word": "ringan",
+      "w_start": 20.6,
+      "w_end": 20.94,
+      "start": 20.6,
+      "end": 20.94,
+      "delta_ms": 0.0,
+      "prob": 0.989
+    },
+    {
+      "idx": 51,
+      "word": "dari",
+      "w_start": 20.94,
+      "w_end": 21.14,
+      "start": 20.94,
+      "end": 21.14,
+      "delta_ms": 0.0,
+      "prob": 0.991
+    },
+    {
+      "idx": 52,
+      "word": "jarum",
+      "w_start": 21.14,
+      "w_end": 21.38,
+      "start": 21.14,
+      "end": 21.38,
+      "delta_ms": 0.0,
+      "prob": 0.972
+    },
+    {
+      "idx": 53,
+      "word": "medis,",
+      "w_start": 21.38,
+      "w_end": 21.72,
+      "start": 21.38,
+      "end": 21.72,
+      "delta_ms": 0.0,
+      "prob": 0.779
+    },
+    {
+      "idx": 54,
+      "word": "sampai",
+      "w_start": 21.98,
+      "w_end": 22.34,
+      "start": 22.04,
+      "end": 22.34,
+      "delta_ms": 60.0,
+      "prob": 0.954
+    },
+    {
+      "idx": 55,
+      "word": "sarap",
+      "w_start": 22.34,
+      "w_end": 22.66,
+      "start": 22.34,
+      "end": 22.66,
+      "delta_ms": 0.0,
+      "prob": 0.57
+    },
+    {
+      "idx": 56,
+      "word": "nyari",
+      "w_start": 22.66,
+      "w_end": 22.82,
+      "start": 22.66,
+      "end": 22.82,
+      "delta_ms": 0.0,
+      "prob": 0.907
+    },
+    {
+      "idx": 57,
+      "word": "kamu",
+      "w_start": 22.82,
+      "w_end": 23.08,
+      "start": 22.82,
+      "end": 23.08,
+      "delta_ms": 0.0,
+      "prob": 0.99
+    },
+    {
+      "idx": 58,
+      "word": "gagal",
+      "w_start": 23.08,
+      "w_end": 23.36,
+      "start": 23.08,
+      "end": 23.36,
+      "delta_ms": 0.0,
+      "prob": 0.993
+    },
+    {
+      "idx": 59,
+      "word": "mendeteksi.",
+      "w_start": 23.36,
+      "w_end": 23.88,
+      "start": 23.36,
+      "end": 23.88,
+      "delta_ms": 0.0,
+      "prob": 0.96
+    },
+    {
+      "idx": 60,
+      "word": "Jadi",
+      "w_start": 24.48,
+      "w_end": 24.86,
+      "start": 24.615,
+      "end": 24.86,
+      "delta_ms": 135.0,
+      "prob": 0.98
+    },
+    {
+      "idx": 61,
+      "word": "saat",
+      "w_start": 24.86,
+      "w_end": 25.06,
+      "start": 24.86,
+      "end": 25.06,
+      "delta_ms": 0.0,
+      "prob": 0.842
+    },
+    {
+      "idx": 62,
+      "word": "gatelnya",
+      "w_start": 25.06,
+      "w_end": 25.44,
+      "start": 25.06,
+      "end": 25.44,
+      "delta_ms": 0.0,
+      "prob": 0.715
+    },
+    {
+      "idx": 63,
+      "word": "baru",
+      "w_start": 25.44,
+      "w_end": 25.62,
+      "start": 25.44,
+      "end": 25.62,
+      "delta_ms": 0.0,
+      "prob": 0.985
+    },
+    {
+      "idx": 64,
+      "word": "terasa",
+      "w_start": 25.62,
+      "w_end": 25.86,
+      "start": 25.62,
+      "end": 25.86,
+      "delta_ms": 0.0,
+      "prob": 0.971
+    },
+    {
+      "idx": 65,
+      "word": "belakangan,",
+      "w_start": 25.86,
+      "w_end": 26.32,
+      "start": 25.86,
+      "end": 26.32,
+      "delta_ms": 0.0,
+      "prob": 0.899
+    },
+    {
+      "idx": 66,
+      "word": "ingat",
+      "w_start": 26.76,
+      "w_end": 26.96,
+      "start": 26.76,
+      "end": 26.96,
+      "delta_ms": 0.0,
+      "prob": 0.986
+    },
+    {
+      "idx": 67,
+      "word": "baik",
+      "w_start": 26.96,
+      "w_end": 27.1,
+      "start": 26.965,
+      "end": 27.1,
+      "delta_ms": 5.0,
+      "prob": 0.996
+    },
+    {
+      "idx": 68,
+      "word": "-baik",
+      "w_start": 27.1,
+      "w_end": 27.46,
+      "start": 27.1,
+      "end": 27.46,
+      "delta_ms": 0.0,
+      "prob": 0.966
+    },
+    {
+      "idx": 69,
+      "word": "kalau...",
+      "w_start": 27.46,
+      "w_end": 27.94,
+      "start": 27.515,
+      "end": 27.94,
+      "delta_ms": 55.0,
+      "prob": 0.666
+    }
+  ]
+}

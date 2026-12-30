@@ -6,6 +6,7 @@ import {
   createBatteryTexture,
   createBrushedMetalTexture,
   createCeramicTileTextures,
+  createDenimTexture,
   createOledScreenTexture,
   createPcbTexture,
   createStudioMatTexture,
@@ -247,8 +248,8 @@ export function buildCrackWeb(ox = PW / 2 - 0.18, oz = PL / 2 - 0.18, yTop = 0.0
   star.position.set(ox, yTop + 0.006, oz);
   group.add(star);
 
-  // Corner danger halo ring (used in Shot 6A)
-  const haloGeo = new THREE.RingGeometry(0.28, 0.44, 36);
+  // Corner danger halo ring (used in Shot 7A)
+  const haloGeo = new THREE.RingGeometry(0.32, 0.42, 40);
   haloGeo.rotateX(-Math.PI / 2);
   const haloMat = new THREE.MeshBasicMaterial({
     color: 0xff4b4b,
@@ -800,47 +801,97 @@ export function createHammer() {
   return pivot;
 }
 
-// Stylized lower-leg / jeans + sneaker silhouette for Shot 3 knee-height (~50 cm) scale reference!
+// Stylized lower-leg / textured denim jeans + sculpted sneaker for Shot 3 knee-height (~50 cm) scale reference!
 export function createKneeSilhouette() {
   const g = new THREE.Group();
-  const jeanMat = new THREE.MeshStandardMaterial({ color: 0x3b4d68, roughness: 0.85 });
-  const skinMat = new THREE.MeshStandardMaterial({ color: 0xd2a488, roughness: 0.65 });
-  const shoeMat = new THREE.MeshStandardMaterial({ color: 0xebe6dc, roughness: 0.55 });
-  const soleMat = new THREE.MeshStandardMaterial({ color: 0x3d434d, roughness: 0.75 });
+  const denimTex = createDenimTexture();
+  const jeanMat = new THREE.MeshStandardMaterial({ map: denimTex, color: 0xe6eef8, roughness: 0.90, metalness: 0.02 });
+  const cuffMat = new THREE.MeshStandardMaterial({ color: 0x5c7394, roughness: 0.92, metalness: 0.02 });
+  const skinMat = new THREE.MeshStandardMaterial({ color: 0xd0a286, roughness: 0.62 });
+  const shoeMat = new THREE.MeshStandardMaterial({ color: 0xeee9df, roughness: 0.48, metalness: 0.04 });
+  const accentMat = new THREE.MeshStandardMaterial({ color: 0x2f3b4d, roughness: 0.55 });
+  const soleMat = new THREE.MeshStandardMaterial({ color: 0x3b424d, roughness: 0.78 });
+  const midsoleMat = new THREE.MeshStandardMaterial({ color: 0xf7f4ee, roughness: 0.45 });
 
-  // Vertical scale: floor y = 0, knee y ≈ 24 units? Wait: 1 unit = 2 cm -> 50 cm = 25 units!
-  // Let's use realistic macro visual scale where 1 unit = 4 cm for Shot 3 wide-tracking OR keep phone consistent!
-  // Better: Keep phone exact size (~7.4 units = 14.8 cm) -> 50 cm knee height = ~25 units!
-  // Wait: leg is clean & tall so camera tracks phone falling past the knee down to the tile!
-  const sole = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.9, 11.2), soleMat);
-  sole.position.set(-4.6, 0.45, -1.6);
-  sole.castShadow = true;
-  g.add(sole);
+  // Grounded rubber outsole + clean white midsole rim
+  const soleShape = rrShape(5.5, 11.2, 2.2);
+  const outsole = slab(5.5, 11.2, 2.2, 0.52, soleMat, 0.05);
+  outsole.position.set(-4.6, 0.04, -1.6);
+  outsole.castShadow = true;
+  outsole.receiveShadow = true;
+  g.add(outsole);
 
-  const upper = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.2, 10.4), shoeMat);
-  upper.position.set(-4.6, 1.95, -1.9);
-  upper.castShadow = true;
-  g.add(upper);
+  const midsole = slab(5.35, 10.9, 2.1, 0.58, midsoleMat, 0.06);
+  midsole.position.set(-4.6, 0.52, -1.65);
+  midsole.castShadow = true;
+  g.add(midsole);
 
-  const ankle = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 1.9, 3.0, 24), skinMat);
-  ankle.position.set(-4.6, 4.2, -3.5);
+  // Sculpted sneaker upper with toe box, collar, heel tab & lace strip
+  const upperMain = slab(4.95, 9.9, 1.95, 1.65, shoeMat, 0.14);
+  upperMain.position.set(-4.6, 1.05, -1.9);
+  upperMain.castShadow = true;
+  g.add(upperMain);
+
+  const toeCap = new THREE.Mesh(new THREE.SphereGeometry(2.35, 24, 16), midsoleMat);
+  toeCap.scale.set(1.02, 0.46, 1.05);
+  toeCap.position.set(-4.6, 1.25, 1.45);
+  toeCap.castShadow = true;
+  g.add(toeCap);
+
+  const tongue = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.35, 2.8), accentMat);
+  tongue.rotation.x = -0.35;
+  tongue.position.set(-4.6, 2.55, -0.5);
+  g.add(tongue);
+
+  // 3 clean lace bars
+  for (let i = 0; i < 3; i++) {
+    const lace = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.16, 0.34), midsoleMat);
+    lace.rotation.x = -0.25;
+    lace.position.set(-4.6, 2.38 + i * 0.30, 0.55 - i * 0.65);
+    g.add(lace);
+  }
+
+  const heelTab = new THREE.Mesh(new THREE.BoxGeometry(1.75, 1.2, 0.55), accentMat);
+  heelTab.position.set(-4.6, 2.45, -6.55);
+  g.add(heelTab);
+
+  // Dark crew sock peeking subtly above collar
+  const sock = new THREE.Mesh(new THREE.CylinderGeometry(2.05, 1.95, 1.45, 24), new THREE.MeshStandardMaterial({ color: 0xe6e8ec, roughness: 0.92 }));
+  sock.position.set(-4.6, 2.9, -3.5);
+  g.add(sock);
+
+  const ankle = new THREE.Mesh(new THREE.CylinderGeometry(1.92, 1.85, 2.2, 24), skinMat);
+  ankle.position.set(-4.6, 4.35, -3.5);
   g.add(ankle);
 
-  // Jeans cuff & calf/shin up to knee (knee sits around y = 24.5!)
-  const calf = new THREE.Mesh(new THREE.CylinderGeometry(2.75, 2.15, 19.5, 28), jeanMat);
-  calf.position.set(-4.6, 14.6, -3.5);
+  // Rolled denim cuff hem
+  const cuff = new THREE.Mesh(new THREE.CylinderGeometry(2.52, 2.48, 1.55, 28), cuffMat);
+  cuff.position.set(-4.6, 5.75, -3.5);
+  cuff.castShadow = true;
+  g.add(cuff);
+  const cuffRing = new THREE.Mesh(new THREE.TorusGeometry(2.49, 0.11, 10, 32), new THREE.MeshStandardMaterial({ color: 0xc99c58, roughness: 0.85 }));
+  cuffRing.rotation.x = Math.PI / 2;
+  cuffRing.position.set(-4.6, 6.28, -3.5);
+  g.add(cuffRing);
+
+  // Jeans calf/shin up to knee (knee sits around y = 24.2!)
+  const calf = new THREE.Mesh(new THREE.CylinderGeometry(2.85, 2.38, 18.2, 32), jeanMat);
+  calf.position.set(-4.6, 15.1, -3.5);
   calf.castShadow = true;
   g.add(calf);
 
-  const kneeCap = new THREE.Mesh(new THREE.SphereGeometry(2.85, 24, 24), jeanMat);
-  kneeCap.position.set(-4.6, 24.2, -3.2);
-  kneeCap.scale.set(1.0, 0.92, 1.08);
+  const kneeCap = new THREE.Mesh(new THREE.SphereGeometry(2.92, 28, 24), jeanMat);
+  kneeCap.position.set(-4.6, 24.1, -3.15);
+  kneeCap.scale.set(1.0, 0.94, 1.09);
+  kneeCap.castShadow = true;
   g.add(kneeCap);
 
-  const thigh = new THREE.Mesh(new THREE.CylinderGeometry(3.5, 2.8, 12.0, 28), jeanMat);
+  const thigh = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 2.86, 12.2, 32), jeanMat);
   thigh.position.set(-4.6, 30.0, -3.2);
+  thigh.castShadow = true;
   g.add(thigh);
 
+  void soleShape;
   g.visible = false;
   return g;
 }
@@ -990,22 +1041,54 @@ export function createCrossSectionRig() {
   indenter.visible = false;
   group.add(indenter);
 
-  // Sharp Crystalline Quartz Sand Grain (Shots 6B & 7!) — prominent faceted amber-white silica crystal
+  // Sharp Irregular Crystalline Quartz Sand Grain (Shots 7B & 8!) — Mohs 7 mineral shard
   const quartzMat = new THREE.MeshPhysicalMaterial({
-    color: 0xffe8bf,
+    color: 0xffe9c2,
     emissive: 0xffb347,
     emissiveIntensity: 0.22,
-    roughness: 0.16,
-    metalness: 0.12,
+    roughness: 0.14,
+    metalness: 0.08,
     clearcoat: 1.0,
+    flatShading: true,
   });
-  const sandGeo = new THREE.ConeGeometry(0.76, 1.85, 6); // crisp hexagonal quartz tip!
+  const sandGeo = new THREE.ConeGeometry(0.84, 1.9, 7, 3);
+  const sPos = sandGeo.attributes.position;
+  for (let i = 0; i < sPos.count; i++) {
+    const vx = sPos.getX(i);
+    const vy = sPos.getY(i);
+    const vz = sPos.getZ(i);
+    if (vy < 0.86) {
+      const ang = Math.atan2(vz, vx);
+      const asym = 1.0 + 0.22 * Math.sin(ang * 3 + 0.6) + 0.16 * Math.cos(ang * 2 - 0.9);
+      const ridge = vy < -0.5 ? 1.12 : 0.94 + 0.12 * rng();
+      sPos.setX(i, vx * asym * ridge + (vy > 0 ? 0.08 : 0.0));
+      sPos.setZ(i, vz * asym * ridge - (vy > 0 ? 0.05 : 0.0));
+    } else {
+      // Sharp slightly off-center apex like fractured silica
+      sPos.setX(i, 0.06);
+      sPos.setZ(i, -0.04);
+    }
+  }
+  sandGeo.computeVertexNormals();
   const sand = new THREE.Mesh(sandGeo, quartzMat);
   const sandEdges = new THREE.LineSegments(
-    new THREE.EdgesGeometry(sandGeo, 15),
-    new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.65 })
+    new THREE.EdgesGeometry(sandGeo, 14),
+    new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.72 })
   );
   sand.add(sandEdges);
+  // Tiny companion silica flake chip at base for realistic sand grain silhouette
+  const flakeGeo = new THREE.DodecahedronGeometry(0.32, 0);
+  const flake = new THREE.Mesh(flakeGeo, quartzMat);
+  flake.scale.set(1.3, 0.55, 0.9);
+  flake.position.set(-0.62, -0.78, 0.38);
+  flake.rotation.set(0.3, 0.8, 0.25);
+  sand.add(flake);
+  const flake2 = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), quartzMat);
+  flake2.scale.set(1.1, 0.7, 0.85);
+  flake2.position.set(0.58, -0.82, 0.42);
+  flake2.rotation.set(0.6, 0.2, 0.4);
+  sand.add(flake2);
+
   sand.position.set(1.85, -1.95, 0.35);
   sand.castShadow = true;
   sand.visible = false;
@@ -1018,34 +1101,101 @@ export function createCrossSectionRig() {
   );
   group.add(outline);
 
-  // Breach fracture lines right across the sliced slab face!
-  const slabCrackPts = [];
+  // Real 3D Jagged Ribbon Fracture Meshes across sliced slab face (fixes WebGL 1px LineSegments limit!)
+  const crackSegs = [];
   const ox = 1.85;
   const oy = -H * 0.48;
-  for (let i = 0; i < 16; i++) {
-    const ang = Math.PI * 0.12 + (i / 15) * Math.PI * 0.78;
+  for (let i = 0; i < 14; i++) {
+    const ang = Math.PI * 0.10 + (i / 13) * Math.PI * 0.80;
     let cx = ox;
     let cy = oy;
-    for (let s = 0; s < 8; s++) {
-      const len = 0.28 + rng() * 0.36;
-      const nx = cx + Math.cos(ang + (rng() - 0.5) * 0.35) * len;
-      const ny = cy + Math.sin(ang + (rng() - 0.5) * 0.35) * len;
-      slabCrackPts.push(cx, cy, D / 2 + 0.06, Math.max(-W / 2, Math.min(W / 2, nx)), Math.max(-H / 2, Math.min(H / 2, ny)), D / 2 + 0.06);
+    let dist = 0;
+    const isMajor = i % 2 === 0;
+    const steps = isMajor ? 8 : 6;
+    for (let s = 0; s < steps; s++) {
+      const len = 0.28 + rng() * 0.34;
+      const nx = Math.max(-W / 2 + 0.05, Math.min(W / 2 - 0.05, cx + Math.cos(ang + (rng() - 0.5) * 0.42) * len));
+      const ny = Math.max(-H / 2 + 0.04, Math.min(H / 2 - 0.04, cy + Math.sin(ang + (rng() - 0.5) * 0.42) * len));
+      const segLen = Math.hypot(nx - cx, ny - cy);
+      if (segLen < 0.04) break;
+      const w0 = (isMajor ? 0.068 : 0.042) * Math.max(0.28, 1 - s / (steps + 1.5));
+      const w1 = (isMajor ? 0.068 : 0.042) * Math.max(0.22, 1 - (s + 1) / (steps + 1.5));
+      crackSegs.push({ x0: cx, y0: cy, x1: nx, y1: ny, w0, w1, dStart: dist });
+      // Branching micro-crack fork
+      if (isMajor && s >= 1 && s <= 4 && rng() > 0.42) {
+        const bAng = ang + (rng() > 0.5 ? 1 : -1) * (0.45 + rng() * 0.38);
+        const bl = 0.26 + rng() * 0.30;
+        const bx = Math.max(-W / 2 + 0.05, Math.min(W / 2 - 0.05, nx + Math.cos(bAng) * bl));
+        const by = Math.max(-H / 2 + 0.04, Math.min(H / 2 - 0.04, ny + Math.sin(bAng) * bl));
+        crackSegs.push({ x0: nx, y0: ny, x1: bx, y1: by, w0: 0.036, w1: 0.014, dStart: dist + segLen });
+      }
       cx = nx;
       cy = ny;
+      dist += segLen;
     }
   }
-  const slabCrackGeo = new THREE.BufferGeometry();
-  slabCrackGeo.setAttribute('position', new THREE.Float32BufferAttribute(slabCrackPts, 3));
-  const slabCracks = new THREE.LineSegments(
+  crackSegs.sort((a, b) => a.dStart - b.dStart);
+
+  function buildRibbonGeo(segs, zFace, widthMult = 1.0, xOff = 0, yOff = 0) {
+    const verts = new Float32Array(segs.length * 6 * 3);
+    segs.forEach((sg, idx) => {
+      const dx = sg.x1 - sg.x0;
+      const dy = sg.y1 - sg.y0;
+      const len = Math.max(1e-4, Math.hypot(dx, dy));
+      const px = (-dy / len) * 0.5 * widthMult;
+      const py = (dx / len) * 0.5 * widthMult;
+      const ax = sg.x0 + xOff + px * sg.w0, ay = sg.y0 + yOff + py * sg.w0;
+      const bx = sg.x0 + xOff - px * sg.w0, by = sg.y0 + yOff - py * sg.w0;
+      const cx = sg.x1 + xOff + px * sg.w1, cy = sg.y1 + yOff + py * sg.w1;
+      const dx2 = sg.x1 + xOff - px * sg.w1, dy2 = sg.y1 + yOff - py * sg.w1;
+      const o = idx * 18;
+      verts[o + 0] = ax; verts[o + 1] = ay; verts[o + 2] = zFace;
+      verts[o + 3] = bx; verts[o + 4] = by; verts[o + 5] = zFace;
+      verts[o + 6] = cx; verts[o + 7] = cy; verts[o + 8] = zFace;
+      verts[o + 9] = bx; verts[o + 10] = by; verts[o + 11] = zFace;
+      verts[o + 12] = dx2; verts[o + 13] = dy2; verts[o + 14] = zFace;
+      verts[o + 15] = cx; verts[o + 16] = cy; verts[o + 17] = zFace;
+    });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(verts, 3));
+    return g;
+  }
+
+  const slabCrackGeo = buildRibbonGeo(crackSegs, D / 2 + 0.088, 1.35, 0, 0);
+  const slabCrackDarkGeo = buildRibbonGeo(crackSegs, D / 2 + 0.072, 1.60, 0.014, -0.014);
+  const slabCracks = new THREE.Mesh(
     slabCrackGeo,
-    new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.98 })
+    new THREE.MeshBasicMaterial({ color: 0xf4fbff, transparent: true, opacity: 0.99, side: THREE.DoubleSide })
   );
-  const slabCrackDarkGeo = slabCrackGeo.clone();
-  slabCrackDarkGeo.translate(0.025, -0.02, -0.01);
-  slabCracks.add(new THREE.LineSegments(slabCrackDarkGeo, new THREE.LineBasicMaterial({ color: 0x111924, transparent: true, opacity: 0.8 })));
+  const slabCracksDark = new THREE.Mesh(
+    slabCrackDarkGeo,
+    new THREE.MeshBasicMaterial({ color: 0x0c1b2c, transparent: true, opacity: 0.62, side: THREE.DoubleSide })
+  );
+  slabCracks.add(slabCracksDark);
   slabCrackGeo.setDrawRange(0, 0);
+  slabCrackDarkGeo.setDrawRange(0, 0);
   group.add(slabCracks);
+
+  // Cyan compression-skin fracture micro-chips ejecting from quartz puncture!
+  const chipMat = new THREE.MeshPhysicalMaterial({ color: 0x8ff4ff, emissive: 0x22c8f0, emissiveIntensity: 0.45, roughness: 0.12, transparent: true, opacity: 0.92 });
+  const skinChips = [];
+  for (let i = 0; i < 16; i++) {
+    const cg = new THREE.TetrahedronGeometry(0.11 + rng() * 0.09, 0);
+    const cm = new THREE.Mesh(cg, chipMat);
+    const ang = Math.PI * 0.1 + rng() * Math.PI * 0.8;
+    const spd = 2.0 + rng() * 3.8;
+    const vx = Math.cos(ang) * spd;
+    const vy = Math.sin(ang) * spd * 0.95 + 1.2;
+    const vz = 1.6 + rng() * 2.8;
+    cm.visible = false;
+    group.add(cm);
+    skinChips.push({
+      mesh: cm,
+      p0: new THREE.Vector3(1.85 + (rng() - 0.5) * 0.35, -H * 0.42, D / 2 + 0.05),
+      v: new THREE.Vector3(vx, vy, vz),
+      omega: new THREE.Vector3((rng() - 0.5) * 16, (rng() - 0.5) * 16, (rng() - 0.5) * 16),
+    });
+  }
 
   group.visible = false;
   return {
@@ -1064,7 +1214,8 @@ export function createCrossSectionRig() {
     slabCracks,
     slabCrackGeo,
     slabCrackDarkGeo,
-    slabCrackCount: slabCrackPts.length / 6,
+    slabCrackCount: crackSegs.length * 3, // 3 pairs = 6 vertices per ribbon quad -> pass count * 2 in setDrawRange!
+    skinChips,
     W,
     H,
     D,

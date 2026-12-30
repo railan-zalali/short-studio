@@ -1,0 +1,97 @@
+{
+  "episodeId": "hari-09-kalimantan",
+  "title": "Dikepung 127 Gunung Api, Kenapa Kalimantan Punya Nol?",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 33.40,
+    "totalFrames": 1002,
+    "pixelFormat": "yuv420p"
+  },
+  "safeArea": {
+    "left": 0.06,
+    "right": 0.84,
+    "top": 0.14,
+    "bottom": 0.78
+  },
+  "palette": {
+    "paper": "#f2e6cb",
+    "ink": "#1c1a19",
+    "gold": "#ffd426",
+    "red": "#e0261c",
+    "cyan": "#38e8ff",
+    "slate": "#1b3144"
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "hasVo": true,
+    "voSource": "episodes/vo-baru-hari-09-kalimantan.wav",
+    "voTimed": "audio/vo_timed.wav",
+    "targetLufs": -14.0,
+    "truePeakLimitDb": -1.5,
+    "bpm": 114,
+    "vacuums": [
+      {
+        "id": "vac_kraton_lock",
+        "start": 23.080,
+        "end": 23.180,
+        "depth": 0.96,
+        "note": "100 ms pre-impact vacuum beat immediately after 'tepat di atas' before Kraton Sundaland reveal"
+      }
+    ],
+    "sfxPocket": {
+      "start": 22.710,
+      "vacuumStart": 23.080,
+      "vacuumEnd": 23.180,
+      "end": 23.200,
+      "duration": 0.490,
+      "note": "Natural VO pause (0.49s) before 'perisai benua purba Kraton Sundaland'"
+    }
+  },
+  "impacts": {
+    "zeroStampPop": 1.44,
+    "pinsWaveStart": 3.38,
+    "pinsWaveEnd": 6.18,
+    "headlinePop": 5.95,
+    "highlightStart": 6.32,
+    "highlightEnd": 7.05,
+    "subductionCut": 7.72,
+    "slabBendPeak": 10.75,
+    "h2oStart": 12.14,
+    "meltStart": 13.16,
+    "eruptPeak": 14.80,
+    "kalimantanPan": 15.65,
+    "caliperStart": 18.65,
+    "caliperEnd": 20.15,
+    "kratonSlam": 23.18,
+    "kratonHitstopEnd": 23.26,
+    "faultReveal": 26.62,
+    "loopCut": 29.85,
+    "ctaStart": 30.05,
+    "ctaEnd": 33.15
+  },
+  "whipCuts": [7.72, 29.85],
+  "shots": [
+    { "id": "s01_vox_zero_hook",     "start": 0.00,  "end": 3.25,  "camera": "Overhead Angled /vox Desk Map (Kalimantan 0 Stamp)" },
+    { "id": "s02_ring_of_fire_127",  "start": 3.25,  "end": 7.72,  "camera": "Sweeping Arc Flyover (127 Active Volcano Pins Wave)" },
+    { "id": "s03a_subduction_slab",  "start": 7.72,  "end": 12.00, "camera": "Side-Profile 3D Subduction Cross-Section (120 km Dive)" },
+    { "id": "s03b_mantle_melting",   "start": 12.00, "end": 15.65, "camera": "ECU Macro Mantle Wedge (H2O Dehydration -> Magma Diapir)" },
+    { "id": "s04_caliper_500km",     "start": 15.65, "end": 23.08, "camera": "Wide Horizontal Caliper Track (Jalur Tunjaman -> Kalimantan >500 km)" },
+    { "id": "s05a_kraton_sundaland", "start": 23.08, "end": 26.62, "camera": "Low Hero 3/4 Orbit (Faceted Cold Thick Kraton Sundaland Lock)" },
+    { "id": "s05b_local_faults",     "start": 26.62, "end": 29.85, "camera": "High 3/4 X-Ray Crust (Sesar Meratus & Sesar Tarakan Ripples)" },
+    { "id": "s06_spatial_loop",      "start": 29.85, "end": 33.40, "camera": "Spatial Return /vox Overhead Nusantara + Visual CTA Card" }
+  ],
+  "factChecks": {
+    "indonesiaActiveVolcanoes": "127 gunung api aktif (PVMBG / Badan Geologi ESDM)",
+    "kalimantanIndonesia": "0 gunung api aktif (dibatasi presisi Kalimantan RI; Sabah/Malaysia punya G. Bombalai purba)",
+    "magmaMechanism": "Dehidrasi air (H2O) dari lempeng menunjam (~100-150 km) menurunkan titik leleh mantel di atasnya (mantle wedge)",
+    "distanceFromTrench": ">500 km dari zona subduksi selatan Jawa-Sumatera",
+    "shieldName": "Kraton Sundaland (inti benua purba dingin & tebal)",
+    "localFaults": "Sesar lokal tetap aktif (contoh: Sesar Meratus & Sesar Tarakan, data BMKG) — bukan nol gempa"
+  },
+  "lastWordEnd": 33.35,
+  "deadTailSec": 0.05,
+  "endingPattern": "infinite_loop_spatial_return"
+}

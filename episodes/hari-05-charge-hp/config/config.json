@@ -1,11 +1,13 @@
 {
   "episode": "hari-05-charge-hp",
+  "version": "v3-vo-baru-infinite-loop",
   "title": "Kenapa Charge HP 0–80% Ngebut, tapi 20% Terakhir Lemot?",
   "video": {
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "duration": 32.2
+    "totalFrames": 849,
+    "duration": 28.3
   },
   "safeArea": {
     "left": 0.06,
@@ -16,31 +18,41 @@
   "audio": {
     "sampleRate": 48000,
     "bpm": 124,
-    "voFile": "audio/vo_timed.wav",
+    "voFile": "audio/vo_timed_v3.wav",
     "vacuums": [
       {
         "name": "pre_dendrite_hitstop",
-        "start": 21.19,
-        "end": 21.29,
+        "start": 19.12,
+        "end": 19.225,
         "depth": 0.92
       }
     ],
-    "heroImpactTime": 21.29
+    "hookSlamTime": 1.59,
+    "heroImpactTime": 19.225
+  },
+  "loop": {
+    "enabled": true,
+    "type": "diegetic_cycle",
+    "ctaCardText": "Tim cabut di 80% atau gas sampai 100%?",
+    "ctaCardSub": "Tulis pilihanmu di komentar ↓",
+    "ctaStart": 24.42,
+    "ctaFadeOutStart": 27.22,
+    "ctaFadeOutEnd": 27.52
   },
   "shots": {
-    "s1_hud_surge": [0.0, 3.52],
-    "s2_graph_cccv": [3.52, 6.48],
-    "s3_slice_breakdown": [6.48, 11.20],
-    "s4_ion_flow": [11.20, 15.68],
-    "s5_anode_crowd": [15.68, 21.29],
-    "s6_dendrite_hero": [21.29, 27.68],
-    "s7_cta_dual": [27.68, 32.20]
+    "s1_hud_surge": [0.0, 2.58],
+    "s2_graph_cccv": [2.58, 7.22],
+    "s3_slice_breakdown": [7.22, 12.6],
+    "s4_ion_flow": [12.6, 16.92],
+    "s5_anode_crowd": [16.92, 19.225],
+    "s6_dendrite_hero": [19.225, 24.3],
+    "s7_loop_return": [24.3, 28.3]
   },
-  "whips": [3.52, 6.48, 11.20, 15.68, 27.68],
+  "whips": [2.58, 7.22, 12.6, 16.92, 24.3],
   "breakdownLabels": [
-    ["KONTROLER BMS", "Penjaga batas 4,35 V"],
+    ["KONTROLER BMS", "Batas 4,35 V"],
     ["KATODA (NMC)", "Sumber ion Li+"],
-    ["SEPARATOR", "Membran tipis 12 µm"],
-    ["ANODA GRAFIT", "Rak parkir ion Li+"]
+    ["SEPARATOR", "Tipis 12 µm"],
+    ["ANODA GRAFIT", "Rak parkir Li+"]
   ]
 }

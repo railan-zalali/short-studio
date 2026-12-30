@@ -707,7 +707,7 @@ export function createAmbientMotes(count = 40) {
     const bz = -5 + rng() * 8;
     m.position.set(bx, by, bz);
     group.add(m);
-    items.push({ m, bx, by, bz, spd: 0.35 + rng() * 0.55, ph: rng() * Math.PI * 2 });
+    items.push({ m, bx, by, bz, k: 2 + Math.floor(rng() * 4), spd: 0.35 + rng() * 0.55, ph: rng() * Math.PI * 2 });
   }
   return { group, items };
 }

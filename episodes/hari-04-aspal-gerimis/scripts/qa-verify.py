@@ -6,7 +6,7 @@ import numpy as np
 from faster_whisper import WhisperModel
 
 EP = Path(__file__).resolve().parent.parent
-MP4 = EP / "hari-04-aspal-gerimis.mp4"
+MP4 = EP / "hari-04-aspal-gerimis-final.mp4"
 QA = EP / "qa"
 QA.mkdir(parents=True, exist_ok=True)
 
@@ -66,18 +66,17 @@ def main():
     def mdb(a, b):
         return rms_db(mp4_48[int(a * 48000):int(b * 48000)])
     print(f"=== FINAL MP4 VACUUM BEAT ===")
-    print(f"  pre (21.10-21.38s): {mdb(21.10, 21.38):.1f} dBFS")
-    print(f"  vac (21.425-21.49s): {mdb(21.425, 21.490):.1f} dBFS")
-    print(f"  hit (21.50-21.82s): {mdb(21.50, 21.82):.1f} dBFS")
-    print(f"  jump: {mdb(21.50, 21.82) - mdb(21.425, 21.490):+.1f} dB")
-    # Measure VO-vs-bed in silence gap vs speech segment
-    print(f"  speech RMS (0.2-5.1s): {mdb(0.2, 5.1):.1f} dBFS | pause RMS (21.42-21.49s): {mdb(21.42, 21.49):.1f} dBFS | natural pause (17.1-17.6s bed only): {mdb(17.1, 17.6):.1f} dBFS")
+    print(f"  pre (18.45-18.75s): {mdb(18.45, 18.75):.1f} dBFS")
+    print(f"  vac (18.785-18.855s): {mdb(18.785, 18.855):.1f} dBFS")
+    print(f"  hit (18.865-19.16s): {mdb(18.865, 19.16):.1f} dBFS")
+    print(f"  jump: {mdb(18.865, 19.16) - mdb(18.785, 18.855):+.1f} dB")
+    print(f"  speech RMS (0.02-5.50s): {mdb(0.02, 5.50):.1f} dBFS | natural pause bed (24.12-24.68s): {mdb(24.12, 24.68):.1f} dBFS | VO-over-bed: {mdb(0.02, 5.50) - mdb(24.12, 24.68):+.1f} dB")
 
     # 6. Extract sequential motion strips & high-fps bursts directly from encoded MP4!
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "0", "-t", "16", "-i", str(MP4), "-vf", "fps=3,scale=180:320,tile=8x6", "-frames:v", "1", "-q:v", "3", str(QA / "motion_part1_3fps.jpg")], check=True)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "16", "-t", "16.2", "-i", str(MP4), "-vf", "fps=3,scale=180:320,tile=8x7", "-frames:v", "1", "-q:v", "3", str(QA / "motion_part2_3fps.jpg")], check=True)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "21.25", "-t", "2.0", "-i", str(MP4), "-vf", "fps=8,scale=216:384,tile=4x4", "-frames:v", "1", "-q:v", "3", str(QA / "burst_hero_impact_8fps.jpg")], check=True)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "0.00", "-t", "2.67", "-i", str(MP4), "-vf", "fps=6,scale=216:384,tile=4x4", "-frames:v", "1", "-q:v", "3", str(QA / "burst_hook_6fps.jpg")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "0", "-t", "14.5", "-i", str(MP4), "-vf", "fps=3,scale=180:320,tile=8x6", "-frames:v", "1", "-q:v", "3", str(QA / "motion_final_part1_3fps.jpg")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "14.5", "-t", "14.0", "-i", str(MP4), "-vf", "fps=3,scale=180:320,tile=8x6", "-frames:v", "1", "-q:v", "3", str(QA / "motion_final_part2_3fps.jpg")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "18.60", "-t", "2.0", "-i", str(MP4), "-vf", "fps=8,scale=216:384,tile=4x4", "-frames:v", "1", "-q:v", "3", str(QA / "burst_final_hero_8fps.jpg")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "0.00", "-t", "2.67", "-i", str(MP4), "-vf", "fps=6,scale=216:384,tile=4x4", "-frames:v", "1", "-q:v", "3", str(QA / "burst_final_hook_6fps.jpg")], check=True)
     print("Motion strips saved to qa/.")
 
     # 7. Whisper audit directly on FINAL MP4 mixed audio track
@@ -86,19 +85,19 @@ def main():
         dtype=np.float32,
     ).copy()
     model = WhisperModel("small", device="cpu", compute_type="int8")
-    kws = ["aspal", "licin", "gerimis", "pori", "oli", "karet", "mengapung", "sabun", "cengkeram", "ban", "menepi"]
+    kws = ["gerimis", "mematikan", "aspal", "licin", "sepuluh", "pori", "oli", "karet", "mengapung", "sabun", "cengkeram", "pemotor"]
     segs1, _ = model.transcribe(a16, language="id", vad_filter=False)
     t1 = " ".join(s.text.strip() for s in segs1)
     segs2, _ = model.transcribe(
         a16, language="id", vad_filter=False,
         initial_prompt=(
-            "Jalan aspal paling licin mematikan justru bukan pas hujan deras, "
-            "tapi sepuluh menit pertama gerimis! Kok bisa hujan rintik lebih bahaya buat ban kamu? "
+            "Gerimis tipis lebih mematikan. "
+            "Jalan aspal paling licin justru bukan saat hujan deras, tapi sepuluh menit pertama gerimis! "
             "Selama cuaca kering, pori aspal menimbun oli mesin dan debu karet ban. "
-            "Begitu gerimis tipis turun, airnya belum cukup deras membilas. "
-            "Karena lebih ringan, oli justru terangkat mengapung, membentuk selaput licin mirip sabun "
-            "yang bikin daya cengkeram ban kamu anjlok drastis dalam sekejap! "
-            "Pas gerimis baru turun, kamu tim menepi dulu atau lanjut pelan?"
+            "Begitu rintik pertama turun, airnya belum cukup membilas. "
+            "Karena lebih ringan, oli justru terangkat mengapung, "
+            "membentuk lapisan licin seperti sabun yang bikin daya cengkeram ban anjlok drastis dalam sekejap! "
+            "Makanya jangan pernah tertipu hujan kecil, karena bagi pemotor..."
         ),
     )
     t2 = " ".join(s.text.strip() for s in segs2)

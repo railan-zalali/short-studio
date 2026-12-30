@@ -1,0 +1,46 @@
+{
+  "schema": "short-studio.loop_seam_qa.v1",
+  "checkedAt": "2026-12-30T04:06:00.348Z",
+  "sourceVideo": "D:\\Railan\\apl\\short-studio\\episodes\\hari-03-nasi-goreng-tektek\\hari-03-nasi-goreng-tektek-final.mp4",
+  "status": "PASS",
+  "hardFails": [],
+  "warnings": [],
+  "stream": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "totalFrames": 847,
+    "videoDurationSec": 28.2333,
+    "audioDurationSec": 28.2333,
+    "avDurationDiffSec": 0
+  },
+  "audioSeam": {
+    "audioPresent": true,
+    "totalSec": 28.2333,
+    "leadSilenceSec": 0,
+    "tailSilenceSec": 0.06,
+    "seamSilenceSec": 0.06,
+    "boundaryClickStep": 0.00041,
+    "headEdgeDb": -12.81,
+    "tailEdgeDb": -51.14,
+    "edgeEnergyDiffDb": 38.33
+  },
+  "visualBoundary": {
+    "frame0Extracted": true,
+    "lastFrameIndex": 846,
+    "maeNorm": 0.066,
+    "deltaLuma": 0.0133,
+    "compareImage": "D:\\Railan\\apl\\short-studio\\episodes\\hari-03-nasi-goreng-tektek\\qa\\loop_boundary_compare.png"
+  },
+  "checks": {
+    "avDurationLocked": true,
+    "audioSeamClickFree": true,
+    "audioSeamSilenceOk": true,
+    "visualNoFlash": true
+  },
+  "outputs": {
+    "seamTestClip": "D:\\Railan\\apl\\short-studio\\episodes\\hari-03-nasi-goreng-tektek\\qa\\loop_seam_test.mp4",
+    "boundaryCompareImage": "D:\\Railan\\apl\\short-studio\\episodes\\hari-03-nasi-goreng-tektek\\qa\\loop_boundary_compare.png",
+    "reportJson": "D:\\Railan\\apl\\short-studio\\episodes\\hari-03-nasi-goreng-tektek\\qa\\loop_seam_report.json"
+  }
+}

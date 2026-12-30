@@ -330,3 +330,41 @@ export function createBrushedMetalTexture(baseHex = '#b8c1cc') {
     }
   }, { repeat: [2, 2], isColor: true });
 }
+
+export function createDenimTexture() {
+  const rng = mulberry32(0xde91);
+  return makeCanvasTex(512, 512, (ctx, w, h) => {
+    ctx.fillStyle = '#334663';
+    ctx.fillRect(0, 0, w, h);
+    // Authentic diagonal denim twill weave
+    for (let i = -h; i < w + h; i += 4) {
+      const a = 0.04 + rng() * 0.07;
+      ctx.strokeStyle = rng() > 0.45 ? `rgba(170,196,232,${a})` : `rgba(18,26,40,${a * 1.4})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i - h * 0.65, h);
+      ctx.stroke();
+    }
+    // Subtle vertical slub fabric variation
+    for (let x = 0; x < w; x += 3) {
+      ctx.fillStyle = rng() > 0.5 ? `rgba(255,255,255,${rng() * 0.045})` : `rgba(10,16,28,${rng() * 0.06})`;
+      ctx.fillRect(x, 0, 2, h);
+    }
+    // Subtle vertical outer-seam double amber topstitching
+    const sx = Math.round(w * 0.25);
+    ctx.strokeStyle = 'rgba(218, 174, 96, 0.58)';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([12, 8]);
+    ctx.beginPath(); ctx.moveTo(sx - 5, 0); ctx.lineTo(sx - 5, h); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sx + 5, 0); ctx.lineTo(sx + 5, h); ctx.stroke();
+    ctx.setLineDash([]);
+    // Slight crease darkening along seam
+    const grad = ctx.createLinearGradient(sx - 18, 0, sx + 18, 0);
+    grad.addColorStop(0, 'rgba(0,0,0,0)');
+    grad.addColorStop(0.5, 'rgba(10,15,24,0.28)');
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(sx - 18, 0, 36, h);
+  }, { repeat: [1, 2], isColor: true });
+}

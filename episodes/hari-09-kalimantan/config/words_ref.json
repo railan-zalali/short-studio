@@ -1,0 +1,219 @@
+{
+  "schema": "short-studio.words_ref.v2",
+  "episodeId": "hari-09-kalimantan",
+  "sourceAudio": "audio/vo_timed.wav",
+  "stretchFactor": 1.0,
+  "loop": {
+    "enabled": true,
+    "type": "spatial_return",
+    "ghostHeadSpliced": false,
+    "pureZeroTrimSec": { "head": 0.04, "tail": 0.094 },
+    "leadSilenceSec": 0.03,
+    "tailSilenceSec": 0.05,
+    "seamSilenceSec": 0.08,
+    "ctaCardText": "Tanah vulkanik subur atau Kalimantan? Tulis ↓",
+    "ctaFadeOutBeforeEndSec": 0.25
+  },
+  "sfxPocket": {
+    "anchorWord": "atas",
+    "start": 22.71,
+    "vacuumStart": 23.08,
+    "vacuumEnd": 23.18,
+    "end": 23.20,
+    "label": "kraton_sundaland_lock"
+  },
+  "captions": [
+    {
+      "start": 0.03,
+      "end": 1.43,
+      "tokens": [
+        { "t": "KALIMANTAN", "c": "cyan" },
+        { "t": "PUNYA", "c": "white" }
+      ]
+    },
+    {
+      "start": 1.44,
+      "end": 2.74,
+      "tokens": [
+        { "t": "NOL", "c": "gold" },
+        { "t": "GUNUNG API", "c": "red" }
+      ]
+    },
+    {
+      "start": 3.36,
+      "end": 4.96,
+      "tokens": [
+        { "t": "PADAHAL", "c": "white" },
+        { "t": "DIKEPUNG", "c": "white" }
+      ]
+    },
+    {
+      "start": 4.98,
+      "end": 6.22,
+      "tokens": [
+        { "t": "127", "c": "red" },
+        { "t": "GUNUNG", "c": "gold" }
+      ]
+    },
+    {
+      "start": 6.22,
+      "end": 7.36,
+      "tokens": [
+        { "t": "API", "c": "red" },
+        { "t": "AKTIF!", "c": "gold" }
+      ]
+    },
+    {
+      "start": 8.04,
+      "end": 9.82,
+      "tokens": [
+        { "t": "SELATAN JAWA", "c": "white" },
+        { "t": "SUMATERA", "c": "gold" }
+      ]
+    },
+    {
+      "start": 9.98,
+      "end": 10.80,
+      "tokens": [
+        { "t": "LEMPENG", "c": "cyan" },
+        { "t": "SAMUDRA", "c": "white" }
+      ]
+    },
+    {
+      "start": 10.80,
+      "end": 11.76,
+      "tokens": [
+        { "t": "MENUNJAM", "c": "gold" },
+        { "t": "DALAM", "c": "cyan" }
+      ]
+    },
+    {
+      "start": 12.16,
+      "end": 13.15,
+      "tokens": [
+        { "t": "MELEPAS", "c": "white" },
+        { "t": "AIR H₂O", "c": "cyan" }
+      ]
+    },
+    {
+      "start": 13.16,
+      "end": 14.13,
+      "tokens": [
+        { "t": "MANTEL", "c": "gold" },
+        { "t": "DI ATASNYA", "c": "white" }
+      ]
+    },
+    {
+      "start": 14.14,
+      "end": 15.26,
+      "tokens": [
+        { "t": "MELELEH", "c": "red" },
+        { "t": "JADI MAGMA!", "c": "gold" }
+      ]
+    },
+    {
+      "start": 15.88,
+      "end": 17.78,
+      "tokens": [
+        { "t": "KALIMANTAN", "c": "cyan" },
+        { "t": "DI INDONESIA", "c": "white" }
+      ]
+    },
+    {
+      "start": 17.78,
+      "end": 18.84,
+      "tokens": [
+        { "t": "DUDUK", "c": "white" },
+        { "t": "JAUH", "c": "gold" }
+      ]
+    },
+    {
+      "start": 18.97,
+      "end": 20.22,
+      "tokens": [
+        { "t": "RATUSAN", "c": "cyan" },
+        { "t": "KILOMETER", "c": "gold" }
+      ]
+    },
+    {
+      "start": 20.24,
+      "end": 21.30,
+      "tokens": [
+        { "t": "DARI JALUR", "c": "white" },
+        { "t": "TUNJAMAN", "c": "red" }
+      ]
+    },
+    {
+      "start": 21.76,
+      "end": 22.72,
+      "tokens": [
+        { "t": "TEPAT", "c": "white" },
+        { "t": "DI ATAS", "c": "gold" }
+      ]
+    },
+    {
+      "start": 23.20,
+      "end": 24.24,
+      "tokens": [
+        { "t": "PERISAI", "c": "cyan" },
+        { "t": "BENUA PURBA", "c": "white" }
+      ]
+    },
+    {
+      "start": 24.24,
+      "end": 25.12,
+      "tokens": [
+        { "t": "KRATON", "c": "gold" },
+        { "t": "SUNDALAND", "c": "cyan" }
+      ]
+    },
+    {
+      "start": 25.12,
+      "end": 26.36,
+      "tokens": [
+        { "t": "DINGIN", "c": "cyan" },
+        { "t": "DAN TEBAL!", "c": "gold" }
+      ]
+    },
+    {
+      "start": 26.85,
+      "end": 28.02,
+      "tokens": [
+        { "t": "BEBAS", "c": "cyan" },
+        { "t": "ERUPSI", "c": "white" }
+      ]
+    },
+    {
+      "start": 28.29,
+      "end": 29.52,
+      "tokens": [
+        { "t": "SESAR LOKAL", "c": "red" },
+        { "t": "TETAP ADA!", "c": "gold" }
+      ]
+    },
+    {
+      "start": 30.13,
+      "end": 31.42,
+      "tokens": [
+        { "t": "GEOLOGIS", "c": "cyan" },
+        { "t": "YANG TENANG", "c": "white" }
+      ]
+    },
+    {
+      "start": 31.42,
+      "end": 32.10,
+      "tokens": [
+        { "t": "INILAH", "c": "white" },
+        { "t": "ALASAN", "c": "gold" }
+      ]
+    },
+    {
+      "start": 32.11,
+      "end": 33.18,
+      "tokens": [
+        { "t": "UTAMA", "c": "white" },
+        { "t": "KENAPA...", "c": "cyan" }
+      ]
+    }
+  ]
+}

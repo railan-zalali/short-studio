@@ -65,19 +65,19 @@ html, body {
 }
 
 .chip-red {
-  background: rgba(34, 16, 22, 0.88);
+  background: rgba(34, 16, 22, 0.90);
   border: 2px solid #FF4B4B;
   color: #FF8080;
 }
 
 .chip-cyan {
-  background: rgba(12, 26, 38, 0.88);
+  background: rgba(12, 26, 38, 0.90);
   border: 2px solid #38E8FF;
   color: #7CEFFF;
 }
 
 .chip-gold {
-  background: rgba(34, 26, 10, 0.90);
+  background: rgba(34, 26, 10, 0.92);
   border: 2px solid #FFD147;
   color: #FFE07D;
 }
@@ -213,7 +213,7 @@ html, body {
   margin-top: 8px;
   padding: 6px 14px;
   border-radius: 8px;
-  background: rgba(12, 22, 34, 0.84);
+  background: rgba(12, 22, 34, 0.86);
   font: 600 20px 'Inter', sans-serif;
   color: #e4f0fb;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
@@ -226,7 +226,7 @@ html, body {
   top: 314px;
   padding: 14px 24px;
   border-radius: 16px;
-  background: rgba(12, 24, 36, 0.90);
+  background: rgba(12, 24, 36, 0.92);
   border: 2px solid #38E8FF;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
   pointer-events: none;
@@ -278,7 +278,7 @@ html, body {
   position: absolute;
   left: 84px;
   top: 332px;
-  font: 800 36px/1.05 'Montserrat', sans-serif;
+  font: 800 42px/1.05 'Montserrat', sans-serif;
   color: #F4F8FC;
   letter-spacing: -0.015em;
 }
@@ -286,7 +286,7 @@ html, body {
 #graph-sub {
   position: absolute;
   left: 84px;
-  top: 382px;
+  top: 386px;
   font: 500 22px 'Inter', sans-serif;
   color: #A7BBD0;
 }
@@ -297,25 +297,31 @@ html, body {
   top: 432px;
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
   white-space: nowrap;
 }
 
+#graph-prefix {
+  font: 800 62px/1 'Montserrat', sans-serif;
+  color: #FFD147;
+  opacity: 0.9;
+}
+
 #graph-num {
-  font: 800 108px/1 'InterTight', sans-serif;
+  font: 800 88px/1 'InterTight', sans-serif;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
   color: #FFD147;
 }
 
 #graph-x {
-  font: 800 72px/1 'Montserrat', sans-serif;
+  font: 800 58px/1 'Montserrat', sans-serif;
   color: #FFD147;
 }
 
 #graph-unit {
-  margin-left: 8px;
-  font: 800 28px/1 'Montserrat', sans-serif;
+  margin-left: 6px;
+  font: 800 23px/1 'Montserrat', sans-serif;
   color: #FFFFFF;
 }
 
@@ -355,6 +361,7 @@ html, body {
 .log-val small { font-size: 16px; opacity: 0.82; }
 
 .log-track {
+  position: relative;
   width: 100%;
   height: 24px;
   border-radius: 999px;
@@ -368,6 +375,17 @@ html, body {
   border-radius: 999px;
 }
 
+.log-range-cap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 90.0%;
+  width: 0%;
+  border-radius: 0 999px 999px 0;
+  background: rgba(255, 110, 110, 0.48);
+  border-left: 2px solid #FFFFFF;
+}
+
 .bar-red { background: linear-gradient(90deg, #ff7a64 0%, #FF4B4B 100%); }
 .bar-cyan { background: linear-gradient(90deg, #1ea3c4 0%, #38E8FF 100%); }
 
@@ -375,7 +393,7 @@ html, body {
   display: flex;
   justify-content: space-between;
   margin-top: 6px;
-  font: 500 17px 'JB', monospace;
+  font: 500 16px 'JB', monospace;
   color: #8ea6be;
 }
 
@@ -430,77 +448,68 @@ html, body {
   color: #7DF0FF;
 }
 
-/* Shot 7: Histamine chip + Dual Debate CTA pills */
+/* Shot 7: Histamine chip + v3 Visual CTA Card (fades out cleanly before loop seam!) */
 #histamine-chip {
   left: 74px;
   top: 302px;
 }
 
-#cta-layer {
+#cta-card-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
   opacity: 0;
 }
 
-.cta-pill {
+#cta-card {
   position: absolute;
+  left: 84px;
   top: 304px;
-  width: 344px;
-  padding: 16px 14px;
-  border-radius: 18px;
-  background: rgba(16, 26, 38, 0.88);
-  border: 2.5px solid rgba(255, 255, 255, 0.25);
+  width: 804px;
+  padding: 18px 26px;
+  border-radius: 20px;
+  background: rgba(12, 22, 34, 0.90);
+  border: 2px solid rgba(255, 209, 71, 0.72);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44);
   text-align: center;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(8px);
 }
 
-#cta-left { left: 74px; }
-#cta-right { left: 552px; }
-
-.cta-tag {
-  font: 500 18px 'JB', monospace;
-  letter-spacing: 0.14em;
-  color: #a9bfd4;
+.cta-kicker {
+  font: 700 18px 'JB', monospace;
+  letter-spacing: 0.16em;
+  color: #38E8FF;
+  margin-bottom: 6px;
 }
 
-.cta-name {
-  margin-top: 4px;
-  font: 800 28px/1.06 'Montserrat', sans-serif;
-  color: #FFFFFF;
+.cta-question {
+  font: 700 28px/1.28 'Inter', sans-serif;
+  color: #F4F8FC;
 }
 
-.cta-pill.active-red {
-  border-color: #FF4B4B;
-  background: rgba(44, 16, 20, 0.94);
-}
-.cta-pill.active-red .cta-name { color: #FF7373; }
-
-.cta-pill.active-gold {
-  border-color: #FFD147;
-  background: rgba(40, 32, 10, 0.94);
-}
-.cta-pill.active-gold .cta-name { color: #FFD147; }
-
-#cta-vs {
-  position: absolute;
-  left: 444px;
-  top: 324px;
-  width: 84px;
-  text-align: center;
-  font: 800 32px 'Montserrat', sans-serif;
-  color: #FFD147;
-  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
-}
+.cta-question .hl-red { color: #FF6B6B; font-weight: 800; }
+.cta-question .hl-gold { color: #FFD147; font-weight: 800; }
 
 #micro-note {
   position: absolute;
   left: 74px;
   top: 274px;
   font: 500 16px 'Inter', sans-serif;
-  color: rgba(220, 236, 250, 0.72);
+  color: rgba(220, 236, 250, 0.74);
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
   opacity: 0;
+}
+
+/* Subtle bottom contrast scrim so white captions pop razor-sharp even over bright peach hydrogel! */
+#caption-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1220px;
+  height: 410px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, rgba(10, 18, 28, 0) 0%, rgba(10, 18, 28, 0.44) 55%, rgba(10, 18, 28, 0) 100%);
 }
 
 /* Universal Safe-Area Kinetic Caption (centered inside x=[65..907], center=486px; bottom<=1498px) */
@@ -534,11 +543,11 @@ html, body {
 
 #caption .tok {
   color: #FFFFFF;
-  -webkit-text-stroke: 3.2px rgba(8, 14, 22, 0.90);
+  -webkit-text-stroke: 3.8px rgba(6, 12, 20, 0.94);
   paint-order: stroke fill;
   text-shadow:
-    0 5px 0 rgba(6, 12, 20, 0.66),
-    0 12px 26px rgba(0, 0, 0, 0.48);
+    0 5px 0 rgba(4, 10, 18, 0.78),
+    0 14px 28px rgba(0, 0, 0, 0.56);
 }
 
 #caption .tok.c-gold { color: #FFD147; }

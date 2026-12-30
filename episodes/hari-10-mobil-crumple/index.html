@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hari 10 — Kenapa Mobil Modern Tabrakan Langsung Ringsek?</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./src/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="scene-canvas" width="1080" height="1920"></canvas>
+
+    <!-- Subtle kinetic whip wash & crisp impact flash (zero dip-to-black!) -->
+    <div id="whip-overlay"></div>
+    <div id="impact-flash"></div>
+    <div id="red-ripple-overlay"></div>
+
+    <!-- Safe-zone HUD status chip (L>=65, R<=907, T>=269, B<=1498) -->
+    <div id="hud-chip" class="status-chip">
+      <span class="chip-dot"></span>
+      <span id="hud-chip-text">UJI TABRAK · 60 KM/JAM</span>
+    </div>
+
+    <!-- Top-right (inside R<=907) secondary spec badge / diegetic timer -->
+    <div id="timer-card">
+      <div class="tc-label" id="tc-label">WAKTU BENTURAN (Δt)</div>
+      <div class="tc-val-row">
+        <span id="tc-val">0</span>
+        <span class="tc-unit">ms</span>
+        <span id="tc-mult"></span>
+      </div>
+      <div class="tc-bar-wrap"><div id="tc-bar"></div></div>
+    </div>
+
+    <!-- Cutaway 2-steel legend pills (Shot 4a/4b/5) -->
+    <div id="steel-legend">
+      <div id="pill-crumple" class="steel-pill gold">
+        <span class="sp-swatch"></span>
+        <span>CRUMPLE ZONE · 250 MPa (MELIPAT)</span>
+      </div>
+      <div id="pill-boron" class="steel-pill cyan">
+        <span class="sp-swatch"></span>
+        <span>BAJA BORON · 1.500 MPa (UTUH)</span>
+      </div>
+    </div>
+
+    <!-- X-Ray old car chest impact badge (Shot 3) -->
+    <div id="shock-badge">
+      <span class="sb-dot"></span>
+      <span>KEJUT LANGSUNG · 25 ms → DADA</span>
+    </div>
+
+    <!-- Editorial Vector /graph Equal-Impulse Insert (Shot 6b) -->
+    <div id="graph-layer">
+      <div id="graph-backdrop"></div>
+      <div id="graph-kicker">FISIKA IMPULS–MOMENTUM · F × Δt = m × Δv</div>
+      <div id="graph-title">DESELERASI PUNCAK (G)</div>
+      <div id="graph-sub">Luas di bawah kedua kurva setara — waktu 5× lebih lama!</div>
+
+      <div id="graph-compare-nums">
+        <div class="gcn-box red">
+          <div class="gcn-lbl">BODI KAKU</div>
+          <div class="gcn-big"><span id="g-old-num">25</span><small>ms</small></div>
+          <div class="gcn-sub">Puncak tinggi · tajam</div>
+        </div>
+        <div class="gcn-vs">VS</div>
+        <div class="gcn-box cyan">
+          <div class="gcn-lbl">CRUMPLE ZONE</div>
+          <div class="gcn-big"><span id="g-mod-num">120</span><small>ms</small></div>
+          <div class="gcn-sub">Puncak jauh lebih rendah</div>
+        </div>
+      </div>
+
+      <svg id="graph-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="oldAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF4B4B" stop-opacity="0.46" />
+            <stop offset="100%" stop-color="#FF4B4B" stop-opacity="0.06" />
+          </linearGradient>
+          <linearGradient id="modAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38E8FF" stop-opacity="0.42" />
+            <stop offset="100%" stop-color="#38E8FF" stop-opacity="0.06" />
+          </linearGradient>
+        </defs>
+
+        <!-- Grid lines -->
+        <line class="g-grid" x1="120" y1="730" x2="866" y2="730" />
+        <line class="g-grid" x1="120" y1="840" x2="866" y2="840" />
+        <line class="g-grid" x1="120" y1="950" x2="866" y2="950" />
+        <line class="g-base" x1="120" y1="1060" x2="866" y2="1060" />
+        <line class="g-axis" x1="120" y1="680" x2="120" y2="1060" />
+
+        <!-- Axis labels -->
+        <text class="g-ax" x="108" y="736" text-anchor="end">Tinggi</text>
+        <text class="g-ax" x="108" y="956" text-anchor="end">Rendah</text>
+        <text class="g-ax" x="120" y="1096" text-anchor="middle">0</text>
+        <text class="g-ax" x="250" y="1096" text-anchor="middle">25 ms</text>
+        <text class="g-ax" x="490" y="1096" text-anchor="middle">75 ms</text>
+        <text class="g-ax" x="744" y="1096" text-anchor="middle">120 ms</text>
+        <text class="g-ax" x="866" y="1096" text-anchor="end">t (ms)</text>
+
+        <!-- Curves computed in JS so areas are mathematically EQUAL! -->
+        <path id="old-area" fill="url(#oldAreaGrad)" opacity="0" />
+        <path id="old-line" fill="none" stroke="#FF4B4B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+        <path id="mod-area" fill="url(#modAreaGrad)" opacity="0" />
+        <path id="mod-line" fill="none" stroke="#38E8FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Peak tags -->
+        <g id="old-peak-tag" opacity="0">
+          <circle cx="186" cy="706" r="10" fill="#FF4B4B" stroke="#FFFFFF" stroke-width="3" />
+          <rect x="216" y="684" width="244" height="44" rx="10" fill="rgba(255,75,75,0.94)" />
+          <text x="338" y="714" text-anchor="middle" class="g-tag-dark">PUNCAK 4,8× G!</text>
+        </g>
+
+        <g id="mod-peak-tag" opacity="0">
+          <circle cx="432" cy="985" r="10" fill="#38E8FF" stroke="#FFFFFF" stroke-width="3" />
+          <rect x="454" y="902" width="330" height="44" rx="10" fill="rgba(56,232,255,0.94)" />
+          <text x="619" y="932" text-anchor="middle" class="g-tag-ink">LEBIH RENDAH · 120 ms</text>
+        </g>
+      </svg>
+
+      <div id="graph-eq-pill">
+        <span class="eq-hi">∫F dt SETARA</span>
+        <span class="eq-sep">·</span>
+        <span>WAKTU ×5 → GAYA PUNCAK ÷5</span>
+      </div>
+      <div id="graph-note">*Ilustrasi tren gaya–waktu benturan: bodi kaku ~25 ms vs crumple zone ~120 ms</div>
+    </div>
+
+    <!-- Shot 7 v3 Infinite Loop Visual CTA Card (strict safe area; fade-out >= 0.24s before seam!) -->
+    <div id="loop-cta-card">
+      <div class="lcta-badge">DISKUSI DI KOMENTAR</div>
+      <div class="lcta-text">Paham demi selamat, tapi tetap<br /><span>nyesek liat biaya bumper? ↓</span></div>
+    </div>
+
+    <!-- Universal safe-area kinetic caption -->
+    <div id="caption-wrap">
+      <div id="caption"></div>
+    </div>
+
+    <!-- Subtle top-left disclaimer micro-text -->
+    <div id="micro-note">*Simulasi fisika uji tabrak ~60 km/jam · dummy mekanis</div>
+
+    <!-- Safe-area debug overlay (?safe=1) -->
+    <div id="safe-debug">
+      <div id="safe-box"></div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

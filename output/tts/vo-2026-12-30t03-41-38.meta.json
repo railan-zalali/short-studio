@@ -1,0 +1,65 @@
+{
+  "fileName": "vo-2026-12-30t03-41-38.wav",
+  "filePath": "D:\\Railan\\apl\\short-studio\\output\\tts\\vo-2026-12-30t03-41-38.wav",
+  "createdAt": "2026-12-30T03:41:38.985Z",
+  "engine": "gemini",
+  "voice": "Puck",
+  "geminiModel": "gemini-2.5-flash-preview-tts",
+  "takeMode": "single-take",
+  "rate": null,
+  "pitch": null,
+  "phoneticApplied": [],
+  "scriptId": "",
+  "title": "",
+  "isLoop": true,
+  "totalWords": 72,
+  "actualWps": 2.16,
+  "targetWps": 2.35,
+  "leadSilenceSec": 0.05,
+  "tailSec": 0.12,
+  "sfxPocketRange": null,
+  "keywords": [],
+  "highlights": [],
+  "beats": [
+    {
+      "index": 1,
+      "label": "Hook",
+      "style": "Crisp, awestruck 5-word opener, punchy emphasis on zero.",
+      "transcript": "Kalimantan punya nol gunung api."
+    },
+    {
+      "index": 2,
+      "label": "Setup",
+      "style": "Brisk documentary energy, crisp geography terms, accurate emphasis on mantle melting.",
+      "transcript": "Padahal Indonesia dikepung seratus dua puluh tujuh gunung api aktif! Di selatan Jawa dan Sumatera, lempeng samudra menunjam dalam, melepas air hingga mantel di atasnya meleleh jadi magma."
+    },
+    {
+      "index": 3,
+      "label": "Pre-Impact",
+      "style": "Deeper resonant curiosity, slight slowdown before revealing the ancient shield.",
+      "transcript": "Sedangkan Kalimantan di Indonesia duduk jauh ratusan kilometer dari jalur tunjaman itu, tepat di atas"
+    },
+    {
+      "index": 4,
+      "label": "Post-Impact / Twist",
+      "style": "Grand reveal with a grounded factual flick on the local fault caveat.",
+      "transcript": "perisai benua purba Kraton Sunda-land yang dingin dan tebal! Meski bebas erupsi, sesar lokal tetap ada."
+    },
+    {
+      "index": 5,
+      "label": "Loop",
+      "style": "Grounded forward-leaning bridge, suspended upward pitch flowing directly into Beat 1.",
+      "transcript": "Posisi geologis yang tenang inilah alasan utama kenapa..."
+    }
+  ],
+  "cleanTranscript": "Kalimantan punya nol gunung api. Padahal Indonesia dikepung seratus dua puluh tujuh gunung api aktif! Di selatan Jawa dan Sumatera, lempeng samudra menunjam dalam, melepas air hingga mantel di atasnya meleleh jadi magma. Sedangkan Kalimantan di Indonesia duduk jauh ratusan kilometer dari jalur tunjaman itu, tepat di atas\n\nperisai benua purba Kraton Sunda-land yang dingin dan tebal! Meski bebas erupsi, sesar lokal tetap ada. Posisi geologis yang tenang inilah alasan utama kenapa...",
+  "metrics": {
+    "durationSec": 33.534,
+    "sizeBytes": 3219350,
+    "sampleRate": 48000,
+    "channels": 1,
+    "codec": "pcm_s16le",
+    "meanDb": -16.6,
+    "maxDb": -0.1
+  }
+}

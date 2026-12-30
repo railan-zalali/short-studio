@@ -1,0 +1,94 @@
+{
+  "source": "vo-baru-hari-09-kalimantan.wav",
+  "source_duration": 33.5341,
+  "output_duration": 33.4,
+  "time_stretch": 1.0,
+  "trim_start_sec": 0.04,
+  "trim_end_sec": 33.44,
+  "speech_first_onset": 0.03,
+  "speech_last_offset": 33.35,
+  "dead_tail": 0.05,
+  "seam_silence_sec": 0.08,
+  "pauses_ge_160ms": [
+    [
+      0.82,
+      1.12,
+      0.3
+    ],
+    [
+      2.64,
+      3.35,
+      0.71
+    ],
+    [
+      7.24,
+      8.04,
+      0.8
+    ],
+    [
+      9.63,
+      9.97,
+      0.34
+    ],
+    [
+      11.72,
+      12.16,
+      0.44
+    ],
+    [
+      15.23,
+      15.88,
+      0.65
+    ],
+    [
+      16.56,
+      16.82,
+      0.26
+    ],
+    [
+      18.72,
+      18.97,
+      0.25
+    ],
+    [
+      21.27,
+      21.76,
+      0.49
+    ],
+    [
+      22.71,
+      23.2,
+      0.49
+    ],
+    [
+      26.32,
+      26.85,
+      0.53
+    ],
+    [
+      28.02,
+      28.29,
+      0.27
+    ],
+    [
+      29.55,
+      30.13,
+      0.58
+    ],
+    [
+      31.85,
+      32.11,
+      0.26
+    ]
+  ],
+  "unbiased_transcript": "Kalimantan punya nol gunung api. Padahal Indonesia dikepung 127 gunung api aktif. Di selatan Jawa dan Sumatra, Lempeng Samudra menunjam dalam, melepas air hingga mantel di atasnya meleleh jadi makma. Sedangkan, Kalimantan di Indonesia duduk jauh, ratusan kilometer dari jalur tunjaman itu, tepat di atas, perisai benua purba kraton sundalen yang dingin dan tebal. Meski bebas erupsi, sesar lokal tetap ada. Posisi geologis yang tenang inilah alasan utama kenapa?",
+  "aligned_transcript": "Kalimantan punya nol gunung api. Padahal Indonesia dikepung seratus dua puluh tujuh gunung api aktif. Di selatan Jawa dan Sumatera, lempeng samudra menunjam dalam, melepas air hingga mantel di atasnya meleleh jadi magma. Sedangkan Kalimantan di Indonesia duduk jauh, ratusan kilometer dari jalur tunjaman itu, tepat di atas perisai benua purba Kraton Sundaland yang dingin dan tebal. Meski bebas erupsi, sesar lokal tetap ada. Posisi geologis yang tenang inilah alasan utama kenapa...",
+  "keywords_missing_unbiased": [
+    "magma"
+  ],
+  "keywords_missing_aligned": [
+    "127"
+  ],
+  "word_count_aligned": 72,
+  "words_per_sec": 2.16
+}

@@ -1,121 +1,174 @@
 {
-  "schema": "hari-07-vo-rms-v1",
-  "sourceAudio": "episodes/vo-hari-07-nyamuk.wav",
-  "timedAudio": "audio/vo_timed.wav",
-  "timeStretch": 1.0,
-  "duration": 31.6,
-  "lastSpeechEnd": 31.315,
-  "deadTailSec": 0.285,
+  "schema": "short-studio.words_ref.v2",
+  "episodeId": "hari-07-nyamuk",
+  "sourceAudio": "episodes/vo-baru-hari-07-nyamuk.wav",
+  "timedAudio": "audio/vo_timed_baru.wav",
+  "stretchFactor": 1.0,
+  "duration": 27.966667,
+  "totalFrames": 839,
+  "fps": 30,
+  "lastSpeechEnd": 27.94,
+  "deadTailSec": 0.027,
+  "loop": {
+    "enabled": true,
+    "type": "diegetic_cycle",
+    "ghostHeadSpliced": false,
+    "leadSilenceSec": 0.02,
+    "tailSilenceSec": 0.022,
+    "seamSilenceSec": 0.042,
+    "ctaCardText": "Lebih emosi gatalnya atau suara ngiing? Jawab di komentar ↓",
+    "ctaFadeOutBeforeEndSec": 0.207
+  },
+  "sfxPocket": {
+    "anchorWord": "halus",
+    "start": 18.21,
+    "vacuumStart": 18.68,
+    "vacuumEnd": 18.775,
+    "end": 19.125,
+    "label": "micro_chitin_entry_drop"
+  },
   "captions": [
     {
-      "start": 0.055,
-      "end": 1.040,
+      "start": 0.025,
+      "end": 0.580,
       "tokens": [
-        { "text": "JARUM", "color": "white" },
-        { "text": "SUNTIK", "color": "white" },
-        { "text": "DOKTER", "color": "gold" }
-      ]
-    },
-    {
-      "start": 1.040,
-      "end": 1.760,
-      "tokens": [
-        { "text": "LANGSUNG", "color": "white" },
-        { "text": "BIKIN", "color": "white" }
-      ]
-    },
-    {
-      "start": 1.760,
-      "end": 2.660,
-      "tokens": [
-        { "text": "KAMU", "color": "white" },
-        { "text": "MERINGIS", "color": "red" }
-      ]
-    },
-    {
-      "start": 2.855,
-      "end": 3.360,
-      "tokens": [
-        { "text": "TAPI", "color": "white" },
-        { "text": "KOK", "color": "white" }
-      ]
-    },
-    {
-      "start": 3.360,
-      "end": 4.130,
-      "tokens": [
-        { "text": "GIGITAN", "color": "white" },
         { "text": "NYAMUK", "color": "gold" }
       ]
     },
     {
-      "start": 4.130,
-      "end": 4.780,
+      "start": 0.580,
+      "end": 0.960,
       "tokens": [
-        { "text": "NGGAK", "color": "cyan" },
-        { "text": "KERASA", "color": "cyan" }
+        { "text": "NGGAK", "color": "white" },
+        { "text": "PUNYA", "color": "white" }
       ]
     },
     {
-      "start": 4.780,
-      "end": 5.380,
+      "start": 0.960,
+      "end": 1.540,
       "tokens": [
-        { "text": "SAMA", "color": "white" },
-        { "text": "SEKALI?", "color": "white" }
+        { "text": "JARUM!", "color": "red" }
       ]
     },
     {
-      "start": 5.815,
-      "end": 6.995,
+      "start": 1.910,
+      "end": 2.465,
+      "tokens": [
+        { "text": "JARUM", "color": "white" },
+        { "text": "SUNTIK", "color": "white" }
+      ]
+    },
+    {
+      "start": 2.465,
+      "end": 2.860,
+      "tokens": [
+        { "text": "DOKTER", "color": "gold" }
+      ]
+    },
+    {
+      "start": 2.860,
+      "end": 3.400,
+      "tokens": [
+        { "text": "BIKIN", "color": "white" },
+        { "text": "KAMU", "color": "white" }
+      ]
+    },
+    {
+      "start": 3.400,
+      "end": 4.180,
+      "tokens": [
+        { "text": "LANGSUNG", "color": "white" },
+        { "text": "MERINGIS", "color": "red" }
+      ]
+    },
+    {
+      "start": 4.435,
+      "end": 5.140,
+      "tokens": [
+        { "text": "TAPI", "color": "white" },
+        { "text": "GIGITAN", "color": "white" }
+      ]
+    },
+    {
+      "start": 5.140,
+      "end": 5.500,
+      "tokens": [
+        { "text": "NYAMUK", "color": "gold" }
+      ]
+    },
+    {
+      "start": 5.500,
+      "end": 5.860,
+      "tokens": [
+        { "text": "SERING", "color": "white" },
+        { "text": "NGGAK", "color": "cyan" }
+      ]
+    },
+    {
+      "start": 5.860,
+      "end": 6.380,
+      "tokens": [
+        { "text": "KERASA!", "color": "cyan" }
+      ]
+    },
+    {
+      "start": 6.845,
+      "end": 7.480,
+      "tokens": [
+        { "text": "SOALNYA,", "color": "white" }
+      ]
+    },
+    {
+      "start": 7.480,
+      "end": 7.965,
       "tokens": [
         { "text": "MULUT", "color": "white" },
         { "text": "NYAMUK", "color": "gold" }
       ]
     },
     {
-      "start": 6.995,
-      "end": 7.660,
-      "tokens": [
-        { "text": "TERNYATA", "color": "white" }
-      ]
-    },
-    {
-      "start": 7.660,
-      "end": 8.520,
+      "start": 7.965,
+      "end": 8.880,
       "tokens": [
         { "text": "BUKAN", "color": "red" },
-        { "text": "1", "color": "red" },
-        { "text": "JARUM!", "color": "red" }
+        { "text": "JARUM", "color": "red" },
+        { "text": "TUNGGAL", "color": "red" }
       ]
     },
     {
-      "start": 8.675,
-      "end": 9.720,
+      "start": 9.260,
+      "end": 9.900,
       "tokens": [
-        { "text": "TAPI", "color": "white" },
+        { "text": "MELAINKAN", "color": "white" }
+      ]
+    },
+    {
+      "start": 9.900,
+      "end": 10.500,
+      "tokens": [
         { "text": "6", "color": "gold" },
         { "text": "PISAU", "color": "gold" }
       ]
     },
     {
-      "start": 9.720,
-      "end": 10.500,
+      "start": 10.500,
+      "end": 11.120,
       "tokens": [
         { "text": "BEDAH", "color": "cyan" },
         { "text": "MIKRO!", "color": "cyan" }
       ]
     },
     {
-      "start": 10.845,
-      "end": 11.480,
+      "start": 11.725,
+      "end": 12.395,
       "tokens": [
         { "text": "SAAT", "color": "white" },
         { "text": "MENDARAT", "color": "white" }
       ]
     },
     {
-      "start": 11.480,
-      "end": 12.220,
+      "start": 12.395,
+      "end": 12.920,
       "tokens": [
         { "text": "DI", "color": "white" },
         { "text": "KULIT", "color": "gold" },
@@ -123,162 +176,158 @@
       ]
     },
     {
-      "start": 12.465,
-      "end": 13.020,
+      "start": 13.320,
+      "end": 13.860,
       "tokens": [
         { "text": "SARUNG", "color": "white" },
         { "text": "LUARNYA", "color": "cyan" }
       ]
     },
     {
-      "start": 13.020,
-      "end": 13.565,
+      "start": 13.860,
+      "end": 14.240,
       "tokens": [
         { "text": "MENEKUK", "color": "gold" }
       ]
     },
     {
-      "start": 13.565,
-      "end": 14.420,
+      "start": 14.240,
+      "end": 14.960,
       "tokens": [
-        { "text": "BUAT", "color": "white" },
-        { "text": "MENYANGGA", "color": "white" }
+        { "text": "JADI", "color": "white" },
+        { "text": "PENYANGGA", "color": "white" }
       ]
     },
     {
-      "start": 14.815,
-      "end": 15.580,
+      "start": 15.385,
+      "end": 16.040,
       "tokens": [
         { "text": "LALU", "color": "white" },
-        { "text": "2", "color": "gold" },
-        { "text": "PISAU", "color": "gold" }
+        { "text": "SEPASANG", "color": "white" }
       ]
     },
     {
-      "start": 15.580,
-      "end": 16.460,
+      "start": 16.040,
+      "end": 16.900,
       "tokens": [
-        { "text": "BERGERIGI", "color": "gold" },
-        { "text": "HALUSNYA", "color": "white" }
+        { "text": "BILAH", "color": "white" },
+        { "text": "BERGERIGINYA", "color": "gold" }
       ]
     },
     {
-      "start": 16.460,
-      "end": 17.285,
+      "start": 17.200,
+      "end": 17.700,
       "tokens": [
-        { "text": "MENGGERGAJI", "color": "gold" },
-        { "text": "KULIT", "color": "white" }
+        { "text": "MENGGERGAJI", "color": "gold" }
       ]
     },
     {
-      "start": 17.285,
-      "end": 18.600,
+      "start": 17.700,
+      "end": 18.240,
       "tokens": [
-        { "text": "15", "color": "cyan" },
-        { "text": "KALI/DTK", "color": "cyan" }
+        { "text": "HALUS!", "color": "cyan" }
       ]
     },
     {
-      "start": 18.830,
-      "end": 19.740,
+      "start": 19.125,
+      "end": 19.580,
       "tokens": [
         { "text": "DENGAN", "color": "white" },
-        { "text": "GAYA", "color": "white" },
-        { "text": "CUMA", "color": "white" }
+        { "text": "GAYA", "color": "white" }
       ]
     },
     {
-      "start": 19.740,
-      "end": 21.180,
+      "start": 19.580,
+      "end": 20.380,
       "tokens": [
-        { "text": "18", "color": "cyan" },
-        { "text": "MIKRONEWTON", "color": "cyan" }
+        { "text": "PULUHAN", "color": "gold" },
+        { "text": "RIBU×", "color": "gold" }
       ]
     },
     {
-      "start": 21.500,
-      "end": 22.360,
-      "tokens": [
-        { "text": "100.000×", "color": "gold" }
-      ]
-    },
-    {
-      "start": 22.360,
-      "end": 23.120,
+      "start": 20.380,
+      "end": 20.940,
       "tokens": [
         { "text": "LEBIH", "color": "white" },
         { "text": "RINGAN", "color": "cyan" }
       ]
     },
     {
-      "start": 23.120,
-      "end": 23.860,
+      "start": 20.940,
+      "end": 21.760,
       "tokens": [
-        { "text": "JARUM", "color": "white" },
+        { "text": "DARI", "color": "white" },
+        { "text": "JARUM", "color": "red" },
         { "text": "MEDIS", "color": "red" }
       ]
     },
     {
-      "start": 24.015,
-      "end": 25.140,
+      "start": 22.040,
+      "end": 22.820,
       "tokens": [
-        { "text": "SARAF", "color": "white" },
-        { "text": "NYERI", "color": "cyan" },
-        { "text": "KAMU", "color": "white" }
+        { "text": "SAMPAI", "color": "white" },
+        { "text": "SARAF", "color": "cyan" },
+        { "text": "NYERI", "color": "cyan" }
       ]
     },
     {
-      "start": 25.140,
-      "end": 26.260,
+      "start": 22.820,
+      "end": 23.360,
       "tokens": [
-        { "text": "GAGAL", "color": "red" },
+        { "text": "KAMU", "color": "white" },
+        { "text": "GAGAL", "color": "red" }
+      ]
+    },
+    {
+      "start": 23.360,
+      "end": 23.940,
+      "tokens": [
         { "text": "DETEKSI!", "color": "red" }
       ]
     },
     {
-      "start": 26.880,
-      "end": 27.660,
+      "start": 24.615,
+      "end": 25.060,
       "tokens": [
-        { "text": "JUJUR,", "color": "gold" }
+        { "text": "JADI", "color": "white" },
+        { "text": "SAAT", "color": "white" }
       ]
     },
     {
-      "start": 27.660,
-      "end": 28.500,
+      "start": 25.060,
+      "end": 25.440,
       "tokens": [
-        { "text": "PALING", "color": "white" },
-        { "text": "BIKIN", "color": "white" }
-      ]
-    },
-    {
-      "start": 28.500,
-      "end": 29.100,
-      "tokens": [
-        { "text": "EMOSI", "color": "red" },
-        { "text": "ITU", "color": "white" }
-      ]
-    },
-    {
-      "start": 29.100,
-      "end": 29.880,
-      "tokens": [
-        { "text": "BEKAS", "color": "white" },
         { "text": "GATALNYA", "color": "red" }
       ]
     },
     {
-      "start": 29.880,
-      "end": 30.680,
+      "start": 25.440,
+      "end": 25.860,
       "tokens": [
-        { "text": "ATAU", "color": "white" },
-        { "text": "SUARA", "color": "white" }
+        { "text": "BARU", "color": "white" },
+        { "text": "TERASA", "color": "white" }
       ]
     },
     {
-      "start": 30.680,
-      "end": 31.420,
+      "start": 25.860,
+      "end": 26.380,
       "tokens": [
-        { "text": "BERDENGUNGNYA?", "color": "gold" }
+        { "text": "BELAKANGAN,", "color": "gold" }
+      ]
+    },
+    {
+      "start": 26.760,
+      "end": 27.495,
+      "tokens": [
+        { "text": "INGAT", "color": "white" },
+        { "text": "BAIK-BAIK", "color": "gold" }
+      ]
+    },
+    {
+      "start": 27.495,
+      "end": 27.780,
+      "tokens": [
+        { "text": "KALAU...", "color": "cyan" }
       ]
     }
   ]

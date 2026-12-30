@@ -6,15 +6,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import {
+  computeFrameLockedDuration,
+  wrapTailIntoHead,
+  measureCircularSeamStep,
+} from '../../../scripts/loop-audio-utils.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const CFG_PATH = path.join(ROOT, 'config', 'config.json');
 const RAW_WAV = path.join(ROOT, '.tmp-stem-raw.wav');
-const STEM_OUT = path.join(ROOT, 'stem-musik-sfx.wav');
-const STEM_MIRROR = path.join(ROOT, 'output', 'stem-musik-sfx.wav');
+const STEM_OUT = path.join(ROOT, 'stem-musik-sfx-final.wav');
+const STEM_MIRROR = path.join(ROOT, 'output', 'stem-musik-sfx-final.wav');
 
 const clamp = (x, a = -1, b = 1) => Math.min(b, Math.max(a, x));
+const lerpLocal = (a, b, u) => a + (b - a) * u;
 
 let seed = 0x52a19d3b;
 function rand() {
@@ -82,25 +88,31 @@ function writeWavStereo(outPath, left, right, sampleRate) {
 export function generateStem(outPath = STEM_OUT) {
   const cfg = JSON.parse(fs.readFileSync(CFG_PATH, 'utf8'));
   const SR = cfg.audio.sampleRate || 48000;
-  const DURATION = cfg.video.duration;
-  const TOTAL = Math.round(DURATION * SR);
+  const FPS = cfg.video.fps || 30;
+  const locked = computeFrameLockedDuration(cfg.video.duration, FPS, SR);
+  const DURATION = locked.exactDurationSec;
+  const TOTAL = locked.exactAudioSamples;
+  const WRAP_PAD_SAMPLES = Math.round((cfg.audio.circularWrapPadSec ?? 1.2) * SR);
+  const GEN_TOTAL = TOTAL + WRAP_PAD_SAMPLES;
   const VACUUM_WINDOWS = cfg.audio.vacuumWindows || [];
   const SFX_EVENTS = cfg.sfxEvents || [];
-  const BPM = cfg.audio.bpm || 124;
+  const BPM = cfg.audio.bpm || 127.5089;
   const sById = Object.fromEntries((cfg.shots || []).map((s) => [s.id, s]));
-  const tS1End = sById.s01_hook_follow?.end ?? 2.66;
-  const tS3End = sById.s03_not_seasoning?.end ?? 9.26;
-  const tS4End = sById.s04_jet_300c?.end ?? 13.34;
-  const tS5End = sById.s05_home_stove?.end ?? 16.95;
-  const tS7End = sById.s07_ecu_oil_mist?.end ?? 24.99;
-  const tS8End = sById.s08_hero_wok_hei?.end ?? 27.96;
-  const tS9End = sById.s09_breakdown_heat?.end ?? 30.92;
-  const vacStart = VACUUM_WINDOWS[0]?.[0] ?? 24.90;
+  const tS1End = sById.s01_hook_follow?.end ?? 2.74;
+  const tS3End = sById.s03_not_seasoning?.end ?? 9.28;
+  const tS5End = sById.s05_home_stove?.end ?? 12.18;
+  const tS4End = sById.s04_jet_300c?.end ?? 16.86;
+  const tS6End = sById.s06a_prep_toss?.end ?? 18.52;
+  const tS7End = sById.s07_hero_ignition?.end ?? 21.14;
+  const tS8End = sById.s08_wok_hei_smoke?.end ?? 22.90;
+  const tS9End = sById.s09_breakdown_heat?.end ?? 25.10;
+  const vacStart = VACUUM_WINDOWS[0]?.[0] ?? 18.43;
   const pckStart = (cfg.audio.sfxPocket?.start ?? vacStart) - 0.02;
-  const pckEnd = (cfg.audio.sfxPocket?.end ?? tS7End + 0.40) + 0.09;
+  const pckEnd = (cfg.audio.sfxPocket?.end ?? tS6End) + 0.06;
 
-  const left = new Float32Array(TOTAL);
-  const right = new Float32Array(TOTAL);
+  // Render extended buffer so SFX/reverb tail past DURATION wraps seamlessly back to t=0!
+  const left = new Float32Array(GEN_TOTAL);
+  const right = new Float32Array(GEN_TOTAL);
 
   const vacuumEnv = (t) => {
     for (const [a, b, depth] of VACUUM_WINDOWS) {
@@ -114,7 +126,7 @@ export function generateStem(outPath = STEM_OUT) {
   };
 
   const mix = (idx, l, r) => {
-    if (idx >= 0 && idx < TOTAL) {
+    if (idx >= 0 && idx < GEN_TOTAL) {
       left[idx] += l;
       right[idx] += r;
     }
@@ -122,7 +134,7 @@ export function generateStem(outPath = STEM_OUT) {
 
   const addPanned = (tStart, dur, pan, fn) => {
     const i0 = Math.max(0, Math.floor(tStart * SR));
-    const i1 = Math.min(TOTAL, Math.floor((tStart + dur) * SR));
+    const i1 = Math.min(GEN_TOTAL, Math.floor((tStart + dur) * SR));
     const p = clamp(pan, -1, 1);
     const gl = Math.cos(((p + 1) * Math.PI) / 4);
     const gr = Math.sin(((p + 1) * Math.PI) / 4);
@@ -134,70 +146,62 @@ export function generateStem(outPath = STEM_OUT) {
   };
 
   // =========================================================================
-  // 1. Cinematic Dusk-Kitchen Rhythm Underscore (headroom-friendly mid-pocket!)
-  //    Subtle "tek-tek" wok-ladle woodblock motif nods to abang tek-tek!
+  // 1. Cinematic Dusk-Kitchen Rhythm Underscore (exact 60-beat seamless loop!)
+  //    NO fade-out at DURATION so music flows continuously across loop seam!
   // =========================================================================
   const beatDur = 60 / BPM;
   const subStep = beatDur / 2;
-  // Warm D-minor pentatonic groove with slight tension rise before 17.21s ignition
   const scale = [146.83, 174.61, 196.0, 220.0, 261.63, 293.66];
   const pattern = [0, 3, 2, 4, 0, 2, 5, 3];
   const bedFlt = makeFilter();
 
   for (let i = 0; i < TOTAL; i++) {
     const t = i / SR;
-    const fadeIn = Math.min(1, t / 0.08);
-    const fadeOut = t > DURATION - 0.22 ? Math.max(0, (DURATION - t) / 0.22) : 1;
     const vac = vacuumEnv(t);
-    // Keep music subdued around SFX pocket so raw flame roar hits massively!
     const pocketDuck = (t >= pckStart && t <= pckEnd) ? 0.28 : 1.0;
-    const env = fadeIn * fadeOut * vac * pocketDuck;
+    const env = vac * pocketDuck;
 
     const root =
-      t < tS3End ? 73.42 : // D2 Hook / Bumbu debunk
-      t < tS4End ? 87.31 : // F2 Jet burner heat climb
+      t < tS3End ? 73.42 : // D2 Hook / Gerobak / Bumbu debunk
       t < tS5End ? 65.41 : // C2 Flat home stove contrast
-      t < tS7End ? 82.41 : // E2 Rising toss tension
+      t < tS4End ? 87.31 : // F2 Jet burner heat climb
+      t < tS6End ? 82.41 : // E2 Rising toss tension
       t < tS8End ? 73.42 : // D2 Hero Wok Hei groove
       t < tS9End ? 65.41 : // C2 Crisp Breakdown analysis
-      73.42;               // D2 Debate CTA resolution
+      73.42;               // D2 Loop surge matching Hook D2!
 
     const intensity =
       t < tS1End ? 0.88 :
       t < tS3End ? 0.72 :
+      t < tS5End ? 0.42 : // flat & drained on home stove shot
       t < tS4End ? 0.96 :
-      t < tS5End ? 0.42 : // noticeably flat & drained on home stove shot!
-      t < vacStart ? 0.80 + 0.40 * ((t - tS5End) / Math.max(0.1, vacStart - tS5End)) :
-      t < tS8End ? 0.98 :
-      t < tS9End ? 0.66 :
-      0.84;
+      t < vacStart ? 0.84 + 0.34 * ((t - tS4End) / Math.max(0.1, vacStart - tS4End)) :
+      t < tS7End ? 1.00 :
+      t < tS8End ? 0.90 :
+      t < tS9End ? 0.68 :
+      lerpLocal(0.76, 0.88, clamp((t - tS9End) / Math.max(0.1, DURATION - tS9End), 0, 1));
 
     const stepIdx = Math.floor(t / subStep);
     const stepPos = (t % subStep) / subStep;
     const kDt = stepPos * subStep;
 
-    // Warm sub bass pulse (gentle low-end anchor)
     const bass = (Math.sin(2 * Math.PI * root * t) * 0.085 + Math.sin(2 * Math.PI * root * 2 * t) * 0.022) * (0.65 + 0.35 * Math.exp(-stepPos * 4.2)) * intensity * env;
 
-    // Tight modern kick on quarter-note beats
     let kick = 0;
-    if (stepIdx % 2 === 0 && !(t >= tS4End && t < tS5End && stepIdx % 4 === 2)) {
+    if (stepIdx % 2 === 0 && !(t >= tS3End && t < tS5End && stepIdx % 4 === 2)) {
       kick = Math.sin(2 * Math.PI * (110 * Math.exp(-kDt * 24) + 46) * kDt) * Math.exp(-kDt * 18) * 0.125 * intensity * env;
     }
 
-    // Subtle plucked synth motif carved out of the 1-3kHz vocal pocket so VO cuts right through!
     const nFreq = scale[pattern[stepIdx % pattern.length]];
     const pluck = (Math.sin(2 * Math.PI * nFreq * t) * 0.7 + Math.sin(2 * Math.PI * nFreq * 2 * t) * 0.25) * Math.exp(-stepPos * 9.5) * 0.044 * intensity * env;
 
-    // Signature "tek-tek" subtle metallic-wood rim tick (syncopated on off-beats!)
     let tek = 0;
-    if (t < tS4End || (t >= tS5End && t < vacStart) || t >= tS9End) {
+    if (t < tS3End || t >= tS5End) {
       if (stepIdx % 4 === 1 || stepIdx % 8 === 7) {
         tek = (Math.sin(2 * Math.PI * 860 * kDt) * 0.55 + Math.sin(2 * Math.PI * 1490 * kDt) * 0.35) * Math.exp(-kDt * 58) * 0.026 * intensity * env;
       }
     }
 
-    // Soft shaker hat
     const hat = bedFlt.hp(rand(), 0.74) * Math.exp(-stepPos * 28) * 0.018 * intensity * env;
 
     mix(i, bass + kick + pluck * 1.05 + tek + hat, bass + kick + pluck * 0.90 + tek * 0.85 + hat * 1.1);
@@ -350,7 +354,11 @@ export function generateStem(outPath = STEM_OUT) {
     }
   }
 
-  writeWavStereo(RAW_WAV, left, right, SR);
+  // Circular Wrap-Around: fold SFX/reverb tail past DURATION back into t=0 with raised-cosine de-click!
+  const { outL, outR } = wrapTailIntoHead(left, right, TOTAL, 240);
+  const seamStep = measureCircularSeamStep(outL, outR);
+  writeWavStereo(RAW_WAV, outL, outR, SR);
+  console.log(`  circular seam step (raw stem): ${seamStep}`);
 
   // Two-pass loudnorm via FFmpeg so stem hits exact ~ -14 LUFS & TP <= -1.5 dBTP!
   const targetI = cfg.audio.targetLUFS ?? -14.0;

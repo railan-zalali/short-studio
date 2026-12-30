@@ -1,0 +1,65 @@
+{
+  "fileName": "vo-2026-12-30t03-33-52.wav",
+  "filePath": "D:\\Railan\\apl\\short-studio\\output\\tts\\vo-2026-12-30t03-33-52.wav",
+  "createdAt": "2026-12-30T03:33:52.160Z",
+  "engine": "gemini",
+  "voice": "Puck",
+  "geminiModel": "gemini-2.5-flash-preview-tts",
+  "takeMode": "single-take",
+  "rate": null,
+  "pitch": null,
+  "phoneticApplied": [],
+  "scriptId": "",
+  "title": "",
+  "isLoop": true,
+  "totalWords": 69,
+  "actualWps": 2.44,
+  "targetWps": 2.35,
+  "leadSilenceSec": 0.05,
+  "tailSec": 0.12,
+  "sfxPocketRange": null,
+  "keywords": [],
+  "highlights": [],
+  "beats": [
+    {
+      "index": 1,
+      "label": "Hook",
+      "style": "Relatable, punchy complaint-hook, crisp stop on the final word.",
+      "transcript": "Dua puluh persen terakhir lemot."
+    },
+    {
+      "index": 2,
+      "label": "Setup",
+      "style": "Reassuring, sharp tech-explainer pace, clean pronunciation of lithium-ion.",
+      "transcript": "Nge-cas ha-pe sampai delapan puluh persen ngebut banget, tapi sisanya lama minta ampun! Ini bukan akal-akalan pabrik, melainkan sistem penyelamat baterai litium-ion kamu."
+    },
+    {
+      "index": 3,
+      "label": "Pre-Impact",
+      "style": "Warning undertone leaning close to the mic, slight tension pause before the drop.",
+      "transcript": "Saat masih lowong, arus besar bebas mendorong ion masuk celah grafit. Kalau lewat batasnya tetap dipaksa,"
+    },
+    {
+      "index": 4,
+      "label": "Post-Impact / Twist",
+      "style": "Sharp stunned warning, crisp punch on the metal needle threat.",
+      "transcript": "ionnya menumpuk jadi jarum logam tajam yang bisa menusuk membran pelindung super tipis di dalam baterai!"
+    },
+    {
+      "index": 5,
+      "label": "Loop",
+      "style": "Reassuring forward-leaning wrap, suspended upward pitch flowing directly into Beat 1.",
+      "transcript": "Jadi jangan salahkan adaptornya lagi, karena demi keselamatan bateraimu..."
+    }
+  ],
+  "cleanTranscript": "Dua puluh persen terakhir lemot. Nge-cas ha-pe sampai delapan puluh persen ngebut banget, tapi sisanya lama minta ampun! Ini bukan akal-akalan pabrik, melainkan sistem penyelamat baterai litium-ion kamu. Saat masih lowong, arus besar bebas mendorong ion masuk celah grafit. Kalau lewat batasnya tetap dipaksa,\n\nionnya menumpuk jadi jarum logam tajam yang bisa menusuk membran pelindung super tipis di dalam baterai! Jadi jangan salahkan adaptornya lagi, karena demi keselamatan bateraimu...",
+  "metrics": {
+    "durationSec": 28.482,
+    "sizeBytes": 2734390,
+    "sampleRate": 48000,
+    "channels": 1,
+    "codec": "pcm_s16le",
+    "meanDb": -17.1,
+    "maxDb": 0
+  }
+}

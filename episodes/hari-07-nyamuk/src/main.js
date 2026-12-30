@@ -1,4 +1,4 @@
-// Main WebGL + DOM overlay renderer for Hari 7 (config-driven, deterministic window.renderAt(t)).
+// Main WebGL + DOM overlay renderer for Hari 7 FINAL (config-driven, deterministic window.renderAt(t)).
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import {
@@ -95,12 +95,12 @@ const state = {
 // =========================================================================
 const BD_COLORS = ['#FFD147', '#FFD147', '#38E8FF', '#38E8FF', '#FFA93A', '#FF5E6C'];
 const BD_ANCHORS = [
-  [0, [0.06, 4.35, 0.04]], // 01 Maxilla Kiri
-  [1, [0.06, 3.85, 0.04]], // 02 Maxilla Kanan
-  [2, [0.05, 3.35, 0.03]], // 03 Mandibula Kiri
-  [3, [0.05, 2.85, 0.03]], // 04 Mandibula Kanan
-  [4, [0.06, 2.35, 0.06]], // 05 Hypopharynx
-  [5, [0.08, 1.85, 0.05]], // 06 Labrum
+  [0, [0.06, 4.35, 0.04]],
+  [1, [0.06, 3.85, 0.04]],
+  [2, [0.05, 3.35, 0.03]],
+  [3, [0.05, 2.85, 0.03]],
+  [4, [0.06, 2.35, 0.06]],
+  [5, [0.08, 1.85, 0.05]],
 ];
 const bdLeads = document.getElementById('bd-leads');
 const bdLabels = document.getElementById('bd-labels');
@@ -108,7 +108,7 @@ const NS = 'http://www.w3.org/2000/svg';
 const bdLineEls = [];
 const bdDotEls = [];
 const bdLabelEls = [];
-const BD_LX = 602; // 602 + 18 + 266 = 886 <= 907px safe right!
+const BD_LX = 602;
 const BD_LY = [445, 578, 711, 844, 977, 1110];
 
 cfg.breakdownLabels.forEach(([name, note], i) => {
@@ -144,13 +144,12 @@ function projectAnchor(obj, localPt) {
 }
 
 // =========================================================================
-// Shot 6A: /graph Animated Exponential Ratio Curve (strict safe zone!)
+// Shot 6A: /graph Animated Log-Scale Ratio Curve (18 µN vs 1–3 N)
 // =========================================================================
 const G_X0 = 88;
 const G_X1 = 874;
 const G_Y0 = 260;
 const G_Y1 = 60;
-// Logarithmic scale progress curves 10^0 -> 10^5 (1× -> 100.000×)
 const gVals = [0, 0.04, 0.10, 0.20, 0.35, 0.56, 0.80, 1.0];
 const gpx = (i) => G_X0 + (i * (G_X1 - G_X0)) / (gVals.length - 1);
 const gpy = (v) => G_Y0 - v * (G_Y0 - G_Y1);
@@ -191,13 +190,13 @@ const gg0 = document.getElementById('gg-0');
 const gg1 = document.getElementById('gg-1');
 const gg2 = document.getElementById('gg-2');
 const barNeedle = document.getElementById('bar-needle');
+const barNeedleRange = document.getElementById('bar-needle-range');
 const barMosq = document.getElementById('bar-mosq');
 const nerveCmpLayer = document.getElementById('nerve-cmp-layer');
 const histamineChip = document.getElementById('histamine-chip');
-const ctaLayer = document.getElementById('cta-layer');
-const ctaLeft = document.getElementById('cta-left');
-const ctaRight = document.getElementById('cta-right');
+const ctaCardLayer = document.getElementById('cta-card-layer');
 const microNote = document.getElementById('micro-note');
+const captionScrim = document.getElementById('caption-scrim');
 const captionEl = document.getElementById('caption');
 
 function updateCaption(t) {
@@ -210,18 +209,28 @@ function updateCaption(t) {
   }
   if (!active) {
     captionEl.style.opacity = '0';
+    captionScrim.style.opacity = '0';
     captionEl.innerHTML = '';
     return '';
   }
   const age = t - active.start;
+  const rem = active.end - t;
   let scale = 1.0;
   if (age < 0.065) scale = 0.86 + (age / 0.065) * 0.19;
   else if (age < 0.12) scale = 1.05 - ((age - 0.065) / 0.055) * 0.05;
 
+  // Clean fade-out for the final loop caption so Frame 0 has ZERO flicker!
+  const isFinal = active === wordsRef.captions[wordsRef.captions.length - 1];
+  const alpha = isFinal ? clamp(rem / 0.10, 0, 1) : 1.0;
+
   captionEl.innerHTML = active.tokens
     .map((tk) => `<span class="tok c-${tk.color || 'white'}">${tk.text}</span>`)
     .join('');
-  captionEl.style.opacity = '1';
+  captionEl.style.opacity = alpha.toFixed(3);
+  // Subtle scrim only needed on bright hydrogel 3D shots (not on dark /graph or /breakdown)
+  const scrimBase = (t >= 19.92 && t < 21.96) || (t >= 6.60 && t < 11.42) ? 0.0 : 0.88;
+  captionScrim.style.opacity = (scrimBase * alpha).toFixed(3);
+
   const charLen = active.tokens.map((x) => x.text).join(' ').length;
   const fSize = charLen > 17 ? 45 : charLen > 14 ? 51 : charLen > 11 ? 56 : 62;
   captionEl.style.fontSize = `${fSize}px`;
@@ -230,18 +239,20 @@ function updateCaption(t) {
 }
 
 function updateGraph(lt) {
-  const gx = smooth(0.02, 0.35, lt);
+  const gx = smooth(0.02, 0.30, lt);
   gg0.setAttribute('x2', (G_X0 + (G_X1 - G_X0) * gx).toFixed(1));
   gg1.setAttribute('x2', (G_X0 + (G_X1 - G_X0) * gx).toFixed(1));
   gg2.setAttribute('x2', (G_X0 + (G_X1 - G_X0) * gx).toFixed(1));
 
-  // Log10 bar widths across [10^1 .. 10^6.5]: needle=6.255 -> 95.5%, mosquito=1.255 -> 6.0%
-  const bp = smooth(0.10, 1.15, lt);
-  barNeedle.style.width = `${(bp * 95.5).toFixed(1)}%`;
-  barMosq.style.width = `${(bp * 6.0).toFixed(1)}%`;
+  // Log10 bars across [10^1 .. 10^6.5]: 1 N = 90.9%, 3 N = 99.6% (range cap 8.7%), 18 µN = 4.6% (min 5.2% vis)
+  const bp = smooth(0.08, 0.92, lt);
+  barNeedle.style.width = `${(bp * 90.9).toFixed(1)}%`;
+  barNeedleRange.style.left = '90.9%';
+  barNeedleRange.style.width = `${(smooth(0.65, 1.05, lt) * 8.7).toFixed(1)}%`;
+  barMosq.style.width = `${(bp * 5.2).toFixed(1)}%`;
 
-  // Curve draws & giant counter lands cleanly on 100.000× at lt=1.82s (t=23.22s)!
-  const p = smooth(0.15, 1.82, lt);
+  // Curve draws & counter lands cleanly on ~100.000× (midpoint of 55K–166K×) at lt=1.40s (t=21.32s)
+  const p = smooth(0.10, 1.40, lt);
   const q = p * gLen;
   gLine.setAttribute('stroke-dashoffset', (gLen - q).toFixed(1));
   const pt = gLine.getPointAtLength(Math.max(0.05, q));
@@ -250,11 +261,10 @@ function updateGraph(lt) {
   gTip.setAttribute('opacity', p > 0 ? '1' : '0');
   gArea.setAttribute('opacity', clamp(p * 1.15).toFixed(2));
 
-  // Logarithmic counter growth feels dramatic & mathematically grounded!
   const val = p >= 1 ? 100000 : Math.max(1, Math.round(Math.pow(10, p * 5)));
   gNum.textContent = val.toLocaleString('id-ID');
 
-  const land = clamp((lt - 1.82) / 0.48);
+  const land = clamp((lt - 1.40) / 0.42);
   if (land > 0) {
     const end = gPts[gPts.length - 1];
     gHalo.setAttribute('cx', end[0]);
@@ -320,11 +330,7 @@ window.renderAt = function renderAt(t) {
 
   nerveCmpLayer.style.opacity = ui.nerveCmp.toFixed(3);
   histamineChip.style.opacity = ui.histamineChip.toFixed(3);
-
-  ctaLayer.style.opacity = ui.ctaAlpha.toFixed(3);
-  ctaLeft.classList.toggle('active-red', ui.ctaActive === 1);
-  ctaRight.classList.toggle('active-gold', ui.ctaActive === 2);
-
+  ctaCardLayer.style.opacity = ui.ctaAlpha.toFixed(3);
   microNote.style.opacity = ui.microNote.toFixed(3);
 
   const capText = updateCaption(tt);

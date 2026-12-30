@@ -1,0 +1,108 @@
+{
+  "episodeId": "hari-10-mobil-crumple",
+  "title": "Kenapa Mobil Modern Tabrakan Langsung Ringsek?",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 27.6,
+    "totalFrames": 828,
+    "pixelFormat": "yuv420p"
+  },
+  "safeArea": {
+    "left": 0.06,
+    "right": 0.84,
+    "top": 0.14,
+    "bottom": 0.78
+  },
+  "palette": {
+    "white": "#FFFFFF",
+    "gold": "#FFD147",
+    "red": "#FF4B4B",
+    "cyan": "#38E8FF",
+    "labWallTop": "#2c3d52",
+    "labWallMid": "#3b4f68",
+    "labFloor": "#c8d0da"
+  },
+  "loop": {
+    "enabled": true,
+    "type": "diegetic_cycle_match_cut",
+    "leadSilenceSec": 0.02,
+    "tailSilenceSec": 0.03,
+    "seamSilenceSec": 0.05,
+    "ctaCardText": "Paham demi selamat, tapi tetap nyesek liat biaya bumper? ↓",
+    "ctaShowStart": 24.48,
+    "ctaFadeOutStart": 27.14,
+    "ctaFadeOutEnd": 27.36,
+    "ctaFadeOutBeforeEndSec": 0.24
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "hasVo": true,
+    "voSource": "episodes/vo-baru-hari-10-mobil-crumple.wav",
+    "voTimed": "audio/vo_timed.wav",
+    "targetLufs": -14.0,
+    "truePeakLimitDb": -1.5,
+    "bpm": 124,
+    "vacuums": [
+      {
+        "id": "vac_hero_crumple",
+        "start": 17.53,
+        "end": 17.63,
+        "depth": 0.96,
+        "note": "100 ms pre-impact vacuum beat immediately after 'saat menabrak'"
+      }
+    ],
+    "sfxPocket": {
+      "start": 17.53,
+      "end": 17.98,
+      "duration": 0.45,
+      "note": "Hero crumple zone impact pocket (vacuum 100ms + hitstop 90ms + accordion crush/metallic groan/sub weight)"
+    }
+  },
+  "impacts": {
+    "hookImpact": 0.56,
+    "mythCut": 1.97,
+    "bumperCut": 4.35,
+    "bumperTouch": 5.05,
+    "oldCarCut": 6.62,
+    "oldCarImpact": 7.45,
+    "xrayShockCut": 9.93,
+    "chestShockHit": 11.75,
+    "cutawayCut": 13.5,
+    "approachCut": 16.18,
+    "heroImpact": 17.63,
+    "heroHitstopEnd": 17.72,
+    "heroSlowMoEnd": 20.32,
+    "boronOrbitCut": 20.32,
+    "graphCut": 21.85,
+    "graphPeakOld": 22.45,
+    "graphCurveMod": 23.35,
+    "loopRevealCut": 24.38,
+    "loopWhipStart": 26.92
+  },
+  "whipCuts": [1.97, 4.35, 6.62, 9.93, 13.5, 20.32, 21.85, 24.38],
+  "shots": [
+    { "id": "s01a_hook_split",   "start": 0.0,   "end": 1.97,  "camera": "Dynamic Side-3/4 Tracking Split-Crash (60 km/h)" },
+    { "id": "s01b_myth_modern",  "start": 1.97,  "end": 4.35,  "camera": "Low-Angle Front-3/4 Modern Crumpled Nose" },
+    { "id": "s01c_bumper_bump",  "start": 4.35,  "end": 6.62,  "camera": "Macro ECU Low-Speed Bumper Flex" },
+    { "id": "s02_old_rigid",     "start": 6.62,  "end": 9.93,  "camera": "Side-3/4 Rigid Classic Rebound" },
+    { "id": "s03_xray_dummy",    "start": 9.93,  "end": 13.5,  "camera": "Interior X-Ray Shockwave -> Mechanical Dummy Chest" },
+    { "id": "s04a_cutaway_2mat", "start": 13.5,  "end": 16.18, "camera": "Elevated 3/4 Diegetic 2-Steel Cutaway" },
+    { "id": "s04b_approach",     "start": 16.18, "end": 17.53, "camera": "Low Follow-Cam Sprint to Barrier (Phase 1)" },
+    { "id": "s05_hero_crumple",  "start": 17.53, "end": 20.32, "camera": "Hero Impact ECU Accordion Fold (Vacuum + Hitstop + Slow-Mo)" },
+    { "id": "s06a_boron_orbit",  "start": 20.32, "end": 21.85, "camera": "Low Orbit Intact Cyan Boron Safety Cell" },
+    { "id": "s06b_impulse_graph","start": 21.85, "end": 24.38, "camera": "Editorial Vector /graph Equal-Impulse Curve" },
+    { "id": "s07_loop_reveal",   "start": 24.38, "end": 27.6,  "camera": "Hero Cabin vs Crumple -> Whip-Swipe Infinite Loop" }
+  ],
+  "factChecks": {
+    "rigidDurationMs": "25 ms",
+    "crumpleDurationMs": "120 ms (~4.8-5x longer)",
+    "crumpleSteelMPa": "200-300 MPa (displayed 250 MPa)",
+    "boronSteelMPa": "1.300-1.800 MPa (displayed 1.500 MPa)",
+    "impulseEquality": "Integral F(t) dt equal between rigid red curve and crumple cyan curve"
+  },
+  "lastWordEnd": 27.57,
+  "deadTailSec": 0.03
+}

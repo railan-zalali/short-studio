@@ -52,13 +52,13 @@
         <line id="gg-0" class="g-base" x1="88" y1="1064" x2="88" y2="1064" stroke-width="2.5" />
 
         <!-- 80% CC -> CV threshold dashed line -->
-        <line id="g-split-line" x1="650" y1="670" x2="650" y2="1064" stroke="#FF4B4B" stroke-width="2.8" stroke-dasharray="8 8" opacity="0" />
-        <rect id="g-split-bg" x="578" y="622" width="144" height="36" rx="18" fill="#FF4B4B" opacity="0" />
-        <text id="g-split-lbl" x="650" y="647" text-anchor="middle" fill="#FFFFFF" font-family="JB" font-size="20" font-weight="700" opacity="0">BATAS 80%</text>
+        <line id="g-split-line" x1="650" y1="670" x2="650" y2="1064" stroke="#FF4B4B" stroke-width="3" stroke-dasharray="8 8" opacity="0" />
+        <rect id="g-split-bg" x="568" y="616" width="164" height="42" rx="21" fill="#FF4B4B" opacity="0" />
+        <text id="g-split-lbl" x="650" y="644" text-anchor="middle" fill="#FFFFFF" font-family="JB" font-size="22" font-weight="700" opacity="0">BATAS 80%</text>
 
         <!-- Voltage ceiling & current labels (shortened cleanly away from 80% bend!) -->
-        <text id="g-volt-lbl" x="870" y="714" text-anchor="end" fill="#FFD147" font-family="JB" font-size="20" font-weight="700" opacity="0">4,35 V LOCK</text>
-        <text id="g-curr-lbl" x="88" y="662" text-anchor="start" fill="#38E8FF" font-family="JB" font-size="20" font-weight="700" opacity="0">ARUS / DAYA (WATT)</text>
+        <text id="g-volt-lbl" x="870" y="714" text-anchor="end" fill="#FFD147" font-family="JB" font-size="23" font-weight="700" opacity="0">4,35 V LOCK</text>
+        <text id="g-curr-lbl" x="88" y="660" text-anchor="start" fill="#38E8FF" font-family="JB" font-size="23" font-weight="700" opacity="0">ARUS / DAYA (WATT)</text>
 
         <!-- X-axis labels -->
         <g id="g-xlabels">
@@ -127,16 +127,16 @@
       </div>
     </div>
 
-    <!-- Shot 7: Dual Hero Debate CTA -->
+    <!-- Shot 7: Infinite Loop Visual CTA Card (fade-out >= 0.18s before seam!) -->
     <div id="cta-layer">
-      <div class="cta-pill" id="cta-left">
-        <div class="cta-tag">TIM A · AWET</div>
-        <div class="cta-name">CABUT 80%</div>
-      </div>
-      <div id="cta-vs">VS</div>
-      <div class="cta-pill" id="cta-right">
-        <div class="cta-tag">TIM B · MAKS</div>
-        <div class="cta-name">WAJIB 100%</div>
+      <div id="cta-card">
+        <div id="cta-kicker">PILIHAN KAMU?</div>
+        <div id="cta-row">
+          <div class="cta-mini cyan">CABUT 80%</div>
+          <span class="cta-vs-mini">VS</span>
+          <div class="cta-mini gold">GAS 100%</div>
+        </div>
+        <div id="cta-prompt">Tulis di komentar ↓</div>
       </div>
     </div>
 

@@ -1,9 +1,9 @@
-# Prepare raw VO (episodes/vo-hari-01-layar-hp.wav) for Hari 1 pass-2 WITHOUT time-stretch (1.00x).
-# Trims ONLY dead lead silence and silent internal floor gaps (<-50 dB RMS), preserving natural
-# intonation, breath, and a crisp ~0.48s SFX pocket before "Pelindung tekanannya jebol."
+# Prepare raw VO (episodes/vo-baru-hari-01-layar-hp.wav) for Hari 1 FINAL v3 WITHOUT time-stretch (1.00x).
+# Preserves 100% of internal master timing; trims ONLY pure digital-zero lead/tail silence
+# to hit exact frame-locked 30fps duration (807 frames = 26.900000s) and tight Infinite Loop seam (<=60 ms).
 # Outputs:
-#   audio/vo_timed.wav        (48 kHz mono PCM s16le, 1.00x)
-#   audio/vo_words_raw.json   (faster-whisper word timestamps + RMS onset correction)
+#   audio/vo_timed.wav        (48 kHz mono PCM s16le, 1.00x, 26.900000s)
+#   audio/vo_words_raw.json   (faster-whisper word timestamps + RMS onset/offset correction)
 #   audio/vo_meta.json        (trim map, energy bounds, pause table, keyword audit)
 
 import json
@@ -13,32 +13,29 @@ from pathlib import Path
 import numpy as np
 
 EPISODE_ROOT = Path(__file__).resolve().parent.parent
-VO_SRC = EPISODE_ROOT.parent / "vo-hari-01-layar-hp.wav"
+VO_SRC = EPISODE_ROOT.parent / "vo-baru-hari-01-layar-hp.wav"
 AUDIO_DIR = EPISODE_ROOT / "audio"
 VO_OUT = AUDIO_DIR / "vo_timed.wav"
 WORDS_OUT = AUDIO_DIR / "vo_words_raw.json"
 META_OUT = AUDIO_DIR / "vo_meta.json"
 
 TARGET_SR = 48000
+FPS = 30
+TARGET_FRAMES = 807
+TARGET_DUR = TARGET_FRAMES / FPS  # 26.900000s exact
 
-# Kept regions from raw vo-hari-01-layar-hp.wav (seconds).
-# Every splice sits cleanly inside quiet floor (RMS < -52 dB), NEVER clipping speech/breath plosives!
-#   - Trim lead: 0.000 -> 0.210 (-0.210 s; speech starts at 0.260 s -> keeps 0.050 s lead-in)
-#   - Trim GAP_BREATH_11: 11.600 -> 13.120 (-1.520 s; leaves 0.42 s natural pause before "Masalahnya")
-#   - Trim GAP_SFX_18: 18.160 -> 18.640 (-0.480 s; leaves 0.48 s hero SFX pocket for breach + shatter)
-#   - Trim GAP_CTA_26: 26.240 -> 26.900 (-0.660 s; keeps natural breath at 26.94..27.18 s, 0.58 s pause)
-#   - Pad tail: +0.180 s after 30.491 s so dead-tail after "polosan." (~30.35 s raw) is ~0.32 s
+# Single contiguous keep range (ZERO internal cuts, ZERO time-stretch!):
+#   - Raw first nonzero sample > 1e-4 is at 0.0516s -> trim 0.052s (-180..-71 dB silence)
+#   - Keep [0.052, 26.952] = 26.900000s exact (807 frames @ 30fps)
+#   - Raw speech >-42 dB is [0.070, 26.940] -> shifted [0.018, 26.888] => lead 18ms + tail 12ms = 30ms seam!
 KEEP_RANGES = [
-    (0.210, 11.600),
-    (13.120, 18.160),
-    (18.640, 26.240),
-    (26.900, 30.491),
+    (0.052, 26.952),
 ]
-TAIL_PAD_SEC = 0.180
+TAIL_PAD_SEC = 0.0
 
 REQUIRED_KEYWORDS = [
-    "layar", "palu", "lutut", "kaca", "tekanan", "sudut",
-    "pasir", "jebol", "retak", "1500", "tebal", "polosan",
+    "palu", "lutut", "layar", "retak", "tekanan", "sudut",
+    "pasir", "kuarsa", "jebol", "1500", "pelindung",
 ]
 
 

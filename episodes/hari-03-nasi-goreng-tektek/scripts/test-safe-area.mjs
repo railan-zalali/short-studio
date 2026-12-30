@@ -63,6 +63,7 @@ async function main() {
       const bdHd = document.getElementById('bd-hd');
       const bdLabs = [...document.querySelectorAll('.bd-lb')];
       const hudCards = [...document.querySelectorAll('.hud-card')];
+      const loopCta = document.getElementById('loop-cta');
       const violations = [];
       let checked = 0;
 
@@ -85,12 +86,13 @@ async function main() {
       };
 
       const times = window.CAPTIONS.flatMap((c) => [c.start + 0.06, (c.start + c.end) / 2, c.end - 0.06]);
-      times.push(0.0, 6.8, 12.2, 14.8, 27.5, 28.4, 29.1, 30.2, 33.4, 34.7, window.DURATION);
+      times.push(0.0, 7.2, 10.6, 15.8, 22.5, 23.2, 23.6, 24.4, 24.9, 25.8, 26.8, 27.6, 28.05, window.DURATION);
       for (const t of times) {
         window.renderAt(t);
         if ((cap.textContent || '').trim()) checkEl(t, `CAP:${cap.textContent}`, cap);
         hudCards.forEach((el) => checkEl(t, `HUD:${el.id}`, el));
-        if (t >= 28.0 && t <= 30.85) {
+        if (loopCta) checkEl(t, 'LOOP_CTA', loopCta);
+        if (t >= 22.95 && t <= 25.05) {
           checkEl(t, 'BD_HEADER', bdHd);
           bdLabs.forEach((el, i) => checkEl(t, `BD_LABEL_${i + 1}`, el));
         }

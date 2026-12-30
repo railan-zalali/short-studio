@@ -1,4 +1,5 @@
-// Automated strict 9:16 safe-area check (L>=6%, R<=84%, T>=14%, B<=78% => x: 64.8..907.2, y: 268.8..1497.6).
+// Automated strict 9:16 safe-area + Infinite Loop overlay fade-out check.
+// Bounds: L>=6%, R<=84%, T>=14%, B<=78% => x: 64.8..907.2, y: 268.8..1497.6.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -9,7 +10,7 @@ const { chromium } = require(path.join(WORKSPACE_ROOT, 'node_modules', 'playwrig
 
 const cfg = JSON.parse(fs.readFileSync(path.join(EPISODE_ROOT, 'config', 'config.json'), 'utf8'));
 const wordsRef = JSON.parse(fs.readFileSync(path.join(EPISODE_ROOT, 'config', 'words_ref.json'), 'utf8'));
-const TMP_DIR = path.join(EPISODE_ROOT, '.tmp-safe');
+const TMP_DIR = path.join(EPISODE_ROOT, '.tmp-safe-final');
 
 function findBrowserExecutable() {
   const candidates = [];
@@ -69,19 +70,20 @@ async function main() {
       bottom: cfg.video.height * cfg.safeArea.bottom,
     };
 
-    const times = wordsRef.captions.flatMap((c) => [c.start + 0.08, (c.start + c.end) / 2, c.end - 0.06]);
-    times.push(1.0, 3.8, 9.6, 12.2, 16.5, 20.0, 23.3, 25.0, 27.1, 29.4, 31.0);
+    const times = wordsRef.captions.flatMap((c) => [c.start + 0.06, (c.start + c.end) / 2, Math.max(c.start + 0.02, c.end - 0.04)]);
+    times.push(0.8, 3.8, 5.2, 10.6, 13.8, 16.5, 19.3, 21.4, 23.2, 24.9, 26.2, 27.1);
+    const tailCheckTimes = [27.79, 27.85, 27.933];
 
-    const res = await page.evaluate(({ times, safe }) => {
+    const res = await page.evaluate(({ times, tailCheckTimes, safe }) => {
       const stage = document.getElementById('stage').getBoundingClientRect();
       const violations = [];
+      const tailLeaks = [];
       let checked = 0;
 
       const checkEl = (t, name, el) => {
         if (!el) return;
         const cs = getComputedStyle(el);
         if (parseFloat(cs.opacity) < 0.05) return;
-        // Also check parent opacity for elements inside fade layers
         let p = el.parentElement;
         while (p && p.id !== 'stage') {
           if (parseFloat(getComputedStyle(p).opacity) < 0.05) return;
@@ -123,21 +125,29 @@ async function main() {
         checkEl(t, 'graph-note', document.getElementById('graph-note'));
         document.querySelectorAll('.cmp-pill').forEach((el, i) => checkEl(t, `cmp-pill-${i + 1}`, el));
         checkEl(t, 'histamine-chip', document.getElementById('histamine-chip'));
-        checkEl(t, 'cta-left', document.getElementById('cta-left'));
-        checkEl(t, 'cta-right', document.getElementById('cta-right'));
-        checkEl(t, 'cta-vs', document.getElementById('cta-vs'));
+        checkEl(t, 'cta-card', document.getElementById('cta-card'));
         checkEl(t, 'micro-note', document.getElementById('micro-note'));
       }
-      return { checked, violations };
-    }, { times, safe });
+
+      for (const t of tailCheckTimes) {
+        window.renderAt(t);
+        ['caption', 'cta-card-layer', 'histamine-chip', 'micro-note'].forEach((id) => {
+          const el = document.getElementById(id);
+          const op = parseFloat(getComputedStyle(el).opacity);
+          if (op > 0.01) tailLeaks.push({ t, id, opacity: op });
+        });
+      }
+      return { checked, violations, tailLeaks };
+    }, { times, tailCheckTimes, safe });
 
     console.log(`Strict Safe Box (${cfg.video.width}x${cfg.video.height}): L>=${safe.left.toFixed(1)} R<=${safe.right.toFixed(1)} T>=${safe.top.toFixed(1)} B<=${safe.bottom.toFixed(1)}`);
     console.log(`Checked ${res.checked} element states.`);
-    if (res.violations.length) {
-      console.error('SAFE-AREA FAIL:', JSON.stringify(res.violations, null, 2));
+    if (res.violations.length || res.tailLeaks.length) {
+      if (res.violations.length) console.error('SAFE-AREA FAIL:', JSON.stringify(res.violations, null, 2));
+      if (res.tailLeaks.length) console.error('TAIL OVERLAY LEAK (>=0.18s rule):', JSON.stringify(res.tailLeaks, null, 2));
       process.exitCode = 1;
     } else {
-      console.log('SAFE-AREA PASS: 100% of captions, labels, HUD, graph & CTA stay strictly inside safe box.');
+      console.log('SAFE-AREA & LOOP OVERLAY PASS: 100% inside safe box; all end overlays clear >=0.18s before seam!');
     }
   } finally {
     if (context) await context.close().catch(() => {});

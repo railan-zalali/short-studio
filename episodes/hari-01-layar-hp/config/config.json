@@ -1,12 +1,13 @@
 {
   "episodeId": "hari-01-layar-hp",
-  "title": "Kenapa Layar HP Retak Cuma Jatuh dari Tinggi Lutut?",
-  "pass": "pass-2-vo",
+  "title": "Layar HP Tahan Palu, Kok Pecah Jatuh Setinggi Lutut?",
+  "pass": "final-v3-infinite-loop",
   "video": {
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "duration": 27.8,
+    "totalFrames": 807,
+    "duration": 26.9,
     "pixelFormat": "yuv420p"
   },
   "safeArea": {
@@ -14,6 +15,15 @@
     "right": 0.84,
     "top": 0.14,
     "bottom": 0.78
+  },
+  "loop": {
+    "enabled": true,
+    "type": "diegetic_cycle",
+    "seamSilenceTargetMs": 60,
+    "overlayFadeOutBeforeEndSec": 0.2,
+    "ctaCardText": "Lirik layar HP kamu sekarang: masih mulus atau sudah retak? ↓",
+    "ctaCardStart": 23.82,
+    "ctaCardEnd": 26.7
   },
   "palette": {
     "white": "#FFFFFF",
@@ -28,48 +38,51 @@
     "sampleRate": 48000,
     "channels": 2,
     "hasVo": true,
-    "voSource": "../vo-hari-01-layar-hp.wav",
+    "voSource": "../vo-baru-hari-01-layar-hp.wav",
     "voTimed": "audio/vo_timed.wav",
     "voTimeStretch": 1.0,
     "targetLufs": -14.0,
     "truePeakDb": -1.5,
     "voOverMusicTargetDb": 7.5,
-    "bpm": 124,
+    "musicBars": 14,
+    "bpm": 124.907,
     "vacuums": [
-      { "id": "vac_hook", "start": 0.49, "end": 0.58, "depth": 0.96, "note": "90 ms pre-impact vacuum before hook corner kiss" },
-      { "id": "vac_breach", "start": 16.38, "end": 16.47, "depth": 0.96, "note": "90 ms pre-impact vacuum before quartz breach & CoM shatter cascade" }
+      { "id": "vac_hook", "start": 0.27, "end": 0.36, "depth": 0.96, "note": "90 ms pre-impact vacuum before Frame-0 hammer strike on 'palu!'" },
+      { "id": "vac_breach", "start": 16.54, "end": 16.64, "depth": 0.96, "note": "100 ms pre-impact vacuum inside SFX pocket before quartz breach" }
     ],
-    "sfxGap": { "start": 16.31, "end": 16.91, "duration": 0.6, "note": "Natural trimmed SFX pocket between 'pasir tajam.' and 'Pelindung tekanannya jebol,'" }
+    "sfxGap": { "start": 16.48, "end": 16.86, "duration": 0.38, "note": "Natural master VO pocket between 'di lantai,' and 'kulit pelindungnya jebol.'" }
   },
   "impacts": {
-    "hookDropStart": 0.0,
-    "hookCornerHit": 0.58,
-    "hookHitstopEnd": 0.66,
-    "hammerStrike": 1.12,
-    "hammerHitstopEnd": 1.18,
-    "kneeDropHit": 3.36,
-    "sliceSweepStart": 6.14,
-    "indenterStrike": 9.76,
-    "breachImpact": 16.47,
-    "breachHitstopEnd": 16.56,
-    "shardBurstStart": 18.20,
-    "graphLand": 23.38,
-    "ctaLeftStart": 25.84,
-    "ctaRightStart": 26.68
+    "hammerHookStrike": 0.36,
+    "hammerHookHitstopEnd": 0.43,
+    "cornerHookHit": 1.55,
+    "cornerHookHitstopEnd": 1.63,
+    "benchHammerStrike": 3.94,
+    "kneeDropHit": 6.12,
+    "sliceSweepStart": 8.92,
+    "indenterStrike": 11.42,
+    "breachImpact": 16.64,
+    "breachHitstopEnd": 16.73,
+    "shardBurstStart": 18.42,
+    "graphLand": 23.08,
+    "ctaStart": 23.72,
+    "loopReturnStart": 25.58
   },
   "shots": [
-    { "id": "01_hook_drop", "start": 0.0, "end": 0.80, "camera": "ECU Low-Angle Slow-Mo Drop" },
-    { "id": "02_hammer_test", "start": 0.80, "end": 2.04, "camera": "OTS / 3/4 Test Bench Macro" },
-    { "id": "03_knee_drop", "start": 2.04, "end": 4.02, "camera": "Dynamic Tracking Follow-Cam" },
-    { "id": "04_breakdown", "start": 4.02, "end": 6.08, "camera": "3/4 Hero Exploded Breakdown" },
-    { "id": "05a_slice_intro", "start": 6.08, "end": 8.85, "camera": "Diegetic Cross-Section Macro" },
-    { "id": "05b_flat_stress", "start": 8.85, "end": 11.48, "camera": "3/4 Macro Indenter Flex" },
-    { "id": "06a_corner_vuln", "start": 11.48, "end": 14.68, "camera": "ECU Glass Corner Bevel" },
-    { "id": "06b_sand_macro", "start": 14.68, "end": 16.40, "camera": "Micro-Zoom Sand Crystal" },
-    { "id": "07_breach_web", "start": 16.40, "end": 18.22, "camera": "ECU Breach & Crack Ignition" },
-    { "id": "08a_shard_cascade", "start": 18.22, "end": 21.02, "camera": "Follow-Cam Orbit Shard Cascade" },
-    { "id": "08b_speed_graph", "start": 21.02, "end": 24.22, "camera": "Editorial Vector Graph Insert" },
-    { "id": "09_cta_split", "start": 24.22, "end": 27.8, "camera": "Dual Hero Debate Showcase" }
+    { "id": "01_hammer_hook", "start": 0.0, "end": 0.86, "camera": "3/4 Bench Macro Mid-Swing Hook" },
+    { "id": "02_corner_hook", "start": 0.86, "end": 2.18, "camera": "ECU Low-Angle Slow-Mo Corner Drop" },
+    { "id": "03_bench_bounce", "start": 2.18, "end": 5.04, "camera": "Dynamic Orbit Bench Flat Strike" },
+    { "id": "04_knee_drop", "start": 5.04, "end": 7.28, "camera": "Dynamic Tracking Follow-Cam (~50 cm)" },
+    { "id": "05_breakdown", "start": 7.28, "end": 8.86, "camera": "3/4 Hero Exploded Breakdown" },
+    { "id": "06a_slice_intro", "start": 8.86, "end": 10.72, "camera": "Diegetic Laser Cross-Section Macro" },
+    { "id": "06b_flat_stress", "start": 10.72, "end": 12.08, "camera": "3/4 Macro Indenter Flex" },
+    { "id": "07a_corner_vuln", "start": 12.08, "end": 14.28, "camera": "ECU Glass Corner Bevel" },
+    { "id": "07b_sand_macro", "start": 14.28, "end": 16.58, "camera": "Micro-Zoom Irregular Quartz Crystal" },
+    { "id": "08_breach_web", "start": 16.58, "end": 18.42, "camera": "ECU Breach & 3D Ribbon Fracture" },
+    { "id": "09a_shard_cascade", "start": 18.42, "end": 20.62, "camera": "Follow-Cam Orbit CoM Shard Cascade" },
+    { "id": "09b_speed_graph", "start": 20.62, "end": 23.72, "camera": "Editorial Vector Graph Insert" },
+    { "id": "10_cta_loop", "start": 23.72, "end": 25.58, "camera": "Dual Hero Protection Compare + CTA Card" },
+    { "id": "11_diegetic_return", "start": 25.58, "end": 26.9, "camera": "Diegetic Cycle Return -> Frame 0" }
   ],
   "breakdownLabels": [
     ["Kaca Pelindung", "tempered · 0,6 mm"],
@@ -88,8 +101,7 @@
     "final": 1500,
     "unit": "M/DTK",
     "refSpeeds": [
-      { "label": "Suara di udara", "value": 343, "color": "#FFD147" },
-      { "label": "Peluru 9 mm", "value": 380, "color": "#FF8C66" }
+      { "label": "Suara di udara", "value": 343, "color": "#FFD147" }
     ],
     "distanceNote": "Melintasi layar 15 cm ≈ 100 µs (0,1 ms)"
   },
@@ -98,8 +110,8 @@
     "screenCrossTime": "0.15 m / 1500 m/s = 100 µs",
     "ratioVsSound": "1500 / 343 ≈ 4,37× kecepatan suara",
     "glassThicknessMm": 0.6,
-    "kneeHeightM": 0.50
+    "kneeHeightM": 0.5
   },
-  "lastWordEnd": 27.49,
-  "deadTailSec": 0.31
+  "lastWordEnd": 26.89,
+  "deadTailSec": 0.01
 }

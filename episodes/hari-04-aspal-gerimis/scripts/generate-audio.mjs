@@ -1,17 +1,25 @@
-// Procedural cinema-grade 48 kHz stereo music + 3-layer foley generator for Hari 04 (Aspal Gerimis)
-// PLUS clean sidechain-ducked VO master mix (-14 LUFS, TP <= -1.5 dBTP, VO +6..+9 dB above bed).
+// Cinema-grade 48 kHz stereo music + real PD foley + circular wrap-around audio generator for Hari 04
+// (v3 True Infinite Loop, 28.500s = 855 frames @ 30 fps, ZERO clicks/pops at seam!).
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import {
+  computeFrameLockedDuration,
+  measureCircularSeamStep,
+  wrapTailIntoHead,
+} from '../../../scripts/loop-audio-utils.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const EPISODE_ROOT = path.resolve(__dirname, '..');
 const CFG = JSON.parse(fs.readFileSync(path.join(EPISODE_ROOT, 'config', 'config.json'), 'utf8'));
 
 const SR = CFG.audio.sampleRate || 48000;
-const DURATION = CFG.video.duration;
-const TOTAL = Math.ceil(DURATION * SR);
+const LOCK = computeFrameLockedDuration(CFG.video.duration, CFG.video.fps, SR);
+const DURATION = LOCK.exactDurationSec;
+const TOTAL = LOCK.exactAudioSamples;
+const TAIL_PAD_SEC = 1.5;
+const GEN_TOTAL = TOTAL + Math.round(TAIL_PAD_SEC * SR);
 
 const clamp = (x, a = -1, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, u) => a + (b - a) * u;
@@ -28,14 +36,17 @@ function makeFilter() {
     lp(x, a) { lp += a * (x - lp); return lp; },
     lp2(x, a) { lp += a * (x - lp); lp2 += a * (lp - lp2); return lp2; },
     hp(x, a) { hp = a * (hp + x - prev); prev = x; return hp; },
+    bp(x, lo, hi) { return this.lp(this.hp(x, hpA(lo)), lpA(hi)); },
   };
 }
+function lpA(hz) { return clamp(1 - Math.exp((-2 * Math.PI * hz) / SR), 0.001, 0.99); }
+function hpA(hz) { return clamp(Math.exp((-2 * Math.PI * hz) / SR), 0.01, 0.999); }
 
 function vacuumEnv(t) {
   let mult = 1.0;
   for (const v of CFG.audio.vacuums) {
     if (t >= v.start && t <= v.end) {
-      const fadeIn = clamp((t - v.start) / 0.015, 0, 1);
+      const fadeIn = clamp((t - v.start) / 0.014, 0, 1);
       const fadeOut = clamp((v.end - t) / 0.006, 0, 1);
       mult = Math.min(mult, 1.0 - v.depth * Math.min(fadeIn, fadeOut));
     }
@@ -65,6 +76,24 @@ function readWavStereoFloat(filePath) {
     R[i] = ch > 1 ? buf.readInt16LE(off + 2) / 32768.0 : L[i];
   }
   return { L, R, frames };
+}
+
+// Equal-power crossfade looper so looped PD foley recordings NEVER tick at loop boundaries!
+function sampleLooped(wav, sampleIdx, xfadeSamples = 12000) {
+  const n = wav.frames;
+  const eff = Math.max(1, n - xfadeSamples);
+  const k = ((sampleIdx % eff) + eff) % eff;
+  if (k < xfadeSamples) {
+    const u = k / xfadeSamples;
+    const gIn = Math.sin(u * Math.PI * 0.5);
+    const gOut = Math.cos(u * Math.PI * 0.5);
+    const tail = eff + k;
+    return [
+      wav.L[k] * gIn + wav.L[tail] * gOut,
+      wav.R[k] * gIn + wav.R[tail] * gOut,
+    ];
+  }
+  return [wav.L[k], wav.R[k]];
 }
 
 function loadRealFoley() {
@@ -109,13 +138,15 @@ function writeWavStereo(outPath, left, right) {
 }
 
 function runLoudnormTwoPass(inPath, outPath, targetI, targetTP, preFilter = '') {
-  const afMeasure = preFilter ? `${preFilter},loudnorm=I=${targetI}:TP=${targetTP}:LRA=11:print_format=json` : `loudnorm=I=${targetI}:TP=${targetTP}:LRA=11:print_format=json`;
+  const afMeasure = preFilter
+    ? `${preFilter},loudnorm=I=${targetI}:TP=${targetTP}:LRA=11:print_format=json`
+    : `loudnorm=I=${targetI}:TP=${targetTP}:LRA=11:print_format=json`;
   const p1 = spawnSync('ffmpeg', ['-y', '-i', inPath, '-af', afMeasure, '-f', 'null', '-'], { encoding: 'utf8' });
   if (p1.status !== 0) throw new Error('loudnorm pass 1 failed: ' + p1.stderr);
   const matches = p1.stderr.match(/\{[\s\S]*?\}/g);
   if (!matches) throw new Error('loudnorm JSON missing');
   const j = JSON.parse(matches[matches.length - 1]);
-  const limitLin = Math.pow(10, -2.0 / 20).toFixed(4); // safe ceiling for AAC inter-sample true peak <= -1.5 dBTP!
+  const limitLin = Math.pow(10, -2.0 / 20).toFixed(4);
   const afApply =
     (preFilter ? `${preFilter},` : '') +
     `loudnorm=I=${targetI}:TP=${targetTP}:LRA=11:` +
@@ -130,18 +161,39 @@ function runLoudnormTwoPass(inPath, outPath, targetI, targetTP, preFilter = '') 
   return j;
 }
 
+// Multi-band physical wet-rubber stick-slip shear layer (far more organic than pure sine sweeps!)
+function makeWetSkidLayer(dur, intensity = 1.0) {
+  const fHi = makeFilter();
+  const fMid = makeFilter();
+  const fBody = makeFilter();
+  return (dt, u) => {
+    const jitter = 1 + 0.08 * Math.sin(2 * Math.PI * 19 * dt) + 0.05 * Math.sin(2 * Math.PI * 43 * dt);
+    const baseF = (1180 - 460 * Math.pow(u, 0.65)) * jitter;
+    // Band-limited chaotic rubber stick-slip squeal + watery shear hiss
+    const n1 = rand();
+    const n2 = rand();
+    const shearHiss = fHi.lp(fHi.hp(n1, hpA(1900)), lpA(6200)) * 0.42;
+    const stickSlip =
+      (fMid.lp(fMid.hp(n2, hpA(baseF * 0.72)), lpA(baseF * 1.45)) * 0.55) +
+      Math.sin(2 * Math.PI * baseF * dt) * (0.04 + 0.03 * Math.sin(2 * Math.PI * 29 * dt));
+    const tireBody = fBody.lp(fBody.hp(n1, hpA(240)), lpA(780)) * 0.24;
+    const env = Math.sin(Math.pow(clamp(u), 0.35) * Math.PI) * Math.exp(-dt * 3.1);
+    return (shearHiss + stickSlip + tireBody) * env * intensity;
+  };
+}
+
 export function generateAudioStem(outPath = path.join(EPISODE_ROOT, 'stem-musik-sfx.wav')) {
-  const left = new Float32Array(TOTAL);
-  const right = new Float32Array(TOTAL);
+  const rawL = new Float32Array(GEN_TOTAL);
+  const rawR = new Float32Array(GEN_TOTAL);
   const mix = (i, l, r) => {
-    if (i >= 0 && i < TOTAL) {
-      left[i] += l;
-      right[i] += r;
+    if (i >= 0 && i < GEN_TOTAL) {
+      rawL[i] += l;
+      rawR[i] += r;
     }
   };
   const addPan = (t0, dur, pan, fn) => {
     const i0 = Math.max(0, Math.floor(t0 * SR));
-    const i1 = Math.min(TOTAL, Math.floor((t0 + dur) * SR));
+    const i1 = Math.min(GEN_TOTAL, Math.floor((t0 + dur) * SR));
     const p = clamp(pan, -1, 1);
     const gl = Math.cos(((p + 1) * Math.PI) / 4);
     const gr = Math.sin(((p + 1) * Math.PI) / 4);
@@ -152,7 +204,7 @@ export function generateAudioStem(outPath = path.join(EPISODE_ROOT, 'stem-musik-
     }
   };
 
-  // --- 1. Cinematic Suspense & Science Pulse Music Arc (with clean midrange pocket for VO!) ---
+  // --- 1. Cinematic Suspense Music Arc (generated with +1.5s tail pad for circular wrap-around!) ---
   const bpm = CFG.audio.bpm || 122;
   const subStep = 60 / bpm / 2;
   const arpDm = [146.83, 174.61, 220.0, 196.0, 146.83, 261.63, 220.0, 174.61];
@@ -162,130 +214,119 @@ export function generateAudioStem(outPath = path.join(EPISODE_ROOT, 'stem-musik-
   const rainFltL = makeFilter();
   const rainFltR = makeFilter();
 
-  for (let i = 0; i < TOTAL; i++) {
+  for (let i = 0; i < GEN_TOTAL; i++) {
     const t = i / SR;
-    const fadeIn = clamp(t / 0.12, 0, 1);
-    const fadeOut = t > DURATION - 0.25 ? clamp((DURATION - t) / 0.25, 0, 1) : 1;
+    const isTailPad = t >= DURATION;
+    // Tail pad lets ambient reverb/drone decay naturally before wrapping circularly into t=0!
+    const padFade = isTailPad ? clamp(1 - (t - DURATION) / TAIL_PAD_SEC, 0, 1) ** 1.6 : 1.0;
     const vac = vacuumEnv(t);
-    const env = fadeIn * fadeOut * vac;
+    const env = padFade * vac;
 
     const root =
-      t < 5.42 ? 73.42 :    // D2 urgent hook
-      t < 8.28 ? 65.41 :    // C2 setup
-      t < 12.42 ? 58.27 :   // Bb1 dry pore curiosity
-      t < 17.50 ? 61.74 :   // B1 creeping drizzle
-      t < 21.40 ? 55.00 :   // A1 rising buoyancy tension
-      t < 24.48 ? 49.00 :   // G1 heavy slick aftermath
-      t < 27.58 ? 65.41 :   // C2 graph clarity
-      73.42;                // D2 dusk debate lift
+      t < 5.66 ? 73.42 :    // D2 urgent hook
+      t < 8.20 ? 65.41 :    // C2 drizzle slick setup
+      t < 12.50 ? 58.27 :   // Bb1 dry pores
+      t < 15.80 ? 61.74 :   // B1 creeping drizzle
+      t < 18.76 ? 55.00 :   // A1 rising buoyancy tension
+      t < 21.70 ? 49.00 :   // G1 hydro-oil aftermath
+      t < 24.48 ? 65.41 :   // C2 graph clarity
+      73.42;                // D2 matches Frame 0 key (seamless loop harmony!)
 
     const energy =
-      t < 2.04 ? 0.92 :
-      t < 3.45 ? 1.05 :
-      t < 5.42 ? 0.95 :
-      t < 8.28 ? 0.80 :
-      t < 12.42 ? 0.72 :
-      t < 17.50 ? 0.82 :
-      t < 21.40 ? 0.96 :
-      t < 24.48 ? 1.08 :
-      t < 27.58 ? 0.95 :
-      0.86;
+      t < 2.24 ? 0.92 :
+      t < 5.66 ? 1.02 :
+      t < 8.20 ? 0.95 :
+      t < 12.50 ? 0.72 :
+      t < 15.80 ? 0.82 :
+      t < 18.76 ? 0.98 :
+      t < 21.70 ? 1.08 :
+      t < 24.48 ? 0.95 :
+      0.92; // seamlessly matches t=0 energy!
 
-    const bassRaw = Math.sin(2 * Math.PI * root * t) * 0.14 + Math.sin(2 * Math.PI * root * 2 * t) * 0.04;
+    const bassRaw = Math.sin(2 * Math.PI * root * t) * 0.13 + Math.sin(2 * Math.PI * root * 2 * t) * 0.036;
     const bass = bassFlt.lp(bassRaw, 0.075) * env * energy;
 
     const stepIdx = Math.floor(t / subStep);
     const stepPos = (t % subStep) / subStep;
-    const scale = t >= 12.42 && t < 21.40 ? arpBb : arpDm;
+    const scale = t >= 12.50 && t < 18.76 ? arpBb : arpDm;
     const fNote = scale[stepIdx % scale.length];
     const pluck = (Math.sin(2 * Math.PI * fNote * t) + 0.18 * Math.sin(2 * Math.PI * fNote * 2 * t)) * Math.exp(-stepPos * 11.0);
 
     let kick = 0;
-    if (stepIdx % 4 === 0 && (t < 21.38 || t >= 21.50)) {
+    if (!isTailPad && stepIdx % 4 === 0 && (t < 18.74 || t >= 18.87)) {
       const kd = stepPos * subStep;
       kick = Math.sin(2 * Math.PI * (82 * Math.exp(-kd * 24) + 38) * kd) * Math.exp(-kd * 19) * 0.14;
     }
-    const hat = stepIdx % 2 === 1 ? bedFlt.hp(rand(), 0.80) * Math.exp(-stepPos * 30) * 0.016 : 0;
+    const hat = !isTailPad && stepIdx % 2 === 1 ? bedFlt.hp(rand(), 0.80) * Math.exp(-stepPos * 30) * 0.015 : 0;
 
-    // Gentle organic rain bed matched to shot visuals!
-    let rainLvl = 0;
-    if (t < 2.04) rainLvl = 0.055;          // light drizzle hook
-    else if (t < 3.45) rainLvl = 0.18;      // HEAVY RAIN downpour!
-    else if (t < 8.28) rainLvl = 0.065;     // drizzle return + tread macro
-    else if (t >= 12.42 && t < 21.40) rainLvl = 0.042; // subtle pore drips
-    else if (t >= 27.58) rainLvl = 0.055;   // dusk street CTA
-    const rl = rainFltL.lp(rainFltL.hp(rand(), 0.65), 0.34) * rainLvl * env;
-    const rr = rainFltR.lp(rainFltR.hp(rand(), 0.65), 0.34) * rainLvl * env;
+    // Gentle high-air shimmer rain texture (primary rain body comes from real PD WAVs below!)
+    let airLvl = 0;
+    if (t < 2.24) airLvl = 0.018;
+    else if (t < 5.66) airLvl = 0.055;
+    else if (t < 8.20) airLvl = 0.020;
+    else if (t >= 12.50 && t < 18.76) airLvl = 0.014;
+    else if (t >= 24.48 && !isTailPad) airLvl = 0.018;
+    const rl = rainFltL.lp(rainFltL.hp(rand(), 0.65), 0.34) * airLvl * env;
+    const rr = rainFltR.lp(rainFltR.hp(rand(), 0.65), 0.34) * airLvl * env;
 
-    const pVal = pluck * 0.046 * energy * env;
+    const pVal = pluck * 0.044 * energy * env;
     mix(i, bass + pVal + kick * energy * env + hat * env + rl, bass + pVal * 0.92 + kick * energy * env + hat * 0.85 * env + rr);
   }
 
   // --- 2. Cinema 3-Layer Foley SFX ---
-  // Varied kinetic transition whooshes (distinct textures & pitches — NO identical repeats >2x!)
   const addWhip = (t0, kind, pitch = 1.0, dir = 1) => {
     const f = makeFilter();
     if (kind === 'air') {
-      addPan(t0, 0.15, dir * 0.25, (dt, u) => (f.lp(rand(), 0.16 + 0.32 * u) * 0.30 + Math.sin(2 * Math.PI * (210 + 440 * u) * pitch * dt) * 0.08) * Math.sin(Math.PI * u));
+      addPan(t0, 0.15, dir * 0.25, (dt, u) => (f.lp(rand(), 0.16 + 0.32 * u) * 0.28 + Math.sin(2 * Math.PI * (210 + 440 * u) * pitch * dt) * 0.07) * Math.sin(Math.PI * u));
     } else if (kind === 'swish') {
-      addPan(t0, 0.14, -dir * 0.22, (dt, u) => f.lp2(rand(), 0.11 + 0.18 * u) * 0.38 * Math.sin(Math.PI * u));
+      addPan(t0, 0.14, -dir * 0.22, (dt, u) => f.lp2(rand(), 0.11 + 0.18 * u) * 0.34 * Math.sin(Math.PI * u));
     } else {
-      addPan(t0, 0.18, dir * 0.15, (dt, u) => (Math.sin(2 * Math.PI * (92 - 44 * u) * pitch * dt) * Math.exp(-dt * 12) * 0.26 + f.lp(rand(), 0.10) * Math.sin(Math.PI * u) * 0.16));
+      addPan(t0, 0.18, dir * 0.15, (dt, u) => (Math.sin(2 * Math.PI * (92 - 44 * u) * pitch * dt) * Math.exp(-dt * 12) * 0.25 + f.lp(rand(), 0.10) * Math.sin(Math.PI * u) * 0.15));
     }
   };
-  addWhip(1.98, 'air', 1.08, 1);
-  addWhip(3.39, 'sub', 0.94, -1);
-  addWhip(5.36, 'swish', 1.02, 1);
-  addWhip(8.22, 'air', 1.24, -1);
-  addWhip(12.36, 'swish', 0.86, 1);
-  addWhip(24.42, 'sub', 1.06, -1);
-  addWhip(27.52, 'air', 0.90, 1);
+  addWhip(2.18, 'air', 1.08, 1);
+  addWhip(5.60, 'sub', 0.94, -1);
+  addWhip(8.14, 'air', 1.24, -1);
+  addWhip(12.44, 'swish', 0.86, 1);
+  addWhip(21.64, 'sub', 1.06, -1);
+  addWhip(24.42, 'air', 0.92, 1);
 
-  // Shot 1A Hook tire wet micro-slip screech subtle cue (0.86s)
+  // Shot 1A Hook subtle wet tire micro-slip shear (0.85s)
+  addPan(0.84, 0.42, 0.12, makeWetSkidLayer(0.42, 0.24));
+
+  // Shot 1B Heavy rain spray rush (2.24 -> 5.66s)
   {
     const f = makeFilter();
-    addPan(0.84, 0.34, 0.12, (dt, u) => {
-      const screech = Math.sin(2 * Math.PI * (1240 - 260 * u) * dt) * 0.045 + f.hp(rand(), 0.72) * 0.10;
-      return screech * Math.sin(Math.PI * u);
-    });
+    addPan(2.24, 3.38, 0.0, (dt, u) => f.lp(f.hp(rand(), 0.45), 0.28) * 0.14 * (0.65 + 0.35 * Math.sin(u * Math.PI)));
   }
 
-  // Shot 1B Heavy rain spray rush (2.04 - 3.45s)
+  // Shot 2 Diegetic Laser Asphalt Slice sweep (8.40 -> 9.75s)
   {
     const f = makeFilter();
-    addPan(2.04, 1.40, 0.0, (dt, u) => f.lp(f.hp(rand(), 0.45), 0.28) * 0.22 * (0.6 + 0.4 * Math.sin(u * Math.PI)));
-  }
-
-  // Shot 3A Diegetic Laser Asphalt Slice sweep (8.48 - 9.85s)
-  {
-    const f = makeFilter();
-    addPan(8.48, 1.35, 0.0, (dt, u) => {
-      const hum = Math.sin(2 * Math.PI * (220 + 480 * u) * dt) * 0.085 + Math.sin(2 * Math.PI * (680 + 540 * u) * dt) * 0.035;
-      const fizz = f.hp(rand(), 0.68) * 0.065;
+    addPan(8.40, 1.35, 0.0, (dt, u) => {
+      const hum = Math.sin(2 * Math.PI * (220 + 480 * u) * dt) * 0.08 + Math.sin(2 * Math.PI * (680 + 540 * u) * dt) * 0.032;
+      const fizz = f.hp(rand(), 0.68) * 0.06;
       return (hum + fizz) * Math.sin(Math.PI * u);
     });
   }
 
-  // Shot 4A Subtle drizzle water droplet plinks into asphalt pores (12.8 - 17.2s)
-  [12.85, 13.45, 14.08, 14.78, 15.42, 16.12, 16.78].forEach((td, i) => {
+  // Shot 4A Subtle drizzle water droplet plinks into asphalt pores (12.80 -> 15.50s)
+  [12.82, 13.28, 13.78, 14.32, 14.84, 15.32].forEach((td, i) => {
     const f0 = 620 + (i % 4) * 140;
-    addPan(td, 0.11, -0.35 + (i % 3) * 0.35, (dt, u) => {
-      const pitch = f0 + 480 * u * u;
-      return Math.sin(2 * Math.PI * pitch * dt) * Math.exp(-dt * 34) * 0.095;
-    });
+    addPan(td, 0.11, -0.35 + (i % 3) * 0.35, (dt, u) => Math.sin(2 * Math.PI * (f0 + 480 * u * u) * dt) * Math.exp(-dt * 34) * 0.09);
   });
 
-  // Shot 4B Oil buoyancy bubbles rising (17.8 - 20.9s)
-  for (let i = 0; i < 10; i++) {
-    const tb = 17.85 + i * 0.30;
+  // Shot 4B Oil buoyancy bubbles rising (16.05 -> 18.45s)
+  for (let i = 0; i < 8; i++) {
+    const tb = 16.08 + i * 0.29;
     const f0 = 360 + ((i * 97) % 280);
     addPan(tb, 0.14, -0.45 + ((i * 31) % 90) / 100, (dt, u) => Math.sin(2 * Math.PI * (f0 + 380 * u) * dt) * Math.sin(Math.PI * u) * Math.exp(-dt * 14) * 0.08);
   }
 
-  // Pre-Impact Tension Riser leading STRAIGHT into 95 ms Vacuum Beat (19.60 -> 21.39s)!
+  // Pre-Impact Tension Riser STRAIGHT into 95 ms Vacuum Beat (17.00 -> 18.76s)
   {
     const f = makeFilter();
-    addPan(19.60, 1.79, 0.0, (dt, u) => {
+    addPan(17.00, 1.76, 0.0, (dt, u) => {
       const r = Math.pow(u, 1.9);
       const tone = Math.sin(2 * Math.PI * (160 + 660 * r) * dt) * 0.11;
       const air = f.lp(rand(), 0.15 + 0.42 * u) * 0.24;
@@ -294,63 +335,46 @@ export function generateAudioStem(outPath = path.join(EPISODE_ROOT, 'stem-musik-
     });
   }
 
-  // HERO 3-LAYER IMPACT right after 95 ms Vacuum Beat (21.500s — tire hydro-oil slap + screech + sub thump!)
+  // HERO 3-LAYER IMPACT right after 95 ms Vacuum Beat (18.865s: wet slap + stick-slip shear + sub-bass!)
   {
     const f1 = makeFilter();
-    const f2 = makeFilter();
+    const wetShear = makeWetSkidLayer(0.92, 0.46);
     addPan(CFG.impacts.heroImpact, 0.95, 0.05, (dt, u) => {
-      // Layer 1: Razor wet slap transient (2-8 kHz)
       const slap = f1.hp(rand(), 0.62) * Math.exp(-dt * 85) * 0.85;
-      // Layer 2: Hydro-oil rubber skid screech + watery soap shear froth
-      const screech =
-        (Math.sin(2 * Math.PI * (1420 - 520 * Math.pow(u, 0.55)) * dt) * 0.16 +
-         Math.sin(2 * Math.PI * (2190 - 780 * Math.pow(u, 0.6)) * dt) * 0.09) *
-        Math.exp(-dt * 4.8) * (dt < 0.04 ? dt / 0.04 : 1);
-      const froth = f2.lp(f2.hp(rand(), 0.52), 0.36) * Math.exp(-dt * 5.2) * 0.34;
-      // Layer 3: Chest-hitting Sub-Bass Weight (88 -> 42 Hz!)
+      const skid = wetShear(dt, u);
       const sub = Math.sin(2 * Math.PI * (42 + 48 * Math.exp(-dt * 16)) * dt) * Math.exp(-dt * 6.5) * 0.82;
-      return (slap + screech + froth + sub) * 1.18;
+      return (slap + skid + sub) * 1.16;
     });
   }
 
-  // Shot 6 Editorial /graph plunge slide tone (25.00 -> 26.20s) + low lock + recovery chime (26.4 -> 27.1s)
+  // Shot 6 Editorial /graph plunge slide tone (22.15 -> 23.18s) + low lock + recovery chord (23.70s)
   {
-    addPan(25.00, 1.18, 0.0, (dt, u) => {
+    addPan(22.15, 1.03, 0.0, (dt, u) => {
       const f = lerp(660, 165, Math.pow(u, 0.8));
       return Math.sin(2 * Math.PI * f * dt) * Math.sin(Math.PI * u) * 0.11;
     });
-    // Low warning thud at 0.20 minimum (26.15s)
-    addPan(26.15, 0.35, 0.0, (dt) => (Math.sin(2 * Math.PI * 110 * dt) * 0.28 + Math.sin(2 * Math.PI * 220 * dt) * 0.12) * Math.exp(-dt * 12));
-    // Gentle recovery cyan chord (26.75s)
-    addPan(26.75, 0.55, 0.0, (dt) => (Math.sin(2 * Math.PI * 392 * dt) * 0.09 + Math.sin(2 * Math.PI * 523.25 * dt) * 0.09 + Math.sin(2 * Math.PI * 659.25 * dt) * 0.07) * Math.exp(-dt * 5.2));
+    addPan(23.18, 0.34, 0.0, (dt) => (Math.sin(2 * Math.PI * 110 * dt) * 0.26 + Math.sin(2 * Math.PI * 220 * dt) * 0.11) * Math.exp(-dt * 12));
+    addPan(23.72, 0.55, 0.0, (dt) => (Math.sin(2 * Math.PI * 392 * dt) * 0.09 + Math.sin(2 * Math.PI * 523.25 * dt) * 0.09 + Math.sin(2 * Math.PI * 659.25 * dt) * 0.07) * Math.exp(-dt * 5.2));
   }
 
-  // Shot 7 Dual Debate CTA pops ("menepi dulu" 29.98s, "lanjut pelan?" 31.10s)
-  [29.98, 31.10].forEach((tc, i) => {
-    const f = makeFilter();
-    const pan = i === 0 ? -0.32 : 0.32;
-    const p = i === 0 ? 1.0 : 1.18;
-    addPan(tc, 0.16, pan, (dt) => f.hp(rand(), 0.72) * Math.exp(-dt * 140) * 0.12 + Math.sin(2 * Math.PI * (380 * p + 220 * Math.exp(-dt * 34)) * dt) * Math.exp(-dt * 24) * 0.18);
-  });
-
-  // --- 1B. REAL Public Domain Foley WAV Layers (drizzle, heavy rain, motorbike engine, wet splash!) ---
+  // --- 3. REAL Public Domain Foley WAV Layers (crossfade-looped, ZERO periodic ticks!) ---
   const foley = loadRealFoley();
   if (foley.drizzle && foley.heavy) {
     for (let i = 0; i < TOTAL; i++) {
       const t = i / SR;
       let dGain = 0, hGain = 0;
-      if (t < 2.04) dGain = 0.22;
-      else if (t < 3.45) { dGain = 0.14; hGain = 0.42; } // REAL heavy rain downpour!
-      else if (t < 8.28) dGain = 0.24;
-      else if (t >= 12.42 && t < 21.40) dGain = 0.15;
-      else if (t >= 27.58) dGain = 0.22;
+      if (t < 2.24) dGain = 0.28;
+      else if (t < 5.66) { dGain = 0.16; hGain = 0.50; }
+      else if (t < 8.20) dGain = 0.30;
+      else if (t >= 12.50 && t < 18.76) dGain = 0.18;
+      else if (t >= 24.48) dGain = 0.28; // matches t=0 drizzle seamlessly!
       if (dGain > 0) {
-        const di = i % foley.drizzle.frames;
-        mix(i, foley.drizzle.L[di] * dGain, foley.drizzle.R[di] * dGain);
+        const [dl, dr] = sampleLooped(foley.drizzle, i, 12000);
+        mix(i, dl * dGain, dr * dGain);
       }
       if (hGain > 0) {
-        const hi = i % foley.heavy.frames;
-        mix(i, foley.heavy.L[hi] * hGain, foley.heavy.R[hi] * hGain);
+        const [hl, hr] = sampleLooped(foley.heavy, i, 12000);
+        mix(i, hl * hGain, hr * hGain);
       }
     }
   }
@@ -358,20 +382,17 @@ export function generateAudioStem(outPath = path.join(EPISODE_ROOT, 'stem-musik-
     for (let i = 0; i < TOTAL; i++) {
       const t = i / SR;
       let eGain = 0;
-      if (t < 2.04) eGain = 0.16;
-      else if (t < 3.45) eGain = 0.22;
-      else if (t < 8.28) eGain = 0.15;
-      else if (t >= 27.58) eGain = 0.10;
+      if (t < 2.24) eGain = 0.16;
+      else if (t < 5.66) eGain = 0.22;
+      else if (t < 8.20) eGain = 0.15;
+      else if (t >= 24.48) eGain = lerp(0.11, 0.16, clamp((t - 24.48) / 3.8)); // ramps cleanly to t=0 level!
       if (eGain > 0) {
-        // Gentle cross-edge fade so engine blends seamlessly across cuts
-        const fi = clamp(t / 0.10, 0, 1);
-        const ei = i % foley.engine.frames;
-        mix(i, foley.engine.L[ei] * eGain * fi, foley.engine.R[ei] * eGain * fi);
+        const [el, er] = sampleLooped(foley.engine, i, 12000);
+        mix(i, el * eGain, er * eGain);
       }
     }
   }
   if (foley.splash) {
-    // Layer real splash WAV into Shot 1B heavy rain burst & Shot 5 Hero Impact!
     const stampSplash = (t0, gain, speed = 1.0) => {
       const i0 = Math.floor(t0 * SR);
       const len = Math.floor(foley.splash.frames / speed);
@@ -380,24 +401,29 @@ export function generateAudioStem(outPath = path.join(EPISODE_ROOT, 'stem-musik-
         mix(i0 + k, foley.splash.L[idx] * gain, foley.splash.R[idx] * gain);
       }
     };
-    stampSplash(2.04, 0.34, 0.92);
-    stampSplash(CFG.impacts.heroImpact, 0.62, 1.08);
+    stampSplash(2.24, 0.34, 0.92);
+    stampSplash(CFG.impacts.heroImpact, 0.68, 1.08);
   }
 
-  // Apply master Vacuum Beat mute envelope across ALL beds + SFX tails so pre-impact drop is razor-sharp!
-  for (let i = 0; i < TOTAL; i++) {
+  // Apply razor-sharp Vacuum Beat envelope across ALL beds + foley + SFX tails
+  for (let i = 0; i < GEN_TOTAL; i++) {
     const v = vacuumEnv(i / SR);
     if (v < 0.9999) {
-      left[i] *= v;
-      right[i] *= v;
+      rawL[i] *= v;
+      rawR[i] *= v;
     }
   }
 
+  // Circular Wrap-Around: fold +1.5s tail smoothly back into head + 5 ms seam de-click!
+  const { outL, outR } = wrapTailIntoHead(rawL, rawR, TOTAL, 240);
+  const seamStep = measureCircularSeamStep(outL, outR);
+  console.log(`Circular stem wrap-around complete: ${TOTAL} samples (${DURATION}s), seamStep=${seamStep}`);
+
   const tmpRaw = path.join(EPISODE_ROOT, '.tmp-stem-raw.wav');
-  writeWavStereo(tmpRaw, left, right);
+  writeWavStereo(tmpRaw, outL, outR);
   const stats = runLoudnormTwoPass(tmpRaw, outPath, -16.5, -2.5, 'highpass=f=28,equalizer=f=2200:t=q:w=1.2:g=-3.0');
   fs.rmSync(tmpRaw, { force: true });
-  return { outPath, bytes: fs.statSync(outPath).size, pass1: stats };
+  return { outPath, bytes: fs.statSync(outPath).size, pass1: stats, seamStep };
 }
 
 export function generateFinalMix(
@@ -407,14 +433,13 @@ export function generateFinalMix(
 ) {
   if (!fs.existsSync(voPath)) throw new Error(`VO timed WAV missing: ${voPath}`);
   const tmpMix = path.join(EPISODE_ROOT, '.tmp-mix-raw.wav');
+  const exactStr = DURATION.toFixed(6);
 
-  // Sidechain-ducked bed so VO sits crisply +6 to +9 dB above music while preserving Vacuum Beat & Hero Impact!
-  // Gentle VO presence EQ (+2.2 dB @ 3.2 kHz, highpass 85 Hz) sharpens Indonesian consonants ('gerimis', 'cengkeram').
   const fc =
-    `[0:a]volume=0.45[bed];` +
+    `[0:a]volume=0.56[bed];` +
     `[1:a]aresample=${SR},highpass=f=85,equalizer=f=3200:t=q:w=1.4:g=2.2,pan=stereo|c0=c0|c1=c0,volume=1.18,asplit=2[vo_sc][vo_mix];` +
     `[bed][vo_sc]sidechaincompress=threshold=0.025:ratio=6:attack=12:release=180[bed_duck];` +
-    `[bed_duck][vo_mix]amix=inputs=2:normalize=0:dropout_transition=0,atrim=0:${DURATION}[mix]`;
+    `[bed_duck][vo_mix]amix=inputs=2:normalize=0:dropout_transition=0,apad=whole_dur=${exactStr},atrim=0:${exactStr},asetpts=PTS-STARTPTS[mix]`;
 
   const pMix = spawnSync(
     'ffmpeg',
@@ -430,7 +455,7 @@ export function generateFinalMix(
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const stem = generateAudioStem();
-  console.log(`Stem saved: ${stem.outPath} (${(stem.bytes / 1024 / 1024).toFixed(2)} MB)`);
+  console.log(`Stem saved: ${stem.outPath} (${(stem.bytes / 1024 / 1024).toFixed(2)} MB) seamStep=${stem.seamStep}`);
   const mix = generateFinalMix(stem.outPath);
   console.log(`Final VO mix saved: ${mix.outPath} (${(mix.bytes / 1024 / 1024).toFixed(2)} MB)`);
 }

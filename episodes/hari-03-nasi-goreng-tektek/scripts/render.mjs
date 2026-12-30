@@ -32,31 +32,31 @@ const DURATION = cfg.video.duration;
 
 // Deliverables placed directly at episode root (sejajar pola Hari 1 & Hari 2)
 const OUT_DIR = path.join(ROOT, 'output');
-const STILLS_DIR = path.join(OUT_DIR, 'stills');
-const STEM_PATH = path.join(ROOT, 'stem-musik-sfx.wav');
+const STILLS_DIR = path.join(OUT_DIR, 'stills-final');
+const STEM_PATH = path.join(ROOT, 'stem-musik-sfx-final.wav');
 const VIDEO_PATH = path.join(ROOT, getOpt('--out=', 'hari-03-nasi-goreng-tektek.mp4'));
-const CONTACT_PATH = path.join(ROOT, 'contact-sheet.jpg');
+const CONTACT_PATH = path.join(ROOT, getOpt('--contact=', 'contact-sheet-final.jpg'));
 const TMP_DIR = path.join(ROOT, '.tmp-render');
 
 const DEFAULT_STILLS = [
   { name: '01_hook_frame0',      t: 0.00 },
   { name: '02_hook_follow',      t: 0.65 },
   { name: '03_hook_surge2',      t: 2.05 },
-  { name: '04_ots_gerobak',      t: 3.30 },
-  { name: '05_macro_bumbu',      t: 7.20 },
-  { name: '06_jet_burner_rise',  t: 10.75 },
-  { name: '07_jet_300c_peak',    t: 12.25 },
-  { name: '08_home_stove_wet',   t: 15.10 },
-  { name: '09_prep_nah',         t: 17.65 },
-  { name: '10_side_toss_arc',    t: 20.55 },
-  { name: '11_ecu_oil_mist',     t: 23.30 },
-  { name: '12_vacuum_pre_ign',   t: 24.94 },
-  { name: '13_hero_hitstop',     t: 25.04 },
-  { name: '14_hero_flame_halo',  t: 26.25 },
-  { name: '15_wok_hei_smoke',    t: 27.55 },
-  { name: '16_breakdown_mid',    t: 28.85 },
-  { name: '17_breakdown_all5',   t: 30.05 },
-  { name: '18_cta_api_bumbu',    t: 34.75 },
+  { name: '04_ots_gerobak',      t: 3.70 },
+  { name: '05_macro_bumbu',      t: 7.40 },
+  { name: '06_home_stove_wet',   t: 10.75 },
+  { name: '07_jet_burner_rise',  t: 13.80 },
+  { name: '08_jet_300c_peak',    t: 15.80 },
+  { name: '09_side_toss_mist',   t: 17.65 },
+  { name: '10_vacuum_pre_ign',   t: 18.47 },
+  { name: '11_hero_hitstop',     t: 18.56 },
+  { name: '12_hero_flame_slow',  t: 19.65 },
+  { name: '13_wok_hei_smoke',    t: 22.40 },
+  { name: '14_breakdown_mid',    t: 23.45 },
+  { name: '15_breakdown_all4',   t: 24.40 },
+  { name: '16_loop_cta_card',    t: 26.50 },
+  { name: '17_loop_surge_end',   t: 28.00 },
+  { name: '18_loop_last_frame',  t: 28.20 },
 ];
 
 function findBrowser() {
@@ -106,12 +106,12 @@ async function launchBrowser(exe, useSoftware) {
 }
 
 function buildContactSheet(videoPath, outPath) {
-  // Curated 4x4 sequential keyframe sheet extracted directly from the final MP4
+  // Curated 4x4 sequential keyframe sheet extracted directly from the final MP4 (28.23s Infinite Loop)
   const sheetTimes = [
-    0.00, 0.65, 2.05, 3.30,
-    7.20, 10.75, 12.25, 15.10,
-    17.65, 20.55, 23.30, 25.04,
-    26.25, 27.55, 29.10, 34.75,
+    0.00, 0.65, 2.05, 3.70,
+    7.40, 10.75, 13.80, 15.80,
+    17.65, 18.47, 18.56, 19.65,
+    22.40, 24.40, 26.50, 28.20,
   ];
   const sheetDir = path.join(TMP_DIR, 'sheet');
   fs.mkdirSync(sheetDir, { recursive: true });
@@ -240,31 +240,34 @@ async function main() {
       const mixPre = path.join(TMP_DIR, 'mixed_pre.wav');
       console.log(`Mixing VO (${voFull}) with sidechain-ducked stem (${STEM_PATH})...`);
       // Target VO prominence +6..+9 dB over ducked music bed (+7.4 dB measured), keeping Hero Ignition SFX punchy (~-14 dB)!
+      const totalFrames = cfg.video.totalFrames || Math.round(DURATION * FPS);
+      const exactDur = (totalFrames / FPS).toFixed(6);
       const fcMix =
-        `[0:a]volume=0.85[bed];` +
-        `[1:a]highpass=f=65,volume=1.08,asplit=2[vo][sc];` +
+        `[0:a]volume=0.82[bed];` +
+        `[1:a]highpass=f=65,volume=1.12,asplit=2[vo][sc];` +
         `[bed][sc]sidechaincompress=threshold=0.035:ratio=3.0:attack=12:release=170[duck];` +
-        `[duck][vo]amix=inputs=2:duration=first:normalize=0,apad,atrim=0:${DURATION.toFixed(4)}[aout]`;
+        `[duck][vo]amix=inputs=2:duration=first:normalize=0,apad=whole_dur=${exactDur},atrim=0:${exactDur},asetpts=PTS-STARTPTS[aout]`;
       const m1 = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', STEM_PATH, '-i', voFull, '-filter_complex', fcMix, '-map', '[aout]', '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', mixPre], { encoding: 'utf8' });
       if (m1.status !== 0) throw new Error(`VO mix failed: ${m1.stderr}`);
 
-      // Two-pass linear loudnorm targeting -14.0 LUFS, TP=-2.1 dBTP (leaves headroom so AAC <= -1.5 dBTP!)
-      const p1 = spawnSync('ffmpeg', ['-y', '-hide_banner', '-i', mixPre, '-af', 'loudnorm=I=-14.0:TP=-2.1:LRA=10:print_format=json', '-f', 'null', '-'], { encoding: 'utf8' });
-      let af = 'loudnorm=I=-14.0:TP=-2.1:LRA=10';
+      // Two-pass linear loudnorm targeting -14.0 LUFS, TP=-2.0 dBTP (leaves crisp headroom so AAC <= -1.5 dBTP!)
+      const p1 = spawnSync('ffmpeg', ['-y', '-hide_banner', '-i', mixPre, '-af', 'loudnorm=I=-14.0:TP=-2.0:LRA=10:print_format=json', '-f', 'null', '-'], { encoding: 'utf8' });
+      let af = 'loudnorm=I=-14.0:TP=-2.0:LRA=10';
       const mm = (p1.stderr || '').match(/\{[\s\S]*?"output_thresh"[\s\S]*?\}/);
       if (mm) {
         try {
           const st = JSON.parse(mm[0]);
-          af = `loudnorm=I=-14.0:TP=-2.1:LRA=10:measured_I=${st.input_i}:measured_TP=${st.input_tp}:measured_LRA=${st.input_lra}:measured_thresh=${st.input_thresh}:offset=${st.target_offset}:linear=true`;
+          af = `loudnorm=I=-14.0:TP=-2.0:LRA=10:measured_I=${st.input_i}:measured_TP=${st.input_tp}:measured_LRA=${st.input_lra}:measured_thresh=${st.input_thresh}:offset=${st.target_offset}:linear=true`;
         } catch {}
       }
-      const p2 = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', mixPre, '-af', af, '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', mixedWav], { encoding: 'utf8' });
+      const p2 = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', mixPre, '-af', `${af},apad=whole_dur=${exactDur},atrim=0:${exactDur}`, '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', mixedWav], { encoding: 'utf8' });
       if (p2.status !== 0) throw new Error(`Mixed loudnorm failed: ${p2.stderr}`);
       audioPath = mixedWav;
       console.log(`  mixed master: ${mixedWav}`);
     }
 
-    const totalFrames = Math.round(DURATION * FPS);
+    const totalFrames = cfg.video.totalFrames || Math.round(DURATION * FPS);
+    const exactDur = (totalFrames / FPS).toFixed(6);
     const ffArgs = [
       '-y', '-v', 'error',
       '-f', 'image2pipe',
@@ -272,16 +275,20 @@ async function main() {
       '-c:v', 'png',
       '-i', '-',
       '-i', audioPath,
+      '-frames:v', String(totalFrames),
+      '-t', exactDur,
+      '-af', `apad=whole_dur=${exactDur},atrim=0:${exactDur},asetpts=PTS-STARTPTS`,
       '-c:v', 'libx264',
       '-preset', 'medium',
-      '-crf', '17',
+      '-crf', '21',
+      '-maxrate', '7500k',
+      '-bufsize', '15000k',
       '-pix_fmt', 'yuv420p',
       '-r', String(FPS),
       '-c:a', 'aac',
-      '-b:a', '256k',
+      '-b:a', '192k',
       '-ar', '48000',
       '-ac', '2',
-      '-shortest',
       '-movflags', '+faststart',
       VIDEO_PATH,
     ];

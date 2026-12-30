@@ -147,21 +147,23 @@ const bdLabels = document.getElementById('bd-labels');
 const cardSingle = document.getElementById('card-single');
 const csLbl = document.getElementById('cs-lbl');
 const csVal = document.getElementById('cs-val');
+const csSub = document.getElementById('cs-sub');
 const csBar = document.getElementById('cs-bar');
 const csFill = document.getElementById('cs-fill');
 const cardApi = document.getElementById('card-api');
 const cardBumbu = document.getElementById('card-bumbu');
+const loopCtaEl = document.getElementById('loop-cta');
 const hud = document.getElementById('hud');
 
 const NS = 'http://www.w3.org/2000/svg';
 const bdLineEls = [];
 const bdDotEls = [];
 const bdLabEls = [];
-// Clean non-crossing elbow geometry: disc rim <= 490 -> gutter x=514 -> tail x=538 -> label left=552..884 <= 907!
-const BD_GUTTER = 502;
-const BD_END_X = 524;
-const BD_LAB_X = 538;
-const BD_LY = [530, 696, 862, 1028, 1194];
+// Clean non-crossing elbow geometry for 4 spacious mobile-readable layers (right edge <= 884px < 82%!)
+const BD_GUTTER = 486;
+const BD_END_X = 508;
+const BD_LAB_X = 520;
+const BD_LY = [575, 785, 995, 1205];
 
 function renderCaptionContent(el, tokens) {
   el.innerHTML = '';
@@ -287,6 +289,12 @@ async function init() {
       csLbl.textContent = hudPayload.label;
       csVal.textContent = hudPayload.val;
       csVal.style.color = hudPayload.accent;
+      if (hudPayload.sub) {
+        csSub.style.display = 'block';
+        csSub.textContent = hudPayload.sub;
+      } else {
+        csSub.style.display = 'none';
+      }
       if (hudPayload.bar != null) {
         csBar.style.display = 'block';
         csFill.style.width = `${Math.round(clamp(hudPayload.bar, 0.05, 1) * 100)}%`;
@@ -295,8 +303,18 @@ async function init() {
       }
       cardApi.style.display = 'none';
       cardBumbu.style.display = 'none';
+      loopCtaEl.style.display = 'none';
+    } else if (hudPayload.mode === 'loopcta') {
+      cardSingle.style.display = 'none';
+      cardApi.style.display = 'none';
+      cardBumbu.style.display = 'none';
+      const op = hudPayload.op;
+      loopCtaEl.style.display = op > 0.02 ? 'block' : 'none';
+      loopCtaEl.style.opacity = op.toFixed(3);
+      loopCtaEl.style.transform = `translateY(${((1 - op) * -14).toFixed(1)}px) scale(${(0.95 + 0.05 * op).toFixed(3)})`;
     } else if (hudPayload.mode === 'cta') {
       cardSingle.style.display = 'none';
+      loopCtaEl.style.display = 'none';
       cardApi.style.display = hudPayload.apiOp > 0.02 ? 'block' : 'none';
       cardBumbu.style.display = hudPayload.bumbuOp > 0.02 ? 'block' : 'none';
       cardApi.style.opacity = hudPayload.apiOp.toFixed(3);
@@ -307,6 +325,7 @@ async function init() {
       cardSingle.style.display = 'none';
       cardApi.style.display = 'none';
       cardBumbu.style.display = 'none';
+      loopCtaEl.style.display = 'none';
     }
 
     // Update Breakdown orthogonal gutter-routed leader lines (ZERO text crossing!)
@@ -368,10 +387,11 @@ async function init() {
   };
 
   await Promise.all([
-    document.fonts.load('800 62px Cap'),
+    document.fonts.load('800 58px Cap'),
+    document.fonts.load('800 34px Cap'),
     document.fonts.load('700 22px Cap'),
-    document.fonts.load('500 24px JB'),
-    document.fonts.load('700 30px Inter'),
+    document.fonts.load('500 25px JB'),
+    document.fonts.load('700 36px Inter'),
   ]);
   await document.fonts.ready;
 

@@ -25,13 +25,13 @@ Dokumen ini adalah **standar wajib** untuk setiap konten video pendek (YouTube S
 3. **Kepadatan Naskah & Tempo Bicara (Bahasa Indonesia Shorts):**
    - Target kepadatan lisan: **2,6 – 3,4 kata per detik** (untuk durasi 20–25 detik: sekitar **55–80 kata**, bukan <40 kata yang terasa lambat).
    - Buang kata pengisi yang tidak menambah ketegangan atau informasi.
-4. **Ending Pemicu Interaksi atau Seamless Loop (Anti Dead-Tail):**
-   - **DILARANG** menutup video dengan kalimat pasif yang mematikan obrolan (seperti *"jangan coba di rumah"* sebagai klimaks terakhir) lalu menahan gambar beku `>0,4 detik`.
+4. **Ending Infinite Loop Wajib + Visual CTA Card (Anti Dead-Tail):**
+   - **DILARANG** menutup video dengan kalimat pasif yang mematikan obrolan (seperti *"jangan coba di rumah"* sebagai klimaks terakhir) atau menahan gambar beku `>0,20 detik`.
    - Jika butuh disclaimer keselamatan, tampilkan sebagai **mikro-teks halus di sudut aman**, bukan punchline utama.
-   - Akhir video wajib menggunakan salah satu dari dua pola:
-     - **Debate / Challenge CTA:** Pertanyaan pemicu komentar alami (contoh: *"Kalau panahnya diganti busur compound baja, menurutmu wajan ini kuat atau pecah?"*), **ATAU**
-     - **Seamless Audio-Visual Loop:** Kalimat akhir menyambung langsung secara gramatikal dan visual kembali ke Frame 0.
-   - **Batas keras dead-tail:** Video wajib selesai maksimal **0,25 – 0,35 detik** setelah suku kata terakhir VO berakhir.
+   - **Standar Resmi Channel — 100% True Infinite Loop:**
+     - **Audio/Naskah (Beat 5 — Loop):** Kalimat akhir Beat 5 **WAJIB** menyambung 100% gramatikal dan prosodik langsung kembali ke kata pertama Beat 1 (`akhir Beat 5 + awal Beat 1` membentuk satu kalimat utuh tanpa tanda berhenti mati `.`, `!`, `?` di ujung).
+     - **Pemicu Interaksi (Visual CTA Card + Pinned Comment):** Pertanyaan pemicu komentar tidak diucapkan lisan agar arus loop tidak putus, melainkan ditampilkan sebagai **Visual CTA Card halus di 2–3 detik terakhir** (dalam safe-area, wajib tuntas *fade-out* `≥ 0,18 detik` sebelum titik sambung akhir) dan diperkuat lewat **Pinned Comment**.
+   - **Batas keras *seam silence* Infinite Loop:** Total jeda senyap melintasi sambungan (`tail akhir + lead awal`) wajib **`≤ 0,06 detik` (`60 ms`)** — rekomendasi baku `lead = 0,02 dtk` dan `tail = 0,03–0,04 dtk` dengan *zero-crossing micro-fade* `6–8 ms`.
 
 ---
 
@@ -81,6 +81,10 @@ Setiap pelanggaran di bagian ini adalah **HARD REJECT** — video wajib diperbai
    - **Anti Empty-Void:** Bahkan untuk gaya studio biru bersih, wajib ada referensi ruang & kedalaman (garis horizon halus, permukaan lantai studio/meja uji/bayangan kontak halus, atau prop latar minimalis dengan *depth of field*).
    - **Anti Edge-Crop Canggung:** Dilarang memotong setengah kepala/tubuh karakter utama di tepi layar kecuali secara sadar didesain sebagai *foreground OTS silhouette*. Dilarang membiarkan potongan kaki tripod/pedestal menyembul canggung di tepi bawah frame.
    - **Uji Siluet Layar HP:** Setiap gestur penting (jempol, ketukan jari, pegangan gagang) harus terbaca jelas pada pratinjau lebar **180 px**. Tangan wajib menggenggam gagang dengan presisi tanpa menembus mesh atau melayang.
+6. **Kontrak Visual *Kinetic Infinite Loop* (`Frame N-1 → Frame 0`):**
+   - Setiap episode wajib menetapkan salah satu dari 3 pola **Kinetic Loop Matrix** sesuai fisika topiknya: **Spatial Return** (kamera kembali ke koordinat awal), **Motion Match-Cut** (gerak cepat/whip menyambung aksi awal), atau **Diegetic Cycle** (siklus objek/reset alami).
+   - **`Frame N-1` (`t = DURATION - 1/FPS`) WAJIB berposisi 1 frame sebelum `Frame 0`** dengan arah & kecepatan gerak (`v ≠ 0`), pencahayaan, dan palet atmosfer yang menyambung — **DILARANG** berhenti statis (`v = 0`) di ujung lalu meloncat ke Frame 0.
+   - **Caption & Visual CTA Handoff:** Seluruh elemen overlay akhir (caption penutup & Visual CTA Card) wajib selesai *fade-out* minimal **`0,18 detik`** sebelum batas akhir video agar `Frame 0` bersih tanpa kedipan (*flicker*).
 
 ---
 
@@ -106,6 +110,7 @@ Karena pipeline `short-studio` memakai karakter prosedural Three.js, optimalkan 
    - Hindari intonasi datar seperti baca buku/kuis. VO wajib memiliki **kurva energi dramatis**: Hook tegas & penasaran → Twist turun sedikit/konspiratif dengan penekanan kata kunci → Reaksi aksi energik → Penutup tajam/mengundang respons.
    - **Audit Artikulasi Kata Kunci (Wajib via Whisper/ASR):** Transkripsi otomatis dari VO final wajib mengenali **100% kata benda & kata kerja kunci** dengan benar (contoh: jika `"panah"` terbaca `"panas"`, wajib re-take / perbaiki pelafalan / ganti voice take).
    - **Anti Jeda Potongan Mekanis:** Hindari menyisipkan keheningan mati (`>0,45 detik`) di tengah satu kalimat bersambung. Jika butuh ruang untuk SFX benturan, jembatan suara (riser / napas / ambience / *vacuum drop*) harus menyatu alami.
+   - **Ghost-Head Prosody Splice (Wajib untuk VO Infinite Loop):** Saat mensintesis/merekam bagian akhir VO (`Part B`), bacakan **`Part B + frasa awal Beat 1`** secara bersambung agar intonasi kata terakhir Beat 5 menggantung alami (anti *falling cadence*), lalu potong presisi via Whisper/RMS tepat sebelum onset kata pertama Beat 1 hingga total *seam silence* `tail + lead ≤ 0,06 detik`.
 2. **Sound Design Sinematik (Anti Bunyi Beep 8-Bit):**
    - **Pre-Impact Vacuum Beat:** Turunkan musik & whoosh secara tajam selama **`80–120 ms` tepat sebelum benturan utama** agar suara benturan terasa 3× lebih menggelegar.
    - **Aturan 3 Lapisan Foley:** Setiap SFX utama (ketukan besi, benturan wajan, robekan kaleng) tidak boleh hanya 2–3 gelombang sinus polos. Wajib memiliki 3 lapisan (sangat dianjurkan menggunakan **sample foley WAV nyata** + lapisan sintesis):
@@ -116,6 +121,7 @@ Karena pipeline `short-studio` memakai karakter prosedural Three.js, optimalkan 
 3. **Musik Latar & Standar Loudness:**
    - Musik latar wajib mengikuti **busur ketegangan narasi** (pulse ringan → riser menuju klimaks → drop hening pra-benturan → resolusi singkat), bukan pola loop monoton.
    - Target mastering akhir: **`-14 LUFS` integrated** (±1 LU), **True Peak `≤ -1,0 dBTP`**, dialog VO menonjol **`+6 s.d. +9 dB`** di atas musik yang di-*duck*.
+   - **Circular Wrap-Around Audio & Frame-Locked Duration (Wajib Infinite Loop):** Buntut reverb, drone, dan ambience musik melampaui `t = DURATION` wajib dilipat (*wrap-around* / *circular add*) kembali ke `t = 0` dengan crossfade halus agar nol bunyi *click/pop* dan nol patahan ritme. Durasi akhir stream audio wajib dikunci presisi sama dengan durasi frame video (`TOTAL_FRAMES / FPS`) agar bebas *AAC priming hiccup* di YouTube Shorts/Reels.
 
 ---
 
@@ -136,23 +142,25 @@ Karena pipeline `short-studio` memakai karakter prosedural Three.js, optimalkan 
 Sebelum menyatakan video final selesai, agen & kreator **WAJIB** menjalankan kedua lapisan berikut:
 
 ### Lapisan A — QA Teknis Otomatis
-- Safe-area caption 100% PASS pada seluruh beat.
+- Safe-area caption & Visual CTA Card 100% PASS pada seluruh beat.
+- Validasi naskah otomatis: `node scripts/lint-vo.mjs docs/SCRIPT-VO-14-HARI.md` wajib exit `0` (kontrak 100% Infinite Loop lulus).
 - Spesifikasi MP4: `1080×1920`, `60 fps` (atau `30 fps` terkunci), `yuv420p`, `faststart`, audio `48 kHz` stereo AAC, integrated loudness sekitar `-14 LUFS`, `max_volume ≤ -1.0 dB`, `0` error decode `ffmpeg`.
 - Audit transkripsi Whisper pada audio final: `100%` kata kunci terdengar & terbaca benar.
+- **Loop Seam Gate Otomatis:** Jalankan `node scripts/loop-seam-qa.mjs <video.mp4>` untuk menghasilkan klip uji `qa/loop_seam_test.mp4` (`2,5 dtk terakhir + 2,5 dtk pertama` diulang `2×`) dan verifikasi durasi audio–video terkunci (`|Δt| ≤ 0,04 s`), *seam silence* `≤ 60 ms`, bebas *click/pop* audio, serta kontinuitas visual `Frame N-1 → Frame 0`.
 
 ### Lapisan B — Audit Gerak & Filmmaking (WAJIB INSPEKSI VIDEO, BUKAN STILLS SAJA!)
-**DILARANG** menyimpulkan video lolos hanya dari PNG stills statis. Wajib inspeksi video MP4 hasil render secara **berurutan dalam gerak** (`≥ 2,5 fps` sepanjang durasi + `≥ 6 fps` pada setiap segmen benturan & transisi), lalu nilai memakai **Scorecard 8 Poin**:
+**DILARANG** menyimpulkan video lolos hanya dari PNG stills statis. Wajib inspeksi video MP4 hasil render secara **berurutan dalam gerak** (`≥ 2,5 fps` sepanjang durasi + `≥ 6 fps` pada setiap segmen benturan & transisi) **ditambah inspeksi langsung klip `qa/loop_seam_test.mp4`**, lalu nilai memakai **Scorecard 8 Poin**:
 
 | No | Dimensi Audit | Kriteria Lulus Minimal (`≥ 8/10`) |
 |---|---|---|
 | 1 | **Hook (0–2 dtk)** | Frame 0 langsung bergerak/tegang; pertanyaan/konflik bikin stop scrolling |
 | 2 | **Nilai & Twist Naskah** | Ada 1 fakta/angka/twist tak terduga (lolos uji Anti-"Captain Obvious") |
-| 3 | **Ritme & Pacing** | Zero dead-air >1,5 dtk; zero dip-to-black lambat; dead-tail akhir ≤0,35 dtk |
+| 3 | **Ritme & Pacing** | Zero dead-air >1,5 dtk; zero dip-to-black lambat; seam silence ≤0,06 dtk |
 | 4 | **Fisika & Kontinuitas** | Panah menempel di tali; pantulan berotasi di CoM + gravitasi wajar; tembus realistis |
 | 5 | **Variasi Kamera & Dunia** | Minimal 4 skala shot/sudut berbeda; ada follow-cam/ECU; dunia terasa berdimensi |
 | 6 | **Hidupnya Karakter & Prop** | Ada kedip, antisipasi, follow-through; tidak ada close-up kaku pada rig kapsul |
-| 7 | **Audio, VO & Foley** | VO dinamis & artikulasi 100% jelas; ada vacuum beat pra-benturan; SFX 3 lapis realistis |
-| 8 | **Caption & Ending/Loop** | Sync kata `±0,06 dtk`, kata kunci di-highlight warna, penutup memicu komentar/rewatch |
+| 7 | **Audio, VO & Foley** | VO dinamis & artikulasi 100% jelas; ada vacuum beat pra-benturan; SFX 3 lapis realistis; circular wrap-around tanpa klik |
+| 8 | **Caption, Visual CTA & Infinite Loop** | Sync kata `±0,06 dtk`, kata kunci di-highlight warna, Visual CTA Card halus di 2–3 dtk akhir, sambungan `loop_seam_test.mp4` mulus tak terdeteksi |
 
 - **Syarat Layak Tayang:** Rata-rata skor **≥ 8,0 / 10**, tidak ada satu pun dimensi `< 7/10`, dan **NOL pelanggaran Hard Reject**.
 - Jika masih ada pelanggaran Hard Reject atau skor `< 8,0`, perbaiki sumber masalahnya terlebih dahulu sebelum menyerahkan output final.

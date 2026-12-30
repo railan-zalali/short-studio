@@ -1,4 +1,8 @@
-// Deterministic shot choreography & physics evaluator for Hari 5 (32.200s @ 30fps, zero nondeterminism).
+// Deterministic shot choreography & physics evaluator for Hari 5 v3 (28.300s = 849 frames @ 30fps).
+// Upgraded:
+//   - True Diegetic Cycle Infinite Loop (Frame 848 -> Frame 0 continuous velocity, pose, screen & motes!)
+//   - Non-stalling camera drift across ALL beats (zero slowdowns before cuts!)
+//   - Visual CTA Card (24.48 -> 28.08s, fades out 0.22s before seam!)
 import * as THREE from 'three';
 
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -12,6 +16,11 @@ export const easeInOut = (u) => {
   const c = clamp(u);
   return c < 0.5 ? 2 * c * c : 1 - Math.pow(-2 * c + 2, 2) / 2;
 };
+// Keeps >=72% of average velocity at beat boundaries so camera NEVER stalls before cuts!
+export const drift = (u) => {
+  const c = clamp(u);
+  return 0.72 * c + 0.28 * easeInOut(c);
+};
 export const easeOutBack = (u) => {
   const c = clamp(u);
   const c1 = 1.70158;
@@ -19,11 +28,17 @@ export const easeOutBack = (u) => {
   return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
 };
 
+const DURATION = 28.3;
+const TAU = Math.PI * 2;
+const HOOK_SLAM_T = 1.56;
+const HERO_HIT_T = 19.225;
+const VAC_START_T = 19.12;
+
 const _v = new THREE.Vector3();
 const _t = new THREE.Vector3();
 
-// Whip transition pulse (kinetic bright-cyan wash <= 0.14s, ZERO dip-to-black!)
-const WHIP_CENTERS = [3.52, 6.48, 11.20, 15.68, 27.68];
+// Whip transition pulse (varied kinetic washes <= 0.11s, ZERO dip-to-black, ZERO whip across loop seam!)
+const WHIP_CENTERS = [2.58, 7.22, 12.60, 16.92, 24.30];
 export function getWhipAmount(t) {
   let w = 0;
   for (const c of WHIP_CENTERS) {
@@ -33,21 +48,40 @@ export function getWhipAmount(t) {
   return w;
 }
 
-// Crisp flash right on 80% Hook Slam (2.54s) & Hero Dendrite Hitstop (21.29s)!
+// Crisp flash right on 80% Hook Slam (1.56s) & Hero Dendrite Hitstop (19.225s)!
 export function getImpactFlash(t) {
   let f = 0;
-  if (t >= 2.52 && t <= 2.74) f = Math.max(f, (1 - (t - 2.52) / 0.22) ** 2 * 0.48);
-  if (t >= 21.29 && t <= 21.56) f = Math.max(f, (1 - (t - 21.29) / 0.27) ** 2 * 0.72);
+  if (t >= HOOK_SLAM_T - 0.02 && t <= HOOK_SLAM_T + 0.20) {
+    f = Math.max(f, (1 - (t - (HOOK_SLAM_T - 0.02)) / 0.22) ** 2 * 0.48);
+  }
+  if (t >= HERO_HIT_T && t <= HERO_HIT_T + 0.27) {
+    f = Math.max(f, (1 - (t - HERO_HIT_T) / 0.27) ** 2 * 0.72);
+  }
   return f;
 }
+
+// Exact Frame-0 Hero Phone & Camera velocity vector for seamless Diegetic Cycle Infinite Loop!
+const F0_CAM_X = -0.35;
+const F0_CAM_Y = 0.50;
+const F0_CAM_Z = 14.00;
+const F0_VX = 0.28;
+const F0_VY = -0.14;
+const F0_VZ = -0.78;
+const F0_ROT_Y = 0.20;
+const F0_ROT_X = -0.05;
+const F0_VRY = -0.105;
+const F0_VRX = 0.024;
+const RING_SPEED_TURBO = 2.35;
 
 export function evaluateScene(t, state) {
   const { camera, heroPhone, cellStack, ctaPhones, motes, stage, lights, bgColor, fog } = state;
 
-  // Ambient drifting motes (always alive)
+  // Periodic ambient drifting motes (EXACT position & velocity match across t=DURATION -> t=0!)
   motes.items.forEach((it) => {
-    it.m.position.x = it.bx + Math.sin(t * it.spd + it.ph) * 0.35;
-    it.m.position.y = it.by + Math.cos(t * it.spd * 0.8 + it.ph) * 0.42;
+    const k = it.k || 2;
+    const ang = (t * k * TAU) / DURATION + it.ph;
+    it.m.position.x = it.bx + Math.sin(ang) * 0.35;
+    it.m.position.y = it.by + Math.cos(ang) * 0.42;
   });
 
   // Defaults for DOM layers
@@ -72,13 +106,11 @@ export function evaluateScene(t, state) {
     microNote: 0,
   };
 
-  // Visibility defaults
   heroPhone.root.visible = false;
   cellStack.root.visible = false;
   ctaPhones.group.visible = false;
   stage.visible = true;
 
-  // Studio background defaults (rich bright-enough sapphire slate, NEVER crushed black!)
   bgColor.setHex(0x1f3047);
   fog.color.setHex(0x1f3047);
   lights.key.color.setHex(0xfff5e4);
@@ -87,15 +119,15 @@ export function evaluateScene(t, state) {
   lights.rim.intensity = 1.4;
   lights.hemi.intensity = 1.2;
 
-  // Reset phone defaults
-  heroPhone.root.position.set(0, -0.35, 0);
+  heroPhone.root.position.set(0, 0.72, 0);
   heroPhone.root.rotation.set(0, 0, 0);
+  heroPhone.root.scale.set(1, 1, 1);
   heroPhone.backCover.position.set(0, 0, -0.275);
   heroPhone.backCover.rotation.set(0, 0, 0);
   heroPhone.pouch.position.set(0, -0.58, -0.195);
   heroPhone.slamRing.material.opacity = 0;
+  heroPhone.sparks.forEach((sp) => (sp.mat.opacity = 0));
 
-  // Reset cell stack defaults
   cellStack.root.position.set(0, 0, 0);
   cellStack.root.scale.set(1, 1, 1);
   cellStack.cathodeGroup.position.set(2.35, -0.18, 0);
@@ -108,19 +140,21 @@ export function evaluateScene(t, state) {
   cellStack.dendriteGroup.scale.set(1, 1, 1);
   cellStack.arcLines.forEach((a) => (a.mat.opacity = 0));
 
+  // Periodic gentle phone bob (matches t=0 and t=28.300 identically!)
+  const bobY = Math.sin((t * 4 * TAU) / DURATION) * 0.04;
+
   // =========================================================================
-  // SHOT 1: 0.00 - 3.52s — Macro HUD Surge (Frame 0 In Medias Res -> 80% Wall Slam!)
+  // SHOT 1: 0.00 - 2.58s — Macro HUD Surge (Frame 0 In Medias Res -> 80% SLAM on "lemot"!)
   // =========================================================================
-  if (t < 3.52) {
+  if (t < 2.58) {
     ui.shotId = 's1_hud_surge';
     heroPhone.root.visible = true;
 
-    const u = t / 3.52;
-    const hit80 = t >= 2.54;
-
-    // Fast charging counter rockets 38% -> 80% by t=2.50s, then stalls hard at 80%!
-    const pct = hit80 ? 80 + smooth(2.54, 3.52, t) * 0.6 : lerp(38, 80, easeOutCubic(t / 2.50));
-    const watts = hit80 ? Math.round(lerp(65, 18, smooth(2.54, 3.10, t))) : 65;
+    const hit80 = t >= HOOK_SLAM_T;
+    const pct = hit80
+      ? 80 + smooth(HOOK_SLAM_T, 2.58, t) * 0.7
+      : lerp(38, 80, Math.min(1, t / (HOOK_SLAM_T - 0.03)));
+    const watts = hit80 ? Math.round(lerp(65, 18, smooth(HOOK_SLAM_T, 2.15, t))) : 65;
 
     heroPhone.screenCtrl.update({
       pct,
@@ -131,135 +165,121 @@ export function evaluateScene(t, state) {
       subLabel: hit80 ? 'TEGANGAN 4,35 V TERKUNCI' : 'MODE CC · ARUS PENUH',
     });
 
-    // Camera pulled back cleanly so full phone + braided USB-C cable sit cleanly ABOVE caption band!
-    const shake = hit80 ? Math.exp(-(t - 2.54) * 18) * Math.sin((t - 2.54) * 90) * 0.12 : 0;
-    const camZ = lerp(14.0, 12.6, easeInOut(u));
-    const camX = lerp(-0.35, 0.30, easeInOut(u)) + shake;
-    const camY = lerp(0.50, 0.15, easeInOut(u)) + shake * 0.5;
+    // Constant nonzero camera velocity starting cleanly at F0!
+    const shake = hit80 ? Math.exp(-(t - HOOK_SLAM_T) * 18) * Math.sin((t - HOOK_SLAM_T) * 90) * 0.12 : 0;
     camera.fov = 38;
     camera.updateProjectionMatrix();
-    camera.position.set(camX, camY, camZ);
+    camera.position.set(
+      F0_CAM_X + F0_VX * t + shake,
+      F0_CAM_Y + F0_VY * t + shake * 0.5,
+      F0_CAM_Z + F0_VZ * t
+    );
     camera.lookAt(0.28, -0.58, 0);
 
-    // Subtle heroic phone angle + slam bounce when hitting 80% wall (raised so caption clears bezel!)
-    const bounce = hit80 ? Math.exp(-(t - 2.54) * 14) * Math.sin((t - 2.54) * 42) * 0.08 : 0;
-    heroPhone.root.rotation.y = lerp(0.20, -0.05, easeInOut(u)) + bounce;
-    heroPhone.root.rotation.x = lerp(-0.05, 0.02, easeInOut(u));
-    heroPhone.root.position.y = 0.72 + Math.sin(t * 2.2) * 0.04;
+    const bounce = hit80 ? Math.exp(-(t - HOOK_SLAM_T) * 14) * Math.sin((t - HOOK_SLAM_T) * 42) * 0.08 : 0;
+    heroPhone.root.rotation.y = F0_ROT_Y + F0_VRY * t + bounce;
+    heroPhone.root.rotation.x = F0_ROT_X + F0_VRX * t;
+    heroPhone.root.position.y = 0.72 + bobY;
 
     // Animated turbo pulse rings racing UP the braided USB-C cable into the phone!
-    const ringSpeed = hit80 ? 0.35 : 2.35;
+    const ringSpeed = hit80 ? 0.35 : RING_SPEED_TURBO;
     heroPhone.plugCollar.material.color.setHex(hit80 ? 0xff4b4b : 0x38e8ff);
     heroPhone.plugCollar.material.emissive.setHex(hit80 ? 0xcc2020 : 0x16a8cc);
     heroPhone.pulseRings.forEach((r) => {
-      // travel from curve u=1 (source) -> u=0 (phone port)
-      const prog = 1 - ((r.phase + t * ringSpeed) % 1);
+      const pRaw = hit80
+        ? (r.phase + HOOK_SLAM_T * RING_SPEED_TURBO + (t - HOOK_SLAM_T) * ringSpeed) % 1
+        : (r.phase + t * RING_SPEED_TURBO) % 1;
+      const prog = 1 - pRaw;
       heroPhone.cordCurve.getPointAt(prog, _v);
       heroPhone.cordCurve.getTangentAt(prog, _t);
       r.mesh.position.copy(_v);
       r.mesh.lookAt(_v.x + _t.x, _v.y + _t.y, _v.z + _t.z);
       r.mat.color.setHex(hit80 ? 0xff6262 : 0x38e8ff);
-      r.mat.opacity = 0.85 * Math.sin(prog * Math.PI);
+      r.mat.opacity = 0.88 * Math.sin(prog * Math.PI);
     });
 
-    // Slam shock ring + deflection sparks right at 80% (2.54s)
     if (hit80) {
-      const sAge = (t - 2.54) / 0.65;
+      const sAge = (t - HOOK_SLAM_T) / 0.65;
       if (sAge >= 0 && sAge <= 1) {
         const sc = 0.35 + easeOutCubic(sAge) * 1.95;
         heroPhone.slamRing.scale.set(sc, sc, 1);
-        heroPhone.slamRing.material.opacity = (1 - sAge) * 0.88;
+        heroPhone.slamRing.material.opacity = (1 - sAge) * 0.90;
       }
       heroPhone.sparks.forEach((sp, i) => {
-        const sa = clamp((t - 2.54) / 0.55);
-        const dist = sa * sp.spd * 0.9;
+        const sa = clamp((t - HOOK_SLAM_T) / 0.55);
+        const dist = sa * sp.spd * 0.92;
         sp.mesh.position.set(Math.cos(sp.ang) * dist, Math.sin(sp.ang) * dist, sp.zOff * sa);
         sp.mat.opacity = (1 - sa) * (i % 2 ? 0.95 : 0.72);
       });
-    } else {
-      heroPhone.sparks.forEach((sp) => (sp.mat.opacity = 0));
     }
-
-    // Don't double-stack hookChip on top of phone's own glowing screen pill!
-    ui.hookChip = 0;
-    ui.hookWarn = hit80;
-    ui.hookText = hit80 ? '80% · REM ARUS AKTIF' : 'FAST CHARGE · CC MODE';
   }
 
   // =========================================================================
-  // SHOT 2: 3.52 - 6.48s — Ported /graph CC-CV Power & Voltage Curve Insert!
+  // SHOT 2: 2.58 - 7.22s — Ported /graph CC-CV Power & Voltage Curve Insert!
   // =========================================================================
-  else if (t < 6.48) {
+  else if (t < 7.22) {
     ui.shotId = 's2_graph_cccv';
     ui.graphAlpha = 1;
-    ui.graphLocalT = t - 3.52;
-    // Keep lightweight bg scene softly visible behind translucent overlay if needed
+    ui.graphLocalT = t - 2.58;
     camera.position.set(0, 0, 12);
     camera.lookAt(0, 0, 0);
   }
 
   // =========================================================================
-  // SHOT 3: 6.48 - 11.20s — Diegetic Laser Slice Phone -> Exploded Battery Cell Breakdown!
+  // SHOT 3: 7.22 - 12.60s — Diegetic Laser Slice Phone -> Exploded Battery Cell Breakdown!
   // =========================================================================
-  else if (t < 11.20) {
+  else if (t < 12.60) {
     ui.shotId = 's3_slice_breakdown';
-    const lt = t - 6.48; // 0..4.72s
+    const lt = t - 7.22; // 0..5.38s
 
-    if (lt < 2.25) {
-      // Phase A: 3/4 phone faces rear to camera; back cover slides SIDEWAYS left (never blocking lens!)
-      // exposing crisp silver Li-ion pouch cell (4.500 mAh) & emerald BMS IC PCB!
+    if (lt < 2.00) {
+      // Phase A: 3/4 rear teardown — continuous dolly push-in (NO slowdown!)
       heroPhone.root.visible = true;
       heroPhone.cableGroup.visible = true;
       heroPhone.pulseRings.forEach((r) => (r.mat.opacity = 0.45));
 
-      const lift = smooth(0.22, 1.15, lt);
-      const turn = easeInOut(clamp(lt / 0.72));
-      heroPhone.root.rotation.y = lerp(2.75, 3.06, turn) + Math.sin(lt * 1.4) * 0.04;
-      heroPhone.root.rotation.x = lerp(0.14, 0.04, turn);
-      heroPhone.root.position.set(lerp(0.10, 0.35, lift), 0.78, 0);
+      const lift = smooth(0.18, 1.10, lt);
+      const d = drift(lt / 2.00);
+      heroPhone.root.rotation.y = lerp(2.72, 3.08, d);
+      heroPhone.root.rotation.x = lerp(0.14, 0.03, d);
+      heroPhone.root.position.set(lerp(0.08, 0.36, lift), 0.78, 0);
 
-      // In phone local space (rotated ~PI around Y), local +X = world -X (LEFT), local -Z = world +Z (toward cam)
       heroPhone.backCover.position.set(lift * 2.15, lift * 0.22, -0.275 - lift * 0.42);
       heroPhone.backCover.rotation.y = lift * 0.35;
-
-      // Glowing BMS LED pulse
       heroPhone.bmsLed.scale.setScalar(1.0 + Math.sin(t * 14) * 0.28);
 
       camera.fov = 38;
       camera.updateProjectionMatrix();
-      camera.position.set(lerp(2.2, 0.90, turn), 0.65, lerp(14.8, 13.4, smooth(0.2, 2.0, lt)));
-      camera.lookAt(0.18, -0.25, 0);
+      camera.position.set(lerp(2.25, 0.65, d), lerp(0.75, 0.48, d), lerp(14.9, 13.0, d));
+      camera.lookAt(0.18, -0.22, 0);
 
-      // Subtle glowing cyan laser line appears at end of phase A
-      if (lt > 1.78) {
+      if (lt > 1.56) {
         cellStack.root.visible = true;
-        cellStack.root.scale.setScalar(smooth(1.78, 2.25, lt) * 0.36);
+        cellStack.root.scale.setScalar(smooth(1.56, 2.00, lt) * 0.38);
         cellStack.root.position.set(-1.35, -0.05, 0.45);
       }
     } else {
-      // Phase B: Unrolled 4-Layer Battery Cell Stack cleanly in LEFT HALF with /breakdown Right-Column Labels (R<=84%)!
+      // Phase B: Exploded 4-Layer Stack with bold continuous push-in & orbital sweep (ZERO stall!)
       cellStack.root.visible = true;
-      const bt = lt - 2.25; // 0..2.47s
-      const exp = easeOutBack(clamp(bt / 0.78));
+      const bt = lt - 2.00; // 0..3.38s
+      const bd = bt / 3.38;
+      const exp = easeOutBack(clamp(bt / 0.72));
 
-      cellStack.root.position.set(-0.98, 0.45, 0.0);
-      cellStack.root.scale.setScalar(lerp(0.45, 0.43, smooth(0, 0.8, bt)));
-      cellStack.root.rotation.y = lerp(-0.22, -0.14, smooth(0, 2.4, bt));
-      cellStack.root.rotation.x = 0.14;
+      cellStack.root.position.set(lerp(-1.12, -0.92, bd), 0.42, 0.0);
+      cellStack.root.scale.setScalar(lerp(0.40, 0.47, bd));
+      cellStack.root.rotation.y = lerp(-0.34, 0.02, bd);
+      cellStack.root.rotation.x = lerp(0.18, 0.06, bd);
 
-      // Explode layers smoothly along X so every component reads crystal clear!
       cellStack.cathodeGroup.position.x = lerp(1.5, 2.42, exp);
       cellStack.sepGroup.position.x = lerp(0.15, 0.26, exp);
       cellStack.anodeGroup.position.x = lerp(-1.25, -2.02, exp);
       cellStack.bmsBar.position.y = lerp(1.85, 2.66, exp);
 
-      // Laser cut plane sweeps cleanly across once during entry
       if (bt < 0.75) {
         cellStack.laserPlane.position.x = lerp(-3.0, 3.2, bt / 0.75);
         cellStack.laserPlane.material.opacity = Math.sin((bt / 0.75) * Math.PI) * 0.78;
       }
 
-      // Gently display ~45% parked ions inside graphite shelves
       cellStack.parkedIons.forEach((p, idx) => {
         p.mesh.visible = idx % 2 === 0;
         p.mat.color.setHex(0xffd147);
@@ -267,43 +287,41 @@ export function evaluateScene(t, state) {
         p.mat.emissiveIntensity = 0.78;
       });
       cellStack.freeIons.forEach((fi, i) => {
-        const u = (fi.phase + t * fi.spd * 0.45) % 1;
+        const u = (fi.phase + t * fi.spd * 0.65) % 1;
         fi.mesh.position.set(lerp(1.9, -1.35, u), fi.y, fi.z);
-        fi.mesh.visible = i < 16;
+        fi.mesh.visible = i < 18;
       });
 
-      camera.fov = 38;
+      camera.fov = lerp(39, 35, bd);
       camera.updateProjectionMatrix();
-      camera.position.set(0.15, 0.72, 14.8);
-      camera.lookAt(0.22, -0.05, 0);
+      camera.position.set(lerp(0.95, -0.55, bd), lerp(1.35, 0.22, bd), lerp(15.6, 11.9, bd));
+      camera.lookAt(lerp(0.35, 0.05, bd), -0.05, 0);
 
-      ui.bdAlpha = smooth(0.05, 0.35, bt);
+      ui.bdAlpha = smooth(0.05, 0.34, bt);
       ui.bdLeadT = bt;
-      ui.microNote = ui.bdAlpha * 0.85;
+      ui.microNote = ui.bdAlpha * 0.90;
     }
   }
 
   // =========================================================================
-  // SHOT 4: 11.20 - 15.68s — 3/4 High-Diagonal Follow-Cam tracking Li+ ions into open graphite!
+  // SHOT 4: 12.60 - 16.92s — 3/4 High-Diagonal Sweeping Follow-Cam (Li+ free flow!)
   // =========================================================================
-  else if (t < 15.68) {
+  else if (t < 16.92) {
     ui.shotId = 's4_ion_flow';
-    const lt = t - 11.20; // 0..4.48s
+    const lt = t - 12.60; // 0..4.32s
     cellStack.root.visible = true;
 
-    // Sweeping 3/4 elevated diagonal -> lower side angle (distinct from Shot 3 flat diagram & Shot 5 low macro!)
-    const glide = easeInOut(lt / 4.48);
-    cellStack.root.rotation.set(lerp(0.14, 0.06, glide), lerp(-0.34, -0.10, glide), 0);
+    const glide = drift(lt / 4.32);
+    cellStack.root.rotation.set(lerp(0.14, 0.05, glide), lerp(-0.34, -0.06, glide), 0);
     camera.fov = 38;
     camera.updateProjectionMatrix();
     camera.position.set(
-      lerp(2.85, -0.55, glide),
-      lerp(1.95, 0.18, glide),
-      lerp(10.8, 8.9, glide)
+      lerp(2.90, -0.68, glide),
+      lerp(2.00, 0.14, glide),
+      lerp(11.0, 8.6, glide)
     );
-    camera.lookAt(lerp(0.45, -0.85, glide), -0.15, 0);
+    camera.lookAt(lerp(0.45, -0.88, glide), -0.15, 0);
 
-    // Fill graphite slots steadily 18% -> 62% during shot!
     const fillFrac = lerp(0.18, 0.62, glide);
     const nFilled = Math.floor(fillFrac * cellStack.parkedIons.length);
     cellStack.parkedIons.forEach((p, idx) => {
@@ -318,7 +336,6 @@ export function evaluateScene(t, state) {
       }
     });
 
-    // Free Li+ ions surge freely right->left straight through the translucent 12 um separator!
     cellStack.freeIons.forEach((fi) => {
       fi.mesh.visible = true;
       const u = (fi.phase + t * fi.spd * 0.92) % 1;
@@ -330,46 +347,43 @@ export function evaluateScene(t, state) {
       fi.mat.emissiveIntensity = 1.1;
     });
 
-    ui.ionHudAlpha = smooth(0.08, 0.35, lt);
+    ui.ionHudAlpha = smooth(0.08, 0.34, lt);
     ui.ionMode = 'open';
-    ui.ionModeText = 'SLOT GRAFIT · TERBUKA';
+    ui.ionModeText = 'SLOT GRAFIT · LOWONG';
     ui.ionPct = Math.round(fillFrac * 100);
-    ui.microNote = 0.85;
+    ui.microNote = 0.90;
   }
 
   // =========================================================================
-  // SHOT 5: 15.68 - 21.29s — ECU Macro Saturated Graphite & Crowd Pile-Up (Forced Charge!)
+  // SHOT 5: 16.92 - 19.225s — Low-Angle Claustrophobic Push-In (Forced Charge -> Vacuum!)
   // =========================================================================
-  else if (t < 21.29) {
+  else if (t < HERO_HIT_T) {
     ui.shotId = 's5_anode_crowd';
-    const lt = t - 15.68; // 0..5.61s
-    const forcing = t >= 19.65; // "Kalau arus tetap dipaksa ngebut,"
-    const vacWindow = t >= 21.19; // 100ms pre-impact vacuum beat!
+    const lt = t - 16.92; // 0..2.305s
+    const forcing = t >= 17.85;
+    const vacWindow = t >= VAC_START_T;
 
     cellStack.root.visible = true;
 
-    // Warm danger tint ramping up during forced current
-    const heat = forcing ? smooth(19.65, 21.18, t) : 0;
+    const heat = forcing ? smooth(17.85, VAC_START_T, t) : 0;
     bgColor.lerpColors(new THREE.Color(0x1f3047), new THREE.Color(0x2e1f2d), heat * 0.85);
     fog.color.copy(bgColor);
     lights.rim.color.lerpColors(new THREE.Color(0x6fe8ff), new THREE.Color(0xff5252), heat);
-    lights.rim.intensity = lerp(1.4, 2.2, heat);
+    lights.rim.intensity = lerp(1.4, 2.25, heat);
 
-    // Distinct low-angle claustrophobic push-in across crowded anode face -> rising shake on forced charge!
-    const push = easeInOut(lt / 5.61);
-    cellStack.root.rotation.set(-0.08, lerp(0.24, 0.08, push), 0);
-    const vib = forcing && !vacWindow ? Math.sin(t * 74) * 0.045 * heat : 0;
-    camera.fov = lerp(38, 35, push);
+    const push = drift(lt / 2.305);
+    cellStack.root.rotation.set(-0.08, lerp(0.24, 0.06, push), 0);
+    const vib = forcing && !vacWindow ? Math.sin(t * 74) * 0.048 * heat : 0;
+    camera.fov = lerp(38, 34, push);
     camera.updateProjectionMatrix();
     camera.position.set(
-      lerp(1.25, 0.25, push) + vib,
-      lerp(-1.15, -0.35, push) + vib * 0.6,
-      lerp(8.4, 6.4, push)
+      lerp(1.28, 0.18, push) + vib,
+      lerp(-1.18, -0.32, push) + vib * 0.6,
+      lerp(8.5, 6.2, push)
     );
     camera.lookAt(-0.48, -0.05, 0);
 
-    // Graphite shelves pack to 80% -> 94% FULL! ("slot parkirnya penuh sesak!")
-    const fillFrac = lerp(0.76, 0.96, smooth(0.0, 2.8, lt));
+    const fillFrac = lerp(0.78, 0.96, smooth(0.0, 1.5, lt));
     const nFilled = Math.floor(fillFrac * cellStack.parkedIons.length);
     cellStack.parkedIons.forEach((p, idx) => {
       const slotOrder = (idx * 5) % cellStack.parkedIons.length;
@@ -380,12 +394,10 @@ export function evaluateScene(t, state) {
       p.mesh.scale.setScalar(1.0 + Math.sin(t * 10 + idx) * 0.03 * heat);
     });
 
-    // Free incoming ions slam into the full anode surface, bounce back & crowd chaotically!
     cellStack.freeIons.forEach((fi, i) => {
       fi.mesh.visible = true;
-      const spd = forcing ? 1.85 : 0.72;
+      const spd = forcing ? 1.85 : 0.82;
       const u = (fi.phase + t * fi.spd * spd) % 1;
-      // Approach wall at x=-1.18, bounce off & pile up near front face!
       let x;
       if (u < 0.55) {
         x = lerp(1.55, -1.14, u / 0.55);
@@ -405,26 +417,25 @@ export function evaluateScene(t, state) {
       }
     });
 
-    // Tiny shivering frost seeds emerge smoothly right before the Vacuum Beat!
-    if (t > 20.55) {
+    if (t > 18.10) {
       cellStack.dendriteGroup.visible = true;
-      const seedGrow = smooth(20.55, 21.19, t) * 0.18;
-      cellStack.dendriteGroup.scale.set(seedGrow, 0.55 + seedGrow * 1.1, 0.55 + seedGrow * 1.1);
+      const seedGrow = lerp(0.06, 0.28, smooth(18.10, VAC_START_T, t));
+      cellStack.dendriteGroup.scale.set(seedGrow, lerp(0.45, 0.78, seedGrow / 0.28), lerp(0.45, 0.78, seedGrow / 0.28));
     }
 
-    ui.ionHudAlpha = vacWindow ? 0.2 : 1.0;
+    ui.ionHudAlpha = vacWindow ? 0.18 : 1.0;
     ui.ionMode = forcing ? 'force' : 'full';
-    ui.ionModeText = forcing ? 'ARUS DIPAKSA NGEBUT!' : '80% · SLOT PENUH SESAK!';
+    ui.ionModeText = forcing ? 'LEWAT BATAS · DIPAKSA!' : '80% · SLOT PENUH SESAK!';
     ui.ionPct = Math.round(fillFrac * 100);
-    ui.microNote = 0.85;
+    ui.microNote = 0.90;
   }
 
   // =========================================================================
-  // SHOT 6: 21.29 - 27.68s — 3-BEAT DENDRITE HERO (Approach -> Hitstop -> ECU 1um -> 12um Profile!)
+  // SHOT 6: 19.225 - 24.30s — 3-BEAT DENDRITE HERO (Zero camera stalls!)
   // =========================================================================
-  else if (t < 27.68) {
+  else if (t < 24.30) {
     ui.shotId = 's6_dendrite_hero';
-    const lt = t - 21.29; // 0..6.39s
+    const lt = t - HERO_HIT_T; // 0..5.075s
     cellStack.root.visible = true;
     cellStack.dendriteGroup.visible = true;
 
@@ -434,44 +445,42 @@ export function evaluateScene(t, state) {
     lights.rim.color.setHex(0xff4f58);
     lights.rim.intensity = 2.35;
 
-    // 3-phase progressive growth (ZERO pop!): rapid surge 0.18->0.82 (0..0.28s) -> micro-hitstop freeze (0.28..0.38s) -> slow-mo creep 0.82->1.00 (0.38..1.15s)
+    // Smooth continuous 3-phase dendrite growth (ZERO 1-frame pop across flash!):
+    // buds 0.28 (end Shot 5) -> steady surge 0.28->0.60 (0..0.40s) -> 100ms hitstop -> smooth creep 0.60->1.00 (0.50..1.38s)
     let erupt;
-    if (lt < 0.28) erupt = lerp(0.18, 0.82, easeOutCubic(lt / 0.28));
-    else if (lt < 0.38) erupt = 0.82; // 100ms tension hitstop!
-    else erupt = lerp(0.82, 1.0, easeOutCubic(clamp((lt - 0.38) / 0.77)));
-    cellStack.dendriteGroup.scale.set(erupt, lerp(0.75, 1.0, erupt), lerp(0.75, 1.0, erupt));
+    if (lt < 0.40) erupt = lerp(0.28, 0.60, smooth(0.0, 0.40, lt));
+    else if (lt < 0.50) erupt = 0.60;
+    else erupt = lerp(0.60, 1.0, easeOutCubic(clamp((lt - 0.50) / 0.88)));
+    cellStack.dendriteGroup.scale.set(erupt, lerp(0.78, 1.0, clamp((erupt - 0.28) / 0.72)), lerp(0.78, 1.0, clamp((erupt - 0.28) / 0.72)));
 
-    // Kinetic punch recoil right at t=21.29s!
     const punch = Math.exp(-lt * 11) * Math.sin(lt * 70) * 0.11;
 
-    // 3 distinct framing beats so screen NEVER stalls >1.5s!
-    if (lt < 2.20) {
-      // Beat 6A (21.29-23.49s): 3/4 eruption macro sweeping forward with growing silver needle
-      const u = easeInOut(lt / 2.20);
-      cellStack.root.rotation.set(0.05, lerp(-0.18, -0.02, u), 0);
+    if (lt < 1.60) {
+      // Beat 6A (19.225-20.825s): Dynamic 3/4 eruption macro sweeping forward continuously
+      const u = lt / 1.60;
+      cellStack.root.rotation.set(0.05, lerp(-0.20, 0.00, u), 0);
       camera.fov = 36;
       camera.updateProjectionMatrix();
-      camera.position.set(lerp(-0.35, 0.08, u) + punch, lerp(0.42, 0.14, u) + punch * 0.4, lerp(7.4, 5.8, u));
-      camera.lookAt(lerp(-0.32, 0.06, u), -0.06, 0);
-    } else if (lt < 4.00) {
-      // Beat 6B (23.49-25.29s): Tight ECU straight onto razor tip + 1 um electric arc gap!
-      const u = easeInOut((lt - 2.20) / 1.80);
-      cellStack.root.rotation.set(0.0, 0.0, 0);
-      camera.fov = lerp(34, 31, u);
+      camera.position.set(lerp(-0.42, 0.10, u) + punch, lerp(0.46, 0.12, u) + punch * 0.4, lerp(7.6, 5.5, u));
+      camera.lookAt(lerp(-0.34, 0.08, u), -0.06, 0);
+    } else if (lt < 3.00) {
+      // Beat 6B (20.825-22.225s): Tight ECU straight onto razor tip + continuous push-in & lateral drift!
+      const u = (lt - 1.60) / 1.40;
+      cellStack.root.rotation.set(0.0, lerp(0.02, -0.06, u), 0);
+      camera.fov = lerp(34, 29.5, u);
       camera.updateProjectionMatrix();
-      camera.position.set(0.08 + Math.sin(t * 9) * 0.015, lerp(0.08, 0.00, u), lerp(4.75, 4.35, u));
+      camera.position.set(lerp(0.14, -0.08, u) + Math.sin(t * 9) * 0.012, lerp(0.10, -0.02, u), lerp(4.85, 4.00, u));
       camera.lookAt(0.09, -0.06, 0);
     } else {
-      // Beat 6C (25.29-27.68s): Clean slightly-elevated profile reveal for horizontal 12 um thickness caliper!
-      const u = easeInOut((lt - 4.00) / 2.39);
-      cellStack.root.rotation.set(0.0, 0.0, 0);
-      camera.fov = 36;
+      // Beat 6C (22.225-24.30s): Bold elevated orbital sweep + push-in for 12 um caliper (ZERO stall!)
+      const u = (lt - 3.00) / 2.075;
+      cellStack.root.rotation.set(lerp(0.06, -0.03, u), lerp(-0.22, 0.14, u), 0);
+      camera.fov = lerp(38, 32, u);
       camera.updateProjectionMatrix();
-      camera.position.set(0.18, lerp(0.92, 0.36, u), lerp(6.6, 5.9, u));
+      camera.position.set(lerp(1.05, -0.35, u), lerp(1.35, 0.12, u), lerp(7.40, 4.90, u));
       camera.lookAt(0.14, -0.05, 0);
     }
 
-    // All graphite slots packed glowing hot amber
     cellStack.parkedIons.forEach((p) => {
       p.mesh.visible = true;
       p.mat.color.setHex(0xff9f38);
@@ -479,7 +488,6 @@ export function evaluateScene(t, state) {
       p.mat.emissiveIntensity = 0.85;
     });
 
-    // Free ions cluster around dendrite base feeding metal plating growth
     cellStack.freeIons.forEach((fi, i) => {
       fi.mesh.visible = i < 20;
       const u = (fi.phase + t * 0.5) % 1;
@@ -492,13 +500,12 @@ export function evaluateScene(t, state) {
       fi.mat.emissive.setHex(0xff2e2e);
     });
 
-    // Thermal warning ripple pulsing right on the 12 um separator face ahead of the frozen needle tip!
     const pulse = (t * 2.1) % 1;
     cellStack.sepHeatRing.scale.setScalar(0.5 + pulse * 2.6);
     cellStack.sepHeatRing.material.opacity = (1 - pulse) * 0.90 * smooth(0.45, 0.85, lt);
     cellStack.sepMat.emissive.lerpColors(new THREE.Color(0x26b4e6), new THREE.Color(0xff4b4b), 0.35 * Math.sin(t * 8) ** 2);
 
-    // Volumetric glowing micro-arc ribbons ONLY once needle nears separator (x strictly inside [0.09..0.21] < 0.225!)
+    // Volumetric micro-arc ribbons strictly inside [0.09..0.21] < 0.225 separator face!
     if (lt > 0.62) {
       cellStack.arcLines.forEach((a, idx) => {
         const flicker = Math.sin(t * 58 + a.seed);
@@ -513,48 +520,96 @@ export function evaluateScene(t, state) {
       });
     }
 
-    ui.dendriteAlpha = smooth(0.14, 0.42, lt);
-    ui.calSepAlpha = smooth(4.05, 4.45, lt); // Appears cleanly on Beat 6C "membran tipis 12 mikron!"
-    ui.calGapAlpha = lt < 4.05 ? smooth(1.65, 2.05, lt) : smooth(4.45, 4.05, lt); // Shown during ECU, fades cleanly during 6C!
-    ui.microNote = 0.85;
+    ui.dendriteAlpha = smooth(0.14, 0.40, lt);
+    ui.calSepAlpha = smooth(2.95, 3.30, lt);
+    ui.calGapAlpha = lt < 2.95 ? smooth(1.25, 1.55, lt) : smooth(3.25, 2.95, lt);
+    ui.microNote = 0.90;
   }
 
   // =========================================================================
-  // SHOT 7: 27.68 - 32.20s — Dual Hero Phone Stand OTS Debate CTA (80% vs 100%!)
+  // SHOT 7: 24.30 - 28.30s — TRUE DIEGETIC CYCLE INFINITE LOOP + VISUAL CTA CARD!
+  // During CTA (24.30-27.70s), phone sits lower & slightly smaller so #cta-card NEVER overlaps screen!
+  // By Frame 848 (t=28.2667s), phone & camera lock 1/30s BEFORE Frame 0 (exact velocity, pose & screen!)
   // =========================================================================
   else {
-    ui.shotId = 's7_cta_dual';
-    const lt = t - 27.68; // 0..4.52s
-    ctaPhones.group.visible = true;
+    ui.shotId = 's7_loop_return';
+    const lt = t - 24.30; // 0..4.00s
+    const dtToEnd = t - DURATION; // -4.00 -> 0.00!
+    heroPhone.root.visible = true;
+    heroPhone.cableGroup.visible = true;
 
-    bgColor.setHex(0x213249);
-    fog.color.setHex(0x213249);
-    lights.key.intensity = 2.45;
-    lights.rim.color.setHex(0x74e8ff);
-    lights.rim.intensity = 1.35;
+    // ctaSpace = 1 while CTA card is displayed (24.30->27.52s); card COMPLETELY fades out by 27.52s
+    // BEFORE the phone rises back up (27.52 -> 28.25s) -> ZERO CTA collision!
+    const ctaDropIn = smooth(0.0, 0.30, lt);
+    const ctaDropOut = 1 - smooth(3.22, 3.94, lt); // rises cleanly AFTER card is already gone!
+    const ctaSpace = Math.min(ctaDropIn, ctaDropOut);
 
-    // Pull camera back & shift target slightly right (+0.26) so BOTH phones sit cleanly ABOVE caption & inside [6%..84%]!
-    const u = easeInOut(lt / 4.52);
+    const join = smooth(0.0, 3.45, lt);
+    const invJoin = 1 - join;
+    const camX = (F0_CAM_X + F0_VX * dtToEnd) + (-0.55) * invJoin * invJoin;
+    const camY = (F0_CAM_Y + F0_VY * dtToEnd) + (0.45) * invJoin * invJoin;
+    const camZ = (F0_CAM_Z + F0_VZ * dtToEnd) + 2.45 * ctaSpace;
     camera.fov = 38;
     camera.updateProjectionMatrix();
-    camera.position.set(lerp(0.18, 0.34, u), lerp(0.58, 0.34, u), lerp(15.2, 14.0, u));
-    camera.lookAt(0.28, -0.62, 0);
+    camera.position.set(camX, camY, camZ);
+    camera.lookAt(0.28, -0.58 + 0.72 * ctaSpace, 0);
 
-    // Subtle alive float & unplugged cable sway on Left (80% auto-limit!)
-    ctaPhones.left.g.position.y = -0.06 + Math.sin(t * 2.1) * 0.05;
-    ctaPhones.right.g.position.y = -0.06 + Math.sin(t * 2.1 + 1.4) * 0.05;
-    ctaPhones.unplugPlug.position.y = -2.86 - Math.sin(t * 2.8) * 0.05;
+    heroPhone.root.rotation.y = (F0_ROT_Y + F0_VRY * dtToEnd) + 0.48 * invJoin * invJoin;
+    heroPhone.root.rotation.x = (F0_ROT_X + F0_VRX * dtToEnd) - 0.08 * invJoin * invJoin;
+    heroPhone.root.position.set(0, 0.72 + bobY - 0.78 * ctaSpace, 0);
+    heroPhone.root.scale.setScalar(1.0 - 0.14 * ctaSpace);
 
-    // Highlight active debate team tightly on VO cue (inactive halo dims clean to 0.08!)
-    // "tim cabut cas di 80%" -> 28.99-30.56s | "atau wajib 100%" -> 30.60-31.95s
-    const active = t >= 30.58 ? 2 : t >= 28.88 ? 1 : 0;
-    ctaPhones.left.halo.scale.setScalar(active === 1 ? 1.07 + Math.sin(t * 10) * 0.03 : 0.94);
-    ctaPhones.left.halo.material.opacity = active === 1 ? 0.94 : 0.08;
-    ctaPhones.right.halo.scale.setScalar(active === 2 ? 1.07 + Math.sin(t * 10) * 0.03 : 0.94);
-    ctaPhones.right.halo.material.opacity = active === 2 ? 0.94 : 0.08;
+    // Screen: 80% safe limit -> brief 100% warning -> rapid reset to 30% climbing cleanly to 38.0% at F0!
+    let pct, mode, watts, label, subLabel;
+    if (t < 26.15) {
+      pct = 80;
+      mode = 'full';
+      watts = 18;
+      label = 'LIMIT AMAN 80%';
+      subLabel = 'UMUR BATERAI AWET';
+    } else if (t < 27.18) {
+      pct = Math.round(lerp(82, 100, smooth(26.15, 26.85, t)));
+      mode = 'wall';
+      watts = 8;
+      label = 'GAS 100% · CV REM';
+      subLabel = 'ARUS DIPANGKAS BMS';
+    } else if (t < 27.60) {
+      pct = lerp(100, 19.2, easeInOut((t - 27.18) / 0.42));
+      mode = 'turbo';
+      watts = 65;
+      label = 'FAST CHARGING';
+      subLabel = 'MODE CC · ARUS PENUH';
+    } else {
+      // Exact matching upward slope (~26.9%/s) arriving at 38.0% RIGHT at t=28.300 (Frame 0)!
+      pct = 38.0 + (t - DURATION) * 26.9;
+      mode = 'turbo';
+      watts = 65;
+      label = 'FAST CHARGING';
+      subLabel = 'MODE CC · ARUS PENUH';
+    }
 
-    ui.ctaAlpha = smooth(0.08, 0.36, lt);
-    ui.ctaActive = active;
+    heroPhone.screenCtrl.update({ pct: clamp(pct, 5, 100), mode, watts, timeSec: t, label, subLabel });
+
+    // Turbo cable rings lock seamlessly onto exact Frame 0 phase as t -> DURATION!
+    const isTurbo = mode === 'turbo';
+    heroPhone.plugCollar.material.color.setHex(isTurbo ? 0x38e8ff : mode === 'full' ? 0xffd147 : 0xff4b4b);
+    heroPhone.plugCollar.material.emissive.setHex(isTurbo ? 0x16a8cc : mode === 'full' ? 0xb8860b : 0xcc2020);
+    heroPhone.pulseRings.forEach((r) => {
+      const pRaw = ((r.phase + dtToEnd * RING_SPEED_TURBO) % 1 + 1) % 1;
+      const prog = 1 - pRaw;
+      heroPhone.cordCurve.getPointAt(prog, _v);
+      heroPhone.cordCurve.getTangentAt(prog, _t);
+      r.mesh.position.copy(_v);
+      r.mesh.lookAt(_v.x + _t.x, _v.y + _t.y, _v.z + _t.z);
+      r.mat.color.setHex(isTurbo ? 0x38e8ff : mode === 'full' ? 0xffd147 : 0xff6262);
+      r.mat.opacity = 0.88 * Math.sin(prog * Math.PI);
+    });
+
+    // Visual CTA Card fades IN cleanly (24.42->24.66) and fades OUT COMPLETELY by 27.52s (0.78s before seam, BEFORE phone rises!)
+    const ctaIn = smooth(24.42, 24.66, t);
+    const ctaOut = 1 - smooth(27.22, 27.52, t);
+    ui.ctaAlpha = Math.min(ctaIn, ctaOut);
+    ui.ctaActive = t >= 25.90 ? 2 : t >= 24.60 ? 1 : 0;
   }
 
   return ui;

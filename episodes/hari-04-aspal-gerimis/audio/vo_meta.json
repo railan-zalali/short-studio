@@ -1,95 +1,85 @@
 {
-  "source": "vo-hari-04-aspal-gerimis.wav",
-  "source_duration": 32.5148,
-  "output_duration": 32.2,
+  "source": "vo-baru-hari-04-aspal-gerimis.wav",
+  "source_duration": 28.7177,
+  "output_duration": 28.5,
+  "total_frames_30fps": 855,
   "time_stretch": 1.0,
-  "keep_ranges_raw": [
+  "lead_trim_sec": 0.05,
+  "pocket_split_raw_sec": 18.99,
+  "pocket_insert_sec": 0.05,
+  "lead_silence_sec": 0.02,
+  "speech_last_offset": 28.48,
+  "tail_silence_sec": 0.02,
+  "seam_silence_sec": 0.04,
+  "pauses_ge_140ms": [
     [
-      0.2,
-      21.85
+      2.0,
+      2.53,
+      0.53
     ],
     [
-      22.1,
-      32.514792
+      5.56,
+      5.82,
+      0.26
+    ],
+    [
+      7.92,
+      8.49,
+      0.57
+    ],
+    [
+      9.46,
+      9.77,
+      0.31
+    ],
+    [
+      12.27,
+      12.75,
+      0.48
+    ],
+    [
+      14.02,
+      14.26,
+      0.24
+    ],
+    [
+      15.54,
+      16.0,
+      0.46
+    ],
+    [
+      16.87,
+      17.13,
+      0.26
+    ],
+    [
+      18.76,
+      19.17,
+      0.41
+    ],
+    [
+      24.01,
+      24.74,
+      0.73
+    ],
+    [
+      25.3,
+      25.62,
+      0.32
+    ],
+    [
+      27.15,
+      27.46,
+      0.31
     ]
   ],
-  "speech_first_onset": 0.06,
-  "speech_last_offset": 31.91,
-  "dead_tail": 0.29,
-  "pauses_ge_160ms": [
-    [
-      3.12,
-      3.39,
-      0.27
-    ],
-    [
-      5.19,
-      5.57,
-      0.38
-    ],
-    [
-      8.04,
-      8.34,
-      0.3
-    ],
-    [
-      12.16,
-      12.49,
-      0.33
-    ],
-    [
-      14.5,
-      14.87,
-      0.37
-    ],
-    [
-      17.04,
-      17.72,
-      0.68
-    ],
-    [
-      19.1,
-      19.31,
-      0.21
-    ],
-    [
-      21.4,
-      21.92,
-      0.52
-    ],
-    [
-      23.82,
-      24.0,
-      0.18
-    ],
-    [
-      27.21,
-      27.66,
-      0.45
-    ],
-    [
-      29.13,
-      29.43,
-      0.3
-    ],
-    [
-      30.76,
-      30.94,
-      0.18
-    ],
-    [
-      31.91,
-      32.2,
-      0.29
-    ]
-  ],
-  "unbiased_transcript": "Jalan aspal paling licin mematikan justru pukan pasujian diras, tapi sebelum menit pertama grimis. Kok bisa hujan rintik lebih bahaya buat ban kamu? Selamat cocok kering, pori aspal menimbul oli mesin dan debu karet pan. Begitu grimis tipis turun, airnya belum cukup teras membilas. Karena lebih hingan, oli justru terangkat mengapung. Membentuk selaput licin mirip sabun yang bikin daya cengkamban kamu anjolok drastis dalam sekejap. Pas grimis baru turun, kamu tim menepi dulu atau lanjut pelan.",
-  "aligned_transcript": "Jalan aspal paling licin mematikan justru bukan pas hujan deras, tapi sepuluh menit pertama gerimis! Kok bisa hujan rintik lebih bahaya buat ban kamu? Selama cuaca kering, pori aspal menimbun oli mesin dan debu karet ban. Begitu gerimis tipis turun, airnya belum cukup deras membilas. Karena lebih ringan, oli justru terangkat mengapung. Membentuk selaput licin mirip sabun yang bikin daya cengkeram ban kamu anjlok drastis dalam sekejap! Pas gerimis baru turun, kamu tim menepi dulu atau lanjut pelan?",
+  "unbiased_transcript": "Grimis tipis, lebih mematikan. Jalan aspal paling licin justru bukan saat hujan deras, tapi sepuluh menit pertama grimis. Selama cuaca kering, pori aspal menimbun oli mesin dan debu karetban. Begitu rintik pertama turun, airnya belum cukup membilas. Karena lebih ringan, oli justru terangkat mengapung, membentuk lapisan licin seperti sabun yang bikin daya cenkeramban angelok drastis dalam sekejap. Makanya, jangan pernah tertipuh hujan kecil, karena bagi pemotor,",
+  "aligned_transcript": "Garimis tipis lebih mematikan. Jalan aspal paling licin jusru bukan saat hujan deras, tapi sepuluh menit pertama gerimis. Selama cuaca kering, pori aspal menimbun oli mesin dan debu karet ban. Begitu rintik pertama turun, airnya belum cukup membilas. Karena lebih ringan, oli jusru terangkat mengapung. Membentuk lapisan licin seperti sabun yang bikin daya cengkeram ban anjlok drastis dalam sekejap! Makanya jangan pernah ertipu hujan kecil, karena bagi pemotor,",
   "keywords_missing_unbiased": [
     "gerimis",
     "cengkeram"
   ],
   "keywords_missing_aligned": [],
-  "word_count_aligned": 78,
-  "words_per_sec": 2.45
+  "word_count_aligned": 68,
+  "words_per_sec": 2.39
 }

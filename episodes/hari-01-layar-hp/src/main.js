@@ -262,6 +262,7 @@ const gdBar = document.getElementById('gd-bar-fill');
 const ctaLayer = document.getElementById('cta-layer');
 const ctaLeft = document.getElementById('cta-left');
 const ctaRight = document.getElementById('cta-right');
+const loopCtaCard = document.getElementById('loop-cta-card');
 const kneeChip = document.getElementById('knee-chip');
 const captionEl = document.getElementById('caption');
 const microNoteEl = document.getElementById('micro-note');
@@ -288,10 +289,11 @@ function updateCaption(t) {
   captionEl.innerHTML = active.tokens
     .map((tk) => `<span class="tok c-${tk.color || 'white'}">${tk.text}</span>`)
     .join('');
-  captionEl.style.opacity = '1';
-  // Shrink font smoothly if a 2-3 word beat gets wide so it never leaves safe zone!
+  // Smooth final fade-out so Frame N-1 -> Frame 0 has ZERO overlay flicker!
+  const endFade = active.end >= cfg.video.duration - 0.25 ? 1.0 - smooth(active.end - 0.14, active.end, t) : 1.0;
+  captionEl.style.opacity = endFade.toFixed(3);
   const charLen = active.tokens.map((x) => x.text).join(' ').length;
-  const fSize = charLen > 18 ? 42 : charLen > 16 ? 48 : charLen > 13 ? 54 : 62;
+  const fSize = charLen > 20 ? 38 : charLen > 18 ? 42 : charLen > 16 ? 47 : charLen > 13 ? 53 : 60;
   captionEl.style.fontSize = `${fSize}px`;
   captionEl.style.transform = `scale(${scale.toFixed(4)})`;
   return active.tokens.map((x) => x.text).join(' ');
@@ -309,8 +311,8 @@ function updateGraph(lt) {
   refSoundLine.setAttribute('opacity', refA.toFixed(2));
   refSoundLbl.setAttribute('opacity', refA.toFixed(2));
 
-  // Curve draws smoothly from 0.22s to 2.36s (lands at global 23.38s right on "per detik"!)
-  const p = smooth(0.22, 2.36, lt);
+  // Curve draws smoothly from 0.20s to 2.46s (lands at global 23.08s right on "detik"!)
+  const p = smooth(0.20, 2.46, lt);
   const q = p * gLen;
   gLine.setAttribute('stroke-dashoffset', (gLen - q).toFixed(1));
   const pt = gLine.getPointAtLength(Math.max(0.05, q));
@@ -323,7 +325,7 @@ function updateGraph(lt) {
   gNum.textContent = rawVal.toLocaleString('id-ID');
 
   // Landing ring & dotted vertical drop
-  const land = clamp((lt - 2.36) / 0.55);
+  const land = clamp((lt - 2.46) / 0.55);
   if (land > 0) {
     const end = gPts[gPts.length - 1];
     gHalo.setAttribute('cx', end[0]);
@@ -396,8 +398,12 @@ window.renderAt = function renderAt(t) {
   if (ui.graphAlpha > 0.01) updateGraph(ui.graphLocalT);
 
   ctaLayer.style.opacity = ui.ctaAlpha.toFixed(3);
-  ctaLeft.classList.toggle('active-gold', ui.ctaActiveSide === 1);
+  ctaLeft.classList.toggle('active-red', ui.ctaActiveSide === 1);
   ctaRight.classList.toggle('active-gold', ui.ctaActiveSide === 2);
+
+  loopCtaCard.style.opacity = ui.loopCtaCardAlpha.toFixed(3);
+  const lccScale = 0.94 + 0.06 * ui.loopCtaCardAlpha;
+  loopCtaCard.style.transform = `scale(${lccScale.toFixed(4)})`;
 
   kneeChip.style.opacity = ui.kneeChip.toFixed(3);
   microNoteEl.style.opacity = ui.microNote.toFixed(3);

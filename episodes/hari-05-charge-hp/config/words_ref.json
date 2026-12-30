@@ -1,172 +1,196 @@
 {
-  "source": "audio/vo_words_rms.json",
+  "schema": "short-studio.words_ref.v2",
+  "episodeId": "hari-05-charge-hp",
+  "source": "audio/vo_words_rms_v3.json",
+  "sourceAudio": "audio/vo_timed_v3.wav",
   "time_stretch": 1.0,
-  "duration": 32.2,
+  "duration": 28.3,
+  "loop": {
+    "enabled": true,
+    "type": "diegetic_cycle",
+    "ctaCardText": "Tim cabut di 80% atau gas sampai 100%? Tulis di komentar ↓",
+    "ctaFadeOutBeforeEndSec": 0.22
+  },
   "captions": [
     {
-      "start": 0.04,
-      "end": 0.66,
+      "start": 0.02,
+      "end": 0.79,
+      "tokens": [{ "text": "DUA PULUH PERSEN", "color": "cyan" }]
+    },
+    {
+      "start": 0.80,
+      "end": 1.44,
+      "tokens": [{ "text": "TERAKHIR,", "color": "white" }]
+    },
+    {
+      "start": 1.54,
+      "end": 2.34,
+      "tokens": [{ "text": "LEMOT!", "color": "red" }]
+    },
+    {
+      "start": 2.67,
+      "end": 3.24,
       "tokens": [{ "text": "NGECAS HP", "color": "white" }]
     },
     {
-      "start": 0.68,
-      "end": 1.24,
-      "tokens": [{ "text": "KAMU DARI", "color": "white" }]
+      "start": 3.24,
+      "end": 4.18,
+      "tokens": [{ "text": "SAMPAI", "color": "white" }, { "text": "80%", "color": "cyan" }]
     },
     {
-      "start": 1.26,
-      "end": 2.52,
-      "tokens": [{ "text": "0 KE 80%", "color": "cyan" }]
-    },
-    {
-      "start": 2.54,
-      "end": 3.42,
+      "start": 4.19,
+      "end": 4.98,
       "tokens": [{ "text": "NGEBUT", "color": "cyan" }, { "text": "BANGET!", "color": "gold" }]
     },
     {
-      "start": 3.64,
-      "end": 4.54,
-      "tokens": [{ "text": "KOK", "color": "white" }, { "text": "20%", "color": "red" }]
+      "start": 5.17,
+      "end": 5.87,
+      "tokens": [{ "text": "TAPI", "color": "white" }, { "text": "SISANYA", "color": "white" }]
     },
     {
-      "start": 4.56,
-      "end": 5.24,
-      "tokens": [{ "text": "TERAKHIRNYA", "color": "white" }, { "text": "LAMA", "color": "red" }]
+      "start": 5.88,
+      "end": 6.33,
+      "tokens": [{ "text": "LAMA", "color": "red" }, { "text": "MINTA", "color": "white" }]
     },
     {
-      "start": 5.26,
-      "end": 6.18,
-      "tokens": [{ "text": "MINTA", "color": "white" }, { "text": "AMPUN?", "color": "red" }]
+      "start": 6.33,
+      "end": 7.05,
+      "tokens": [{ "text": "AMPUN!", "color": "red" }]
     },
     {
-      "start": 6.58,
-      "end": 7.02,
+      "start": 7.44,
+      "end": 7.95,
       "tokens": [{ "text": "INI BUKAN", "color": "white" }]
     },
     {
-      "start": 7.04,
-      "end": 8.22,
+      "start": 7.96,
+      "end": 8.95,
       "tokens": [{ "text": "AKAL-AKALAN", "color": "white" }, { "text": "PABRIK", "color": "gold" }]
     },
     {
-      "start": 8.36,
-      "end": 9.00,
-      "tokens": [{ "text": "TAPI", "color": "white" }, { "text": "SISTEM", "color": "white" }]
+      "start": 9.29,
+      "end": 10.29,
+      "tokens": [{ "text": "MELAINKAN", "color": "white" }, { "text": "SISTEM", "color": "white" }]
     },
     {
-      "start": 9.02,
-      "end": 9.90,
-      "tokens": [{ "text": "PENYELAMAT BATERAI", "color": "gold" }]
+      "start": 10.30,
+      "end": 11.14,
+      "tokens": [{ "text": "PENYELAMAT", "color": "gold" }, { "text": "BATERAI", "color": "gold" }]
     },
     {
-      "start": 9.92,
-      "end": 10.86,
-      "tokens": [{ "text": "LITHIUM-ION!", "color": "cyan" }]
+      "start": 11.15,
+      "end": 12.18,
+      "tokens": [{ "text": "LITHIUM-ION", "color": "cyan" }, { "text": "KAMU!", "color": "white" }]
     },
     {
-      "start": 11.30,
-      "end": 12.34,
-      "tokens": [{ "text": "SAAT MASIH", "color": "white" }, { "text": "KOSONG", "color": "cyan" }]
+      "start": 12.86,
+      "end": 13.35,
+      "tokens": [{ "text": "SAAT MASIH", "color": "white" }]
     },
     {
-      "start": 12.45,
-      "end": 13.40,
-      "tokens": [{ "text": "ARUS PENUH", "color": "gold" }, { "text": "BEBAS", "color": "white" }]
+      "start": 13.36,
+      "end": 13.98,
+      "tokens": [{ "text": "LOWONG,", "color": "cyan" }]
     },
     {
-      "start": 13.42,
-      "end": 14.42,
-      "tokens": [{ "text": "MEMOMPA ION", "color": "gold" }]
+      "start": 14.16,
+      "end": 14.63,
+      "tokens": [{ "text": "ARUS", "color": "gold" }, { "text": "BESAR", "color": "gold" }]
     },
     {
-      "start": 14.44,
-      "end": 15.42,
-      "tokens": [{ "text": "KE", "color": "white" }, { "text": "CELAH GRAFIT", "color": "cyan" }]
+      "start": 14.64,
+      "end": 15.04,
+      "tokens": [{ "text": "BEBAS", "color": "white" }]
     },
     {
-      "start": 15.80,
-      "end": 16.56,
-      "tokens": [{ "text": "TAPI", "color": "white" }, { "text": "LEWAT", "color": "white" }]
+      "start": 15.05,
+      "end": 15.59,
+      "tokens": [{ "text": "MENDORONG", "color": "white" }, { "text": "ION", "color": "gold" }]
     },
     {
-      "start": 16.60,
-      "end": 17.60,
-      "tokens": [{ "text": "80%!", "color": "gold" }]
+      "start": 15.60,
+      "end": 16.58,
+      "tokens": [{ "text": "MASUK", "color": "white" }, { "text": "CELAH GRAFIT!", "color": "cyan" }]
     },
     {
-      "start": 17.65,
-      "end": 18.40,
-      "tokens": [{ "text": "SLOT", "color": "white" }, { "text": "PARKIRNYA", "color": "white" }]
+      "start": 17.21,
+      "end": 17.69,
+      "tokens": [{ "text": "KALAU LEWAT", "color": "white" }]
     },
     {
-      "start": 18.42,
-      "end": 19.30,
-      "tokens": [{ "text": "PENUH SESAK!", "color": "gold" }]
+      "start": 17.70,
+      "end": 18.07,
+      "tokens": [{ "text": "BATASNYA", "color": "gold" }]
     },
     {
-      "start": 19.65,
-      "end": 20.48,
-      "tokens": [{ "text": "KALAU", "color": "white" }, { "text": "ARUS TETAP", "color": "white" }]
+      "start": 18.08,
+      "end": 18.96,
+      "tokens": [{ "text": "TETAP", "color": "white" }, { "text": "DIPAKSA!", "color": "red" }]
     },
     {
-      "start": 20.50,
-      "end": 21.22,
-      "tokens": [{ "text": "DIPAKSA", "color": "red" }, { "text": "NGEBUT!", "color": "red" }]
+      "start": 19.27,
+      "end": 20.01,
+      "tokens": [{ "text": "IONNYA", "color": "gold" }, { "text": "MENUMPUK", "color": "white" }]
     },
     {
-      "start": 21.88,
-      "end": 22.66,
-      "tokens": [{ "text": "IONNYA", "color": "gold" }, { "text": "MALAH", "color": "white" }]
+      "start": 20.02,
+      "end": 20.75,
+      "tokens": [{ "text": "JADI", "color": "white" }, { "text": "JARUM LOGAM", "color": "red" }]
     },
     {
-      "start": 22.68,
-      "end": 23.30,
-      "tokens": [{ "text": "MENUMPUK", "color": "gold" }, { "text": "JADI", "color": "white" }]
+      "start": 20.76,
+      "end": 21.25,
+      "tokens": [{ "text": "TAJAM", "color": "red" }]
     },
     {
-      "start": 23.32,
-      "end": 24.38,
-      "tokens": [{ "text": "JARUM LOGAM", "color": "red" }, { "text": "TAJAM", "color": "white" }]
-    },
-    {
-      "start": 24.40,
-      "end": 25.28,
+      "start": 21.26,
+      "end": 21.88,
       "tokens": [{ "text": "YANG BISA", "color": "white" }, { "text": "MENUSUK", "color": "red" }]
     },
     {
-      "start": 25.31,
-      "end": 26.02,
-      "tokens": [{ "text": "MEMBRAN", "color": "white" }, { "text": "TIPIS", "color": "cyan" }]
+      "start": 21.89,
+      "end": 22.51,
+      "tokens": [{ "text": "MEMBRAN", "color": "cyan" }, { "text": "PELINDUNG", "color": "white" }]
     },
     {
-      "start": 26.04,
-      "end": 27.08,
-      "tokens": [{ "text": "12 MIKRON!", "color": "cyan" }]
+      "start": 22.52,
+      "end": 23.13,
+      "tokens": [{ "text": "SUPER TIPIS", "color": "cyan" }]
     },
     {
-      "start": 27.88,
-      "end": 28.80,
-      "tokens": [{ "text": "KALAU KAMU", "color": "white" }, { "text": "SENDIRI?", "color": "gold" }]
+      "start": 23.14,
+      "end": 23.94,
+      "tokens": [{ "text": "DI DALAM", "color": "white" }, { "text": "BATERAI!", "color": "gold" }]
     },
     {
-      "start": 28.99,
-      "end": 29.66,
-      "tokens": [{ "text": "TIM", "color": "white" }, { "text": "CABUT CAS", "color": "cyan" }]
+      "start": 24.62,
+      "end": 25.13,
+      "tokens": [{ "text": "JADI JANGAN", "color": "white" }]
     },
     {
-      "start": 29.68,
-      "end": 30.56,
-      "tokens": [{ "text": "DI", "color": "white" }, { "text": "80%", "color": "cyan" }]
+      "start": 25.14,
+      "end": 25.52,
+      "tokens": [{ "text": "SALAHKAN", "color": "white" }]
     },
     {
-      "start": 30.60,
-      "end": 31.14,
-      "tokens": [{ "text": "ATAU", "color": "white" }, { "text": "WAJIB", "color": "white" }]
+      "start": 25.53,
+      "end": 26.32,
+      "tokens": [{ "text": "ADAPTORNYA", "color": "gold" }, { "text": "LAGI", "color": "white" }]
     },
     {
-      "start": 31.16,
-      "end": 32.02,
-      "tokens": [{ "text": "100 PERSEN?", "color": "gold" }]
+      "start": 26.72,
+      "end": 27.15,
+      "tokens": [{ "text": "KARENA DEMI", "color": "white" }]
+    },
+    {
+      "start": 27.16,
+      "end": 27.59,
+      "tokens": [{ "text": "KESELAMATAN", "color": "cyan" }]
+    },
+    {
+      "start": 27.60,
+      "end": 28.10,
+      "tokens": [{ "text": "BATERAIMU...", "color": "gold" }]
     }
   ]
 }

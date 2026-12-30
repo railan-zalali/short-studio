@@ -1,7 +1,9 @@
-// Deterministic time-driven shot choreography for Hari 7 (synced to vo_timed.wav, 31.60s).
-import * as THREE from 'three';
-import { DERM_BOT_Y, EPI_BOT_Y, SKIN_TOP_Y, SLAB_D } from './models.js';
+// Deterministic time-driven shot choreography for Hari 7 FINAL (SCRIPT #03 v3.0 — 100% Infinite Loop).
+// Exact frame-locked duration: 839 frames @ 30 fps = 27.966667 s.
+// Diegetic Cycle Loop: Frame 838 (t = 27.933s) seamlessly zooms into 1 frame before Frame 0 (t = 0.000s, v != 0).
+import { DERM_BOT_Y, SKIN_TOP_Y } from './models.js';
 
+export const DURATION = 27.966667;
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const lerp = (a, b, u) => a + (b - a) * u;
 export const smooth = (a, b, x) => {
@@ -14,26 +16,33 @@ export const inOutCubic = (x) => {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 };
 
-// Brief kinetic whip flashes strictly <= 0.12 s (ZERO dip-to-black!)
-const WHIP_TIMES = [2.78, 5.65, 10.68, 14.68, 21.40, 24.00, 26.52];
+// Brief kinetic whip washes strictly <= 0.12 s (ZERO dip-to-black, NONE at loop seam!)
+const WHIP_TIMES = [1.88, 6.60, 11.42, 15.16, 19.92, 21.96, 24.42];
 export function getWhipAmount(t) {
   let w = 0;
   for (const wt of WHIP_TIMES) {
     const d = Math.abs(t - wt);
-    if (d < 0.08) {
-      w = Math.max(w, 1 - d / 0.08);
+    if (d < 0.075) {
+      w = Math.max(w, 1 - d / 0.075);
     }
   }
   return w;
 }
 
 export function getImpactFlash(t) {
-  // Subtle micro flashes at needle alarm (0.58) & hero dermis breach (18.66)
   let f = 0;
-  if (t >= 0.56 && t < 0.80) f = Math.max(f, (1 - (t - 0.56) / 0.24) * 0.28);
-  if (t >= 18.66 && t < 18.92) f = Math.max(f, (1 - (t - 18.66) / 0.26) * 0.52);
+  if (t >= 0.96 && t < 1.16) f = Math.max(f, (1 - (t - 0.96) / 0.20) * 0.22);
+  if (t >= 3.45 && t < 3.68) f = Math.max(f, (1 - (t - 3.45) / 0.23) * 0.26);
+  if (t >= 18.775 && t < 19.04) f = Math.max(f, (1 - (t - 18.775) / 0.265) * 0.52);
   return f;
 }
+
+// Shared exact Frame-0 target pose (used by BOTH Frame 0 and end of Diegetic Cycle Loop dive!)
+const F0_CAM_POS = [0.6, 3.55, 22.4];
+const F0_CAM_LOOK = [0.0, -0.18, 0.85];
+const F0_VIEW_OFF_X = 48;
+const F0_NEEDLE_POS = [-1.68, 2.35, 1.05];
+const F0_MOSQ_POS = [1.82, 0.82, 1.05];
 
 export function evaluateScene(t, state) {
   const {
@@ -69,7 +78,7 @@ export function evaluateScene(t, state) {
   skin.glassCover.position.x = 0;
   skin.glassCover.material.opacity = 0.36;
   skin.clearanceRing.material.opacity = 0;
-  skin.clearanceRing.position.set(0.85, -1.72, 1.72);
+  skin.clearanceRing.position.set(1.15, -1.68, 1.72);
   skin.painRings.forEach((r) => { r.material.opacity = 0; });
   skin.itchRings.forEach((r) => { r.material.opacity = 0; });
   skin.itchDome.material.opacity = 0;
@@ -94,7 +103,6 @@ export function evaluateScene(t, state) {
   camera.setViewOffset(1080, 1920, 0, 0, 1080, 1920);
   camera.updateProjectionMatrix();
 
-  // UI state return object
   const ui = {
     shotId: '01a_hook_needle',
     needleChip: 0,
@@ -109,107 +117,130 @@ export function evaluateScene(t, state) {
     nerveCmp: 0,
     histamineChip: 0,
     ctaAlpha: 0,
-    ctaActive: 0,
-    microNote: t > 0.25 && t < 21.35 ? 0.85 : 0,
+    microNote: t > 0.25 && t < 19.80 ? 0.85 : 0,
   };
 
   // =========================================================================
-  // SHOT 1A: Extreme Macro Scale Side-by-Side (0.00 -> 2.78s)
-  // Full gleaming giant 23G steel syringe bevel + slender mosquito proboscis!
+  // SHOT 1A: In Medias Res Split-Hook (0.00 -> 1.88s) — "Nyamuk nggak punya jarum."
+  // Target state of the Diegetic Cycle Loop (v != 0 at Frame 0!)
   // =========================================================================
-  if (t < 2.78) {
+  if (t < 1.88) {
     ui.shotId = '01a_hook_needle';
     needle.visible = true;
     skin.epiFront.material.opacity = 0.22;
     skin.glassCover.material.opacity = 0.12;
 
-    const plunge = smooth(0.0, 0.56, t);
-    const press = smooth(0.56, 1.05, t);
-    const rebound = smooth(1.60, 2.75, t) * 0.14;
-    const ny = lerp(2.6, -0.05, outCubic(plunge)) - press * 0.92 + rebound;
-    needle.position.set(-1.65, ny, 1.05);
+    // Needle actively gliding down from Frame 0 (in medias res!), taps skin on "jarum." (0.96s)
+    const glide = smooth(0.0, 0.96, t);
+    const press = smooth(0.96, 1.32, t) * 0.48;
+    const ny = lerp(F0_NEEDLE_POS[1], 0.18, glide) - press;
+    needle.position.set(F0_NEEDLE_POS[0], ny, F0_NEEDLE_POS[2]);
     needle.rotation.set(0.05, -0.32, -0.04);
 
-    const dimpleDepth = Math.max(0, press * 1.15 - rebound * 0.45);
-    skin.setDimple(-1.65, 1.05, dimpleDepth, 1.55);
+    if (press > 0.01) {
+      skin.setDimple(F0_NEEDLE_POS[0], F0_NEEDLE_POS[2], press * 0.92, 1.48);
+      skin.setNerveAlarm('left', smooth(0.96, 1.24, t) * 0.72, t);
+    }
 
-    const alarm = smooth(0.56, 0.86, t);
+    // Mosquito proboscis on the RIGHT gently parting its sheath to tease "nggak punya jarum"
+    const peek = smooth(0.0, 1.65, t) * 0.34;
+    proboscis.root.position.set(
+      F0_MOSQ_POS[0],
+      F0_MOSQ_POS[1] + Math.sin(t * 2.4) * 0.07 - smooth(0.0, 1.88, t) * 0.18,
+      F0_MOSQ_POS[2]
+    );
+    proboscis.root.rotation.set(0.02, 0.22, 0.04);
+    proboscis.headGroup.visible = true;
+    proboscis.updateSheath({ bendAmount: 0, openAmount: 0.12 + peek, anchorTipY: 0, topY: proboscis.bladeLen });
+    proboscis.setExplode(0.06 + peek * 0.42);
+
+    const camPush = t / 1.88; // continuous v != 0 from Frame 0!
+    camera.fov = 38;
+    camera.setViewOffset(1080, 1920, F0_VIEW_OFF_X, 0, 1080, 1920);
+    camera.updateProjectionMatrix();
+    camera.position.set(
+      lerp(F0_CAM_POS[0], -0.15, camPush),
+      lerp(F0_CAM_POS[1], 2.95, camPush),
+      lerp(F0_CAM_POS[2], 20.6, camPush)
+    );
+    camera.lookAt(F0_CAM_LOOK[0], F0_CAM_LOOK[1], F0_CAM_LOOK[2]);
+
+    ui.needleChip = smooth(0.18, 0.42, t) * (1 - smooth(1.62, 1.86, t));
+  }
+
+  // =========================================================================
+  // SHOT 1B: Needle Pain vs Feather-Light Mosquito (1.88 -> 6.60s)
+  // "Jarum suntik dokter bikin kamu langsung meringis, tapi gigitan nyamuk sering nggak kerasa."
+  // =========================================================================
+  else if (t < 6.60) {
+    ui.shotId = '01b_hook_compare';
+    const lt = t - 1.88;
+    needle.visible = true;
+    skin.epiFront.material.opacity = 0.24;
+    skin.glassCover.material.opacity = 0.13;
+
+    // 1.88..4.43s: Needle presses deep, peak alarm at "meringis" (3.40-4.12s)
+    const pressIn = smooth(0.0, 1.55, lt);
+    const easeBack = smooth(2.55, 3.60, lt) * 0.42;
+    const ny = lerp(0.18, -0.98, pressIn) + easeBack;
+    needle.position.set(lerp(-1.68, -2.55, smooth(2.4, 4.0, lt)), ny, 1.05);
+    needle.rotation.set(0.05, -0.32, -0.04);
+
+    const dimpleD = Math.max(0, pressIn * 1.18 - easeBack * 0.65);
+    skin.setDimple(needle.position.x, 1.05, dimpleD, 1.52);
+
+    const alarm = smooth(1.25, 1.65, lt) * (1 - smooth(2.90, 3.90, lt) * 0.55);
     skin.setNerveAlarm('left', alarm, t);
-    if (alarm > 0.01) {
+    if (alarm > 0.02) {
       skin.painRings.forEach((rm, i) => {
-        const rp = ((t - 0.56 + i * 0.24) % 0.95) / 0.95;
-        if (t - 0.56 + i * 0.24 >= 0) {
-          rm.position.set(-1.65, SKIN_TOP_Y + 0.08 - dimpleDepth * 0.12, 1.05);
-          rm.scale.setScalar(0.8 + rp * 3.4);
+        const rp = ((lt - 1.2 + i * 0.26) % 0.90) / 0.90;
+        if (lt - 1.2 + i * 0.26 >= 0) {
+          rm.position.set(needle.position.x, SKIN_TOP_Y + 0.08 - dimpleD * 0.12, 1.05);
+          rm.scale.setScalar(0.8 + rp * 3.3);
           rm.material.opacity = (1 - rp) * 0.72 * alarm;
         }
       });
     }
 
-    // Mosquito proboscis hovering poised feather-light on the RIGHT (no dimple!)
-    proboscis.root.position.set(1.85, 0.85 + Math.sin(t * 2.2) * 0.08, 1.05);
-    proboscis.root.rotation.set(0.02, 0.22, 0.04);
-    proboscis.headGroup.visible = true;
-    proboscis.updateSheath({ bendAmount: 0, openAmount: 0, anchorTipY: 0, topY: proboscis.bladeLen });
-
-    const shake = t >= 0.56 && t < 0.82 ? Math.sin(t * 78) * 0.10 * (1 - (t - 0.56) / 0.26) : 0;
-    const camPush = smooth(0.0, 2.78, t);
-    camera.fov = 38;
-    camera.setViewOffset(1080, 1920, 48, 0, 1080, 1920); // balance cleanly away from right UI rail
-    camera.updateProjectionMatrix();
-    camera.position.set(
-      lerp(0.6, -0.25, camPush) + shake,
-      lerp(3.6, 2.75, camPush) + shake * 0.4,
-      lerp(22.8, 20.4, camPush)
-    );
-    camera.lookAt(0.0, -0.2, 0.8);
-    ui.needleChip = smooth(0.32, 0.55, t) * (1 - smooth(2.55, 2.76, t));
-  }
-
-  // =========================================================================
-  // SHOT 1B: Rack-Focus Macro Push-In onto Mosquito Proboscis (2.78 -> 5.65s)
-  // =========================================================================
-  else if (t < 5.65) {
-    ui.shotId = '01b_hook_mosquito';
-    const lt = t - 2.78;
-    needle.visible = true;
-    needle.position.set(-2.95, 0.5, 0.5);
-    needle.rotation.set(0.05, -0.32, -0.04);
-    skin.epiFront.material.opacity = 0.25;
-    skin.glassCover.material.opacity = 0.14;
-
-    const land = smooth(0.0, 0.35, lt);
-    const py = lerp(0.85, 0.02, outCubic(land));
-    proboscis.root.position.set(0.65, py, 1.15);
+    // Mosquito glides toward center-right & lands gently at "gigitan nyamuk" (4.78s, lt=2.90s)
+    const shift = inOutCubic(smooth(2.25, 3.45, lt));
+    const py = lerp(0.75, 0.04, outCubic(smooth(2.55, 3.30, lt)));
+    proboscis.root.position.set(lerp(1.82, 0.68, shift), py, 1.15);
     proboscis.root.rotation.set(0.0, 0.18, 0.02);
     proboscis.headGroup.visible = true;
-    proboscis.legsGroup.visible = true;
+    proboscis.legsGroup.visible = shift > 0.45;
+    const peek = smooth(3.35, 4.55, lt);
+    proboscis.updateSheath({ bendAmount: 0, openAmount: 0.12 + peek * 0.34, anchorTipY: 0, topY: proboscis.bladeLen });
+    proboscis.setExplode(peek * 0.22);
 
-    const peek = smooth(1.15, 2.60, lt);
-    proboscis.updateSheath({ bendAmount: 0, openAmount: peek * 0.36, anchorTipY: 0, topY: proboscis.bladeLen });
-    proboscis.setExplode(peek * 0.18);
-
-    const push = smooth(0.0, 2.85, lt);
-    camera.fov = lerp(38, 32, push);
+    const shake = lt >= 1.52 && lt < 1.82 ? Math.sin(t * 78) * 0.09 * (1 - (lt - 1.52) / 0.30) : 0;
+    const focusM = inOutCubic(smooth(2.35, 4.60, lt));
+    camera.fov = lerp(38, 32.5, focusM);
     camera.setViewOffset(1080, 1920, 48, 0, 1080, 1920);
     camera.updateProjectionMatrix();
-    camera.position.set(lerp(2.4, 2.0, push), lerp(2.8, 2.0, push), lerp(18.5, 11.2, push));
-    camera.lookAt(0.45, lerp(0.9, 1.8, push), 1.0);
-    ui.mosqChip = smooth(0.25, 0.50, lt) * (1 - smooth(2.60, 2.82, lt));
+    camera.position.set(
+      lerp(-0.45, 1.65, focusM) + shake,
+      lerp(2.75, 1.95, focusM) + shake * 0.4,
+      lerp(19.6, 12.2, focusM)
+    );
+    camera.lookAt(lerp(-0.45, 0.65, focusM), lerp(-0.15, 1.72, focusM), 1.0);
+
+    ui.needleChip = (1 - smooth(2.25, 2.55, lt)) * 0.98;
+    ui.mosqChip = smooth(2.75, 3.05, lt) * (1 - smooth(4.45, 4.70, lt));
   }
 
   // =========================================================================
-  // SHOT 2: Exploded /breakdown 3D 6-Stylet Showcase (5.65 -> 10.68s)
-  // Proboscis framed cleanly LEFT of 01-06 leader column (x<=886px)!
+  // SHOT 2: Exploded /breakdown 3D 6-Stylet Showcase (6.60 -> 11.42s)
+  // "Soalnya, mulut nyamuk bukan jarum tunggal, melainkan enam pisau bedah mikro."
   // =========================================================================
-  else if (t < 10.68) {
+  else if (t < 11.42) {
     ui.shotId = '02_breakdown_6';
-    const lt = t - 5.65;
+    const lt = t - 6.60;
     skin.group.visible = false;
     stagePlate.visible = false;
     bgColor.set('#14202e');
     fog.color.set('#14202e');
-    lights.hemi.intensity = 1.10;
+    lights.hemi.intensity = 1.12;
     lights.key.intensity = 2.65;
     lights.key.position.set(-7, 10, 12);
     lights.rim.intensity = 1.75;
@@ -218,33 +249,34 @@ export function evaluateScene(t, state) {
     camera.setViewOffset(1080, 1920, 165, 0, 1080, 1920);
     camera.updateProjectionMatrix();
 
-    const openSheath = inOutCubic(smooth(0.15, 1.10, lt));
-    const explode = inOutCubic(smooth(0.85, 2.15, lt));
+    const openSheath = inOutCubic(smooth(0.20, 1.25, lt));
+    // Fans out sharply to coincide with "enam pisau" at t=9.90s (lt=3.30s)!
+    const explode = inOutCubic(smooth(1.05, 2.85, lt));
     proboscis.root.position.set(-0.20, -2.05, 0);
     proboscis.root.rotation.set(
       0.05 + Math.sin(lt * 0.9) * 0.03,
-      lerp(-0.34, 0.30, smooth(0.0, 5.03, lt)),
+      lerp(-0.34, 0.30, smooth(0.0, 4.82, lt)),
       -0.04
     );
-    proboscis.updateSheath({ bendAmount: 0, openAmount: openSheath * 0.82, anchorTipY: 0, topY: proboscis.bladeLen });
+    proboscis.updateSheath({ bendAmount: 0, openAmount: openSheath * 0.84, anchorTipY: 0, topY: proboscis.bladeLen });
     proboscis.setExplode(explode);
 
-    camera.position.set(0.3, 0.95 + 0.14 * Math.sin(lt * 0.8), 23.4 - smooth(0.0, 5.0, lt) * 1.4);
+    camera.position.set(0.3, 0.95 + 0.14 * Math.sin(lt * 0.8), 23.4 - smooth(0.0, 4.8, lt) * 1.4);
     camera.lookAt(0.15, 0.65, 0);
 
-    ui.bdAlpha = smooth(0.05, 0.42, lt) * (1 - smooth(4.78, 5.02, lt));
+    ui.bdAlpha = smooth(0.05, 0.40, lt) * (1 - smooth(4.56, 4.80, lt));
     ui.bdLeadT = Math.max(0, lt - 1.55);
   }
 
   // =========================================================================
-  // SHOT 3: Diegetic Cross-Section Slice + Labium Bend (10.68 -> 14.68s)
+  // SHOT 3: Diegetic Cross-Section Slice + Silky Labium Bend (11.42 -> 15.16s)
+  // "Saat mendarat di kulit kamu, sarung luarnya menekuk jadi penyangga,"
   // =========================================================================
-  else if (t < 14.68) {
+  else if (t < 15.16) {
     ui.shotId = '03_labium_bend';
-    const lt = t - 10.68;
+    const lt = t - 11.42;
 
-    // Laser scan bar sweeps down cleanly, removing BOTH glassCover & epiFront cutaway wall!
-    const sliceP = inOutCubic(smooth(0.05, 0.95, lt));
+    const sliceP = inOutCubic(smooth(0.08, 0.98, lt));
     skin.laserBar.position.y = lerp(SKIN_TOP_Y + 0.25, DERM_BOT_Y - 0.1, sliceP);
     skin.laserBar.material.opacity = sliceP > 0 && sliceP < 0.98 ? 0.95 : 0;
     skin.glassCover.position.x = sliceP * 14.5;
@@ -253,9 +285,9 @@ export function evaluateScene(t, state) {
     skin.epiFront.material.opacity = (1 - sliceP) * 0.72;
     skin.rimFront.visible = sliceP < 0.75;
 
-    const land = outCubic(smooth(0.15, 1.05, lt));
-    const bend = inOutCubic(smooth(1.50, 3.05, lt));
-    const tipPenetrate = smooth(1.95, 3.85, lt) * 1.05;
+    const land = outCubic(smooth(0.15, 0.95, lt));
+    const bend = inOutCubic(smooth(1.75, 3.05, lt)); // peaks on "menekuk jadi penyangga"
+    const tipPenetrate = smooth(2.05, 3.65, lt) * 1.05;
 
     proboscis.root.position.set(0.25, lerp(1.15, SKIN_TOP_Y, land) - tipPenetrate, 1.45);
     proboscis.root.rotation.set(0, -0.32, 0);
@@ -269,7 +301,7 @@ export function evaluateScene(t, state) {
     });
     proboscis.legsGroup.position.y = tipPenetrate;
 
-    const orb = smooth(0.0, 4.0, lt);
+    const orb = smooth(0.0, 3.74, lt);
     camera.fov = 38;
     camera.setViewOffset(1080, 1920, 42, 0, 1080, 1920);
     camera.updateProjectionMatrix();
@@ -280,27 +312,38 @@ export function evaluateScene(t, state) {
     );
     camera.lookAt(-0.35, lerp(1.1, 1.6, bend) - 0.15, 1.0);
 
-    ui.sliceAlpha = smooth(0.55, 0.90, lt) * (1 - smooth(3.75, 3.98, lt));
+    ui.sliceAlpha = smooth(0.55, 0.88, lt) * (1 - smooth(3.50, 3.72, lt));
   }
 
   // =========================================================================
-  // SHOT 4: ECU Macro Antiphase Sawing (14.68 -> 18.66s)
-  // Cutaway FULLY open so golden serrated teeth gleam razor-sharp!
+  // SHOT 4: ECU Macro Antiphase Sawing (15.16 -> 18.775s)
+  // Smooth sheath peel-away (fixes abrupt pop noted in old LAPORAN.md!)
+  // "lalu sepasang bilah bergeriginya menggergaji halus." + Vacuum Beat 95ms (18.68-18.775s)
   // =========================================================================
-  else if (t < 18.66) {
+  else if (t < 18.775) {
     ui.shotId = '04_micro_saw';
-    const lt = t - 14.68;
+    const lt = t - 15.16;
     skin.glassCover.visible = false;
     skin.epiFront.visible = false;
     skin.rimFront.visible = false;
 
-    const drillDepth = lerp(0.95, 1.85, smooth(0.0, 3.98, lt));
+    const drillDepth = lerp(0.95, 1.88, smooth(0.0, 3.60, lt));
     proboscis.root.position.set(0.0, SKIN_TOP_Y - drillDepth, 1.45);
     proboscis.root.rotation.set(0.0, 0.08, 0.0);
-    proboscis.sheathGroup.visible = false; // hide bowed sheath behind ECU macro crop for unobstructed teeth!
 
-    // Antiphase sawing: maxilla L & R alternate cleanly (~3.4 Hz visual = ~0.23x slow-mo of real 15 Hz)!
-    const sawPhase = Math.sin(t * Math.PI * 2 * 3.4);
+    // Smooth sheath peel-out to the left instead of popping off on frame 1!
+    const peel = inOutCubic(smooth(0.0, 0.55, lt));
+    proboscis.sheathGroup.visible = peel < 0.99;
+    proboscis.updateSheath({
+      bendAmount: 1.0 - peel * 0.4,
+      openAmount: peel * 1.45,
+      anchorTipY: drillDepth,
+      topY: proboscis.bladeLen,
+    });
+
+    // Antiphase sawing (~3.4 Hz visual = ~0.23x slow-mo of real 15 Hz, zero Nyquist strobe!)
+    const vacTight = smooth(3.45, 3.61, lt); // freezes slightly into tension right before vacuum!
+    const sawPhase = Math.sin(t * Math.PI * 2 * 3.4) * (1 - vacTight * 0.6);
     const stroke = 0.30 * sawPhase;
     proboscis.stylets[0].position.set(-0.24, stroke, 0.16);
     proboscis.stylets[1].position.set(0.24, -stroke, 0.16);
@@ -315,79 +358,76 @@ export function evaluateScene(t, state) {
         1.75 + (i % 3) * 0.1
       );
       sk.sprite.scale.setScalar(0.20 * (1 - p * 0.45));
-      sk.sprite.material.opacity = (1 - p) * 0.85;
+      sk.sprite.material.opacity = (1 - p) * 0.85 * (1 - vacTight * 0.85);
     });
 
-    const zoom = smooth(0.0, 3.98, lt);
+    const zoom = smooth(0.0, 3.61, lt);
     camera.fov = 34;
     camera.setViewOffset(1080, 1920, 42, 0, 1080, 1920);
     camera.updateProjectionMatrix();
-    camera.position.set(lerp(1.15, -0.55, zoom), lerp(-0.55, -1.05, zoom), lerp(9.2, 6.8, zoom));
+    camera.position.set(lerp(1.25, -0.45, zoom), lerp(-0.55, -1.05, zoom), lerp(9.4, 6.7, zoom));
     camera.lookAt(0.0, -drillDepth * 0.55 + 0.25, 1.45);
 
-    ui.sawHud = smooth(0.18, 0.42, lt) * (1 - smooth(3.75, 3.96, lt));
+    ui.sawHud = smooth(0.18, 0.42, lt) * (1 - smooth(3.38, 3.58, lt));
   }
 
   // =========================================================================
-  // SHOT 5: Hero Micro-Entry, Hitstop (18.66-18.74) & Calm Nerve Bypass (18.66 -> 21.40s)
+  // SHOT 5: Hero Micro-Entry Hitstop (80ms) & Calm Nerve Bypass (18.775 -> 19.92s)
+  // Bridges SFX Pocket -> "Dengan gaya..." (19.125s)
   // =========================================================================
-  else if (t < 21.40) {
+  else if (t < 19.92) {
     ui.shotId = '05_hero_bypass';
-    const lt = t - 18.66;
+    const lt = t - 18.775;
     skin.glassCover.visible = false;
     skin.epiFront.visible = false;
     skin.rimFront.visible = false;
-    proboscis.sheathGroup.visible = false; // clean dermis focus right beside calm nerve node!
+    proboscis.sheathGroup.visible = false;
 
     const effLt = lt < 0.08 ? 0.0 : lt - 0.08;
-    const dive = outCubic(smooth(0.0, 1.95, effLt));
-    const tipY = lerp(-1.82, -3.18, dive);
+    const dive = outCubic(smooth(0.0, 0.92, effLt));
+    const tipY = lerp(-1.82, -3.12, dive);
     proboscis.root.position.set(0.0, tipY, 1.42);
     proboscis.root.rotation.set(0, -0.14, 0);
-    proboscis.updateSheath({
-      bendAmount: 1.0,
-      openAmount: 0,
-      anchorTipY: SKIN_TOP_Y - tipY,
-      topY: proboscis.bladeLen,
-    });
-    const tremor = Math.sin(effLt * Math.PI * 2 * 3.0) * 0.08 * (1 - dive * 0.6);
+    const tremor = Math.sin(effLt * Math.PI * 2 * 3.0) * 0.07 * (1 - dive * 0.6);
     proboscis.stylets[0].position.y = tremor;
     proboscis.stylets[1].position.y = -tremor;
 
-    const ringA = smooth(0.45, 0.90, effLt);
-    skin.clearanceRing.material.opacity = ringA * (0.60 + 0.35 * Math.sin(t * 7));
+    const ringA = smooth(0.22, 0.52, effLt);
+    skin.clearanceRing.position.set(1.15, -1.68, 1.72);
+    skin.clearanceRing.material.opacity = ringA * (0.62 + 0.34 * Math.sin(t * 7));
     skin.clearanceRing.scale.setScalar(1.0 + 0.16 * Math.sin(t * 4));
 
     const punch = lt < 0.18 ? Math.sin(lt * 90) * 0.10 * (1 - lt / 0.18) : 0;
     camera.fov = 34;
     camera.setViewOffset(1080, 1920, 42, 0, 1080, 1920);
     camera.updateProjectionMatrix();
-    camera.position.set(1.85 + punch, lerp(-1.4, -2.25, dive), lerp(11.4, 9.6, dive));
-    camera.lookAt(0.25, lerp(-1.65, -2.45, dive), 1.35);
+    camera.position.set(1.95 + punch, lerp(-1.45, -2.15, dive), lerp(11.4, 9.6, dive));
+    camera.lookAt(0.25, lerp(-1.65, -2.35, dive), 1.35);
 
-    ui.forceHud = smooth(0.25, 0.55, lt) * (1 - smooth(2.50, 2.72, lt));
+    ui.forceHud = smooth(0.24, 0.46, lt) * (1 - smooth(0.86, 1.04, lt));
   }
 
   // =========================================================================
-  // SHOT 6A: Editorial /graph Logarithmic Force Scale (21.40 -> 24.00s)
+  // SHOT 6A: Editorial /graph Logarithmic Force Scale (19.92 -> 21.96s)
+  // Fact-hardened: 18 µN vs 1–3 N (55K–166K×)
   // =========================================================================
-  else if (t < 24.00) {
+  else if (t < 21.96) {
     ui.shotId = '06a_graph_force';
-    const lt = t - 21.40;
+    const lt = t - 19.92;
     skin.group.visible = false;
     proboscis.root.visible = false;
     stagePlate.visible = false;
-    ui.graphAlpha = smooth(0.0, 0.18, lt) * (1 - smooth(2.38, 2.60, lt));
+    ui.graphAlpha = smooth(0.0, 0.16, lt) * (1 - smooth(1.86, 2.04, lt));
     ui.graphLocalT = lt;
   }
 
   // =========================================================================
-  // SHOT 6B: Split Macro Nerve Detection Compare (24.00 -> 26.52s)
-  // BOTH giant needle (RED alarm) & mosquito (CALM CYAN bypass) fit cleanly!
+  // SHOT 6B: Split Macro Nerve Detection Compare (21.96 -> 24.42s)
+  // "sampai saraf nyeri kamu gagal mendeteksi."
   // =========================================================================
-  else if (t < 26.52) {
+  else if (t < 24.42) {
     ui.shotId = '06b_nerve_bypass';
-    const lt = t - 24.00;
+    const lt = t - 21.96;
     skin.glassCover.visible = false;
     skin.epiFront.visible = false;
     skin.rimFront.visible = false;
@@ -409,16 +449,17 @@ export function evaluateScene(t, state) {
     proboscis.sheathGroup.visible = true;
     proboscis.updateSheath({ bendAmount: 0.55, openAmount: 0, anchorTipY: 2.95, topY: proboscis.bladeLen });
     skin.setNerveAlarm('right', 0.0, t);
-    skin.clearanceRing.position.set(2.65, -2.02, 1.65);
-    skin.clearanceRing.material.opacity = 0.78;
+    skin.clearanceRing.position.set(2.10, -1.92, 1.66);
+    skin.clearanceRing.material.opacity = 0.80;
 
-    if (t >= 25.85) {
-      const sp = smooth(25.85, 26.52, t);
+    // Preview saliva amber glowing droplets descending inside hypopharynx right before Shot 7!
+    if (lt >= 1.72) {
+      const sp = smooth(1.72, 2.44, lt);
       proboscis.salivaDrops.forEach((d, i) => {
-        const dp = clamp(sp * 1.4 - i * 0.22);
+        const dp = clamp(sp * 1.35 - i * 0.20);
         if (dp > 0.01 && dp < 1.0) {
           d.visible = true;
-          d.position.set(0.0, lerp(3.4, 0.0, dp), 0.14);
+          d.position.set(0.0, lerp(3.4, 0.0, dp), 0.16);
         }
       });
     }
@@ -426,69 +467,128 @@ export function evaluateScene(t, state) {
     camera.fov = 38;
     camera.setViewOffset(1080, 1920, 48, 0, 1080, 1920);
     camera.updateProjectionMatrix();
-    camera.position.set(0.0, lerp(0.15, -0.2, smooth(0.0, 2.5, lt)), lerp(22.2, 20.6, smooth(0.0, 2.5, lt)));
+    camera.position.set(0.0, lerp(0.15, -0.2, smooth(0.0, 2.46, lt)), lerp(22.2, 20.6, smooth(0.0, 2.46, lt)));
     camera.lookAt(0.0, -1.05, 1.15);
-    ui.nerveCmp = smooth(0.12, 0.35, lt) * (1 - smooth(2.25, 2.50, lt));
+    ui.nerveCmp = smooth(0.12, 0.34, lt) * (1 - smooth(2.22, 2.44, lt));
   }
 
   // =========================================================================
-  // SHOT 7: Retraction -> Histamine Itch Ring -> Pull-Back Debate CTA Hero (26.52 -> 31.60s)
-  // Both LEFT itch dome & RIGHT hovering banded mosquito fit cleanly inside safe frame!
+  // SHOT 7: Enlarged Saliva Drops -> Histamine Itch -> Visual CTA Card ->
+  //         DIEGETIC CYCLE LOOP DIVE into Frame 0 (24.42 -> 27.966667s)
   // =========================================================================
   else {
-    ui.shotId = '07_saliva_cta';
-    const lt = t - 26.52;
-    skin.epiFront.material.opacity = 0.28;
-    skin.glassCover.material.opacity = 0.16;
+    ui.shotId = '07_saliva_loop';
+    const lt = t - 24.42;
+    const total7 = DURATION - 24.42; // ~3.547s
 
-    const retract = inOutCubic(smooth(0.0, 0.65, lt));
-    const pullBack = inOutCubic(smooth(0.95, 2.15, lt));
+    // Diegetic Cycle Dive phase: 27.28 -> 27.967s (last 0.687s!)
+    const dive = inOutCubic(smooth(2.86, total7, lt));
+    // Fade skin cutaway back to exact Frame 0 translucency during loop dive!
+    skin.epiFront.material.opacity = lerp(0.28, 0.22, dive);
+    skin.glassCover.material.opacity = lerp(0.16, 0.12, dive);
 
-    if (pullBack < 0.85) {
-      proboscis.root.position.set(lerp(0.0, -1.75, pullBack), lerp(-2.6, 2.8, retract), 0.85);
+    // 24.42..25.05s: Large amber saliva droplets exit tip into dermis
+    const retract = inOutCubic(smooth(0.55, 1.15, lt));
+    const pullBack = inOutCubic(smooth(0.75, 1.52, lt));
+
+    if (dive > 0.02) {
+      // Needle & mosquito glide smoothly straight into exact Frame 0 coordinates (v != 0)!
+      needle.visible = true;
+      needle.position.set(
+        F0_NEEDLE_POS[0],
+        lerp(5.8, F0_NEEDLE_POS[1], dive),
+        F0_NEEDLE_POS[2]
+      );
+      needle.rotation.set(0.05, -0.32, -0.04);
+
+      proboscis.root.visible = true;
+      proboscis.headGroup.visible = true;
+      proboscis.root.position.set(
+        lerp(1.45, F0_MOSQ_POS[0], dive),
+        lerp(2.55, F0_MOSQ_POS[1], dive),
+        F0_MOSQ_POS[2]
+      );
+      proboscis.root.rotation.set(0.02, 0.22, 0.04);
+      proboscis.updateSheath({ bendAmount: 0, openAmount: lerp(0.0, 0.12, dive), anchorTipY: 0, topY: proboscis.bladeLen });
+      proboscis.setExplode(lerp(0.0, 0.06, dive));
+    } else if (pullBack < 0.85) {
+      proboscis.root.visible = true;
+      proboscis.root.position.set(lerp(0.0, -1.65, pullBack), lerp(-2.45, 2.75, retract), 0.90);
       proboscis.root.rotation.set(0, -0.15, 0);
-      proboscis.updateSheath({ bendAmount: lerp(0.9, 0.0, retract), openAmount: 0, anchorTipY: Math.max(0, 2.6 - retract * 2.6), topY: proboscis.bladeLen });
+      proboscis.updateSheath({
+        bendAmount: lerp(0.85, 0.0, retract),
+        openAmount: 0,
+        anchorTipY: Math.max(0, 2.45 - retract * 2.45),
+        topY: proboscis.bladeLen,
+      });
+      // Enlarged glowing amber saliva droplets clearly visible exiting hypopharynx into dermis!
+      if (lt < 0.85) {
+        const sp = smooth(0.0, 0.82, lt);
+        proboscis.salivaDrops.forEach((d, i) => {
+          const dp = clamp(sp * 1.45 - i * 0.16);
+          d.visible = dp > 0.02 && dp < 1.0;
+          d.position.set((i - 1.5) * 0.28 * dp, lerp(1.2, -0.55, dp), 0.34);
+        });
+      }
       proboscis.root.visible = retract < 0.96 || pullBack < 0.1;
     } else {
       proboscis.root.visible = false;
     }
 
-    const itchA = smooth(0.35, 1.15, lt);
+    // Histamine itch dome & concentric rings pulse clearly, fading smoothly into loop dive
+    const itchFade = 1 - smooth(2.70, 3.30, lt);
+    const itchA = smooth(0.42, 1.05, lt) * itchFade;
     skin.itchGroup.position.set(lerp(0.0, -1.65, pullBack), SKIN_TOP_Y + 0.06, 0.85);
     skin.itchDome.material.opacity = itchA * (0.72 + 0.16 * Math.sin(t * 6.5));
-    skin.itchDome.scale.setScalar(0.75 + itchA * 0.92 + 0.08 * Math.sin(t * 6.5));
+    skin.itchDome.scale.setScalar(0.75 + smooth(0.42, 1.05, lt) * 0.92 + 0.08 * Math.sin(t * 6.5));
     skin.itchDome.scale.y = (0.48 + 0.06 * Math.sin(t * 6.5)) * itchA;
     skin.itchRings.forEach((rm, i) => {
-      const rp = ((lt - 0.35 + i * 0.30) % 1.05) / 1.05;
-      if (lt >= 0.35 + i * 0.15) {
+      const rp = ((lt - 0.42 + i * 0.30) % 1.05) / 1.05;
+      if (lt >= 0.42 + i * 0.14) {
         rm.scale.setScalar(0.8 + rp * 3.1);
         rm.material.opacity = (1 - rp) * 0.88 * itchA;
       }
     });
 
-    const mosqIn = smooth(1.05, 1.85, lt);
-    if (mosqIn > 0.01) {
+    // Hovering banded mosquito in upper-right with golden 485 Hz sound rings, exits upward on dive!
+    const mosqIn = smooth(0.68, 1.38, lt);
+    const mosqExit = smooth(2.72, 3.28, lt);
+    if (mosqIn > 0.01 && mosqExit < 0.99) {
       debateMosq.group.visible = true;
-      debateMosq.group.position.set(1.45, lerp(4.6, 1.95, outCubic(mosqIn)), 0.9);
+      debateMosq.group.position.set(
+        lerp(1.45, 2.25, mosqExit),
+        lerp(4.6, 1.95, outCubic(mosqIn)) + mosqExit * 3.2,
+        0.9
+      );
       debateMosq.group.rotation.set(0.20, -0.42 + Math.sin(t * 1.4) * 0.12, -0.08);
       debateMosq.group.scale.setScalar(1.08);
-      debateMosq.update(t, mosqIn);
+      debateMosq.update(t, mosqIn * (1 - mosqExit));
     }
 
+    // Camera smoothly pulls back for CTA, then dives continuously to EXACT Frame-0 coordinate!
+    const baseCamX = lerp(0.0, 0.1, pullBack);
+    const baseCamY = lerp(3.2, 4.15, pullBack);
+    const baseCamZ = lerp(13.8, 22.8, pullBack);
+    const baseLookY = lerp(0.15, 0.95, pullBack);
+    const baseOffX = 52;
+
     camera.fov = 38;
-    camera.setViewOffset(1080, 1920, 52, 0, 1080, 1920);
+    camera.setViewOffset(1080, 1920, lerp(baseOffX, F0_VIEW_OFF_X, dive), 0, 1080, 1920);
     camera.updateProjectionMatrix();
     camera.position.set(
-      lerp(0.0, 0.1, pullBack),
-      lerp(3.2, 4.15, pullBack),
-      lerp(13.8, 22.8, pullBack)
+      lerp(baseCamX, F0_CAM_POS[0], dive),
+      lerp(baseCamY, F0_CAM_POS[1], dive),
+      lerp(baseCamZ, F0_CAM_POS[2], dive)
     );
-    camera.lookAt(0.0, lerp(0.15, 0.95, pullBack), 0.85);
+    camera.lookAt(
+      lerp(0.0, F0_CAM_LOOK[0], dive),
+      lerp(baseLookY, F0_CAM_LOOK[1], dive),
+      lerp(0.85, F0_CAM_LOOK[2], dive)
+    );
 
-    ui.histamineChip = smooth(0.35, 0.65, lt) * (1 - smooth(1.15, 1.38, lt));
-    ui.ctaAlpha = smooth(1.25, 1.55, lt);
-    if (t >= 29.10 && t < 30.00) ui.ctaActive = 1;
-    else if (t >= 30.28) ui.ctaActive = 2;
+    // Histamine chip clears cleanly BEFORE Visual CTA card enters (zero crossfade overlap!)
+    ui.histamineChip = smooth(0.18, 0.32, lt) * (1 - smooth(0.48, 0.62, lt));
+    ui.ctaAlpha = smooth(0.68, 0.90, lt) * (1 - smooth(3.12, 3.34, lt)); // 25.10..27.76s!
   }
 
   return ui;

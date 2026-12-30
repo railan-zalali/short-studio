@@ -62,7 +62,7 @@ async function main() {
     };
 
     const times = wordsRef.captions.flatMap((c) => [c.start + 0.08, (c.start + c.end) / 2, c.end - 0.06]);
-    times.push(5.35, 8.2, 14.1, 23.45, 26.15, 27.05);
+    times.push(8.35, 10.2, 13.7, 23.15, 24.4, 25.1, 26.2, 26.86);
 
     const cdp = await page.context().newCDPSession(page);
     await page.setViewportSize({ width: cfg.video.width, height: cfg.video.height });
@@ -102,25 +102,35 @@ async function main() {
         window.renderAt(t);
         const cap = document.getElementById('caption');
         if ((cap.textContent || '').trim()) checkEl(t, `cap: ${cap.textContent}`, cap);
-        if (t > 4.5 && t < 5.9) {
+        if (t > 7.9 && t < 8.7) {
           checkEl(t, 'bd-header', document.getElementById('bd-header'));
           document.querySelectorAll('.bd-lb').forEach((el, i) => checkEl(t, `bd-lb-${i + 1}`, el));
         }
-        if (t > 8.0 && t < 8.6) {
+        if (t > 10.0 && t < 10.5) {
           checkEl(t, 'slice-badge-top', document.getElementById('slice-badge-top'));
           checkEl(t, 'slice-badge-mid', document.getElementById('slice-badge-mid'));
           checkEl(t, 'slice-caliper', document.getElementById('slice-caliper'));
         }
-        if (t > 13.86 && t < 14.5) checkEl(t, 'slice-corner-alert', document.getElementById('slice-corner-alert'));
-        if (t > 23.38 && t < 23.9) {
+        if (t > 13.45 && t < 14.1) checkEl(t, 'slice-corner-alert', document.getElementById('slice-corner-alert'));
+        if (t > 22.9 && t < 23.4) {
           checkEl(t, 'graph-title', document.getElementById('graph-title'));
           checkEl(t, 'graph-num-wrap', document.getElementById('graph-num-wrap'));
           checkEl(t, 'graph-dist-card', document.getElementById('graph-dist-card'));
           checkEl(t, 'graph-note', document.getElementById('graph-note'));
         }
-        if (t > 25.8 && t < 27.3) {
+        if (t > 24.1 && t < 25.4) {
           checkEl(t, 'cta-left', document.getElementById('cta-left'));
           checkEl(t, 'cta-right', document.getElementById('cta-right'));
+        }
+        if (t > 24.1 && t < 26.5) {
+          checkEl(t, 'loop-cta-card', document.getElementById('loop-cta-card'));
+        }
+        if (t >= 26.80) {
+          const opCap = parseFloat(getComputedStyle(cap).opacity || '0');
+          const opLcc = parseFloat(getComputedStyle(document.getElementById('loop-cta-card')).opacity || '0');
+          if (opCap > 0.01 || opLcc > 0.01) {
+            violations.push({ t, name: 'loop-tail-overlay-not-faded', ov: [`capOpacity=${opCap}`, `ctaCardOpacity=${opLcc}`], bounds: {} });
+          }
         }
       }
       return { checked, violations };

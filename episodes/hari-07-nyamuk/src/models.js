@@ -253,14 +253,14 @@ export function createSkinSlab() {
 
   // 5) Geometric Cyan Nociceptor Nerve Fibers & Nodes (turn RED when giant needle presses!)
   const makeNerve = (pts, nodeU) => {
-    const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)));
+    const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), false, 'centripetal', 0.5);
     const mat = new THREE.MeshStandardMaterial({
       color: 0x38e8ff,
       emissive: 0x18a8d8,
       emissiveIntensity: 0.95,
       roughness: 0.25,
     });
-    const fiber = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.065, 10, false), mat);
+    const fiber = new THREE.Mesh(new THREE.TubeGeometry(curve, 64, 0.068, 12, false), mat);
     group.add(fiber);
 
     const nodes = nodeU.map((u) => {
@@ -295,24 +295,25 @@ export function createSkinSlab() {
   // Left nerve (under steel needle -> ALARM RED in Shot 1 & Shot 6B!)
   const nerveLeft = makeNerve(
     [
-      [-7.0, -2.55, 1.3],
-      [-4.2, -2.05, 1.4],
+      [-7.0, -2.55, 1.30],
+      [-4.2, -2.05, 1.40],
       [-2.1, -1.78, 1.55],
-      [-0.8, -2.18, 1.35],
+      [-1.18, -2.12, 1.35],
     ],
     [0.34, 0.62, 0.85]
   );
 
-  // Right / center bypass nerves (under mosquito -> STAY CALM BLUE!)
+  // Right / center bypass nerves (clean separate organic arc — zero V-kink overlap with nerveLeft!)
   const nerveRight = makeNerve(
     [
-      [-0.55, -2.28, 1.25],
-      [-0.82, -1.45, 1.45],
-      [0.85, -1.72, 1.55],
-      [2.65, -2.02, 1.45],
-      [6.8, -2.55, 1.20],
+      [-0.45, -2.15, 1.28],
+      [0.25, -1.72, 1.45],
+      [1.15, -1.62, 1.54],
+      [2.15, -1.88, 1.48],
+      [3.70, -2.16, 1.36],
+      [6.80, -2.55, 1.20],
     ],
-    [0.24, 0.52, 0.78]
+    [0.20, 0.45, 0.72]
   );
 
   // Subtle dashed cyan clearance halo around calm nerve node in Shot 5
@@ -706,23 +707,37 @@ export function createProboscisSystem() {
     styletsGroup.add(s);
   });
 
-  // Animated amber anticoagulant saliva spheres inside/exiting hypopharynx (Shot 7!)
+  // Animated amber anticoagulant saliva spheres with soft glow halo (larger for mobile legibility!)
+  const salivaGlowTex = createGlowSpriteTexture('rgba(255,200,80,0.98)', 'rgba(255,146,20,0.34)');
   const salivaDrops = [];
   const dropMat = new THREE.MeshStandardMaterial({
-    color: 0xffb845,
+    color: 0xffc656,
     emissive: 0xff9214,
-    emissiveIntensity: 1.15,
-    roughness: 0.15,
+    emissiveIntensity: 1.45,
+    roughness: 0.14,
   });
   for (let i = 0; i < 4; i++) {
-    const d = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 12), dropMat);
-    d.visible = false;
-    styletsGroup.add(d);
-    salivaDrops.push(d);
+    const dg = new THREE.Group();
+    const d = new THREE.Mesh(new THREE.SphereGeometry(0.185, 18, 14), dropMat);
+    dg.add(d);
+    const halo = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: salivaGlowTex,
+        transparent: true,
+        opacity: 0.78,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      })
+    );
+    halo.scale.set(0.88, 0.88, 1);
+    dg.add(halo);
+    dg.visible = false;
+    styletsGroup.add(dg);
+    salivaDrops.push(dg);
   }
 
-  // Articulated grooved outer Labium sheath (18 segments forming dynamic straight -> bowed hairpin arc!)
-  const SHEATH_SEGS = 18;
+  // Articulated grooved outer Labium sheath (28 smooth segments forming silky C-arc!)
+  const SHEATH_SEGS = 28;
   const sheathGroup = new THREE.Group();
   root.add(sheathGroup);
   const labiumMat = new THREE.MeshStandardMaterial({
@@ -735,8 +750,7 @@ export function createProboscisSystem() {
   });
   const sheathSegments = [];
   for (let i = 0; i < SHEATH_SEGS; i++) {
-    // Open-front C-channel so blades peek out cleanly when opening/bending!
-    const segGeo = new THREE.CylinderGeometry(0.24, 0.23, 0.38, 16, 1, false, Math.PI * 0.25, Math.PI * 1.5);
+    const segGeo = new THREE.CylinderGeometry(0.24, 0.23, 0.29, 16, 1, false, Math.PI * 0.25, Math.PI * 1.5);
     const seg = new THREE.Mesh(segGeo, labiumMat);
     seg.rotation.y = Math.PI;
     sheathGroup.add(seg);
@@ -809,19 +823,20 @@ export function createProboscisSystem() {
   function updateSheath({ bendAmount = 0, openAmount = 0, anchorTipY = 0, topY = bladeLen }) {
     const midY = (anchorTipY + topY) * 0.5;
     const pts = [];
-    for (let i = 0; i <= 6; i++) {
-      const u = i / 6; // 0 at skin tip .. 1 at head base
+    const steps = 14;
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps; // 0 at skin tip .. 1 at head base
       const y = anchorTipY + (topY - anchorTipY) * u;
-      // Smooth hairpin bow backward (+X slightly left/back for clean side silhouette!)
-      const bowSin = Math.sin(u * Math.PI);
+      // Silky symmetric C-arc bow backward (zero angular kink!)
+      const bowSin = Math.pow(Math.sin(u * Math.PI), 0.92);
       const bowBackX = bendAmount * bowSin * -2.25;
       const bowBackZ = bendAmount * bowSin * -0.95;
-      // Cutaway swing open for /breakdown
-      const openX = openAmount * (-2.35 - 0.55 * (1 - u));
-      const openZ = openAmount * -0.45;
+      // Cutaway swing open for /breakdown or Shot 3->4 peel
+      const openX = openAmount * (-2.45 - 0.65 * (1 - u));
+      const openZ = openAmount * -0.48;
       pts.push(new THREE.Vector3(bowBackX + openX, y, bowBackZ + openZ));
     }
-    const curve = new THREE.CatmullRomCurve3(pts);
+    const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.5);
     const tangent = new THREE.Vector3();
     const up = new THREE.Vector3(0, 1, 0);
     for (let i = 0; i < SHEATH_SEGS; i++) {
@@ -830,16 +845,14 @@ export function createProboscisSystem() {
       curve.getTangentAt(u, tangent);
       sheathSegments[i].position.copy(p);
       sheathSegments[i].quaternion.setFromUnitVectors(up, tangent);
-      // Slight stretch along arc when deeply bowed
-      const arcScale = 1.0 + bendAmount * 0.45;
+      const arcScale = 1.0 + bendAmount * 0.42;
       sheathSegments[i].scale.set(1, arcScale, 1);
-      // Rotate C-opening forward toward camera
       sheathSegments[i].rotateY(Math.PI * 0.5);
     }
     labellaTip.position.set(
-      openAmount * -2.9,
+      openAmount * -3.1,
       anchorTipY + 0.08,
-      openAmount * -0.45
+      openAmount * -0.48
     );
     headGroup.position.set(0, Math.max(midY + 1.0, topY + 0.35), 0);
   }

@@ -1,0 +1,79 @@
+{
+  "probe": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "28.300000",
+        "nb_frames": "849"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "28.300000",
+        "nb_frames": "1328"
+      }
+    ],
+    "format": {
+      "duration": "28.300000",
+      "size": "17879475",
+      "bit_rate": "5054268"
+    }
+  },
+  "faststart": {
+    "ok": true,
+    "leading_atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ]
+  },
+  "decode_errors": "",
+  "loudness": {
+    "integrated_lufs": -14.0,
+    "true_peak_dbtp": -2.2,
+    "lra_lu": 2.4,
+    "max_volume_db": -2.2,
+    "mean_volume_db": -16.2
+  },
+  "vacuum_check_stem": {
+    "pre_db": -9.84,
+    "vacuum_db": -34.45,
+    "hit_db": -10.16,
+    "drop_db": -24.61,
+    "jump_db": 24.29
+  },
+  "vacuum_check_master": {
+    "pre_db": -13.51,
+    "vacuum_db": -37.72,
+    "hit_db": -8.37,
+    "drop_db": -24.21,
+    "jump_db": 29.35
+  },
+  "whisper_final_mp4": {
+    "transcript": "20 persen terakhir, lemot. Ngecas HP sampai 80 persen ngebut banget, tapi sisanya lama minta ampun. Ini bukan akal-akalan pabrik, melainkan sistem penyelamat baterai litium ion kamu. Saat masih loong, arus besar bebas mendorong Ion masuk celah grafit. Kalau lewat batasnya tetap di paksa, Ionnya menumpuk jadi jaramelogam tajam yang bisa menusuk memberan pelindung super tipis di dalam baterai. Jadi jangan salahkan adaptornya lagi, karena demi keselamatan bateraimu,",
+    "exact_hits": [
+      "persen",
+      "lemot",
+      "80",
+      "baterai",
+      "arus",
+      "grafit",
+      "logam"
+    ],
+    "exact_misses": [
+      "dua puluh",
+      "membran"
+    ]
+  }
+}

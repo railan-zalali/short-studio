@@ -1,5 +1,6 @@
-// Deterministic Playwright image2pipe -> FFmpeg renderer for Hari 7 (1080x1920 @ 30fps, H.264 yuv420p +faststart).
-// Single root node_modules (three@0.175.0 + playwright-core via /vendor/three/). Includes Windows DPI viewport lock + PNG header assert.
+// Deterministic Playwright image2pipe -> FFmpeg renderer for Hari 7 FINAL (1080x1920 @ 30fps).
+// Outputs hari-07-nyamuk-final.mp4 + contact-sheet-final.jpg (NEVER overwrites old hari-07-nyamuk.mp4!).
+// Exact frame-locked muxing (839 frames = 27.966667s) for zero AAC hiccup Infinite Loop.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -14,8 +15,8 @@ const cfg = JSON.parse(fs.readFileSync(path.join(EPISODE_ROOT, 'config', 'config
 const W = cfg.video.width;
 const H = cfg.video.height;
 const FPS = cfg.video.fps;
-const DURATION = cfg.video.duration;
-const TOTAL_FRAMES = Math.round(DURATION * FPS);
+const TOTAL_FRAMES = cfg.video.totalFrames || Math.round(cfg.video.duration * FPS);
+const EXACT_DUR = TOTAL_FRAMES / FPS;
 
 const args = process.argv.slice(2);
 const has = (f) => args.includes(f);
@@ -24,29 +25,29 @@ const showSafe = has('--safe');
 const forceSoftware = has('--software');
 const skipAudio = has('--skip-audio');
 
-const TMP_DIR = path.join(EPISODE_ROOT, '.tmp-render');
-const STILLS_DIR = path.join(EPISODE_ROOT, 'qa', 'stills');
-const MASTER_AUDIO = path.join(EPISODE_ROOT, 'audio', 'master_mix.wav');
-const VIDEO_PATH = path.join(EPISODE_ROOT, 'hari-07-nyamuk.mp4');
-const SHEET_PATH = path.join(EPISODE_ROOT, 'contact-sheet.jpg');
+const TMP_DIR = path.join(EPISODE_ROOT, '.tmp-render-final');
+const STILLS_DIR = path.join(EPISODE_ROOT, 'qa', 'stills-final');
+const MASTER_AUDIO = path.join(EPISODE_ROOT, 'audio', 'master_mix_final.wav');
+const VIDEO_PATH = path.join(EPISODE_ROOT, 'hari-07-nyamuk-final.mp4');
+const SHEET_PATH = path.join(EPISODE_ROOT, 'contact-sheet-final.jpg');
 
 const PREVIEW_SHOTS = [
   { name: '01_hook_f0', t: 0.00 },
-  { name: '02_needle_dimple', t: 0.92 },
-  { name: '03_mosquito_land', t: 3.35 },
-  { name: '04_teeth_glint', t: 5.05 },
-  { name: '05_breakdown_mid', t: 7.45 },
-  { name: '06_breakdown_full', t: 9.75 },
-  { name: '07_slice_laser', t: 11.15 },
-  { name: '08_labium_bend', t: 13.75 },
-  { name: '09_micro_saw_a', t: 16.00 },
-  { name: '10_micro_saw_b', t: 16.16 },
-  { name: '11_vacuum_pre', t: 18.60 },
-  { name: '12_hero_hitstop', t: 18.70 },
-  { name: '13_nerve_bypass', t: 20.40 },
-  { name: '14_graph_force', t: 23.35 },
-  { name: '15_nerve_cmp', t: 25.45 },
-  { name: '16_cta_hero', t: 30.85 },
+  { name: '02_hook_tap', t: 1.05 },
+  { name: '03_needle_pain', t: 3.65 },
+  { name: '04_mosq_land', t: 5.30 },
+  { name: '05_breakdown_mid', t: 8.65 },
+  { name: '06_breakdown_full', t: 10.65 },
+  { name: '07_slice_laser', t: 12.05 },
+  { name: '08_labium_bend', t: 14.35 },
+  { name: '09_micro_saw_a', t: 16.50 },
+  { name: '10_micro_saw_b', t: 16.66 },
+  { name: '11_vacuum_pre', t: 18.72 },
+  { name: '12_hero_hitstop', t: 18.81 },
+  { name: '13_graph_force', t: 21.45 },
+  { name: '14_nerve_cmp', t: 23.20 },
+  { name: '15_saliva_drops', t: 24.75 },
+  { name: '16_cta_hero', t: 26.55 },
 ];
 
 function findBrowserExecutable() {
@@ -176,6 +177,10 @@ async function main() {
         fs.writeFileSync(path.join(STILLS_DIR, `${s.name}.png`), buf);
         console.log(`  [${s.name}] t=${s.t.toFixed(2)}s shot=${info.shot} cap="${info.caption}"`);
       }
+      // Also capture exact last frame for boundary inspection
+      const lastRes = await captureFrame((TOTAL_FRAMES - 1) / FPS, 'png');
+      fs.writeFileSync(path.join(STILLS_DIR, '17_last_frame_838.png'), lastRes.buf);
+
       const tileArgs = ['-y', '-v', 'error'];
       for (const s of PREVIEW_SHOTS) tileArgs.push('-i', path.join(STILLS_DIR, `${s.name}.png`));
       const filterStr =
@@ -198,6 +203,7 @@ async function main() {
       generateAllAudio();
     }
 
+    const exactStr = EXACT_DUR.toFixed(6);
     const ffArgs = [
       '-y', '-v', 'error',
       '-f', 'image2pipe',
@@ -207,22 +213,23 @@ async function main() {
       '-i', MASTER_AUDIO,
       '-map', '0:v:0',
       '-map', '1:a:0',
+      '-frames:v', String(TOTAL_FRAMES),
+      '-t', exactStr,
       '-c:v', 'libx264',
       '-preset', 'medium',
       '-crf', '17',
       '-pix_fmt', 'yuv420p',
       '-r', String(FPS),
-      '-af', 'apad,volume=-0.4dB',
+      '-af', `apad=whole_dur=${exactStr},atrim=0:${exactStr},asetpts=PTS-STARTPTS,volume=-0.2dB`,
       '-c:a', 'aac',
       '-b:a', '256k',
       '-ar', '48000',
       '-ac', '2',
-      '-t', String(DURATION),
       '-movflags', '+faststart',
       VIDEO_PATH,
     ];
 
-    console.log(`Rendering ${TOTAL_FRAMES} frames (${W}x${H} @ ${FPS} fps, ${DURATION}s) -> ${VIDEO_PATH}`);
+    console.log(`Rendering ${TOTAL_FRAMES} frames (${W}x${H} @ ${FPS} fps, exact ${exactStr}s) -> ${VIDEO_PATH}`);
     const ff = spawn('ffmpeg', ffArgs, { stdio: ['pipe', 'inherit', 'inherit'] });
     const ffClose = new Promise((resolve, reject) => {
       ff.once('close', (code) => (code === 0 ? resolve() : reject(new Error(`ffmpeg exited ${code}`))));
@@ -250,7 +257,7 @@ async function main() {
     }
 
     // Rebuild final 4x4 contact sheet directly from encoded MP4!
-    const sheetTimes = [0.0, 0.92, 3.35, 5.05, 7.45, 9.75, 11.15, 13.75, 16.00, 16.16, 18.70, 20.40, 23.35, 25.45, 27.10, 30.85];
+    const sheetTimes = PREVIEW_SHOTS.map((s) => s.t);
     const tmpSheetDir = path.join(TMP_DIR, 'sheet');
     fs.mkdirSync(tmpSheetDir, { recursive: true });
     sheetTimes.forEach((st, idx) => {

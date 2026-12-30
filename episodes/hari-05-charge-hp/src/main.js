@@ -153,15 +153,16 @@ const gHalo = document.getElementById('graph-halo');
 
 function updateGraph(lt) {
   // Draw hairline gridlines left-to-right (/graph template choreography)
-  const gx = smooth(0.0, 0.34, lt);
+  const gx = smooth(0.0, 0.36, lt);
   gg0.setAttribute('x2', (G_X0 + (G_X1 - G_X0) * gx).toFixed(1));
   gg1.setAttribute('x2', (G_X0 + (G_X1 - G_X0) * gx).toFixed(1));
   gg2.setAttribute('x2', (G_X0 + (G_X1 - G_X0) * gx).toFixed(1));
 
-  // Progress rockets quickly across 0->80%, then visibly drags slowly across 80->100%!
+  // Progress rockets quickly 0->80% ("sampai 80% ngebut banget", lt 0.16..1.85s),
+  // then visibly drags painfully 80->100% ("tapi sisanya lama minta ampun", lt 1.85..4.15s)!
   let soc = 0;
-  if (lt < 1.15) soc = 0.80 * smooth(0.18, 1.15, lt);
-  else soc = 0.80 + 0.20 * smooth(1.15, 2.50, lt);
+  if (lt < 1.85) soc = 0.80 * smooth(0.16, 1.85, lt);
+  else soc = 0.80 + 0.20 * smooth(1.85, 4.15, lt);
 
   // Use fraction of X coordinate to pull curve length cleanly
   const p = clamp(soc);
@@ -199,12 +200,12 @@ function updateGraph(lt) {
   gDrop.setAttribute('opacity', lt > 0.25 ? '0.65' : '0');
 
   // Vertical 80% CC -> CV threshold pops sharply right as tip crosses 80%!
-  const splitA = smooth(0.85, 1.18, lt);
+  const splitA = smooth(1.42, 1.86, lt);
   gSplitLine.setAttribute('opacity', splitA.toFixed(2));
   gSplitBg.setAttribute('opacity', splitA.toFixed(2));
   gSplitLbl.setAttribute('opacity', splitA.toFixed(2));
-  gCurrLbl.setAttribute('opacity', smooth(0.25, 0.55, lt).toFixed(2));
-  gVoltLbl.setAttribute('opacity', smooth(0.55, 0.90, lt).toFixed(2));
+  gCurrLbl.setAttribute('opacity', smooth(0.28, 0.62, lt).toFixed(2));
+  gVoltLbl.setAttribute('opacity', smooth(0.75, 1.15, lt).toFixed(2));
 
   // Big tabular number counter follows tip!
   const pctShow = Math.round(soc * 100);
@@ -218,8 +219,8 @@ function updateGraph(lt) {
   gWattPill.classList.toggle('slow', soc >= 0.80);
 
   // Subtle pulse halo right when crossing 80% wall!
-  const hitAge = clamp((lt - 1.15) / 0.55);
-  if (lt >= 1.15 && hitAge < 1) {
+  const hitAge = clamp((lt - 1.85) / 0.60);
+  if (lt >= 1.85 && hitAge < 1) {
     gHalo.setAttribute('cx', cRes.pt.x.toFixed(1));
     gHalo.setAttribute('cy', cRes.pt.y.toFixed(1));
     gHalo.setAttribute('r', (14 + hitAge * 52).toFixed(1));
@@ -233,7 +234,7 @@ function updateGraph(lt) {
 // Shot 3: /breakdown 4-Layer Leader Lines & Right-Column Labels (R<=84%!)
 // =========================================================================
 const BD_COLORS = ['#34F5A4', '#69B8FF', '#38E8FF', '#FFD147'];
-const BD_LX = 602; // 602 + 18 + 266 = 886 <= 907px safe right!
+const BD_LX = 568; // 568 + 18 + 300 = 886 <= 907px safe right!
 const BD_LY = [495, 685, 875, 1065];
 const bdLeads = document.getElementById('bd-leads');
 const bdLabels = document.getElementById('bd-labels');
@@ -290,10 +291,11 @@ const dendriteLayer = document.getElementById('dendrite-layer');
 const calSep = document.getElementById('cal-sep');
 const calGap = document.getElementById('cal-gap');
 const ctaLayer = document.getElementById('cta-layer');
-const ctaLeft = document.getElementById('cta-left');
-const ctaRight = document.getElementById('cta-right');
+const ctaCyan = document.querySelector('.cta-mini.cyan');
+const ctaGold = document.querySelector('.cta-mini.gold');
 const microNote = document.getElementById('micro-note');
 const captionEl = document.getElementById('caption');
+const captionScrim = document.getElementById('caption-scrim');
 
 function updateCaption(t) {
   let active = null;
@@ -306,8 +308,10 @@ function updateCaption(t) {
   if (!active) {
     captionEl.style.opacity = '0';
     captionEl.innerHTML = '';
+    if (captionScrim) captionScrim.style.opacity = '0';
     return '';
   }
+  if (captionScrim) captionScrim.style.opacity = '1';
   const age = t - active.start;
   let scale = 1.0;
   if (age < 0.065) scale = 0.86 + (age / 0.065) * 0.19;
@@ -354,8 +358,7 @@ window.renderAt = function renderAt(t) {
       const a = smooth(i * 0.16, i * 0.16 + 0.34, ui.bdLeadT);
       const [ax, ay] = projectAnchor(obj, pt);
       const ey = BD_LY[i];
-      const mx = Math.max(ax + 24, BD_LX - 52);
-      const out = [[ax, ay], [mx, ey], [BD_LX, ey]];
+      const mx = Math.max(ax + 20, BD_LX - 44);
       const s0 = Math.hypot(mx - ax, ey - ay);
       const s1 = Math.max(0, BD_LX - mx);
       let rem = a * (s0 + s1);
@@ -374,7 +377,7 @@ window.renderAt = function renderAt(t) {
       bdDotEls[i].setAttribute('opacity', a > 0 ? '1' : '0');
       const la = smooth(i * 0.16 + 0.14, i * 0.16 + 0.44, ui.bdLeadT);
       bdLabelEls[i].style.opacity = la.toFixed(3);
-      bdLabelEls[i].style.transform = `translate(${(BD_LX + 18 + 14 * (1 - la)).toFixed(1)}px, ${(ey - 32).toFixed(1)}px)`;
+      bdLabelEls[i].style.transform = `translate(${(BD_LX + 18 + 14 * (1 - la)).toFixed(1)}px, ${(ey - 38).toFixed(1)}px)`;
     });
   }
 
@@ -392,7 +395,7 @@ window.renderAt = function renderAt(t) {
     const [sxL, syMid] = projectAnchor(cellStack.sepGroup, [-0.055, 0.55, 1.56]);
     const [sxR] = projectAnchor(cellStack.sepGroup, [0.055, 0.55, 1.56]);
     const spanW = clamp(Math.abs(sxR - sxL), 40, 120);
-    const leftX = clamp(Math.min(sxL, sxR) - 24, 520, 680);
+    const leftX = clamp(Math.min(sxL, sxR) - 24, 500, 620);
     calSep.style.left = `${leftX.toFixed(0)}px`;
     calSep.style.top = `${clamp(syMid - 28, 560, 740).toFixed(0)}px`;
     const hBar = calSep.querySelector('.cal-tbar');
@@ -410,10 +413,10 @@ window.renderAt = function renderAt(t) {
     calGap.style.opacity = ui.calGapAlpha.toFixed(3);
   }
 
-  // Shot 7 Dual CTA
+  // Shot 7 Visual CTA Card (Infinite Loop safe fade-out >= 0.22s before seam!)
   ctaLayer.style.opacity = ui.ctaAlpha.toFixed(3);
-  ctaLeft.classList.toggle('active-cyan', ui.ctaActive === 1);
-  ctaRight.classList.toggle('active-gold', ui.ctaActive === 2);
+  if (ctaCyan) ctaCyan.classList.toggle('active', ui.ctaActive === 1);
+  if (ctaGold) ctaGold.classList.toggle('active', ui.ctaActive === 2);
 
   microNote.style.opacity = ui.microNote.toFixed(3);
 

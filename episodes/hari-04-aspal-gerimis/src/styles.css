@@ -323,62 +323,43 @@ html, body {
   color: #8E9EB4;
 }
 
-/* Shot 7 Dual Debate CTA Pills (inside strict safe box L>=65..R<=907) */
-#cta-layer {
+/* Shot 7 v3 Infinite Loop Visual CTA Card (strict safe box L>=65..R<=907, T>=269) */
+#loop-cta-card {
   position: absolute;
-  inset: 0;
+  left: 74px;
+  top: 302px;
+  width: 786px;
+  padding: 20px 26px;
+  border-radius: 20px;
+  background: rgba(16, 24, 36, 0.90);
+  border: 2px solid rgba(56, 232, 255, 0.65);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.40);
+  text-align: center;
   pointer-events: none;
   opacity: 0;
+  transform-origin: center top;
 }
 
-.cta-pill {
-  position: absolute;
-  top: 306px;
-  width: 344px;
-  padding: 16px 18px;
-  border-radius: 18px;
-  background: rgba(18, 26, 38, 0.88);
-  border: 2.5px solid rgba(255, 255, 255, 0.24);
-  text-align: center;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
-}
-
-#cta-left { left: 74px; }
-#cta-right { left: 552px; }
-
-.cta-tag {
-  font: 500 19px 'JB', monospace;
+.lcta-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(56, 232, 255, 0.16);
+  border: 1px solid rgba(56, 232, 255, 0.55);
+  font: 700 18px 'JB', monospace;
   letter-spacing: 0.12em;
-  color: #A8B6CA;
+  color: #38E8FF;
+  margin-bottom: 10px;
 }
 
-.cta-name {
-  margin-top: 4px;
-  font: 800 28px/1.08 'Montserrat', sans-serif;
+.lcta-text {
+  font: 800 30px/1.22 'Montserrat', sans-serif;
   color: #FFFFFF;
+  letter-spacing: -0.01em;
 }
 
-.cta-pill.active-cyan {
-  border-color: #38E8FF;
-  background: rgba(10, 32, 46, 0.94);
-}
-.cta-pill.active-cyan .cta-name { color: #38E8FF; }
-
-.cta-pill.active-gold {
-  border-color: #FFD147;
-  background: rgba(38, 30, 10, 0.94);
-}
-.cta-pill.active-gold .cta-name { color: #FFD147; }
-
-#cta-vs {
-  position: absolute;
-  left: 442px;
-  top: 326px;
-  width: 86px;
-  text-align: center;
-  font: 800 34px 'Montserrat', sans-serif;
+.lcta-text span {
   color: #FFD147;
-  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
 }
 
 /* Universal Safe-Area Kinetic Caption (centered in x=[65..907], center=486px; y bottom <= 1498px) */

@@ -1,0 +1,46 @@
+{
+  "schema": "short-studio.loop_seam_qa.v1",
+  "checkedAt": "2026-12-30T04:05:19.335Z",
+  "sourceVideo": "d:\\Railan\\apl\\short-studio\\episodes\\hari-07-nyamuk\\hari-07-nyamuk-final.mp4",
+  "status": "PASS",
+  "hardFails": [],
+  "warnings": [],
+  "stream": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "totalFrames": 839,
+    "videoDurationSec": 27.9667,
+    "audioDurationSec": 27.9667,
+    "avDurationDiffSec": 0
+  },
+  "audioSeam": {
+    "audioPresent": true,
+    "totalSec": 27.9667,
+    "leadSilenceSec": 0,
+    "tailSilenceSec": 0.02,
+    "seamSilenceSec": 0.02,
+    "boundaryClickStep": 0.00356,
+    "headEdgeDb": -12.58,
+    "tailEdgeDb": -19.64,
+    "edgeEnergyDiffDb": 7.06
+  },
+  "visualBoundary": {
+    "frame0Extracted": true,
+    "lastFrameIndex": 838,
+    "maeNorm": 0.0037,
+    "deltaLuma": 0.0001,
+    "compareImage": "d:\\Railan\\apl\\short-studio\\episodes\\hari-07-nyamuk\\qa\\loop_boundary_compare.png"
+  },
+  "checks": {
+    "avDurationLocked": true,
+    "audioSeamClickFree": true,
+    "audioSeamSilenceOk": true,
+    "visualNoFlash": true
+  },
+  "outputs": {
+    "seamTestClip": "d:\\Railan\\apl\\short-studio\\episodes\\hari-07-nyamuk\\qa\\loop_seam_test.mp4",
+    "boundaryCompareImage": "d:\\Railan\\apl\\short-studio\\episodes\\hari-07-nyamuk\\qa\\loop_boundary_compare.png",
+    "reportJson": "d:\\Railan\\apl\\short-studio\\episodes\\hari-07-nyamuk\\qa\\loop_seam_report.json"
+  }
+}

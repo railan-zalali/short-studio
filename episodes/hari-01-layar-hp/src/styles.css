@@ -284,9 +284,9 @@ html, body {
 #graph-dist-card {
   position: absolute;
   left: 86px;
-  top: 1138px;
+  top: 1112px;
   width: 786px;
-  padding: 20px 26px;
+  padding: 18px 26px;
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.06);
   border: 1.5px solid rgba(56, 232, 255, 0.30);
@@ -323,7 +323,7 @@ html, body {
 #graph-note {
   position: absolute;
   left: 86px;
-  top: 1280px;
+  top: 1254px;
   width: 786px;
   font: 500 18px 'Inter', sans-serif;
   color: #8292A8;
@@ -371,6 +371,13 @@ html, body {
 
 .cta-pill.active-gold .cta-name { color: #FFD147; }
 
+.cta-pill.active-red {
+  border-color: #FF4B4B;
+  background: rgba(42, 18, 22, 0.92);
+}
+
+.cta-pill.active-red .cta-name { color: #FF7878; }
+
 #cta-vs {
   position: absolute;
   left: 442px;
@@ -380,6 +387,35 @@ html, body {
   font: 800 34px 'Montserrat', sans-serif;
   color: #FFD147;
   text-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* Visual CTA Card (Infinite Loop standard, fades out >= 0.18s before seam!) */
+#loop-cta-card {
+  position: absolute;
+  left: 86px;
+  top: 1168px;
+  width: 800px;
+  padding: 14px 24px;
+  border-radius: 18px;
+  background: rgba(14, 21, 32, 0.90);
+  border: 2px solid rgba(255, 209, 71, 0.85);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: center center;
+}
+
+#loop-cta-card .lcc-kicker {
+  font: 600 18px 'JB', monospace;
+  letter-spacing: 0.14em;
+  color: #FFD147;
+}
+
+#loop-cta-card .lcc-text {
+  margin-top: 6px;
+  font: 700 26px/1.22 'Inter', sans-serif;
+  color: #FFFFFF;
 }
 
 /* Shot 3 Knee height scale badge */

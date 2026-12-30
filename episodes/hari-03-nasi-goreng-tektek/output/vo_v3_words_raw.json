@@ -1,0 +1,566 @@
+{
+  "duration": 28.233333,
+  "transcript": "Resep sama, rasa beda jauh. Kenapa nasi goreng abang tek-tek selalu lebih sedap dari buatan di rumah? Bukan cuma gara-gara bumbu rahasia, kompor rumah biasanya cuma bikin nasi lembek berair. Di gerobak, kompor tekanan tinggi mendorong suhu wajan menembus 300 derajat. Saat nasi dilempar cepat, kabut minyak halusnya langsung menyamar lidah api, melahirkan aroma asap has wok hay dan karamelisasi. Bukan sular bumbu smata, tapi kekuatan api bikin",
+  "words": [
+    {
+      "word": "Resep",
+      "startRaw": 0.0,
+      "start": 0.02,
+      "end": 0.4,
+      "prob": 0.492,
+      "rmsCorrected": true
+    },
+    {
+      "word": "sama,",
+      "startRaw": 0.4,
+      "start": 0.4,
+      "end": 0.66,
+      "prob": 0.996,
+      "rmsCorrected": false
+    },
+    {
+      "word": "rasa",
+      "startRaw": 1.16,
+      "start": 1.08,
+      "end": 1.38,
+      "prob": 0.927,
+      "rmsCorrected": true
+    },
+    {
+      "word": "beda",
+      "startRaw": 1.38,
+      "start": 1.38,
+      "end": 1.72,
+      "prob": 0.977,
+      "rmsCorrected": false
+    },
+    {
+      "word": "jauh.",
+      "startRaw": 1.72,
+      "start": 1.72,
+      "end": 2.42,
+      "prob": 0.994,
+      "rmsCorrected": false
+    },
+    {
+      "word": "Kenapa",
+      "startRaw": 2.64,
+      "start": 2.78,
+      "end": 3.2,
+      "prob": 0.998,
+      "rmsCorrected": true
+    },
+    {
+      "word": "nasi",
+      "startRaw": 3.2,
+      "start": 3.12,
+      "end": 3.44,
+      "prob": 0.965,
+      "rmsCorrected": true
+    },
+    {
+      "word": "goreng",
+      "startRaw": 3.44,
+      "start": 3.44,
+      "end": 3.68,
+      "prob": 0.989,
+      "rmsCorrected": false
+    },
+    {
+      "word": "abang",
+      "startRaw": 3.68,
+      "start": 3.68,
+      "end": 3.88,
+      "prob": 0.943,
+      "rmsCorrected": false
+    },
+    {
+      "word": "tek",
+      "startRaw": 3.88,
+      "start": 3.88,
+      "end": 4.06,
+      "prob": 0.478,
+      "rmsCorrected": false
+    },
+    {
+      "word": "-tek",
+      "startRaw": 4.06,
+      "start": 4.09,
+      "end": 4.24,
+      "prob": 0.637,
+      "rmsCorrected": true
+    },
+    {
+      "word": "selalu",
+      "startRaw": 4.24,
+      "start": 4.17,
+      "end": 4.82,
+      "prob": 0.993,
+      "rmsCorrected": true
+    },
+    {
+      "word": "lebih",
+      "startRaw": 4.82,
+      "start": 4.82,
+      "end": 5.02,
+      "prob": 0.983,
+      "rmsCorrected": false
+    },
+    {
+      "word": "sedap",
+      "startRaw": 5.02,
+      "start": 5.02,
+      "end": 5.32,
+      "prob": 0.994,
+      "rmsCorrected": false
+    },
+    {
+      "word": "dari",
+      "startRaw": 5.32,
+      "start": 5.34,
+      "end": 5.52,
+      "prob": 0.992,
+      "rmsCorrected": true
+    },
+    {
+      "word": "buatan",
+      "startRaw": 5.52,
+      "start": 5.52,
+      "end": 5.84,
+      "prob": 0.798,
+      "rmsCorrected": false
+    },
+    {
+      "word": "di",
+      "startRaw": 5.84,
+      "start": 5.74,
+      "end": 5.94,
+      "prob": 0.821,
+      "rmsCorrected": true
+    },
+    {
+      "word": "rumah?",
+      "startRaw": 5.94,
+      "start": 5.94,
+      "end": 6.12,
+      "prob": 0.999,
+      "rmsCorrected": false
+    },
+    {
+      "word": "Bukan",
+      "startRaw": 6.76,
+      "start": 6.76,
+      "end": 7.22,
+      "prob": 0.988,
+      "rmsCorrected": false
+    },
+    {
+      "word": "cuma",
+      "startRaw": 7.22,
+      "start": 7.12,
+      "end": 7.38,
+      "prob": 0.938,
+      "rmsCorrected": true
+    },
+    {
+      "word": "gara",
+      "startRaw": 7.38,
+      "start": 7.38,
+      "end": 7.58,
+      "prob": 0.942,
+      "rmsCorrected": false
+    },
+    {
+      "word": "-gara",
+      "startRaw": 7.58,
+      "start": 7.58,
+      "end": 7.76,
+      "prob": 0.991,
+      "rmsCorrected": false
+    },
+    {
+      "word": "bumbu",
+      "startRaw": 7.76,
+      "start": 7.76,
+      "end": 8.02,
+      "prob": 0.899,
+      "rmsCorrected": false
+    },
+    {
+      "word": "rahasia,",
+      "startRaw": 8.02,
+      "start": 8.02,
+      "end": 8.4,
+      "prob": 0.919,
+      "rmsCorrected": false
+    },
+    {
+      "word": "kompor",
+      "startRaw": 9.28,
+      "start": 9.33,
+      "end": 9.6,
+      "prob": 0.933,
+      "rmsCorrected": true
+    },
+    {
+      "word": "rumah",
+      "startRaw": 9.6,
+      "start": 9.6,
+      "end": 9.8,
+      "prob": 0.987,
+      "rmsCorrected": false
+    },
+    {
+      "word": "biasanya",
+      "startRaw": 9.8,
+      "start": 9.8,
+      "end": 10.2,
+      "prob": 0.974,
+      "rmsCorrected": false
+    },
+    {
+      "word": "cuma",
+      "startRaw": 10.2,
+      "start": 10.2,
+      "end": 10.4,
+      "prob": 0.869,
+      "rmsCorrected": false
+    },
+    {
+      "word": "bikin",
+      "startRaw": 10.4,
+      "start": 10.4,
+      "end": 10.68,
+      "prob": 0.996,
+      "rmsCorrected": false
+    },
+    {
+      "word": "nasi",
+      "startRaw": 10.68,
+      "start": 10.59,
+      "end": 10.86,
+      "prob": 0.891,
+      "rmsCorrected": true
+    },
+    {
+      "word": "lembek",
+      "startRaw": 10.86,
+      "start": 10.86,
+      "end": 11.08,
+      "prob": 0.965,
+      "rmsCorrected": false
+    },
+    {
+      "word": "berair.",
+      "startRaw": 11.08,
+      "start": 11.08,
+      "end": 11.46,
+      "prob": 0.959,
+      "rmsCorrected": false
+    },
+    {
+      "word": "Di",
+      "startRaw": 12.16,
+      "start": 12.2,
+      "end": 12.28,
+      "prob": 0.952,
+      "rmsCorrected": true
+    },
+    {
+      "word": "gerobak,",
+      "startRaw": 12.28,
+      "start": 12.2,
+      "end": 12.72,
+      "prob": 0.888,
+      "rmsCorrected": true
+    },
+    {
+      "word": "kompor",
+      "startRaw": 12.96,
+      "start": 13.04,
+      "end": 13.36,
+      "prob": 0.986,
+      "rmsCorrected": true
+    },
+    {
+      "word": "tekanan",
+      "startRaw": 13.36,
+      "start": 13.27,
+      "end": 13.68,
+      "prob": 0.977,
+      "rmsCorrected": true
+    },
+    {
+      "word": "tinggi",
+      "startRaw": 13.68,
+      "start": 13.68,
+      "end": 14.02,
+      "prob": 0.997,
+      "rmsCorrected": false
+    },
+    {
+      "word": "mendorong",
+      "startRaw": 14.02,
+      "start": 14.02,
+      "end": 14.52,
+      "prob": 0.974,
+      "rmsCorrected": false
+    },
+    {
+      "word": "suhu",
+      "startRaw": 14.52,
+      "start": 14.52,
+      "end": 14.74,
+      "prob": 0.965,
+      "rmsCorrected": false
+    },
+    {
+      "word": "wajan",
+      "startRaw": 14.74,
+      "start": 14.74,
+      "end": 15.06,
+      "prob": 0.879,
+      "rmsCorrected": false
+    },
+    {
+      "word": "menembus",
+      "startRaw": 15.06,
+      "start": 15.06,
+      "end": 15.5,
+      "prob": 0.752,
+      "rmsCorrected": false
+    },
+    {
+      "word": "300",
+      "startRaw": 15.5,
+      "start": 15.5,
+      "end": 15.82,
+      "prob": 0.938,
+      "rmsCorrected": false
+    },
+    {
+      "word": "derajat.",
+      "startRaw": 15.82,
+      "start": 15.82,
+      "end": 16.34,
+      "prob": 0.77,
+      "rmsCorrected": false
+    },
+    {
+      "word": "Saat",
+      "startRaw": 16.86,
+      "start": 16.97,
+      "end": 17.26,
+      "prob": 0.976,
+      "rmsCorrected": true
+    },
+    {
+      "word": "nasi",
+      "startRaw": 17.26,
+      "start": 17.25,
+      "end": 17.46,
+      "prob": 0.996,
+      "rmsCorrected": false
+    },
+    {
+      "word": "dilempar",
+      "startRaw": 17.46,
+      "start": 17.46,
+      "end": 17.76,
+      "prob": 0.725,
+      "rmsCorrected": false
+    },
+    {
+      "word": "cepat,",
+      "startRaw": 17.76,
+      "start": 17.69,
+      "end": 18.14,
+      "prob": 0.995,
+      "rmsCorrected": true
+    },
+    {
+      "word": "kabut",
+      "startRaw": 18.5,
+      "start": 18.52,
+      "end": 18.74,
+      "prob": 0.961,
+      "rmsCorrected": true
+    },
+    {
+      "word": "minyak",
+      "startRaw": 18.74,
+      "start": 18.74,
+      "end": 19.02,
+      "prob": 0.993,
+      "rmsCorrected": false
+    },
+    {
+      "word": "halusnya",
+      "startRaw": 19.02,
+      "start": 19.02,
+      "end": 19.44,
+      "prob": 0.992,
+      "rmsCorrected": false
+    },
+    {
+      "word": "langsung",
+      "startRaw": 19.44,
+      "start": 19.44,
+      "end": 19.86,
+      "prob": 0.998,
+      "rmsCorrected": false
+    },
+    {
+      "word": "menyamar",
+      "startRaw": 19.86,
+      "start": 19.86,
+      "end": 20.14,
+      "prob": 0.941,
+      "rmsCorrected": false
+    },
+    {
+      "word": "lidah",
+      "startRaw": 20.14,
+      "start": 20.14,
+      "end": 20.42,
+      "prob": 0.756,
+      "rmsCorrected": false
+    },
+    {
+      "word": "api,",
+      "startRaw": 20.42,
+      "start": 20.42,
+      "end": 20.96,
+      "prob": 0.822,
+      "rmsCorrected": false
+    },
+    {
+      "word": "melahirkan",
+      "startRaw": 21.1,
+      "start": 21.18,
+      "end": 21.64,
+      "prob": 0.983,
+      "rmsCorrected": true
+    },
+    {
+      "word": "aroma",
+      "startRaw": 21.64,
+      "start": 21.54,
+      "end": 21.88,
+      "prob": 0.909,
+      "rmsCorrected": true
+    },
+    {
+      "word": "asap",
+      "startRaw": 21.88,
+      "start": 21.88,
+      "end": 22.22,
+      "prob": 0.95,
+      "rmsCorrected": false
+    },
+    {
+      "word": "has",
+      "startRaw": 22.22,
+      "start": 22.23,
+      "end": 22.38,
+      "prob": 0.573,
+      "rmsCorrected": false
+    },
+    {
+      "word": "wok",
+      "startRaw": 22.38,
+      "start": 22.38,
+      "end": 22.6,
+      "prob": 0.644,
+      "rmsCorrected": false
+    },
+    {
+      "word": "hay",
+      "startRaw": 22.6,
+      "start": 22.6,
+      "end": 22.88,
+      "prob": 0.542,
+      "rmsCorrected": false
+    },
+    {
+      "word": "dan",
+      "startRaw": 22.88,
+      "start": 22.88,
+      "end": 23.46,
+      "prob": 0.68,
+      "rmsCorrected": false
+    },
+    {
+      "word": "karamelisasi.",
+      "startRaw": 23.46,
+      "start": 23.46,
+      "end": 24.14,
+      "prob": 0.917,
+      "rmsCorrected": false
+    },
+    {
+      "word": "Bukan",
+      "startRaw": 24.9,
+      "start": 25.12,
+      "end": 25.34,
+      "prob": 0.992,
+      "rmsCorrected": true
+    },
+    {
+      "word": "sular",
+      "startRaw": 25.34,
+      "start": 25.34,
+      "end": 25.52,
+      "prob": 0.459,
+      "rmsCorrected": false
+    },
+    {
+      "word": "bumbu",
+      "startRaw": 25.52,
+      "start": 25.52,
+      "end": 25.82,
+      "prob": 0.954,
+      "rmsCorrected": false
+    },
+    {
+      "word": "smata,",
+      "startRaw": 25.82,
+      "start": 25.82,
+      "end": 26.12,
+      "prob": 0.726,
+      "rmsCorrected": false
+    },
+    {
+      "word": "tapi",
+      "startRaw": 26.56,
+      "start": 26.67,
+      "end": 26.84,
+      "prob": 0.997,
+      "rmsCorrected": true
+    },
+    {
+      "word": "kekuatan",
+      "startRaw": 26.84,
+      "start": 26.81,
+      "end": 27.26,
+      "prob": 0.99,
+      "rmsCorrected": true
+    },
+    {
+      "word": "api",
+      "startRaw": 27.26,
+      "start": 27.24,
+      "end": 27.72,
+      "prob": 0.996,
+      "rmsCorrected": true
+    },
+    {
+      "word": "bikin",
+      "startRaw": 27.72,
+      "start": 27.62,
+      "end": 28.16,
+      "prob": 0.992,
+      "rmsCorrected": true
+    }
+  ]
+}

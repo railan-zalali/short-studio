@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hari 09 — Kalimantan Nol Gunung Api Aktif</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./src/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="scene-canvas" width="1080" height="1920"></canvas>
+
+    <!-- Crisp kinetic transitions & impact flash (NO dip-to-black!) -->
+    <div id="whip-overlay"></div>
+    <div id="impact-flash"></div>
+
+    <!-- Subtle top-left editorial disclaimer inside safe zone -->
+    <div id="micro-note">*Ilustrasi kartografi &amp; penampang geologi · PVMBG &amp; BMKG</div>
+
+    <!-- Persistent status chip (changes per shot; hidden right before Frame N-1 loop seam) -->
+    <div id="hud-chip" class="gold">
+      <span class="chip-dot"></span>
+      <span id="hud-chip-text">KALIMANTAN · 0 GUNUNG API AKTIF</span>
+    </div>
+
+    <!-- Shot 2: Live 0 -> 127 active volcano counter card -->
+    <div id="volcano-card">
+      <div class="vc-kicker">DATA PVMBG · INDONESIA</div>
+      <div class="vc-main">
+        <span id="vc-num">0</span>
+        <span class="vc-unit">GUNUNG API<br/>AKTIF</span>
+      </div>
+      <div class="vc-sub">
+        <span class="vc-pill red">DIKEPUNG CINCIN API</span>
+        <span class="vc-pill cyan">KALIMANTAN RI: 0</span>
+      </div>
+    </div>
+
+    <!-- Shot 3: Subduction & Mantle Melting diegetic callout pills -->
+    <div id="sub-layer">
+      <div id="sub-ocean" class="geo-pill">SAMUDRA HINDIA</div>
+      <div id="sub-java" class="geo-pill gold">JAWA–SUMATERA</div>
+      <div id="sub-h2o" class="geo-pill cyan">💧 DEHIDRASI AIR H₂O</div>
+      <div id="sub-mantle" class="geo-pill red">MANTEL ATAS MELELEH</div>
+    </div>
+
+    <!-- Shot 4: >500 KM Distance Caliper Card -->
+    <div id="caliper-card">
+      <div class="cc-kicker">JARAK DARI JALUR TUNJAMAN</div>
+      <div class="cc-row">
+        <span id="cc-num">&gt;0</span>
+        <span class="cc-unit">KM</span>
+      </div>
+      <div class="cc-track"><div id="cc-fill"></div></div>
+      <div class="cc-foot">Palung Jawa → Kalimantan (Indonesia)</div>
+    </div>
+
+    <!-- Shot 5A: Kraton Sundaland Shield Card -->
+    <div id="kraton-card">
+      <div class="kc-kicker">PERISAI BENUA PURBA</div>
+      <div class="kc-title">KRATON SUNDALAND</div>
+      <div class="kc-bars">
+        <div class="kb-row">
+          <span class="kb-lbl">LIT. SAMUDRA</span>
+          <div class="kb-track"><div class="kb-fill red" id="kb-thin"></div></div>
+          <span class="kb-val red">TIPIS &amp; PANAS</span>
+        </div>
+        <div class="kb-row">
+          <span class="kb-lbl">KRATON</span>
+          <div class="kb-track"><div class="kb-fill cyan" id="kb-thick"></div></div>
+          <span class="kb-val cyan">DINGIN &amp; TEBAL</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shot 5B: Honest Active Fault Caveat Card -->
+    <div id="fault-card">
+      <div class="fc-kicker">CATATAN ILMIAH · BMKG</div>
+      <div class="fc-title">0 ERUPSI ≠ 0 GEMPA</div>
+      <div class="fc-pills">
+        <span class="fc-pill">⚡ SESAR MERATUS</span>
+        <span class="fc-pill">⚡ SESAR TARAKAN</span>
+      </div>
+    </div>
+
+    <!-- Shot 6: Visual CTA Card (fades out >=0.25s BEFORE Frame N-1!) -->
+    <div id="cta-card">
+      <span class="cta-dot"></span>
+      <span class="cta-text">Tanah vulkanik subur atau Kalimantan? Tulis ↓</span>
+    </div>
+
+    <!-- Universal Safe-Area Kinetic Caption -->
+    <div id="caption-wrap">
+      <div id="caption"></div>
+    </div>
+
+    <!-- Safe-area debug overlay (?safe=1) -->
+    <div id="safe-debug">
+      <div id="safe-box"></div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

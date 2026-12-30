@@ -1,21 +1,30 @@
-// Procedural 48 kHz stereo music + 3-layer foley + owner VO master mixer for Hari 7.
-// Exports BOTH separate stem-musik-sfx.wav AND mastered audio/master_mix.wav (-14 LUFS, TP <= -1.5 dBTP).
+// Procedural 48 kHz stereo music + 3-layer foley + owner VO master mixer for Hari 7 FINAL.
+// Infinite Loop v3 Standard: circular wrap-around reverb/ambience tail + exact frame-locked samples.
+// Exports BOTH separate stem-musik-sfx-final.wav AND audio/master_mix_final.wav (-14 LUFS, TP <= -1.5 dBTP).
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import {
+  computeFrameLockedDuration,
+  wrapTailIntoHead,
+  measureCircularSeamStep,
+} from '../../../scripts/loop-audio-utils.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const EP_ROOT = path.resolve(__dirname, '..');
 const CFG = JSON.parse(fs.readFileSync(path.join(EP_ROOT, 'config', 'config.json'), 'utf8'));
 
 const SR = CFG.audio.sampleRate || 48000;
-const DURATION = CFG.video.duration;
-const TOTAL = Math.ceil(DURATION * SR);
+const LOCK = computeFrameLockedDuration(CFG.video.duration, CFG.video.fps, SR);
+const DURATION = LOCK.exactDurationSec;
+const TOTAL = LOCK.exactAudioSamples;
+const PAD_SAMPLES = Math.round(1.5 * SR); // Extra synthesis pad wrapped circularly into t=0!
+const EXT_TOTAL = TOTAL + PAD_SAMPLES;
 
-const VO_PATH = path.join(EP_ROOT, CFG.audio.voFile || 'audio/vo_timed.wav');
-const STEM_OUT = path.join(EP_ROOT, 'stem-musik-sfx.wav');
-const MASTER_OUT = path.join(EP_ROOT, 'audio', 'master_mix.wav');
+const VO_PATH = path.join(EP_ROOT, CFG.audio.voFile || 'audio/vo_timed_baru.wav');
+const STEM_OUT = path.join(EP_ROOT, 'stem-musik-sfx-final.wav');
+const MASTER_OUT = path.join(EP_ROOT, 'audio', 'master_mix_final.wav');
 
 const clamp = (x, a = -1, b = 1) => Math.min(b, Math.max(a, x));
 
@@ -111,7 +120,7 @@ function vacuumEnv(t) {
   return mult;
 }
 
-function loudnormTwoPass(inPath, outPath, targetI = -14.0, targetTP = -2.2) {
+function loudnormTwoPass(inPath, outPath, targetI = -14.0, targetTP = -2.0) {
   const p1 = spawnSync(
     'ffmpeg',
     ['-y', '-i', inPath, '-af', `loudnorm=I=${targetI}:TP=${targetTP}:LRA=11:print_format=json`, '-f', 'null', '-'],
@@ -128,7 +137,8 @@ function loudnormTwoPass(inPath, outPath, targetI = -14.0, targetTP = -2.2) {
     `highpass=f=32,` +
     `loudnorm=I=${targetI}:TP=${targetTP}:LRA=11:` +
     `measured_I=${j.input_i}:measured_TP=${j.input_tp}:measured_LRA=${j.input_lra}:measured_thresh=${j.input_thresh}:offset=${j.target_offset}:linear=true,` +
-    `alimiter=limit=0.78:attack=2:release=40:level=false`;
+    `alimiter=limit=0.78:attack=2:release=40:level=false,` +
+    `atrim=0:${DURATION.toFixed(6)},asetpts=PTS-STARTPTS`;
   const p2 = spawnSync(
     'ffmpeg',
     ['-y', '-v', 'error', '-i', inPath, '-af', af, '-ar', String(SR), '-ac', '2', '-c:a', 'pcm_s16le', outPath],
@@ -150,12 +160,13 @@ function computeRmsDb(bufL, bufR, mask = null) {
 }
 
 export function generateAllAudio() {
-  const mL = new Float32Array(TOTAL);
-  const mR = new Float32Array(TOTAL);
-  const sL = new Float32Array(TOTAL);
-  const sR = new Float32Array(TOTAL);
+  // Synthesize extended buffers for circular tail wrap-around (zero dead-tail / click-free loop!)
+  const extML = new Float32Array(EXT_TOTAL);
+  const extMR = new Float32Array(EXT_TOTAL);
+  const extSL = new Float32Array(EXT_TOTAL);
+  const extSR = new Float32Array(EXT_TOTAL);
 
-  // Load owner VO (1.00x stretch, already lead-trimmed to 31.591s)
+  // Load owner VO (1.00x stretch, frame-locked 839f = 27.966667s)
   const rawVo = readWavMono48k(VO_PATH);
   const vo = new Float32Array(TOTAL);
   let voPeak = 0;
@@ -174,65 +185,65 @@ export function generateAllAudio() {
     const a = Math.abs(vo[i]);
     env = a > env ? env + (a - env) * 0.022 : env + (a - env) * 0.00055;
     const spk = clamp((env - 0.015) / 0.045, 0, 1);
-    duck[i] = 1.0 - 0.52 * spk;
+    duck[i] = 1.0 - 0.50 * spk;
     if (env > 0.032) speechMask[i] = 1;
   }
 
   const addSfx = (t0, dur, pan, fn) => {
     const i0 = Math.max(0, Math.floor(t0 * SR));
-    const i1 = Math.min(TOTAL, Math.floor((t0 + dur) * SR));
+    const i1 = Math.min(EXT_TOTAL, Math.floor((t0 + dur) * SR));
     const p = clamp(pan, -1, 1);
     const gl = Math.cos(((p + 1) * Math.PI) / 4);
     const gr = Math.sin(((p + 1) * Math.PI) / 4);
     for (let i = i0; i < i1; i++) {
       const dt = (i - i0) / SR;
       const v = fn(dt, dt / dur);
-      sL[i] += v * gl;
-      sR[i] += v * gr;
+      extSL[i] += v * gl;
+      extSR[i] += v * gr;
     }
   };
 
-  // --- 1. Bio-Science Tension Music Arc (warm low pulse + subtle glassy pluck, midrange scooped for VO!) ---
+  // --- 1. Bio-Science Tension Music Arc (quantized loop-friendly E minor bed, NO dead-tail fade-out!) ---
   const bpm = CFG.audio.bpm || 122;
   const subStep = 60 / bpm / 2;
-  const scaleE = [164.81, 196.0, 220.0, 246.94, 293.66, 329.63]; // Em airy science motif
+  const scaleE = [164.81, 196.0, 220.0, 246.94, 293.66, 329.63];
   const scaleC = [130.81, 164.81, 196.0, 246.94, 261.63, 329.63];
   const bedFlt = makeFilter();
   const bassFlt = makeFilter();
 
-  for (let i = 0; i < TOTAL; i++) {
+  for (let i = 0; i < EXT_TOTAL; i++) {
     const t = i / SR;
-    const fi = clamp(t / 0.14, 0, 1);
-    const fo = t > DURATION - 0.25 ? clamp((DURATION - t) / 0.25, 0, 1) : 1;
+    // Wrap tail smoothly back to Em Hook root so reverb/pad flows straight into Frame 0!
     const vac = vacuumEnv(t);
-    const gEnv = fi * fo * vac;
+    const tailDecay = t > DURATION ? Math.exp(-(t - DURATION) * 3.5) : 1.0;
+    const gEnv = vac * tailDecay;
 
     const root =
-      t < 5.65 ? 82.41 :   // E2 Hook
-      t < 10.68 ? 65.41 :  // C2 Breakdown
-      t < 14.68 ? 73.42 :  // D2 Cross-section
-      t < 18.66 ? 55.00 :  // A1 Sawing tension build
-      t < 21.40 ? 61.74 :  // B1 Calm microscopic bypass
-      t < 26.52 ? 65.41 :  // C2 Force scale & comparison
-      82.41;               // E2 Playful Debate CTA lift
+      t < 6.60 ? 82.41 :   // E2 Hook
+      t < 11.42 ? 65.41 :  // C2 Breakdown
+      t < 15.16 ? 73.42 :  // D2 Cross-section
+      t < 18.775 ? 55.00 : // A1 Sawing tension build
+      t < 19.92 ? 61.74 :  // B1 Calm microscopic bypass
+      t < 24.42 ? 65.41 :  // C2 Force scale & comparison
+      82.41;               // E2 Loop bridge straight back into E2 Hook!
 
     const energy =
-      t < 2.78 ? 0.90 :
-      t < 5.65 ? 0.78 :
-      t < 10.68 ? 0.85 :
-      t < 14.68 ? 0.92 :
-      t < 18.58 ? 1.12 :
-      t < 21.40 ? 0.82 :
-      t < 24.00 ? 1.00 :
-      t < 26.52 ? 0.90 :
+      t < 1.88 ? 0.92 :
+      t < 6.60 ? 0.84 :
+      t < 11.42 ? 0.88 :
+      t < 15.16 ? 0.94 :
+      t < 18.68 ? 1.16 :
+      t < 19.92 ? 0.86 :
+      t < 21.96 ? 1.02 :
+      t < 24.42 ? 0.92 :
       0.92;
 
-    const rawBass = Math.sin(2 * Math.PI * root * t) * 0.115 + Math.sin(2 * Math.PI * root * 2 * t) * 0.032;
+    const rawBass = Math.sin(2 * Math.PI * root * t) * 0.115 + Math.sin(2 * Math.PI * root * 2 * t) * 0.030;
     const bass = bassFlt.lp(rawBass, 0.065) * gEnv * energy;
 
     const stepIdx = Math.floor(t / subStep);
     const stepPos = (t % subStep) / subStep;
-    const sc = (t >= 5.65 && t < 10.68) || (t >= 21.40 && t < 26.52) ? scaleC : scaleE;
+    const sc = (t >= 6.60 && t < 11.42) || (t >= 19.92 && t < 24.42) ? scaleC : scaleE;
     const pat = [0, 2, 1, 4, 0, 3, 5, 2];
     const fNote = sc[pat[stepIdx % pat.length]];
     const pluck = (Math.sin(2 * Math.PI * fNote * t) + 0.22 * Math.sin(2 * Math.PI * fNote * 2 * t)) * Math.exp(-stepPos * 12);
@@ -244,64 +255,67 @@ export function generateAllAudio() {
     }
     const hat = stepIdx % 2 === 1 ? bedFlt.hp(rand(), 0.78) * Math.exp(-stepPos * 28) * 0.015 : 0;
 
-    // Gentle crystalline pad during /breakdown & calm bypass
-    const pad = (t >= 5.65 && t < 10.68) || (t >= 18.75 && t < 21.40)
+    const pad = (t >= 6.60 && t < 11.42) || (t >= 18.80 && t < 19.92) || (t >= 26.8)
       ? (Math.sin(2 * Math.PI * root * 4 * t) * 0.018 + Math.sin(2 * Math.PI * root * 6 * t) * 0.010)
       : 0;
 
     const p = pluck * 0.038 * energy * gEnv;
     const k = kick * energy * gEnv;
     const h = hat * gEnv;
-    mL[i] = bass + p + k + h + pad * gEnv;
-    mR[i] = bass + p * 0.90 + k + h * 0.85 + pad * 0.92 * gEnv;
+    extML[i] = bass + p + k + h + pad * gEnv;
+    extMR[i] = bass + p * 0.90 + k + h * 0.85 + pad * 0.92 * gEnv;
   }
 
-  // --- 2. Cinema 3-Layer Foley SFX ---
-  // Varied kinetic transitions (distinct air/cloth/sub types — zero identical repeats >2x!)
+  // --- 2. Cinema 3-Layer Foley SFX (anchored to vo_baru_words_rms.json!) ---
   const addWhip = (t0, kind, pitch = 1.0, dir = 1) => {
     const f = makeFilter();
     if (kind === 'air') {
-      addSfx(t0, 0.16, dir * 0.25, (dt, u) => (f.lp(rand(), 0.18 + 0.34 * u) * 0.34 + Math.sin(2 * Math.PI * (220 + 440 * u) * pitch * dt) * 0.09) * Math.sin(Math.PI * u) * 0.62);
+      addSfx(t0, 0.16, dir * 0.25, (dt, u) => (f.lp(rand(), 0.18 + 0.34 * u) * 0.32 + Math.sin(2 * Math.PI * (220 + 440 * u) * pitch * dt) * 0.08) * Math.sin(Math.PI * u) * 0.60);
     } else if (kind === 'cloth') {
-      addSfx(t0, 0.15, -dir * 0.2, (dt, u) => f.lp2(rand(), 0.11 + 0.15 * u) * 0.42 * Math.sin(Math.PI * u) * 0.60);
+      addSfx(t0, 0.15, -dir * 0.2, (dt, u) => f.lp2(rand(), 0.11 + 0.15 * u) * 0.40 * Math.sin(Math.PI * u) * 0.58);
     } else {
-      addSfx(t0, 0.18, dir * 0.15, (dt, u) => (Math.sin(2 * Math.PI * (96 - 46 * u) * pitch * dt) * Math.exp(-dt * 12) * 0.26 + f.lp(rand(), 0.11) * Math.sin(Math.PI * u) * 0.16) * 0.65);
+      addSfx(t0, 0.18, dir * 0.15, (dt, u) => (Math.sin(2 * Math.PI * (96 - 46 * u) * pitch * dt) * Math.exp(-dt * 12) * 0.25 + f.lp(rand(), 0.11) * Math.sin(Math.PI * u) * 0.15) * 0.62);
     }
   };
-  addWhip(2.70, 'air', 1.04, 1);
-  addWhip(5.57, 'sub', 0.95, -1);
-  addWhip(10.60, 'cloth', 1.02, 1);
-  addWhip(14.60, 'air', 1.22, -1);
-  addWhip(21.32, 'sub', 1.08, 1);
-  addWhip(23.92, 'cloth', 0.90, -1);
-  addWhip(26.44, 'air', 0.88, 1);
+  addWhip(1.80, 'air', 1.05, 1);
+  addWhip(6.52, 'sub', 0.95, -1);
+  addWhip(11.34, 'cloth', 1.02, 1);
+  addWhip(15.08, 'air', 1.22, -1);
+  addWhip(19.84, 'sub', 1.08, 1);
+  addWhip(21.88, 'cloth', 0.90, -1);
+  addWhip(24.34, 'air', 0.92, 1);
 
-  // Shot 1A: Giant steel 23G needle plunge & elastic gel thump + pain alarm pulse (0.56s)
+  // Shot 1A: Giant needle glide & hook tap at "jarum." (0.96s)
   {
     const f = makeFilter();
-    addSfx(0.02, 0.52, -0.25, (dt, u) => (f.lp(rand(), 0.14 + 0.24 * u) * 0.22 + Math.sin(2 * Math.PI * (140 + 220 * u) * dt) * 0.04) * Math.sin(Math.PI * u) * 0.72);
-    addSfx(0.56, 0.45, -0.22, (dt) => {
-      const snap = f.hp(rand(), 0.55) * Math.exp(-dt * 90) * 0.34;
-      const body = (Math.sin(2 * Math.PI * 195 * dt) * 0.24 + Math.sin(2 * Math.PI * 380 * dt) * 0.11) * Math.exp(-dt * 18);
-      const sub = Math.sin(2 * Math.PI * (92 * Math.exp(-dt * 14) + 46) * dt) * Math.exp(-dt * 11) * 0.46;
-      return (snap + body + sub) * 0.75;
+    addSfx(0.18, 0.72, -0.24, (dt, u) => (f.lp(rand(), 0.12 + 0.20 * u) * 0.18 + Math.sin(2 * Math.PI * (130 + 190 * u) * dt) * 0.035) * Math.sin(Math.PI * u) * 0.65);
+    addSfx(0.96, 0.36, -0.22, (dt) => {
+      const snap = f.hp(rand(), 0.58) * Math.exp(-dt * 95) * 0.30;
+      const body = (Math.sin(2 * Math.PI * 205 * dt) * 0.22 + Math.sin(2 * Math.PI * 395 * dt) * 0.10) * Math.exp(-dt * 20);
+      const sub = Math.sin(2 * Math.PI * (88 * Math.exp(-dt * 15) + 46) * dt) * Math.exp(-dt * 12) * 0.42;
+      return (snap + body + sub) * 0.72;
     });
-    // Subtle dull pain pulse alarm ticks
-    [0.92, 1.32, 1.72].forEach((tp) => {
+  }
+
+  // Shot 1B: Deep needle pain alarm ("meringis" ~3.45s) + feather-light mosquito landing ("gigitan" 4.78s)
+  {
+    const f = makeFilter();
+    addSfx(3.45, 0.44, -0.22, (dt) => {
+      const snap = f.hp(rand(), 0.52) * Math.exp(-dt * 75) * 0.26;
+      const body = Math.sin(2 * Math.PI * 185 * dt) * Math.exp(-dt * 14) * 0.24;
+      const sub = Math.sin(2 * Math.PI * (80 * Math.exp(-dt * 12) + 44) * dt) * Math.exp(-dt * 10) * 0.44;
+      return (snap + body + sub) * 0.76;
+    });
+    [3.55, 3.92].forEach((tp) => {
       addSfx(tp, 0.14, -0.22, (dt) => Math.sin(2 * Math.PI * 240 * dt) * Math.exp(-dt * 22) * 0.12);
     });
+    addSfx(4.78, 0.10, 0.25, (dt) => f.hp(rand(), 0.74) * Math.exp(-dt * 150) * 0.12 + Math.sin(2 * Math.PI * 1800 * dt) * Math.exp(-dt * 60) * 0.06);
+    addSfx(5.55, 0.14, 0.15, (dt) => Math.sin(2 * Math.PI * (2400 + 800 * dt) * dt) * Math.exp(-dt * 32) * 0.055);
   }
 
-  // Shot 1B: Feather-light landing tick (3.05s) + tiny sheath glint click (4.25s)
-  {
-    const f = makeFilter();
-    addSfx(3.05, 0.10, 0.25, (dt) => (f.hp(rand(), 0.74) * Math.exp(-dt * 150) * 0.12 + Math.sin(2 * Math.PI * 1800 * dt) * Math.exp(-dt * 60) * 0.07));
-    addSfx(4.25, 0.14, 0.15, (dt) => Math.sin(2 * Math.PI * (2400 + 800 * dt) * dt) * Math.exp(-dt * 32) * 0.06);
-  }
-
-  // Shot 2: /breakdown 6 micro-servo clicks as stylets fan apart (6.6..9.1s)
+  // Shot 2: /breakdown 6 micro-servo clicks as stylets fan apart (7.75..9.95s)
   for (let k = 0; k < 6; k++) {
-    const tk = 6.75 + k * 0.26;
+    const tk = 7.75 + k * 0.28;
     const f = makeFilter();
     addSfx(tk, 0.13, -0.3 + k * 0.12, (dt, u) => {
       const click = f.hp(rand(), 0.76) * Math.exp(-dt * 150) * 0.14;
@@ -310,118 +324,129 @@ export function generateAllAudio() {
     });
   }
 
-  // Shot 3: Diegetic Laser Scan Sweep (10.75 - 11.55s) + Soft Chitin Flex Creak (12.46 - 14.0s)
+  // Shot 3: Diegetic Laser Scan Sweep (11.68..12.42s) + Soft Chitin Flex (13.32..14.65s)
   {
     const f = makeFilter();
-    addSfx(10.75, 0.80, 0.0, (dt, u) => {
+    addSfx(11.68, 0.74, 0.0, (dt, u) => {
       const hum = Math.sin(2 * Math.PI * (280 + 480 * u) * dt) * 0.08 + Math.sin(2 * Math.PI * (840 + 420 * u) * dt) * 0.03;
       const air = f.hp(rand(), 0.68) * 0.065;
       return (hum + air) * Math.sin(Math.PI * u);
     });
-    addSfx(12.48, 1.35, -0.15, (dt, u) => {
+    addSfx(13.32, 1.32, -0.15, (dt, u) => {
       const flex = Math.sin(2 * Math.PI * (165 + 45 * Math.sin(dt * 18)) * dt) * 0.04;
       const grain = f.lp(rand(), 0.16) * 0.10;
       return (flex + grain) * Math.sin(Math.PI * u) * 0.75;
     });
   }
 
-  // Shot 4: Delicate 15 Hz Micro-Chitin Sawing Texture (14.82 -> 18.55s, fading BEFORE 85ms Vacuum Beat!)
+  // Shot 4: Delicate 15 Hz Micro-Chitin Sawing + Climax Riser bridging pause into 95ms Vacuum Beat!
   {
     const f = makeFilter();
-    addSfx(14.82, 3.72, 0.0, (dt, u) => {
-      const rise = 0.45 + 0.55 * Math.pow(u, 1.3);
-      const buzz15 = 0.5 + 0.5 * Math.sin(2 * Math.PI * 15 * dt); // real 15 Hz tactile amplitude modulation!
-      const grain = f.hp(rand(), 0.72) * 0.16 * buzz15;
-      const chitin = Math.sin(2 * Math.PI * (1950 + 360 * Math.sin(2 * Math.PI * 15 * dt)) * dt) * 0.032;
+    addSfx(15.38, 3.28, 0.0, (dt, u) => {
+      const rise = 0.45 + 0.60 * Math.pow(u, 1.35);
+      const buzz15 = 0.5 + 0.5 * Math.sin(2 * Math.PI * 15 * dt);
+      const grain = f.hp(rand(), 0.72) * 0.17 * buzz15;
+      const chitin = Math.sin(2 * Math.PI * (1950 + 380 * Math.sin(2 * Math.PI * 15 * dt)) * dt) * 0.036;
       const cut = u > 0.96 ? (1 - u) / 0.04 : 1;
-      return (grain + chitin) * rise * cut * 0.78;
+      return (grain + chitin) * rise * cut * 0.80;
+    });
+    // Tension riser inside natural SFX pocket (18.21 -> 18.67s) so zero dead-air before Vacuum!
+    const rf = makeFilter();
+    addSfx(18.21, 0.45, 0.0, (dt, u) => {
+      const tone = Math.sin(2 * Math.PI * (220 + 620 * u * u) * dt) * 0.085;
+      const air = rf.hp(rand(), 0.55 - 0.25 * u) * 0.18 * u;
+      const fadeOut = u > 0.92 ? (1 - u) / 0.08 : 1;
+      return (tone + air) * (0.25 + 0.75 * u) * fadeOut;
     });
   }
 
-  // HERO MICRO-ENTRY IMPACT right after 85 ms Vacuum Beat (18.660s)!
-  // 3-layer: chitin transient + smooth membrane slip + warm sub-pulse!
+  // HERO MICRO-ENTRY IMPACT right after 95 ms Vacuum Beat (18.775s)!
   {
     const f = makeFilter();
-    addSfx(18.660, 0.55, 0.05, (dt) => {
-      const transient = f.hp(rand(), 0.62) * Math.exp(-dt * 85) * 0.52;
-      const buzz = (Math.sin(2 * Math.PI * (1480 + 280 * Math.sin(2 * Math.PI * 15 * dt)) * dt) * 0.10 +
-        Math.sin(2 * Math.PI * 2650 * dt) * 0.06) * Math.exp(-dt * 12);
-      const slip = f.lp(rand(), 0.22) * Math.exp(-dt * 16) * 0.22;
-      const sub = Math.sin(2 * Math.PI * (50 + 52 * Math.exp(-dt * 18)) * dt) * Math.exp(-dt * 8.0) * 0.56;
-      return (transient + buzz + slip + sub) * 0.88;
+    addSfx(18.775, 0.58, 0.05, (dt) => {
+      const transient = f.hp(rand(), 0.60) * Math.exp(-dt * 78) * 0.58;
+      const buzz = (Math.sin(2 * Math.PI * (1480 + 280 * Math.sin(2 * Math.PI * 15 * dt)) * dt) * 0.12 +
+        Math.sin(2 * Math.PI * 2650 * dt) * 0.07) * Math.exp(-dt * 11);
+      const slip = f.lp(rand(), 0.22) * Math.exp(-dt * 15) * 0.24;
+      const sub = Math.sin(2 * Math.PI * (50 + 54 * Math.exp(-dt * 18)) * dt) * Math.exp(-dt * 7.5) * 0.62;
+      return (transient + buzz + slip + sub) * 0.90;
     });
   }
 
-  // Shot 6A: /graph acceleration ticks + Lock Chord at 100.000x (23.22s)
-  for (let i = 0; i < 16; i++) {
-    const u = i / 15;
-    addSfx(21.55 + u * 1.62, 0.05, 0.0, (dt) => Math.sin(2 * Math.PI * (440 + u * 920) * dt) * Math.exp(-dt * 68) * 0.06);
+  // Shot 6A: /graph acceleration ticks + Lock Chord (21.32s)
+  for (let i = 0; i < 14; i++) {
+    const u = i / 13;
+    addSfx(20.05 + u * 1.24, 0.05, 0.0, (dt) => Math.sin(2 * Math.PI * (440 + u * 920) * dt) * Math.exp(-dt * 68) * 0.058);
   }
-  addSfx(23.22, 0.58, 0.0, (dt) => {
+  addSfx(21.32, 0.55, 0.0, (dt) => {
     const ch = Math.sin(2 * Math.PI * 523.25 * dt) * 0.12 + Math.sin(2 * Math.PI * 659.25 * dt) * 0.10 + Math.sin(2 * Math.PI * 783.99 * dt) * 0.10;
     const sub = Math.sin(2 * Math.PI * 65.41 * dt) * Math.exp(-dt * 8) * 0.22;
     return ch * Math.exp(-dt * 4.8) + sub;
   });
 
-  // Shot 6B/7: Saliva amber droplet bloop + retraction glide + histamine bloom pulse
-  addSfx(26.15, 0.22, 0.15, (dt, u) => Math.sin(2 * Math.PI * (320 + 260 * u) * dt) * Math.sin(Math.PI * u) * 0.14);
+  // Shot 7: Enlarged saliva amber droplet bloop + retraction glide + histamine bloom + wing hum + loop zoom-whoosh!
+  addSfx(24.58, 0.24, 0.15, (dt, u) => Math.sin(2 * Math.PI * (300 + 280 * u) * dt) * Math.sin(Math.PI * u) * 0.15);
   {
     const f = makeFilter();
-    addSfx(26.52, 0.42, 0.0, (dt, u) => f.lp(rand(), 0.14 + 0.18 * (1 - u)) * 0.16 * Math.sin(Math.PI * u));
+    addSfx(24.92, 0.42, 0.0, (dt, u) => f.lp(rand(), 0.14 + 0.18 * (1 - u)) * 0.16 * Math.sin(Math.PI * u));
   }
-  addSfx(26.95, 0.36, -0.25, (dt) => Math.sin(2 * Math.PI * 190 * dt) * Math.exp(-dt * 12) * 0.16 + Math.sin(2 * Math.PI * 78 * dt) * Math.exp(-dt * 10) * 0.22);
+  addSfx(25.25, 0.36, -0.25, (dt) => Math.sin(2 * Math.PI * 190 * dt) * Math.exp(-dt * 12) * 0.16 + Math.sin(2 * Math.PI * 78 * dt) * Math.exp(-dt * 10) * 0.22);
 
-  // Shot 7: Dual Debate mosquito wing-hum Easter egg panned RIGHT during "suara berdengungnya?"!
+  // Subtle mosquito wing-hum Easter egg panned RIGHT (25.55..27.15s)
   {
     const f = makeFilter();
-    addSfx(29.92, 1.50, 0.55, (dt, u) => {
-      const fBase = 485 + 28 * Math.sin(dt * 4.8) + 18 * Math.cos(dt * 11);
-      const buzz = Math.sin(2 * Math.PI * fBase * dt) * 0.055 +
-        Math.sin(2 * Math.PI * fBase * 2 * dt) * 0.028 +
-        Math.sin(2 * Math.PI * fBase * 3 * dt) * 0.012 +
-        f.hp(rand(), 0.72) * 0.022;
+    addSfx(25.55, 1.55, 0.52, (dt, u) => {
+      const fBase = 485 + 26 * Math.sin(dt * 4.8) + 16 * Math.cos(dt * 11);
+      const buzz = Math.sin(2 * Math.PI * fBase * dt) * 0.050 +
+        Math.sin(2 * Math.PI * fBase * 2 * dt) * 0.025 +
+        Math.sin(2 * Math.PI * fBase * 3 * dt) * 0.010 +
+        f.hp(rand(), 0.72) * 0.018;
       const envW = Math.sin(Math.PI * clamp(u / 0.18, 0, 0.5)) * (u > 0.78 ? (1 - u) / 0.22 : 1);
-      return buzz * envW * 0.90;
+      return buzz * envW * 0.85;
     });
   }
 
-  // Build separate music+SFX stem (NO VO, un-ducked moderate arc so reusable!)
+  // Smooth diegetic cycle zoom-dive air swoosh bridging end of Shot 7 right into Frame 0!
+  {
+    const f = makeFilter();
+    addSfx(27.32, 0.78, 0.0, (dt, u) => (f.lp(rand(), 0.14 + 0.24 * u) * 0.22 + Math.sin(2 * Math.PI * (180 + 220 * u) * dt) * 0.04) * Math.sin(Math.PI * u) * 0.58);
+  }
+
+  // Circular wrap-around tail -> head so music & loop swooshes have ZERO clicks/pops!
+  const { outL: mL, outR: mR } = wrapTailIntoHead(extML, extMR, TOTAL, 240);
+  const { outL: sL, outR: sR } = wrapTailIntoHead(extSL, extSR, TOTAL, 240);
+  const seamStepMusic = measureCircularSeamStep(mL, mR);
+  const seamStepSfx = measureCircularSeamStep(sL, sR);
+
+  // Separate reusable stem (NO VO)
   const stemL = new Float32Array(TOTAL);
   const stemR = new Float32Array(TOTAL);
   for (let i = 0; i < TOTAL; i++) {
-    stemL[i] = mL[i] * 0.75 + sL[i] * 0.85;
-    stemR[i] = mR[i] * 0.75 + sR[i] * 0.85;
+    stemL[i] = mL[i] * 0.78 + sL[i] * 0.85;
+    stemR[i] = mR[i] * 0.78 + sR[i] * 0.85;
   }
 
-  // Build master mix (VO + sidechain-ducked music + vacuum-gated SFX)
-  // Music calibrated so active VO sits cleanly +7 to +8.5 dB over ducked music!
-  const MUSIC_GAIN = 1.12;
-  const SFX_GAIN = 0.78;
+  // Calibrated Master Mix (VO sits cleanly +7 to +8.5 dB over ducked music bed!)
+  const MUSIC_GAIN = 1.32;
+  const SFX_GAIN = 0.80;
   const rawMixL = new Float32Array(TOTAL);
   const rawMixR = new Float32Array(TOTAL);
-  const duckedBedL = new Float32Array(TOTAL);
-  const duckedBedR = new Float32Array(TOTAL);
-  for (let i = 0; i < TOTAL; i++) {
-    const vac = vacuumEnv(i / SR);
-    duckedBedL[i] = mL[i] * duck[i] * MUSIC_GAIN + sL[i] * vac * SFX_GAIN;
-    duckedBedR[i] = mR[i] * duck[i] * MUSIC_GAIN + sR[i] * vac * SFX_GAIN;
-    rawMixL[i] = vo[i] * 0.96 + duckedBedL[i];
-    rawMixR[i] = vo[i] * 0.96 + duckedBedR[i];
-  }
-
-  // Measure VO-to-ducked-music SNR strictly during active speech frames!
-  const voActiveDb = computeRmsDb(vo, vo, speechMask);
   const musicOnlyDuckL = new Float32Array(TOTAL);
   const musicOnlyDuckR = new Float32Array(TOTAL);
   for (let i = 0; i < TOTAL; i++) {
+    const vac = vacuumEnv(i / SR);
     musicOnlyDuckL[i] = mL[i] * duck[i] * MUSIC_GAIN;
     musicOnlyDuckR[i] = mR[i] * duck[i] * MUSIC_GAIN;
+    rawMixL[i] = vo[i] * 0.96 + musicOnlyDuckL[i] + sL[i] * vac * SFX_GAIN;
+    rawMixR[i] = vo[i] * 0.96 + musicOnlyDuckR[i] + sR[i] * vac * SFX_GAIN;
   }
+
+  const voActiveDb = computeRmsDb(vo, vo, speechMask);
   const musicDuckDb = computeRmsDb(musicOnlyDuckL, musicOnlyDuckR, speechMask);
   const voOverMusicDb = voActiveDb - musicDuckDb;
 
-  const tmpStem = path.join(EP_ROOT, '.tmp-stem.wav');
-  const tmpMaster = path.join(EP_ROOT, '.tmp-master.wav');
+  const tmpStem = path.join(EP_ROOT, '.tmp-stem-final.wav');
+  const tmpMaster = path.join(EP_ROOT, '.tmp-master-final.wav');
   writeWavStereo(tmpStem, stemL, stemR, 0.92);
   writeWavStereo(tmpMaster, rawMixL, rawMixR, 0.88);
 
@@ -431,6 +456,8 @@ export function generateAllAudio() {
   fs.rmSync(tmpStem, { force: true });
   fs.rmSync(tmpMaster, { force: true });
 
+  console.log(`Frame-locked audio: ${TOTAL} samples (${DURATION.toFixed(6)}s, ${LOCK.totalFrames}f@${LOCK.fps})`);
+  console.log(`Circular seam step: music=${seamStepMusic} | sfx=${seamStepSfx}`);
   console.log(`VO active RMS: ${voActiveDb.toFixed(1)} dBFS | Ducked music RMS: ${musicDuckDb.toFixed(1)} dBFS | VO-over-music: +${voOverMusicDb.toFixed(1)} dB`);
   console.log(`Stem: ${STEM_OUT} (${(fs.statSync(STEM_OUT).size / 1024 / 1024).toFixed(2)} MB) raw I=${stemPass?.input_i} LUFS`);
   console.log(`Master: ${MASTER_OUT} (${(fs.statSync(MASTER_OUT).size / 1024 / 1024).toFixed(2)} MB) raw I=${masterPass?.input_i} LUFS`);
@@ -441,6 +468,8 @@ export function generateAllAudio() {
     voOverMusicDb: Number(voOverMusicDb.toFixed(2)),
     voActiveDb: Number(voActiveDb.toFixed(2)),
     musicDuckDb: Number(musicDuckDb.toFixed(2)),
+    seamStepMusic,
+    seamStepSfx,
   };
 }
 

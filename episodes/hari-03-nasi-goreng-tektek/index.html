@@ -125,7 +125,39 @@
     color: #e2e8f0;
   }
 
-  /* Breakdown insert UI — strictly inside L>=65, R<=907, T>=269, B<=1498 */
+  /* Subtle Infinite-Loop Visual CTA Card — strictly inside L>=65, R<=890, T>=269, B<=1498 */
+  #loop-cta {
+    display: none;
+    position: absolute;
+    left: 78px;
+    width: 784px;
+    top: 300px;
+    pointer-events: none;
+    z-index: 10;
+    background: rgba(11, 16, 26, 0.88);
+    border: 3px solid rgba(255, 209, 71, 0.88);
+    border-radius: 24px;
+    padding: 18px 26px;
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52);
+    transform-origin: center top;
+  }
+  #loop-cta .cta-q {
+    font: 800 34px/1.16 'Cap', sans-serif;
+    letter-spacing: -0.3px;
+    color: #FFFFFF;
+  }
+  #loop-cta .cta-q b {
+    color: #FFD147;
+  }
+  #loop-cta .cta-a {
+    margin-top: 8px;
+    font: 600 24px/1.15 'JB', monospace;
+    letter-spacing: 0.04em;
+    color: #38E8FF;
+  }
+
+  /* Breakdown insert UI — 4 spacious layers, mobile-readable (>=36px titles!), R<=886 (<82%) */
   #breakdown-ui {
     display: none;
     position: absolute;
@@ -135,10 +167,10 @@
   }
   #bd-hd {
     position: absolute;
-    left: 96px;
+    left: 88px;
     top: 292px;
-    font: 500 26px/1.2 'JB', monospace;
-    letter-spacing: 0.14em;
+    font: 500 28px/1.2 'JB', monospace;
+    letter-spacing: 0.12em;
     color: #d5dde8;
   }
   #bd-hd b {
@@ -154,31 +186,31 @@
   }
   .bd-lb {
     position: absolute;
-    width: 320px;
+    width: 378px;
     opacity: 0;
     font-family: 'Inter', sans-serif;
   }
   .bd-lb .n {
-    font: 700 23px 'JB', monospace;
+    font: 700 28px 'JB', monospace;
     letter-spacing: 0.08em;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.78);
   }
   .bd-lb .t {
-    margin-top: 3px;
-    font: 700 30px/1.08 'Inter', sans-serif;
+    margin-top: 4px;
+    font: 700 38px/1.06 'Inter', sans-serif;
     color: #f8fafc;
     letter-spacing: -0.01em;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.72);
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.80);
   }
   .bd-lb .s {
-    margin-top: 4px;
-    font: 500 21px 'JB', monospace;
+    margin-top: 6px;
+    font: 500 25px/1.16 'JB', monospace;
     color: #e6edf6;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.82);
   }
   .bd-lb.is-focus .t {
     color: #ffffff;
-    text-shadow: 0 0 16px rgba(255, 255, 255, 0.35), 0 2px 12px rgba(0, 0, 0, 0.8);
+    text-shadow: 0 0 16px rgba(255, 255, 255, 0.35), 0 2px 12px rgba(0, 0, 0, 0.84);
   }
 
   /* Lower-third kinetic caption strictly inside L>=65 (6%), R<=907 (84%), T>=269 (14%), B<=1498 (78%) */
@@ -214,6 +246,12 @@
     white-space: normal;
   }
   #cap:empty { display: none; }
+  .hud-card .sub {
+    margin-top: 6px;
+    font: 500 20px/1.1 'JB', monospace;
+    color: #cbd5e1;
+    letter-spacing: 0.06em;
+  }
   #cap .hl-gold { color: #FFD147; }
   #cap .hl-red  { color: #FF4B4B; }
   #cap .hl-cyan { color: #38E8FF; }
@@ -255,6 +293,7 @@
     <div id="card-single" class="hud-card">
       <div class="lbl" id="cs-lbl"></div>
       <div class="val" id="cs-val"></div>
+      <div class="sub" id="cs-sub" style="display:none"></div>
       <div class="bar" id="cs-bar" style="display:none"><i id="cs-fill"></i></div>
     </div>
     <div id="card-api" class="hud-card choice" style="border-color:#FF7B24;background:rgba(28,14,6,0.92);">
@@ -267,6 +306,11 @@
       <div class="val" style="color:#FFFFFF;">BUMBU</div>
       <div class="sub">KECAP · REMPAH</div>
     </div>
+  </div>
+
+  <div id="loop-cta">
+    <div class="cta-q"><b>TIM API BESAR</b> atau <b>RACIKAN BUMBU?</b></div>
+    <div class="cta-a">Debat di komentar ↓</div>
   </div>
 
   <div id="breakdown-ui">

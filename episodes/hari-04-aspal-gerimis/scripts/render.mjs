@@ -29,26 +29,26 @@ const TMP_DIR = path.join(EPISODE_ROOT, '.tmp-render');
 const STILLS_DIR = path.join(EPISODE_ROOT, 'qa', 'stills');
 const STEM_PATH = path.join(EPISODE_ROOT, 'stem-musik-sfx.wav');
 const MIX_PATH = path.join(EPISODE_ROOT, 'audio', 'final_mix.wav');
-const VIDEO_PATH = path.join(EPISODE_ROOT, 'hari-04-aspal-gerimis.mp4');
-const SHEET_PATH = path.join(EPISODE_ROOT, 'contact-sheet.jpg');
+const VIDEO_PATH = path.join(EPISODE_ROOT, 'hari-04-aspal-gerimis-final.mp4');
+const SHEET_PATH = path.join(EPISODE_ROOT, 'contact-sheet-final.jpg');
 
 const PREVIEW_SHOTS = [
-  { name: '01_hook_f0', t: 0.08 },
-  { name: '02_hook_slip', t: 1.25 },
-  { name: '03_heavy_rain', t: 2.75 },
-  { name: '04_drizzle_10m', t: 4.35 },
-  { name: '05_tread_macro', t: 6.75 },
-  { name: '06_laser_slice', t: 9.15 },
+  { name: '01_hook_f0', t: 0.06 },
+  { name: '02_hook_slip', t: 1.15 },
+  { name: '03_heavy_rain_front', t: 3.15 },
+  { name: '04_heavy_rain_push', t: 4.85 },
+  { name: '05_drizzle_10m', t: 6.75 },
+  { name: '06_laser_slice', t: 9.05 },
   { name: '07_dry_pores', t: 11.20 },
-  { name: '08_drizzle_fill', t: 15.65 },
-  { name: '09_buoyancy_mid', t: 18.85 },
-  { name: '10_oil_on_top', t: 20.95 },
-  { name: '11_vacuum_pre', t: 21.44 },
-  { name: '12_hero_hitstop', t: 21.54 },
-  { name: '13_lateral_slide', t: 23.25 },
-  { name: '14_graph_plunge', t: 26.18 },
-  { name: '15_graph_recover', t: 27.18 },
-  { name: '16_cta_debate', t: 30.80 },
+  { name: '08_drizzle_fill', t: 14.55 },
+  { name: '09_buoyancy_mid', t: 17.00 },
+  { name: '10_oil_on_top', t: 18.45 },
+  { name: '11_vacuum_pre', t: 18.81 },
+  { name: '12_hero_hitstop', t: 18.91 },
+  { name: '13_lateral_slide', t: 20.65 },
+  { name: '14_graph_plunge', t: 23.18 },
+  { name: '15_cta_loop_card', t: 25.85 },
+  { name: '16_loop_last_frame', t: 28.467 },
 ];
 
 function findBrowserExecutable() {
@@ -202,6 +202,8 @@ async function main() {
       '-i', MIX_PATH,
       '-map', '0:v:0',
       '-map', '1:a:0',
+      '-frames:v', String(TOTAL_FRAMES),
+      '-af', `apad=whole_dur=${DURATION.toFixed(6)},atrim=0:${DURATION.toFixed(6)},asetpts=PTS-STARTPTS`,
       '-c:v', 'libx264',
       '-preset', 'medium',
       '-crf', '17',
@@ -211,7 +213,7 @@ async function main() {
       '-b:a', '256k',
       '-ar', '48000',
       '-ac', '2',
-      '-t', String(DURATION),
+      '-t', DURATION.toFixed(6),
       '-movflags', '+faststart',
       VIDEO_PATH,
     ];

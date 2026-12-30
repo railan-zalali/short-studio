@@ -66,13 +66,13 @@ export function makeWok({ wetLook = false } = {}) {
 
   // Seasoned warm gunmetal-slate carbon steel — catches crisp warm rim speculars & NEVER crushes pitch black!
   const wokMat = new THREE.MeshStandardMaterial({
-    color: wetLook ? 0x768394 : 0x7c8899,
+    color: wetLook ? 0x7b889a : 0x8490a3,
     map: wt.color,
     roughnessMap: wt.rough,
     bumpMap: wt.bump,
-    bumpScale: 0.005,
-    metalness: wetLook ? 0.56 : 0.72,
-    roughness: wetLook ? 0.46 : 0.36,
+    bumpScale: 0.0055,
+    metalness: wetLook ? 0.56 : 0.74,
+    roughness: wetLook ? 0.44 : 0.32,
     emissive: new THREE.Color(0x000000),
     emissiveIntensity: 0.0,
   });
@@ -319,9 +319,9 @@ export function makeJetCart() {
   backWall.receiveShadow = true;
   g.add(backWall);
 
-  // Subtle diffused blue burner ambient bounce deep inside burner well (ZERO circular specular orb on wok or tabletop!)
-  const jetLight = new THREE.PointLight(0x3a92ff, 0.36, 1.4, 1.8);
-  jetLight.position.set(0, -0.175, 0.0);
+  // Soft diffused blue ambient deep inside burner well (no distracting laser-dot specular on front wok belly!)
+  const jetLight = new THREE.PointLight(0x3a92ff, 0.16, 1.2, 2.0);
+  jetLight.position.set(0, -0.185, -0.06);
   g.add(jetLight);
 
   return {
@@ -333,7 +333,7 @@ export function makeJetCart() {
         m.uniforms.uTime.value = t;
         m.uniforms.uPower.value = power * flicker;
       }
-      jetLight.intensity = 0.36 * power * flicker;
+      jetLight.intensity = 0.16 * power * flicker;
     },
   };
 }
@@ -422,34 +422,36 @@ export function makeHomeStove() {
   }
   g.add(fg);
 
-  // Muted cool sage-slate ceramic kitchen backsplash tiles so white boiling steam POPS crisply!
+  // Very muted cool blue-gray domestic backsplash so white boiling steam POPS crisply (no washed-out pale glare!)
   const tiles = tileTextures(99);
   const homeWall = new THREE.Mesh(
     new THREE.PlaneGeometry(6.4, 3.2),
     new THREE.MeshStandardMaterial({
-      color: 0x7e91a3,
+      color: 0x4b637a,
       map: tiles.color,
-      roughness: 0.68,
+      roughness: 0.85,
+      metalness: 0.0,
+      envMapIntensity: 0.28,
     })
   );
   homeWall.position.set(0, 1.02, -0.96);
   homeWall.receiveShadow = true;
   g.add(homeWall);
 
-  // Lush sluggish white condensation steam visibly rising off soggy rice (high contrast vs sage-slate wall!)
+  // Distinct curling wispy white steam plumes rising cleanly off soggy rice against slate-blue tile backsplash!
   const stTex = smokeTexture(false);
   const steamSprites = [];
   const r = rng(131);
-  for (let i = 0; i < 42; i++) {
+  for (let i = 0; i < 24; i++) {
     const sp = new THREE.Sprite(
       new THREE.SpriteMaterial({ map: stTex, color: 0xf4f9ff, transparent: true, opacity: 0, depthWrite: false })
     );
     sp.userData = {
       phase: r(),
       angle: r() * Math.PI * 2,
-      rad: 0.03 + r() * 0.23,
-      speed: 0.34 + r() * 0.24,
-      size: 0.34 + r() * 0.28,
+      rad: 0.02 + r() * 0.16,
+      speed: 0.36 + r() * 0.24,
+      size: 0.16 + r() * 0.13,
     };
     g.add(sp);
     steamSprites.push(sp);
@@ -460,18 +462,18 @@ export function makeHomeStove() {
     update(t) {
       for (const m of weakFlames) {
         m.uniforms.uTime.value = t;
-        m.uniforms.uPower.value = 0.62 + 0.16 * Math.sin(t * 14);
+        m.uniforms.uPower.value = 0.70 + 0.18 * Math.sin(t * 16);
       }
       for (const sp of steamSprites) {
         const u = (sp.userData.phase + t * sp.userData.speed) % 1;
         sp.position.set(
-          Math.cos(sp.userData.angle + u * 1.4) * (sp.userData.rad + u * 0.11),
-          0.12 + u * 0.90,
-          Math.sin(sp.userData.angle + u * 1.4) * (sp.userData.rad + u * 0.08)
+          Math.cos(sp.userData.angle + u * 1.9) * (sp.userData.rad + u * 0.09),
+          0.11 + u * 0.72,
+          Math.sin(sp.userData.angle + u * 1.9) * (sp.userData.rad + u * 0.07)
         );
-        const s = sp.userData.size * (0.78 + u * 1.45);
-        sp.scale.set(s, s, 1);
-        sp.material.opacity = Math.sin(Math.PI * u) * 0.72;
+        const s = sp.userData.size * (0.72 + u * 1.38);
+        sp.scale.set(s, s * 1.15, 1);
+        sp.material.opacity = Math.sin(Math.PI * u) * 0.44;
       }
     },
   };
@@ -940,7 +942,7 @@ export function makeOilMistAndPyrolysis({ count = 240, seed = 211 } = {}) {
 }
 
 // ---------------------------------------------------------------------------
-// 7. Camera-Facing Volumetric Flame Plume (ZERO grazing vertical sticks, ZERO straight seams!)
+// 7. Camera-Facing Layered Licking Flame Plume (multi-tongue tapered fire, ZERO milky yellow blobs!)
 // ---------------------------------------------------------------------------
 export function makeFlamePlume() {
   const group = new THREE.Group();
@@ -948,37 +950,45 @@ export function makeFlamePlume() {
   const tongues = [];
   const worldPos = new THREE.Vector3();
 
-  // Positioned cleanly around upper/rear wok rim & interior mist zone — dynamically faces camera around Y!
+  // Layered asymmetric flame tongues fanning around back & side wok rim (plus bright additive inner licks!)
   const sheetConfigs = [
-    { w: 0.44, h: 0.70, x: -0.22, y: 0.14, z: -0.20, lean: -0.10 },
-    { w: 0.52, h: 0.84, x:  0.00, y: 0.15, z: -0.24, lean: -0.06 },
-    { w: 0.46, h: 0.74, x:  0.22, y: 0.14, z: -0.18, lean: -0.10 },
-    { w: 0.40, h: 0.62, x: -0.26, y: 0.15, z:  0.02, lean: -0.08 },
-    { w: 0.42, h: 0.64, x:  0.24, y: 0.15, z:  0.04, lean: -0.08 },
-    { w: 0.54, h: 0.86, x:  0.02, y: 0.17, z: -0.09, lean: -0.04 },
+    // Back/outer crimson-orange curtain (NormalBlending)
+    { w: 0.34, h: 0.88, x: -0.30, y: 0.11, z: -0.16, lean: -0.14, add: false },
+    { w: 0.42, h: 1.04, x: -0.14, y: 0.12, z: -0.24, lean: -0.09, add: false },
+    { w: 0.46, h: 1.12, x:  0.04, y: 0.12, z: -0.26, lean: -0.06, add: false },
+    { w: 0.38, h: 0.92, x:  0.22, y: 0.11, z: -0.20, lean: -0.12, add: false },
+    { w: 0.32, h: 0.76, x:  0.34, y: 0.11, z: -0.04, lean: -0.15, add: false },
+    { w: 0.30, h: 0.72, x: -0.35, y: 0.12, z:  0.02, lean: -0.13, add: false },
+    // Inner blazing golden-orange tongues with subtle blue burner-kiss base (AdditiveBlending)
+    { w: 0.28, h: 0.78, x: -0.20, y: 0.13, z: -0.18, lean: -0.08, add: true },
+    { w: 0.34, h: 0.92, x: -0.02, y: 0.13, z: -0.22, lean: -0.05, add: true },
+    { w: 0.28, h: 0.74, x:  0.18, y: 0.13, z: -0.15, lean: -0.10, add: true },
+    { w: 0.26, h: 0.62, x:  0.06, y: 0.14, z: -0.12, lean: -0.04, add: true },
   ];
 
   sheetConfigs.forEach((cfg, idx) => {
-    const geo = new THREE.PlaneGeometry(cfg.w, cfg.h, 8, 12);
-    geo.translate(0, cfg.h * 0.46, 0);
+    const geo = new THREE.PlaneGeometry(cfg.w, cfg.h, 10, 16);
+    geo.translate(0, cfg.h * 0.47, 0);
     const p = geo.attributes.position;
     for (let i = 0; i < p.count; i++) {
       const vx = p.getX(i);
       const vy = p.getY(i);
-      p.setZ(i, -vx * vx * 0.65 + Math.sin(vy * 3.0) * 0.025);
+      const curve = Math.sin(vy * 4.2 + idx) * 0.038;
+      p.setZ(i, -vx * vx * 0.95 + curve);
     }
     geo.computeVertexNormals();
-    const mat = makeFlameMaterial(idx * 2.31);
+    const mat = makeFlameMaterial(idx * 2.71 + 0.4, cfg.add);
     const mesh = new THREE.Mesh(geo, mat);
     mesh.position.set(cfg.x, cfg.y, cfg.z);
     mesh.userData.lean = cfg.lean;
+    mesh.userData.baseX = cfg.x;
     group.add(mesh);
     mats.push(mat);
     tongues.push(mesh);
   });
 
-  // Soft warm amber halo tucked behind tossed rice (never clips white!)
-  const coreTex = glowTexture('rgba(255,186,82,0.52)', 'rgba(255,92,16,0.22)');
+  // Subtle tight amber-orange base glow behind wok rim (NO washed-out yellow haze over rice!)
+  const coreTex = glowTexture('rgba(255,154,36,0.48)', 'rgba(255,66,8,0.18)');
   const coreSprite = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: coreTex,
@@ -988,26 +998,26 @@ export function makeFlamePlume() {
       depthWrite: false,
     })
   );
-  coreSprite.position.set(0, 0.34, -0.14);
-  coreSprite.scale.set(0.92, 0.80, 1);
+  coreSprite.position.set(0, 0.30, -0.22);
+  coreSprite.scale.set(0.82, 0.66, 1);
   group.add(coreSprite);
 
   // Soft ROUND glowing spark embers (zero square pixel confetti!)
-  const embCount = 46;
+  const embCount = 58;
   const embGeo = new THREE.BufferGeometry();
   const embPos = new Float32Array(embCount * 3);
   const r = rng(409);
   const embMeta = Array.from({ length: embCount }, () => ({
-    x0: (r() - 0.5) * 0.50,
-    z0: -0.04 + (r() - 0.5) * 0.36,
+    x0: (r() - 0.5) * 0.54,
+    z0: -0.08 + (r() - 0.5) * 0.34,
     phase: r(),
-    speed: 0.52 + r() * 0.60,
-    swirl: 0.05 + r() * 0.12,
+    speed: 0.60 + r() * 0.72,
+    swirl: 0.05 + r() * 0.14,
   }));
   embGeo.setAttribute('position', new THREE.BufferAttribute(embPos, 3));
   const embMat = new THREE.PointsMaterial({
     map: emberDotTexture(),
-    size: 0.038,
+    size: 0.036,
     transparent: true,
     opacity: 0,
     blending: THREE.AdditiveBlending,
@@ -1016,45 +1026,46 @@ export function makeFlamePlume() {
   const embers = new THREE.Points(embGeo, embMat);
   group.add(embers);
 
-  // Controlled warm amber flame fill (eliminates pure-white blowout!)
-  const fireLight = new THREE.PointLight(0xff8420, 0, 3.4, 2.0);
-  fireLight.position.set(0, 0.46, 0.12);
+  // Rich warm-amber rim light illuminating wok lip & tossed rice vividly
+  const fireLight = new THREE.PointLight(0xff7d1a, 0, 3.6, 1.9);
+  fireLight.position.set(0, 0.44, 0.16);
   group.add(fireLight);
 
   return {
     group,
     fireLight,
     update(t, intensity = 1.0, camera = null) {
-      const k = clamp(intensity, 0, 1.25);
+      const k = clamp(intensity, 0, 1.30);
       for (const m of mats) {
         m.uniforms.uTime.value = t;
         m.uniforms.uIntensity.value = k;
       }
-      // Cylindrical Y-billboard every flame tongue toward camera -> ZERO razor-thin vertical sticks from ANY angle!
       if (camera) {
         group.updateMatrixWorld();
         for (const mesh of tongues) {
           mesh.getWorldPosition(worldPos);
           const dx = camera.position.x - worldPos.x;
           const dz = camera.position.z - worldPos.z;
-          mesh.rotation.set(mesh.userData.lean, Math.atan2(dx, dz), 0);
+          // Gentle outward curl away from center like real licking wok fire
+          const spread = Math.sign(mesh.userData.baseX || 1) * -0.08;
+          mesh.rotation.set(mesh.userData.lean, Math.atan2(dx, dz), spread * clamp(k, 0.4, 1.2));
         }
       }
-      const fl = 0.88 + 0.14 * Math.sin(t * 28.0) + 0.06 * Math.sin(t * 51.0);
-      coreSprite.material.opacity = clamp(k * 0.24 * fl, 0, 0.34);
-      coreSprite.scale.set(0.84 + k * 0.20, 0.70 + k * 0.22, 1);
-      fireLight.intensity = 1.18 * k * fl;
+      const fl = 0.86 + 0.18 * Math.sin(t * 31.0) + 0.08 * Math.sin(t * 53.0);
+      coreSprite.material.opacity = clamp(k * 0.20 * fl, 0, 0.28);
+      coreSprite.scale.set(0.76 + k * 0.22, 0.62 + k * 0.24, 1);
+      fireLight.intensity = 1.38 * k * fl;
 
-      embMat.opacity = clamp(k * 0.88, 0, 0.95);
+      embMat.opacity = clamp(k * 0.92, 0, 0.98);
       const attr = embGeo.attributes.position;
       for (let i = 0; i < embCount; i++) {
         const em = embMeta[i];
         const u = (em.phase + t * em.speed) % 1;
         attr.setXYZ(
           i,
-          em.x0 + Math.sin(u * 8.0 + em.phase * 14) * em.swirl,
-          0.16 + u * 1.02 * Math.max(0.5, k),
-          em.z0 + Math.cos(u * 6.5 + em.phase * 10) * em.swirl
+          em.x0 + Math.sin(u * 9.0 + em.phase * 14) * em.swirl,
+          0.14 + u * 1.12 * Math.max(0.55, k),
+          em.z0 + Math.cos(u * 7.2 + em.phase * 10) * em.swirl
         );
       }
       attr.needsUpdate = true;
@@ -1063,12 +1074,12 @@ export function makeFlamePlume() {
 }
 
 // ---------------------------------------------------------------------------
-// 8. Breakdown Exploded 5-Layer Heat Reaction Stack (scaled cleanly so 0% left-edge crop & 0 black crush!)
+// 8. Breakdown Exploded 4-Layer Heat Reaction Stack (ultra-readable on mobile, warm steel rim!)
 // ---------------------------------------------------------------------------
 export function makeBreakdownStack() {
   const root = new THREE.Group();
   const layers = [];
-  const R = 0.90; // fits 100% uncropped in left column x≈95..465px!
+  const R = 0.88; // fits cleanly on left side with wide right gutter for big >=36px labels!
 
   const disc = (radius, height, mat) => {
     const m = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 1.02, height, 64), mat);
@@ -1077,144 +1088,122 @@ export function makeBreakdownStack() {
     return m;
   };
 
-  // Layer 5 (bottom): Kompor Jet (>300°C) — readable gunmetal body + vivid burner ports!
+  // Layer 4 (bottom): Kompor Jet (>300°C) — gunmetal body + bright burner ports
   const lBurner = new THREE.Group();
   {
     const bt = burnerDiscTexture();
-    lBurner.add(disc(R, 0.14, new THREE.MeshStandardMaterial({ color: 0x4c586a, metalness: 0.55, roughness: 0.42 })));
+    lBurner.add(disc(R, 0.16, new THREE.MeshStandardMaterial({ color: 0x526074, metalness: 0.55, roughness: 0.40 })));
     const face = new THREE.Mesh(new THREE.CircleGeometry(R * 0.95, 64), new THREE.MeshBasicMaterial({ map: bt }));
     face.rotation.x = -Math.PI / 2;
-    face.position.y = 0.072;
+    face.position.y = 0.082;
     lBurner.add(face);
     const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(R * 0.80, 0.036, 16, 64),
-      new THREE.MeshStandardMaterial({ color: 0xff4b4b, emissive: 0xff4b4b, emissiveIntensity: 0.72, roughness: 0.3 })
+      new THREE.TorusGeometry(R * 0.80, 0.038, 16, 64),
+      new THREE.MeshStandardMaterial({ color: 0xff4b4b, emissive: 0xff4b4b, emissiveIntensity: 0.78, roughness: 0.28 })
     );
     ring.rotation.x = Math.PI / 2;
-    ring.position.y = 0.082;
+    ring.position.y = 0.092;
     lBurner.add(ring);
   }
   root.add(lBurner);
 
-  // Layer 4: Baja Karbon Wok Cross-Section — lifted brushed slate steel with warm rim specular (ZERO black crush!)
+  // Layer 3: Wajan Baja Karbon — bright brushed steel + warm specular rim (ZERO black crush!)
   const lSteel = new THREE.Group();
   {
     const wt = wokTextures(42);
-    lSteel.add(disc(R * 1.03, 0.11, new THREE.MeshStandardMaterial({
-      color: 0xc2cee0,
+    lSteel.add(disc(R * 1.03, 0.13, new THREE.MeshStandardMaterial({
+      color: 0xcbd7e8,
       map: wt.color,
       roughnessMap: wt.rough,
-      metalness: 0.52,
-      roughness: 0.28,
-      emissive: 0x1a1410,
-      emissiveIntensity: 0.28,
+      metalness: 0.55,
+      roughness: 0.26,
+      emissive: 0x261a10,
+      emissiveIntensity: 0.34,
     })));
     const rim = new THREE.Mesh(
-      new THREE.TorusGeometry(R * 1.03, 0.028, 12, 64),
-      new THREE.MeshStandardMaterial({ color: 0xe8dfd0, metalness: 0.78, roughness: 0.22 })
+      new THREE.TorusGeometry(R * 1.03, 0.032, 12, 64),
+      new THREE.MeshStandardMaterial({ color: 0xf4e3cc, metalness: 0.82, roughness: 0.20 })
     );
     rim.rotation.x = Math.PI / 2;
-    rim.position.y = 0.045;
+    rim.position.y = 0.055;
     lSteel.add(rim);
   }
   root.add(lSteel);
 
-  // Layer 3: Reaksi Maillard (140-165°C) with tapered toasted rice grains
-  const lMaillard = new THREE.Group();
-  {
-    const mt = maillardDiscTexture(51);
-    lMaillard.add(disc(R * 0.96, 0.10, new THREE.MeshStandardMaterial({ color: 0xb36426, roughness: 0.44 })));
-    const top = new THREE.Mesh(
-      new THREE.CircleGeometry(R * 0.94, 64),
-      new THREE.MeshStandardMaterial({ map: mt, emissive: 0xd46a18, emissiveIntensity: 0.24, roughness: 0.40 })
-    );
-    top.rotation.x = -Math.PI / 2;
-    top.position.y = 0.052;
-    lMaillard.add(top);
-    const gGeo = new THREE.SphereGeometry(0.024, 8, 6);
-    gGeo.scale(0.85, 2.0, 0.72);
-    const gMat = new THREE.MeshStandardMaterial({ color: 0xeac274, roughness: 0.46 });
-    const r = rng(88);
-    for (let i = 0; i < 18; i++) {
-      const m = new THREE.Mesh(gGeo, gMat);
-      const rad = 0.16 + r() * 0.58;
-      const a = r() * Math.PI * 2;
-      m.position.set(Math.cos(a) * rad, 0.072, Math.sin(a) * rad);
-      m.rotation.set(Math.PI / 2, 0, r() * Math.PI);
-      lMaillard.add(m);
-    }
-  }
-  root.add(lMaillard);
-
-  // Layer 2: Karamelisasi (160-180°C)
+  // Layer 2: Karamel & Maillard (140–180°C) — toasted golden rice bed + glowing caramel ring
   const lCaramel = new THREE.Group();
   {
-    const ct = caramelDiscTexture(67);
-    lCaramel.add(disc(R * 0.93, 0.07, new THREE.MeshPhysicalMaterial({
-      color: 0x38e8ff,
-      transparent: true,
-      opacity: 0.34,
-      roughness: 0.16,
-      clearcoat: 1.0,
-    })));
+    const mt = maillardDiscTexture(51);
+    lCaramel.add(disc(R * 0.96, 0.11, new THREE.MeshStandardMaterial({ color: 0xb86624, roughness: 0.42 })));
     const top = new THREE.Mesh(
-      new THREE.CircleGeometry(R * 0.90, 64),
-      new THREE.MeshBasicMaterial({ map: ct, transparent: true, opacity: 0.94 })
+      new THREE.CircleGeometry(R * 0.94, 64),
+      new THREE.MeshStandardMaterial({ map: mt, emissive: 0xd46a18, emissiveIntensity: 0.26, roughness: 0.38 })
     );
     top.rotation.x = -Math.PI / 2;
-    top.position.y = 0.038;
+    top.position.y = 0.057;
     lCaramel.add(top);
     const edge = new THREE.Mesh(
-      new THREE.TorusGeometry(R * 0.93, 0.018, 12, 64),
+      new THREE.TorusGeometry(R * 0.96, 0.024, 12, 64),
       new THREE.MeshBasicMaterial({ color: 0x38e8ff })
     );
     edge.rotation.x = Math.PI / 2;
-    edge.position.y = 0.035;
+    edge.position.y = 0.050;
     lCaramel.add(edge);
+    const gGeo = new THREE.SphereGeometry(0.026, 8, 6);
+    gGeo.scale(0.85, 2.0, 0.72);
+    const gMat = new THREE.MeshStandardMaterial({ color: 0xf0c97a, roughness: 0.44 });
+    const r = rng(88);
+    for (let i = 0; i < 20; i++) {
+      const m = new THREE.Mesh(gGeo, gMat);
+      const rad = 0.14 + r() * 0.58;
+      const a = r() * Math.PI * 2;
+      m.position.set(Math.cos(a) * rad, 0.078, Math.sin(a) * rad);
+      m.rotation.set(Math.PI / 2, 0, r() * Math.PI);
+      lCaramel.add(m);
+    }
   }
   root.add(lCaramel);
 
-  // Layer 1 (top): Pirolisis Minyak / Wok Hei (fine golden aerosol cloud + subtle warm flare, NOT giant marbles!)
+  // Layer 1 (top): Pirolisis Minyak / Wok Hei (golden aerosol halo + fiery amber wisps)
   const lOil = new THREE.Group();
   {
     const halo = new THREE.Mesh(
-      new THREE.TorusGeometry(R * 0.85, 0.018, 12, 64),
-      new THREE.MeshBasicMaterial({ color: 0xffd147, transparent: true, opacity: 0.78 })
+      new THREE.TorusGeometry(R * 0.86, 0.022, 12, 64),
+      new THREE.MeshBasicMaterial({ color: 0xffd147, transparent: true, opacity: 0.86 })
     );
     halo.rotation.x = Math.PI / 2;
     lOil.add(halo);
     const r = rng(99);
-    const dGeo = new THREE.SphereGeometry(0.024, 12, 10);
+    const dGeo = new THREE.SphereGeometry(0.026, 12, 10);
     const dMat = new THREE.MeshStandardMaterial({
       color: 0xffd147,
       emissive: 0xff8c1a,
-      emissiveIntensity: 0.55,
+      emissiveIntensity: 0.62,
       roughness: 0.16,
     });
-    for (let i = 0; i < 42; i++) {
+    for (let i = 0; i < 44; i++) {
       const m = new THREE.Mesh(dGeo, dMat);
       const rad = r() * R * 0.78;
       const a = r() * Math.PI * 2;
-      m.position.set(Math.cos(a) * rad, (r() - 0.5) * 0.14, Math.sin(a) * rad);
-      m.scale.setScalar(0.55 + r() * 0.85);
+      m.position.set(Math.cos(a) * rad, (r() - 0.5) * 0.16, Math.sin(a) * rad);
+      m.scale.setScalar(0.58 + r() * 0.88);
       lOil.add(m);
     }
-    const gTex = glowTexture('rgba(255,216,130,0.62)', 'rgba(255,120,20,0.26)');
+    const gTex = glowTexture('rgba(255,204,96,0.68)', 'rgba(255,104,16,0.28)');
     const flare = new THREE.Sprite(
-      new THREE.SpriteMaterial({ map: gTex, transparent: true, opacity: 0.50, blending: THREE.AdditiveBlending, depthWrite: false })
+      new THREE.SpriteMaterial({ map: gTex, transparent: true, opacity: 0.54, blending: THREE.AdditiveBlending, depthWrite: false })
     );
-    flare.scale.set(1.90, 0.95, 1);
+    flare.scale.set(1.96, 1.00, 1);
     flare.position.y = 0.04;
     lOil.add(flare);
   }
   root.add(lOil);
 
   layers.push(
-    { grp: lOil,      y0: 0.40, y1: 2.86, anchor: [R * 0.85, 0.00, 0.0], color: '#FFD147' },
-    { grp: lCaramel,  y0: 0.28, y1: 2.10, anchor: [R * 0.93, 0.03, 0.0], color: '#38E8FF' },
-    { grp: lMaillard, y0: 0.18, y1: 1.36, anchor: [R * 0.96, 0.04, 0.0], color: '#FF9E44' },
-    { grp: lSteel,    y0: 0.08, y1: 0.62, anchor: [R * 1.03, 0.04, 0.0], color: '#B8C7DC' },
-    { grp: lBurner,   y0: -0.05, y1: -0.14, anchor: [R * 1.00, 0.04, 0.0], color: '#FF4B4B' }
+    { grp: lOil,     y0: 0.34, y1: 2.58, anchor: [R * 0.86, 0.00, 0.0], color: '#FFD147' },
+    { grp: lCaramel, y0: 0.22, y1: 1.66, anchor: [R * 0.96, 0.05, 0.0], color: '#38E8FF' },
+    { grp: lSteel,   y0: 0.08, y1: 0.76, anchor: [R * 1.03, 0.05, 0.0], color: '#D6E4F7' },
+    { grp: lBurner,  y0: -0.06, y1: -0.14, anchor: [R * 1.00, 0.05, 0.0], color: '#FF6B6B' }
   );
 
   return { root, layers };

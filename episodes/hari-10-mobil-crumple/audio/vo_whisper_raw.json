@@ -1,0 +1,427 @@
+{
+  "words": [
+    {
+      "start": 0.02,
+      "end": 0.44,
+      "word": "Ringsak",
+      "prob": 0.664,
+      "start_raw": 0.0
+    },
+    {
+      "start": 0.44,
+      "end": 0.66,
+      "word": "bukan",
+      "prob": 0.976
+    },
+    {
+      "start": 0.66,
+      "end": 0.98,
+      "word": "berarti",
+      "prob": 0.939
+    },
+    {
+      "start": 0.98,
+      "end": 1.4,
+      "word": "rinkih.",
+      "prob": 0.64
+    },
+    {
+      "start": 1.97,
+      "end": 2.22,
+      "word": "Banyak",
+      "prob": 0.977,
+      "start_raw": 1.9
+    },
+    {
+      "start": 2.22,
+      "end": 2.38,
+      "word": "yang",
+      "prob": 0.998
+    },
+    {
+      "start": 2.38,
+      "end": 2.72,
+      "word": "bilang",
+      "prob": 0.997
+    },
+    {
+      "start": 2.72,
+      "end": 3.02,
+      "word": "mobil",
+      "prob": 0.926
+    },
+    {
+      "start": 3.02,
+      "end": 3.36,
+      "word": "sekarang",
+      "prob": 0.996
+    },
+    {
+      "start": 3.36,
+      "end": 3.6,
+      "word": "kalian",
+      "prob": 0.613
+    },
+    {
+      "start": 3.6,
+      "end": 4.02,
+      "word": "kerupuk,",
+      "prob": 0.881
+    },
+    {
+      "start": 4.35,
+      "end": 4.54,
+      "word": "karena",
+      "prob": 0.991,
+      "start_raw": 4.2
+    },
+    {
+      "start": 4.54,
+      "end": 4.98,
+      "word": "tabrakan",
+      "prob": 0.753
+    },
+    {
+      "start": 4.98,
+      "end": 5.26,
+      "word": "ringan",
+      "prob": 0.962
+    },
+    {
+      "start": 5.26,
+      "end": 5.52,
+      "word": "langsung",
+      "prob": 0.997
+    },
+    {
+      "start": 5.52,
+      "end": 5.88,
+      "word": "penyok.",
+      "prob": 0.83
+    },
+    {
+      "start": 6.62,
+      "end": 7.2,
+      "word": "Padahal,",
+      "prob": 0.969,
+      "start_raw": 6.54
+    },
+    {
+      "start": 7.48,
+      "end": 7.7,
+      "word": "bodi",
+      "prob": 0.962
+    },
+    {
+      "start": 7.7,
+      "end": 7.92,
+      "word": "kaku",
+      "prob": 0.785
+    },
+    {
+      "start": 7.92,
+      "end": 8.2,
+      "word": "mobil",
+      "prob": 0.983
+    },
+    {
+      "start": 8.2,
+      "end": 8.42,
+      "word": "tua",
+      "prob": 0.996
+    },
+    {
+      "start": 8.42,
+      "end": 8.78,
+      "word": "justru",
+      "prob": 0.981
+    },
+    {
+      "start": 8.78,
+      "end": 9.26,
+      "word": "berbahaya,",
+      "prob": 0.985
+    },
+    {
+      "start": 9.93,
+      "end": 10.18,
+      "word": "karena",
+      "prob": 0.994,
+      "start_raw": 9.8
+    },
+    {
+      "start": 10.18,
+      "end": 10.6,
+      "word": "guncangan",
+      "prob": 0.92
+    },
+    {
+      "start": 10.6,
+      "end": 11.12,
+      "word": "benturannya",
+      "prob": 0.97
+    },
+    {
+      "start": 11.12,
+      "end": 11.58,
+      "word": "langsung",
+      "prob": 0.998
+    },
+    {
+      "start": 11.58,
+      "end": 11.98,
+      "word": "menghantam",
+      "prob": 0.889
+    },
+    {
+      "start": 11.98,
+      "end": 12.16,
+      "word": "dada",
+      "prob": 0.808
+    },
+    {
+      "start": 12.16,
+      "end": 12.64,
+      "word": "penumpang.",
+      "prob": 0.992
+    },
+    {
+      "start": 13.5,
+      "end": 13.96,
+      "word": "Makanya,",
+      "prob": 0.979,
+      "start_raw": 13.3
+    },
+    {
+      "start": 14.32,
+      "end": 14.56,
+      "word": "moncong",
+      "prob": 0.612
+    },
+    {
+      "start": 14.56,
+      "end": 14.8,
+      "word": "mobil",
+      "prob": 0.978
+    },
+    {
+      "start": 14.8,
+      "end": 15.14,
+      "word": "modern",
+      "prob": 0.972
+    },
+    {
+      "start": 15.14,
+      "end": 15.66,
+      "word": "sengaja",
+      "prob": 0.799
+    },
+    {
+      "start": 15.66,
+      "end": 16.18,
+      "word": "dirancang",
+      "prob": 0.962
+    },
+    {
+      "start": 16.18,
+      "end": 16.48,
+      "word": "melipat",
+      "prob": 0.962
+    },
+    {
+      "start": 16.48,
+      "end": 16.82,
+      "word": "rukur",
+      "prob": 0.918
+    },
+    {
+      "start": 16.82,
+      "end": 17.0,
+      "word": "saat",
+      "prob": 0.994
+    },
+    {
+      "start": 17.0,
+      "end": 17.46,
+      "word": "menabrak.",
+      "prob": 0.993
+    },
+    {
+      "start": 17.98,
+      "end": 18.32,
+      "word": "Mengulur",
+      "prob": 0.853,
+      "start_raw": 17.9
+    },
+    {
+      "start": 18.32,
+      "end": 18.52,
+      "word": "waktu",
+      "prob": 0.981
+    },
+    {
+      "start": 18.52,
+      "end": 18.9,
+      "word": "benturan",
+      "prob": 0.993
+    },
+    {
+      "start": 18.9,
+      "end": 19.26,
+      "word": "lima",
+      "prob": 0.671
+    },
+    {
+      "start": 19.26,
+      "end": 19.36,
+      "word": "kali",
+      "prob": 0.992
+    },
+    {
+      "start": 19.36,
+      "end": 19.58,
+      "word": "lebih",
+      "prob": 0.998
+    },
+    {
+      "start": 19.58,
+      "end": 19.84,
+      "word": "lama,",
+      "prob": 0.999
+    },
+    {
+      "start": 20.32,
+      "end": 20.66,
+      "word": "sementara",
+      "prob": 0.992
+    },
+    {
+      "start": 20.66,
+      "end": 20.9,
+      "word": "kabin",
+      "prob": 0.797
+    },
+    {
+      "start": 20.9,
+      "end": 21.16,
+      "word": "kamu",
+      "prob": 0.988
+    },
+    {
+      "start": 21.16,
+      "end": 21.7,
+      "word": "dilindungi",
+      "prob": 0.921
+    },
+    {
+      "start": 21.7,
+      "end": 21.96,
+      "word": "sangkar",
+      "prob": 0.716
+    },
+    {
+      "start": 21.96,
+      "end": 22.2,
+      "word": "baja",
+      "prob": 0.452
+    },
+    {
+      "start": 22.2,
+      "end": 22.48,
+      "word": "boron",
+      "prob": 0.946
+    },
+    {
+      "start": 22.48,
+      "end": 22.64,
+      "word": "super",
+      "prob": 0.962
+    },
+    {
+      "start": 22.64,
+      "end": 22.92,
+      "word": "keras",
+      "prob": 0.768
+    },
+    {
+      "start": 22.92,
+      "end": 23.12,
+      "word": "yang",
+      "prob": 0.977
+    },
+    {
+      "start": 23.12,
+      "end": 23.42,
+      "word": "tetap",
+      "prob": 0.996
+    },
+    {
+      "start": 23.42,
+      "end": 23.64,
+      "word": "utuh",
+      "prob": 0.977
+    },
+    {
+      "start": 23.64,
+      "end": 24.06,
+      "word": "kokoh.",
+      "prob": 0.931
+    },
+    {
+      "start": 24.38,
+      "end": 24.66,
+      "word": "Jadi",
+      "prob": 0.977,
+      "start_raw": 24.26
+    },
+    {
+      "start": 24.66,
+      "end": 24.84,
+      "word": "saat",
+      "prob": 0.726
+    },
+    {
+      "start": 24.84,
+      "end": 25.18,
+      "word": "melihat",
+      "prob": 0.996
+    },
+    {
+      "start": 25.18,
+      "end": 25.46,
+      "word": "moncong",
+      "prob": 0.918
+    },
+    {
+      "start": 25.46,
+      "end": 25.7,
+      "word": "mobil",
+      "prob": 0.994
+    },
+    {
+      "start": 25.7,
+      "end": 26.0,
+      "word": "hancur",
+      "prob": 0.947
+    },
+    {
+      "start": 26.0,
+      "end": 26.48,
+      "word": "deminyawa,",
+      "prob": 0.808
+    },
+    {
+      "start": 26.86,
+      "end": 27.12,
+      "word": "ingat",
+      "prob": 0.992
+    },
+    {
+      "start": 27.12,
+      "end": 27.57,
+      "word": "bahwa...",
+      "prob": 0.796
+    }
+  ],
+  "transcript": "Ringsak bukan berarti rinkih. Banyak yang bilang mobil sekarang kalian kerupuk, karena tabrakan ringan langsung penyok. Padahal, bodi kaku mobil tua justru berbahaya, karena guncangan benturannya langsung menghantam dada penumpang. Makanya, moncong mobil modern sengaja dirancang melipat rukur saat menabrak. Mengulur waktu benturan lima kali lebih lama, sementara kabin kamu dilindungi sangkar baja boron super keras yang tetap utuh kokoh. Jadi saat melihat moncong mobil hancur deminyawa, ingat bahwa..."
+}

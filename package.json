@@ -6,6 +6,10 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/serve.mjs",
+    "tts": "node scripts/tts-studio.mjs",
+    "lint:vo": "node scripts/lint-vo.mjs docs/SCRIPT-VO-14-HARI.md",
+    "qa:loop": "node scripts/loop-seam-qa.mjs",
+    "test:loop": "node scripts/test-tts-vo.mjs",
     "audio": "node scripts/generate-audio.mjs",
     "render": "node scripts/render.mjs",
     "render:preview": "node scripts/render.mjs --preview",

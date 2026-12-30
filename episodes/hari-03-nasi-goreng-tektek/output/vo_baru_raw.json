@@ -1,0 +1,610 @@
+{
+  "duration": 28.399479166666666,
+  "transcript": "Resep sama, rasa beda jauh. Kenapa nasi goreng abang tek-tek selalu lebih sedap dari buatan di rumah? Bukan cuma gara-gara bumbu rahasia. Kompor rumah biasanya cuma bikin nasi lembek berair. Di gerobak, kompor tekanan tinggi mendorong suhu wajan menembus 300 derajat. Saat nasi dilempar cepat, kabut minyak halusnya langsung menyamar lidah api, melahirkan aroma asap has wok hay dan karamelisasi. Bukan sular bumbu smata, tapi kekuatan api bikin...",
+  "silences": [
+    [
+      0.0,
+      0.07,
+      0.07,
+      -240.0,
+      -45.9
+    ],
+    [
+      0.4,
+      0.45,
+      0.05,
+      -61.4,
+      -46.8
+    ],
+    [
+      0.87,
+      1.13,
+      0.26,
+      -73.8,
+      -42.9
+    ],
+    [
+      2.15,
+      2.83,
+      0.68,
+      -71.2,
+      -49.9
+    ],
+    [
+      3.1,
+      3.17,
+      0.07,
+      -57.0,
+      -44.3
+    ],
+    [
+      4.16,
+      4.22,
+      0.06,
+      -64.9,
+      -46.2
+    ],
+    [
+      5.34,
+      5.39,
+      0.05,
+      -50.6,
+      -45.8
+    ],
+    [
+      6.27,
+      7.06,
+      0.79,
+      -75.7,
+      -44.3
+    ],
+    [
+      8.6,
+      9.38,
+      0.78,
+      -72.1,
+      -45.8
+    ],
+    [
+      11.66,
+      12.25,
+      0.59,
+      -71.8,
+      -49.9
+    ],
+    [
+      12.74,
+      12.83,
+      0.09,
+      -64.3,
+      -42.7
+    ],
+    [
+      12.84,
+      13.09,
+      0.25,
+      -75.4,
+      -44.3
+    ],
+    [
+      16.36,
+      17.02,
+      0.66,
+      -71.5,
+      -44.3
+    ],
+    [
+      17.96,
+      18.03,
+      0.07,
+      -65.9,
+      -46.9
+    ],
+    [
+      18.14,
+      18.57,
+      0.43,
+      -69.8,
+      -42.7
+    ],
+    [
+      20.59,
+      20.66,
+      0.07,
+      -66.5,
+      -44.3
+    ],
+    [
+      20.78,
+      21.23,
+      0.45,
+      -67.9,
+      -49.9
+    ],
+    [
+      22.66,
+      22.73,
+      0.07,
+      -64.1,
+      -43.1
+    ],
+    [
+      23.0,
+      23.35,
+      0.35,
+      -65.7,
+      -44.2
+    ],
+    [
+      24.28,
+      25.17,
+      0.89,
+      -71.8,
+      -48.1
+    ],
+    [
+      26.29,
+      26.72,
+      0.43,
+      -68.0,
+      -44.9
+    ],
+    [
+      26.81,
+      26.86,
+      0.05,
+      -64.5,
+      -44.8
+    ],
+    [
+      27.24,
+      27.29,
+      0.05,
+      -58.0,
+      -46.8
+    ],
+    [
+      27.58,
+      27.67,
+      0.09,
+      -59.2,
+      -44.1
+    ],
+    [
+      27.96,
+      28.02,
+      0.06,
+      -59.8,
+      -44.3
+    ],
+    [
+      28.26,
+      28.39,
+      0.13,
+      -240.0,
+      -46.3
+    ]
+  ],
+  "words": [
+    {
+      "word": "Resep",
+      "start": 0.0,
+      "end": 0.44,
+      "prob": 0.61
+    },
+    {
+      "word": "sama,",
+      "start": 0.44,
+      "end": 0.7,
+      "prob": 0.999
+    },
+    {
+      "word": "rasa",
+      "start": 1.2,
+      "end": 1.42,
+      "prob": 0.934
+    },
+    {
+      "word": "beda",
+      "start": 1.42,
+      "end": 1.78,
+      "prob": 0.976
+    },
+    {
+      "word": "jauh.",
+      "start": 1.78,
+      "end": 2.64,
+      "prob": 0.996
+    },
+    {
+      "word": "Kenapa",
+      "start": 2.68,
+      "end": 3.24,
+      "prob": 0.998
+    },
+    {
+      "word": "nasi",
+      "start": 3.24,
+      "end": 3.48,
+      "prob": 0.966
+    },
+    {
+      "word": "goreng",
+      "start": 3.48,
+      "end": 3.74,
+      "prob": 0.992
+    },
+    {
+      "word": "abang",
+      "start": 3.74,
+      "end": 3.94,
+      "prob": 0.943
+    },
+    {
+      "word": "tek",
+      "start": 3.94,
+      "end": 4.12,
+      "prob": 0.413
+    },
+    {
+      "word": "-tek",
+      "start": 4.12,
+      "end": 4.3,
+      "prob": 0.658
+    },
+    {
+      "word": "selalu",
+      "start": 4.3,
+      "end": 4.86,
+      "prob": 0.993
+    },
+    {
+      "word": "lebih",
+      "start": 4.86,
+      "end": 5.06,
+      "prob": 0.993
+    },
+    {
+      "word": "sedap",
+      "start": 5.06,
+      "end": 5.36,
+      "prob": 0.993
+    },
+    {
+      "word": "dari",
+      "start": 5.36,
+      "end": 5.56,
+      "prob": 0.987
+    },
+    {
+      "word": "buatan",
+      "start": 5.56,
+      "end": 5.9,
+      "prob": 0.882
+    },
+    {
+      "word": "di",
+      "start": 5.9,
+      "end": 6.0,
+      "prob": 0.8
+    },
+    {
+      "word": "rumah?",
+      "start": 6.0,
+      "end": 6.16,
+      "prob": 0.999
+    },
+    {
+      "word": "Bukan",
+      "start": 6.82,
+      "end": 7.26,
+      "prob": 0.99
+    },
+    {
+      "word": "cuma",
+      "start": 7.26,
+      "end": 7.42,
+      "prob": 0.918
+    },
+    {
+      "word": "gara",
+      "start": 7.42,
+      "end": 7.64,
+      "prob": 0.963
+    },
+    {
+      "word": "-gara",
+      "start": 7.64,
+      "end": 7.8,
+      "prob": 0.993
+    },
+    {
+      "word": "bumbu",
+      "start": 7.8,
+      "end": 8.06,
+      "prob": 0.831
+    },
+    {
+      "word": "rahasia.",
+      "start": 8.06,
+      "end": 8.44,
+      "prob": 0.909
+    },
+    {
+      "word": "Kompor",
+      "start": 9.36,
+      "end": 9.64,
+      "prob": 0.839
+    },
+    {
+      "word": "rumah",
+      "start": 9.64,
+      "end": 9.84,
+      "prob": 0.98
+    },
+    {
+      "word": "biasanya",
+      "start": 9.84,
+      "end": 10.26,
+      "prob": 0.95
+    },
+    {
+      "word": "cuma",
+      "start": 10.26,
+      "end": 10.46,
+      "prob": 0.901
+    },
+    {
+      "word": "bikin",
+      "start": 10.46,
+      "end": 10.74,
+      "prob": 0.994
+    },
+    {
+      "word": "nasi",
+      "start": 10.74,
+      "end": 10.92,
+      "prob": 0.753
+    },
+    {
+      "word": "lembek",
+      "start": 10.92,
+      "end": 11.12,
+      "prob": 0.96
+    },
+    {
+      "word": "berair.",
+      "start": 11.12,
+      "end": 11.52,
+      "prob": 0.952
+    },
+    {
+      "word": "Di",
+      "start": 12.18,
+      "end": 12.34,
+      "prob": 0.961
+    },
+    {
+      "word": "gerobak,",
+      "start": 12.34,
+      "end": 12.74,
+      "prob": 0.931
+    },
+    {
+      "word": "kompor",
+      "start": 13.06,
+      "end": 13.42,
+      "prob": 0.978
+    },
+    {
+      "word": "tekanan",
+      "start": 13.42,
+      "end": 13.74,
+      "prob": 0.98
+    },
+    {
+      "word": "tinggi",
+      "start": 13.74,
+      "end": 14.06,
+      "prob": 0.997
+    },
+    {
+      "word": "mendorong",
+      "start": 14.06,
+      "end": 14.56,
+      "prob": 0.968
+    },
+    {
+      "word": "suhu",
+      "start": 14.56,
+      "end": 14.78,
+      "prob": 0.96
+    },
+    {
+      "word": "wajan",
+      "start": 14.78,
+      "end": 15.12,
+      "prob": 0.903
+    },
+    {
+      "word": "menembus",
+      "start": 15.12,
+      "end": 15.54,
+      "prob": 0.821
+    },
+    {
+      "word": "300",
+      "start": 15.54,
+      "end": 15.84,
+      "prob": 0.961
+    },
+    {
+      "word": "derajat.",
+      "start": 15.84,
+      "end": 16.38,
+      "prob": 0.737
+    },
+    {
+      "word": "Saat",
+      "start": 16.94,
+      "end": 17.3,
+      "prob": 0.95
+    },
+    {
+      "word": "nasi",
+      "start": 17.3,
+      "end": 17.5,
+      "prob": 0.997
+    },
+    {
+      "word": "dilempar",
+      "start": 17.5,
+      "end": 17.8,
+      "prob": 0.68
+    },
+    {
+      "word": "cepat,",
+      "start": 17.8,
+      "end": 18.16,
+      "prob": 0.993
+    },
+    {
+      "word": "kabut",
+      "start": 18.54,
+      "end": 18.8,
+      "prob": 0.965
+    },
+    {
+      "word": "minyak",
+      "start": 18.8,
+      "end": 19.08,
+      "prob": 0.993
+    },
+    {
+      "word": "halusnya",
+      "start": 19.08,
+      "end": 19.5,
+      "prob": 0.993
+    },
+    {
+      "word": "langsung",
+      "start": 19.5,
+      "end": 19.92,
+      "prob": 0.998
+    },
+    {
+      "word": "menyamar",
+      "start": 19.92,
+      "end": 20.18,
+      "prob": 0.892
+    },
+    {
+      "word": "lidah",
+      "start": 20.18,
+      "end": 20.48,
+      "prob": 0.757
+    },
+    {
+      "word": "api,",
+      "start": 20.48,
+      "end": 20.98,
+      "prob": 0.832
+    },
+    {
+      "word": "melahirkan",
+      "start": 21.12,
+      "end": 21.7,
+      "prob": 0.985
+    },
+    {
+      "word": "aroma",
+      "start": 21.7,
+      "end": 21.92,
+      "prob": 0.933
+    },
+    {
+      "word": "asap",
+      "start": 21.92,
+      "end": 22.28,
+      "prob": 0.962
+    },
+    {
+      "word": "has",
+      "start": 22.28,
+      "end": 22.42,
+      "prob": 0.677
+    },
+    {
+      "word": "wok",
+      "start": 22.42,
+      "end": 22.64,
+      "prob": 0.591
+    },
+    {
+      "word": "hay",
+      "start": 22.64,
+      "end": 22.94,
+      "prob": 0.573
+    },
+    {
+      "word": "dan",
+      "start": 22.94,
+      "end": 23.52,
+      "prob": 0.708
+    },
+    {
+      "word": "karamelisasi.",
+      "start": 23.52,
+      "end": 24.2,
+      "prob": 0.904
+    },
+    {
+      "word": "Bukan",
+      "start": 24.94,
+      "end": 25.38,
+      "prob": 0.991
+    },
+    {
+      "word": "sular",
+      "start": 25.38,
+      "end": 25.58,
+      "prob": 0.598
+    },
+    {
+      "word": "bumbu",
+      "start": 25.58,
+      "end": 25.86,
+      "prob": 0.911
+    },
+    {
+      "word": "smata,",
+      "start": 25.86,
+      "end": 26.18,
+      "prob": 0.803
+    },
+    {
+      "word": "tapi",
+      "start": 26.62,
+      "end": 26.9,
+      "prob": 0.997
+    },
+    {
+      "word": "kekuatan",
+      "start": 26.9,
+      "end": 27.32,
+      "prob": 0.989
+    },
+    {
+      "word": "api",
+      "start": 27.32,
+      "end": 27.78,
+      "prob": 0.997
+    },
+    {
+      "word": "bikin...",
+      "start": 27.78,
+      "end": 28.36,
+      "prob": 0.825
+    }
+  ]
+}

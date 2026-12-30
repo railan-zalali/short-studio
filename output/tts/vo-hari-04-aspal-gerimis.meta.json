@@ -1,0 +1,65 @@
+{
+  "fileName": "vo-hari-04-aspal-gerimis.wav",
+  "filePath": "D:\\Railan\\apl\\short-studio\\output\\tts\\vo-hari-04-aspal-gerimis.wav",
+  "createdAt": "2026-12-30T03:30:04.276Z",
+  "engine": "gemini",
+  "voice": "Puck",
+  "geminiModel": "gemini-2.5-flash-preview-tts",
+  "takeMode": "single-take",
+  "rate": null,
+  "pitch": null,
+  "phoneticApplied": [],
+  "scriptId": "",
+  "title": "",
+  "isLoop": true,
+  "totalWords": 69,
+  "actualWps": 2.24,
+  "targetWps": 2.35,
+  "leadSilenceSec": 0.05,
+  "tailSec": 0.12,
+  "sfxPocketRange": null,
+  "keywords": [],
+  "highlights": [],
+  "beats": [
+    {
+      "index": 1,
+      "label": "Hook",
+      "style": "Bold, startling myth-buster opener, sharp delivery.",
+      "transcript": "Nyamuk nggak punya jarum."
+    },
+    {
+      "index": 2,
+      "label": "Setup",
+      "style": "Crisp, fascinated explainer tone, clean pop on the number six.",
+      "transcript": "Jarum suntik dokter bikin kamu langsung meringis, tapi gigitan nyamuk sering nggak kerasa! Soalnya mulut nyamuk bukan jarum tunggal, melainkan enam pisau bedah mikro."
+    },
+    {
+      "index": 3,
+      "label": "Pre-Impact",
+      "style": "Hushed close-mic wonder, tension tightening right before the micro-entry.",
+      "transcript": "Saat mendarat di kulit kamu, sarung luarnya menekuk jadi penyangga, lalu sepasang bilah bergeriginya menggergaji halus,"
+    },
+    {
+      "index": 4,
+      "label": "Post-Impact / Twist",
+      "style": "Amazed, energetic reveal, clear punch on the nerve bypass.",
+      "transcript": "dengan gaya puluhan ribu kali lebih ringan dari jarum medis, sampai saraf nyeri kamu gagal mendeteksi!"
+    },
+    {
+      "index": 5,
+      "label": "Loop",
+      "style": "Conspiratorial forward-leaning reminder, suspended upward inflection straight into Beat 1.",
+      "transcript": "Jadi saat gatalnya baru terasa belakangan, ingat baik-baik kalau..."
+    }
+  ],
+  "cleanTranscript": "Nyamuk nggak punya jarum. Jarum suntik dokter bikin kamu langsung meringis, tapi gigitan nyamuk sering nggak kerasa! Soalnya mulut nyamuk bukan jarum tunggal, melainkan enam pisau bedah mikro. Saat mendarat di kulit kamu, sarung luarnya menekuk jadi penyangga, lalu sepasang bilah bergeriginya menggergaji halus,\n\ndengan gaya puluhan ribu kali lebih ringan dari jarum medis, sampai saraf nyeri kamu gagal mendeteksi! Jadi saat gatalnya baru terasa belakangan, ingat baik-baik kalau...",
+  "metrics": {
+    "durationSec": 30.944,
+    "sizeBytes": 2970660,
+    "sampleRate": 48000,
+    "channels": 1,
+    "codec": "pcm_s16le",
+    "meanDb": -22.3,
+    "maxDb": -3.9
+  }
+}

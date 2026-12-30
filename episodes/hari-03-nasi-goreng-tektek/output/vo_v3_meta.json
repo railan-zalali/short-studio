@@ -1,0 +1,78 @@
+{
+  "sourceWav": "D:\\Railan\\apl\\short-studio\\episodes\\vo-baru-hari-03-nasi-goreng.wav",
+  "sourceDurationSec": 28.3995,
+  "timedWav": "D:\\Railan\\apl\\short-studio\\episodes\\hari-03-nasi-goreng-tektek\\output\\vo_v3_timed.wav",
+  "stretchFactor": 1.0,
+  "fps": 30,
+  "totalFrames": 847,
+  "durationSec": 28.233333,
+  "leadTrimmedSec": 0.05,
+  "tailTrimmedSec": 0.1161,
+  "leadSilenceSec": 0.02,
+  "lastActiveSec": 28.21,
+  "tailSilenceSec": 0.0233,
+  "seamSilenceSec": 0.0433,
+  "silencesOver150ms": [
+    {
+      "start": 0.82,
+      "end": 1.08,
+      "dur": 0.26
+    },
+    {
+      "start": 2.1,
+      "end": 2.78,
+      "dur": 0.68
+    },
+    {
+      "start": 6.22,
+      "end": 7.01,
+      "dur": 0.79
+    },
+    {
+      "start": 8.55,
+      "end": 9.33,
+      "dur": 0.78
+    },
+    {
+      "start": 11.61,
+      "end": 12.2,
+      "dur": 0.59
+    },
+    {
+      "start": 12.79,
+      "end": 13.04,
+      "dur": 0.25
+    },
+    {
+      "start": 16.31,
+      "end": 16.97,
+      "dur": 0.66
+    },
+    {
+      "start": 18.09,
+      "end": 18.52,
+      "dur": 0.43
+    },
+    {
+      "start": 20.73,
+      "end": 21.18,
+      "dur": 0.45
+    },
+    {
+      "start": 22.95,
+      "end": 23.3,
+      "dur": 0.35
+    },
+    {
+      "start": 24.23,
+      "end": 25.12,
+      "dur": 0.89
+    },
+    {
+      "start": 26.24,
+      "end": 26.67,
+      "dur": 0.43
+    }
+  ],
+  "transcript": "Resep sama, rasa beda jauh. Kenapa nasi goreng abang tek-tek selalu lebih sedap dari buatan di rumah? Bukan cuma gara-gara bumbu rahasia, kompor rumah biasanya cuma bikin nasi lembek berair. Di gerobak, kompor tekanan tinggi mendorong suhu wajan menembus 300 derajat. Saat nasi dilempar cepat, kabut minyak halusnya langsung menyamar lidah api, melahirkan aroma asap has wok hay dan karamelisasi. Bukan sular bumbu smata, tapi kekuatan api bikin"
+}

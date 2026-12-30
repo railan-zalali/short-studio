@@ -28,17 +28,19 @@ const NOISE_GLSL = /* glsl */`
   }
 `;
 
-// Tapered organic flame tongue shader — rich orange/amber, curved soft base, view-angle grazing fade, ZERO white-out or straight seam!
-export function makeFlameMaterial(seedOffset = 0.0) {
+// Tapered, multi-tongue licking wok flame shader — rich crimson/orange/amber with subtle blue ignition base,
+// sharp flickering wisps, ZERO milky pale-yellow teardrops or flat bottom seams!
+export function makeFlameMaterial(seedOffset = 0.0, addBlend = false) {
   return new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
     side: THREE.DoubleSide,
-    blending: THREE.NormalBlending,
+    blending: addBlend ? THREE.AdditiveBlending : THREE.NormalBlending,
     uniforms: {
       uTime: { value: 0 },
       uIntensity: { value: 1.0 },
       uSeed: { value: seedOffset },
+      uBlueBase: { value: addBlend ? 0.58 : 0.38 },
     },
     vertexShader: /* glsl */`
       uniform float uTime, uIntensity, uSeed;
@@ -49,11 +51,11 @@ export function makeFlameMaterial(seedOffset = 0.0) {
       void main() {
         vUv = uv;
         vec3 p = position;
-        float sway = fbm(vec2(uv.x * 3.0 + uSeed, uv.y * 2.0 - uTime * 3.1)) - 0.5;
-        float curl = sin(uv.y * 4.5 - uTime * 6.5 + uSeed * 5.0) * 0.05;
-        float taper = pow(uv.y, 1.35) * (0.16 + 0.11 * uIntensity);
-        p.x += (sway * 0.8 + curl) * taper;
-        p.z += (fbm(vec2(uv.x * 2.5 + uSeed + 7.1, uv.y * 2.2 - uTime * 2.8)) - 0.5) * taper;
+        float fastFlick = fbm(vec2(uv.x * 4.5 + uSeed, uv.y * 3.0 - uTime * 6.2)) - 0.5;
+        float whip = sin(uv.y * 7.0 - uTime * 11.5 + uSeed * 6.3) * 0.06;
+        float sway = pow(uv.y, 1.25) * (0.19 + 0.14 * uIntensity);
+        p.x += (fastFlick * 1.15 + whip) * sway;
+        p.z += (fbm(vec2(uv.x * 3.4 + uSeed + 5.7, uv.y * 2.8 - uTime * 5.1)) - 0.5) * sway * 0.85;
         vec4 wp = modelMatrix * vec4(p, 1.0);
         vWorldNormal = normalize(mat3(modelMatrix) * normal);
         vViewDir = normalize(cameraPosition - wp.xyz);
@@ -61,43 +63,60 @@ export function makeFlameMaterial(seedOffset = 0.0) {
       }
     `,
     fragmentShader: /* glsl */`
-      uniform float uTime, uIntensity, uSeed;
+      uniform float uTime, uIntensity, uSeed, uBlueBase;
       varying vec2 vUv;
       varying vec3 vWorldNormal;
       varying vec3 vViewDir;
       ${NOISE_GLSL}
       void main() {
         vec2 uv = vUv;
-        float n1 = fbm(vec2(uv.x * 3.4 + uSeed, uv.y * 2.8 - uTime * 4.2));
-        float n2 = fbm(vec2(uv.x * 7.2 - uSeed * 1.3, uv.y * 5.2 - uTime * 7.4));
-        float n = n1 * 0.65 + n2 * 0.35;
+        // Domain-warped turbulent vertical flames -> crisp jagged tongues that lick & detach at tips!
+        float warpX = (fbm(vec2(uv.x * 3.2 + uSeed, uv.y * 2.6 - uTime * 5.8)) - 0.5) * (0.18 + 0.34 * uv.y);
+        float warpY = (fbm(vec2(uv.x * 5.0 - uSeed * 1.7, uv.y * 3.8 - uTime * 8.4)) - 0.5) * 0.14;
+        vec2 wuv = vec2(uv.x + warpX, uv.y + warpY);
 
-        // Curved teardrop base & organic wispy tips so ZERO flat straight bottom seam ever appears!
+        float n1 = fbm(vec2(wuv.x * 5.8 + uSeed * 1.9, wuv.y * 3.6 - uTime * 7.8));
+        float n2 = fbm(vec2(wuv.x * 11.4 - uSeed * 2.3, wuv.y * 6.8 - uTime * 13.2));
+        float tongues = 0.55 + 0.45 * sin((wuv.x * 14.0 + uSeed * 4.0) + n1 * 3.2);
+        float n = n1 * 0.52 + n2 * 0.30 + tongues * 0.18;
+
+        // Curved base hugs wok rim cleanly with ZERO straight horizontal edge
         float xNorm = (uv.x - 0.5) * 2.0;
-        float baseLift = 0.09 + 0.24 * pow(abs(xNorm), 1.85) + (n1 - 0.5) * 0.08;
+        float baseLift = 0.06 + 0.28 * pow(abs(xNorm), 1.65) + (n1 - 0.5) * 0.06;
         float yEff = clamp((uv.y - baseLift) / max(0.01, 1.0 - baseLift), 0.0, 1.0);
 
-        float halfW = mix(0.40, 0.05, pow(yEff, 0.82)) * (0.76 + 0.40 * n1);
-        float dx = abs(uv.x - 0.5 + (n1 - 0.5) * 0.22 * yEff);
-        float horiz = 1.0 - smoothstep(halfW * 0.22, halfW, dx);
-        float vert = smoothstep(0.0, 0.24, yEff) * (1.0 - smoothstep(0.32, 0.98, yEff));
+        // Taper fiercely into sharp wispy flame tips (never a fat rounded sausage!)
+        float halfW = mix(0.46, 0.03, pow(yEff, 0.64)) * (0.68 + 0.62 * n);
+        float dx = abs(uv.x - 0.5 + (n1 - 0.5) * 0.28 * yEff);
+        float horiz = 1.0 - smoothstep(halfW * 0.18, halfW, dx);
+        float vert = smoothstep(0.0, 0.16, yEff) * (1.0 - smoothstep(0.24, 0.96, yEff));
 
-        // Soft grazing-angle fade so flame cards never collapse into sharp thin vertical sticks!
-        float facing = smoothstep(0.14, 0.55, abs(dot(normalize(vWorldNormal), normalize(vViewDir))));
+        // Break upper plume into detached licking flame wisps for authentic gas-wok fire
+        float rawShape = horiz * vert * (0.58 + 1.05 * n);
+        float alpha = smoothstep(0.30, 0.62, rawShape);
 
-        float density = horiz * vert * (0.66 + 0.72 * n);
-        float alpha = smoothstep(0.20, 0.62, density) * facing * clamp(uIntensity * 0.68, 0.0, 0.78);
-        if (alpha < 0.02) discard;
+        // Fade smoothly at grazing angles so sheets never turn into hard vertical sticks
+        float facing = smoothstep(0.10, 0.48, abs(dot(normalize(vWorldNormal), normalize(vViewDir))));
+        alpha *= facing * clamp(uIntensity * ${addBlend ? '0.62' : '0.88'}, 0.0, ${addBlend ? '0.68' : '0.92'});
+        if (alpha < 0.025) discard;
 
-        // Deep smoky crimson-orange outer edge -> vibrant fiery orange -> warm golden core (NEVER nuclear white!)
-        float heat = clamp(horiz * (1.0 - yEff * 0.76) * (0.58 + 0.56 * n2), 0.0, 1.0);
-        vec3 redTip = vec3(0.76, 0.15, 0.02);
-        vec3 orange = vec3(0.96, 0.36, 0.04);
-        vec3 amber  = vec3(0.99, 0.64, 0.12);
-        vec3 core   = vec3(1.00, 0.84, 0.34);
-        vec3 col = mix(redTip, orange, smoothstep(0.08, 0.36, heat));
-        col = mix(col, amber, smoothstep(0.36, 0.68, heat));
-        col = mix(col, core, smoothstep(0.68, 0.96, heat));
+        // Deeper, linear-space saturated blackbody fire palette (fights ACES pastel-yellow desaturation!)
+        // Vivid crimson outer tongues -> blazing fiery tangerine -> rich amber core -> crisp golden hot spot
+        float heat = clamp(horiz * (1.0 - yEff * 0.80) * (0.48 + 0.78 * n2), 0.0, 1.0);
+        vec3 crimson = vec3(0.68, 0.035, 0.002);
+        vec3 redOrg  = vec3(1.18, 0.16, 0.004);
+        vec3 orange  = vec3(1.32, 0.34, 0.012);
+        vec3 gold    = vec3(1.30, 0.62, 0.045);
+        vec3 hotCore = vec3(1.25, 0.84, 0.20);
+
+        vec3 col = mix(crimson, redOrg, smoothstep(0.06, 0.30, heat));
+        col = mix(col, orange, smoothstep(0.28, 0.56, heat));
+        col = mix(col, gold, smoothstep(0.54, 0.80, heat));
+        col = mix(col, hotCore, smoothstep(0.80, 0.99, heat));
+
+        // Subtle bluish-cobalt gas-ignition root near the burner/rim base
+        float blueKiss = (1.0 - smoothstep(0.0, 0.20, yEff)) * smoothstep(0.22, 0.72, horiz) * uBlueBase;
+        col = mix(col, vec3(0.08, 0.44, 1.15), blueKiss);
 
         gl_FragColor = vec4(col, alpha);
       }

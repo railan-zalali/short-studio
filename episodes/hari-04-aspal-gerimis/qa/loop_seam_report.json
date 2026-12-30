@@ -1,0 +1,46 @@
+{
+  "schema": "short-studio.loop_seam_qa.v1",
+  "checkedAt": "2026-12-30T04:03:35.109Z",
+  "sourceVideo": "D:\\Railan\\apl\\short-studio\\episodes\\hari-04-aspal-gerimis\\hari-04-aspal-gerimis-final.mp4",
+  "status": "PASS",
+  "hardFails": [],
+  "warnings": [],
+  "stream": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "totalFrames": 855,
+    "videoDurationSec": 28.5,
+    "audioDurationSec": 28.5,
+    "avDurationDiffSec": 0
+  },
+  "audioSeam": {
+    "audioPresent": true,
+    "totalSec": 28.5,
+    "leadSilenceSec": 0,
+    "tailSilenceSec": 0,
+    "seamSilenceSec": 0,
+    "boundaryClickStep": 0.02199,
+    "headEdgeDb": -14.41,
+    "tailEdgeDb": -19.61,
+    "edgeEnergyDiffDb": 5.2
+  },
+  "visualBoundary": {
+    "frame0Extracted": true,
+    "lastFrameIndex": 854,
+    "maeNorm": 0.0177,
+    "deltaLuma": 0.0001,
+    "compareImage": "D:\\Railan\\apl\\short-studio\\episodes\\hari-04-aspal-gerimis\\qa\\loop_boundary_compare.png"
+  },
+  "checks": {
+    "avDurationLocked": true,
+    "audioSeamClickFree": true,
+    "audioSeamSilenceOk": true,
+    "visualNoFlash": true
+  },
+  "outputs": {
+    "seamTestClip": "D:\\Railan\\apl\\short-studio\\episodes\\hari-04-aspal-gerimis\\qa\\loop_seam_test.mp4",
+    "boundaryCompareImage": "D:\\Railan\\apl\\short-studio\\episodes\\hari-04-aspal-gerimis\\qa\\loop_boundary_compare.png",
+    "reportJson": "D:\\Railan\\apl\\short-studio\\episodes\\hari-04-aspal-gerimis\\qa\\loop_seam_report.json"
+  }
+}

@@ -1,32 +1,26 @@
 [
   {
-    "file": "rain_shower_pd.wav",
+    "file": "foley_heavy_rain.wav",
     "source": "Rain (1).ogg",
     "license": "Public domain",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Rain_%281%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Rain_%281%29.ogg"
   },
   {
-    "file": "rain_light_pd.wav",
+    "file": "foley_drizzle.wav",
     "source": "Rain.ogg",
     "license": "Public domain",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Rain.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Rain.ogg"
   },
   {
-    "file": "motorbike_pd.wav",
+    "file": "foley_engine.wav",
     "source": "Motorbike 1.ogg",
     "license": "Public domain",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Motorbike_1.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Motorbike_1.ogg"
   },
   {
-    "file": "exhaust_pd.wav",
-    "source": "Jawa250 motorbike exhaust sound.ogg",
-    "license": "Public domain",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Jawa250_motorbike_exhaust_sound.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
-  },
-  {
-    "file": "water_splash_bathtub_water_spla.wav",
+    "file": "foley_splash.wav",
     "source": "Bathtub water splashes.ogg",
     "license": "Public domain",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Bathtub_water_splashes.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Bathtub_water_splashes.ogg"
   }
 ]

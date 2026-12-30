@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hari 07 — Tusukan Nyamuk 6 Pisau Bedah Mikro</title>
+  <title>Hari 07 Final — Tusukan Nyamuk 6 Pisau Bedah Mikro</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="./src/styles.css" />
   <script type="importmap">
@@ -24,7 +24,7 @@
     <div id="impact-flash"></div>
 
     <!-- Shot 1A/1B scale chips -->
-    <div id="scale-chip-needle" class="hud-chip chip-red">JARUM MEDIS 23G · ~1,8 N</div>
+    <div id="scale-chip-needle" class="hud-chip chip-red">JARUM MEDIS 23G · 1–3 N</div>
     <div id="scale-chip-mosq" class="hud-chip chip-cyan">PROBOSCIS · 400× MAKRO</div>
 
     <!-- Shot 2: /breakdown 6-Stylet Leader Lines & Right-Column Labels (strictly R<=84%!) -->
@@ -41,7 +41,7 @@
       <div id="slice-chip-labium" class="hud-chip chip-gold">LABIUM · PENYANGGA ANTI-PATAH</div>
     </div>
 
-    <!-- Shot 4: ECU Micro-Saw Telemetry Chip (transparent about 0.23x slow-mo to avoid Nyquist strobe!) -->
+    <!-- Shot 4: ECU Micro-Saw Telemetry Chip (transparent about 0.25x slow-mo to avoid Nyquist strobe!) -->
     <div id="saw-hud">
       <div class="saw-badge"><span class="saw-dot"></span>15 Hz ASLI · SLOW-MO 0,25×</div>
       <div class="saw-sub">2 Maxillae menggergaji berlawanan fase</div>
@@ -53,14 +53,15 @@
       <div class="force-lbl">GAYA TUSUK · SARAF TETAP TENANG</div>
     </div>
 
-    <!-- Shot 6A: /graph-style Editorial Logarithmic Force Comparison (strict safe zone!) -->
+    <!-- Shot 6A: /graph-style Editorial Logarithmic Force Comparison (fact-hardened: 18 µN vs 1–3 N!) -->
     <div id="graph-layer">
       <div id="graph-bg-grid"></div>
       <div id="graph-kicker">PERBANDINGAN GAYA TUSUK</div>
-      <div id="graph-title">JARUM MEDIS VS NYAMUK</div>
+      <div id="graph-title">18 µN VS 1–3 N</div>
       <div id="graph-sub">Skala logaritmik gaya penetrasi (µN)</div>
 
       <div id="graph-ratio-wrap">
+        <span id="graph-prefix">≈</span>
         <span id="graph-num">1</span>
         <span id="graph-x">×</span>
         <span id="graph-unit">LEBIH RINGAN</span>
@@ -71,23 +72,24 @@
         <div class="log-row">
           <div class="log-meta">
             <span class="log-name">Jarum Medis Baja (23G)</span>
-            <span class="log-val red">1.800.000 µN <small>(1,8 N)</small></span>
+            <span class="log-val red">1–3 juta µN <small>(1–3 N)</small></span>
           </div>
           <div class="log-track">
             <div class="log-bar bar-red" id="bar-needle"></div>
+            <div class="log-range-cap" id="bar-needle-range"></div>
           </div>
         </div>
         <div class="log-row">
           <div class="log-meta">
             <span class="log-name">Belalai Nyamuk (6 Pisau)</span>
-            <span class="log-val cyan">18 µN</span>
+            <span class="log-val cyan">16,5–18 µN</span>
           </div>
           <div class="log-track">
             <div class="log-bar bar-cyan" id="bar-mosq"></div>
           </div>
         </div>
         <div class="log-ticks">
-          <span>10¹</span><span>10²</span><span>10³</span><span>10⁴</span><span>10⁵</span><span>10⁶ µN</span>
+          <span>10¹</span><span>10²</span><span>10³</span><span>10⁴</span><span>10⁵</span><span>10⁶</span><span>10⁶·⁵ µN</span>
         </div>
       </div>
 
@@ -108,7 +110,7 @@
         <circle id="graph-tip" r="11" fill="#FFFFFF" stroke="#FFD147" stroke-width="5" opacity="0" />
       </svg>
 
-      <div id="graph-note">*Referensi: 1,8 N (rentang jarum medis 1–5 N) ÷ 18 µN ≈ 100.000×</div>
+      <div id="graph-note">*Kong &amp; Wu (2010), Phys. Rev. E: 16,5–18 µN · Jarum medis 1–3 N (55K–166K×)</div>
     </div>
 
     <!-- Shot 6B: Split nerve compare badges -->
@@ -117,23 +119,21 @@
       <div class="cmp-pill cmp-cyan">NYAMUK → LOLOS!</div>
     </div>
 
-    <!-- Shot 7: Histamine itch alert & Dual Debate CTA pills -->
-    <div id="histamine-chip" class="hud-chip chip-red">REAKSI HISTAMIN · BARU GATAL!</div>
+    <!-- Shot 7: Histamine itch alert & v3 Visual CTA Card (fades out >=0.20s before seam!) -->
+    <div id="histamine-chip" class="hud-chip chip-red">AIR LIUR → HISTAMIN · BARU GATAL!</div>
 
-    <div id="cta-layer">
-      <div class="cta-pill" id="cta-left">
-        <div class="cta-tag">TIM A</div>
-        <div class="cta-name">GATALNYA</div>
-      </div>
-      <div id="cta-vs">VS</div>
-      <div class="cta-pill" id="cta-right">
-        <div class="cta-tag">TIM B</div>
-        <div class="cta-name">BERDENGUNG?</div>
+    <div id="cta-card-layer">
+      <div id="cta-card">
+        <div class="cta-kicker">TIM MANA NIH?</div>
+        <div class="cta-question">Lebih emosi <span class="hl-red">gatalnya</span> atau suara <span class="hl-gold">ngiing</span>?<br/>Jawab di komentar ↓</div>
       </div>
     </div>
 
     <!-- Subtle simulation micro-disclaimer (not a punchline!) -->
     <div id="micro-note">*Ilustrasi bio-mekanika 3D · Tanpa darah</div>
+
+    <!-- Subtle dark bottom scrim for crisp caption contrast over bright peach skin gel -->
+    <div id="caption-scrim"></div>
 
     <!-- Universal Safe-Area Kinetic Caption -->
     <div id="caption-wrap">

@@ -1,0 +1,434 @@
+@font-face { font-family: 'Archivo Black'; font-weight: 400; src: url('../fonts/archivo-black-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-weight: 500; src: url('../fonts/Newsreader-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 800; src: url('../fonts/montserrat-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 500; src: url('../fonts/inter-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 600; src: url('../fonts/inter-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 700; src: url('../fonts/inter-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'InterTight'; font-weight: 800; src: url('../fonts/inter-tight-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JB'; font-weight: 500; src: url('../fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; src: url('../fonts/poppins-latin-600-normal.woff2') format('woff2'); }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: #233f56;
+}
+
+#stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  background: #233f56;
+}
+
+#scene-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 1920px;
+  display: block;
+}
+
+#whip-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, rgba(246,239,224,0) 0%, rgba(255,244,214,0.48) 50%, rgba(246,239,224,0) 100%);
+}
+
+#impact-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 58% 58%, rgba(210,248,255,0.72) 0%, rgba(56,232,255,0.28) 38%, rgba(255,255,255,0) 72%);
+}
+
+/* Subtle top-left editorial disclaimer inside safe box (L>=65, T>=269) */
+#micro-note {
+  position: absolute;
+  left: 74px;
+  top: 274px;
+  font: 600 15px 'JB', monospace;
+  letter-spacing: 0.03em;
+  color: rgba(255, 250, 238, 0.90);
+  background: rgba(18, 30, 42, 0.56);
+  padding: 4px 10px;
+  border-radius: 6px;
+  opacity: 0;
+  white-space: nowrap;
+}
+
+/* Persistent Status Chip */
+#hud-chip {
+  position: absolute;
+  left: 74px;
+  top: 312px;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: rgba(20, 22, 24, 0.90);
+  border: 2.5px solid #ffd426;
+  font: 700 21px 'JB', monospace;
+  letter-spacing: 0.07em;
+  color: #fffaf0;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.30);
+  opacity: 0;
+  white-space: nowrap;
+}
+#hud-chip .chip-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffd426;
+}
+#hud-chip.cyan { border-color: #38e8ff; }
+#hud-chip.cyan .chip-dot { background: #38e8ff; }
+#hud-chip.red { border-color: #ff4b4b; }
+#hud-chip.red .chip-dot { background: #ff4b4b; }
+#hud-chip.gold { border-color: #ffd426; }
+#hud-chip.gold .chip-dot { background: #ffd426; }
+
+/* Shot 2: 0 -> 127 Volcano Counter Card (strict safe box R<=907) */
+#volcano-card {
+  position: absolute;
+  left: 74px;
+  top: 376px;
+  width: 472px;
+  padding: 16px 22px;
+  border-radius: 16px;
+  background: rgba(242, 230, 203, 0.96);
+  border: 3px solid #1c1a19;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+  opacity: 0;
+}
+.vc-kicker {
+  font: 700 16px 'JB', monospace;
+  letter-spacing: 0.08em;
+  color: #4f463c;
+}
+.vc-main {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+#vc-num {
+  font: 800 84px/0.95 'InterTight', sans-serif;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: #e0261c;
+}
+.vc-unit {
+  font: 800 24px/1.1 'Montserrat', sans-serif;
+  color: #1c1a19;
+}
+.vc-sub {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+.vc-pill {
+  padding: 5px 11px;
+  border-radius: 7px;
+  font: 700 15px 'JB', monospace;
+  white-space: nowrap;
+}
+.vc-pill.red { background: #e0261c; color: #fff; }
+.vc-pill.cyan { background: #14364a; color: #38e8ff; }
+
+/* Shot 3: Subduction & H2O Callout Pills */
+#sub-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.geo-pill {
+  position: absolute;
+  padding: 8px 14px;
+  border-radius: 9px;
+  background: rgba(18, 36, 52, 0.90);
+  border: 2px solid #9be2ff;
+  color: #eaf8ff;
+  font: 700 18px 'JB', monospace;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
+  opacity: 0;
+}
+.geo-pill.gold { background: #ffd426; color: #1c1404; border-color: #1c1404; }
+.geo-pill.cyan { background: #0e3f54; color: #7ef3ff; border-color: #38e8ff; }
+.geo-pill.red { background: #c92018; color: #fff; border-color: #ffd426; }
+
+#sub-ocean  { left: 74px;  top: 416px; }
+#sub-java   { left: 562px; top: 416px; }
+#sub-h2o    { left: 74px;  top: 478px; }
+#sub-mantle { left: 468px; top: 478px; }
+
+/* Shot 4: >500 KM Caliper Card */
+#caliper-card {
+  position: absolute;
+  left: 74px;
+  top: 376px;
+  width: 480px;
+  padding: 16px 22px;
+  border-radius: 16px;
+  background: rgba(14, 34, 50, 0.92);
+  border: 2.5px solid #38e8ff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+  opacity: 0;
+}
+.cc-kicker {
+  font: 700 16px 'JB', monospace;
+  letter-spacing: 0.09em;
+  color: #38e8ff;
+}
+.cc-row {
+  margin-top: 4px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+#cc-num {
+  font: 800 72px/1 'InterTight', sans-serif;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #ffd426;
+}
+.cc-unit {
+  font: 800 32px/1 'Montserrat', sans-serif;
+  color: #f6efe0;
+}
+.cc-track {
+  margin-top: 10px;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+#cc-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38e8ff, #ffd426);
+}
+.cc-foot {
+  margin-top: 8px;
+  font: 600 17px 'Inter', sans-serif;
+  color: #cde2ee;
+}
+
+/* Shot 5A: Kraton Sundaland Comparison Card */
+#kraton-card {
+  position: absolute;
+  left: 74px;
+  top: 376px;
+  width: 610px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: rgba(16, 36, 52, 0.92);
+  border: 2.5px solid #38e8ff;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.40);
+  opacity: 0;
+}
+.kc-kicker {
+  font: 700 16px 'JB', monospace;
+  letter-spacing: 0.10em;
+  color: #38e8ff;
+}
+.kc-title {
+  margin-top: 2px;
+  font: 800 38px/1.05 'Montserrat', sans-serif;
+  color: #ffd426;
+  letter-spacing: -0.02em;
+}
+.kc-bars {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.kb-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.kb-lbl {
+  width: 145px;
+  font: 700 15px 'JB', monospace;
+  color: #eef6fc;
+}
+.kb-track {
+  flex: 1;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.kb-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+}
+.kb-fill.red { background: linear-gradient(90deg, #ff5436, #ff8f2e); }
+.kb-fill.cyan { background: linear-gradient(90deg, #2cb8d8, #63f3ff); }
+.kb-val {
+  width: 148px;
+  text-align: right;
+  font: 700 15px 'JB', monospace;
+  white-space: nowrap;
+}
+.kb-val.red { color: #ff8e6b; }
+.kb-val.cyan { color: #7ef3ff; }
+
+/* Shot 5B: Active Local Fault Caveat Card */
+#fault-card {
+  position: absolute;
+  left: 74px;
+  top: 376px;
+  width: 556px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: rgba(26, 22, 18, 0.92);
+  border: 2.5px solid #ffd426;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
+  opacity: 0;
+}
+.fc-kicker {
+  font: 700 16px 'JB', monospace;
+  letter-spacing: 0.08em;
+  color: #ffd426;
+}
+.fc-title {
+  margin-top: 4px;
+  font: 800 38px/1.06 'Montserrat', sans-serif;
+  color: #ffffff;
+}
+.fc-pills {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+}
+.fc-pill {
+  padding: 7px 13px;
+  border-radius: 8px;
+  background: #c92018;
+  border: 2px solid #ffd426;
+  color: #fff;
+  font: 700 16px 'JB', monospace;
+  white-space: nowrap;
+}
+
+/* Shot 6: Visual CTA Card (above caption, fades out >=0.25s before loop seam!) */
+#cta-card {
+  position: absolute;
+  left: 74px;
+  top: 1226px;
+  max-width: 816px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  background: rgba(20, 26, 34, 0.92);
+  border: 2.5px solid #ffd426;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  white-space: nowrap;
+}
+.cta-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #38e8ff;
+  flex-shrink: 0;
+}
+.cta-text {
+  font: 700 25px/1.15 'Poppins', 'Inter', sans-serif;
+  color: #fffaf0;
+}
+
+/* Universal Safe-Area Kinetic Caption (centered in x=[65..907], center=486px; bottom<=1498px) */
+#caption-wrap {
+  position: absolute;
+  left: 68px;
+  width: 836px;
+  top: 1326px;
+  height: 158px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+#caption-wrap::before {
+  content: '';
+  position: absolute;
+  left: -68px;
+  width: 1080px;
+  bottom: -436px;
+  height: 760px;
+  background: linear-gradient(to top, rgba(10, 18, 28, 0.68) 0%, rgba(10, 18, 28, 0.36) 46%, rgba(10, 18, 28, 0) 100%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+#caption {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 790px;
+  padding: 10px 24px;
+  border-radius: 16px;
+  background: rgba(12, 20, 30, 0.58);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  font: 800 48px/1.06 'Montserrat', sans-serif;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+  transform-origin: center center;
+  opacity: 0;
+}
+
+#caption .tok {
+  color: #FFFFFF;
+  -webkit-text-stroke: 3.6px rgba(10, 12, 16, 0.96);
+  paint-order: stroke fill;
+  text-shadow:
+    0 5px 0 rgba(8, 10, 14, 0.78),
+    0 10px 24px rgba(0, 0, 0, 0.56);
+}
+#caption .tok.c-gold { color: #FFD147; }
+#caption .tok.c-red { color: #FF4B4B; }
+#caption .tok.c-cyan { color: #38E8FF; }
+
+#safe-debug {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+#safe-debug.on { display: block; }
+#safe-box {
+  position: absolute;
+  left: 64.8px;
+  top: 268.8px;
+  width: 842.4px;
+  height: 1228.8px;
+  border: 3px dashed rgba(255, 75, 75, 0.92);
+}

@@ -1,0 +1,861 @@
+{
+  "unbiased": [
+    {
+      "start": 0.0,
+      "end": 0.72,
+      "word": "Kalimantan",
+      "prob": 0.969
+    },
+    {
+      "start": 0.72,
+      "end": 1.44,
+      "word": "punya",
+      "prob": 0.938
+    },
+    {
+      "start": 1.44,
+      "end": 2.0,
+      "word": "nol",
+      "prob": 0.852
+    },
+    {
+      "start": 2.0,
+      "end": 2.3,
+      "word": "gunung",
+      "prob": 0.973
+    },
+    {
+      "start": 2.3,
+      "end": 2.68,
+      "word": "api.",
+      "prob": 0.988
+    },
+    {
+      "start": 3.22,
+      "end": 3.86,
+      "word": "Padahal",
+      "prob": 0.982
+    },
+    {
+      "start": 3.86,
+      "end": 4.38,
+      "word": "Indonesia",
+      "prob": 0.749
+    },
+    {
+      "start": 4.38,
+      "end": 4.98,
+      "word": "dikepung",
+      "prob": 0.974
+    },
+    {
+      "start": 4.98,
+      "end": 5.7,
+      "word": "127",
+      "prob": 0.986
+    },
+    {
+      "start": 5.7,
+      "end": 6.6,
+      "word": "gunung",
+      "prob": 0.991
+    },
+    {
+      "start": 6.6,
+      "end": 6.86,
+      "word": "api",
+      "prob": 0.997
+    },
+    {
+      "start": 6.86,
+      "end": 7.26,
+      "word": "aktif.",
+      "prob": 0.982
+    },
+    {
+      "start": 7.92,
+      "end": 8.14,
+      "word": "Di",
+      "prob": 0.739
+    },
+    {
+      "start": 8.14,
+      "end": 8.44,
+      "word": "selatan",
+      "prob": 0.872
+    },
+    {
+      "start": 8.44,
+      "end": 8.82,
+      "word": "Jawa",
+      "prob": 0.786
+    },
+    {
+      "start": 8.82,
+      "end": 9.02,
+      "word": "dan",
+      "prob": 0.981
+    },
+    {
+      "start": 9.02,
+      "end": 9.46,
+      "word": "Sumatra,",
+      "prob": 0.935
+    },
+    {
+      "start": 10.0,
+      "end": 10.28,
+      "word": "Lempeng",
+      "prob": 0.728
+    },
+    {
+      "start": 10.28,
+      "end": 10.8,
+      "word": "Samudra",
+      "prob": 0.927
+    },
+    {
+      "start": 10.8,
+      "end": 11.32,
+      "word": "menunjam",
+      "prob": 0.98
+    },
+    {
+      "start": 11.32,
+      "end": 11.64,
+      "word": "dalam,",
+      "prob": 0.885
+    },
+    {
+      "start": 12.1,
+      "end": 12.44,
+      "word": "melepas",
+      "prob": 0.975
+    },
+    {
+      "start": 12.44,
+      "end": 12.76,
+      "word": "air",
+      "prob": 0.998
+    },
+    {
+      "start": 12.76,
+      "end": 13.16,
+      "word": "hingga",
+      "prob": 0.995
+    },
+    {
+      "start": 13.16,
+      "end": 13.54,
+      "word": "mantel",
+      "prob": 0.96
+    },
+    {
+      "start": 13.54,
+      "end": 13.68,
+      "word": "di",
+      "prob": 0.998
+    },
+    {
+      "start": 13.68,
+      "end": 14.14,
+      "word": "atasnya",
+      "prob": 0.933
+    },
+    {
+      "start": 14.14,
+      "end": 14.6,
+      "word": "meleleh",
+      "prob": 0.911
+    },
+    {
+      "start": 14.6,
+      "end": 14.8,
+      "word": "jadi",
+      "prob": 0.953
+    },
+    {
+      "start": 14.8,
+      "end": 15.18,
+      "word": "makma.",
+      "prob": 0.769
+    },
+    {
+      "start": 15.82,
+      "end": 16.46,
+      "word": "Sedangkan,",
+      "prob": 0.983
+    },
+    {
+      "start": 16.82,
+      "end": 17.3,
+      "word": "Kalimantan",
+      "prob": 0.986
+    },
+    {
+      "start": 17.3,
+      "end": 17.4,
+      "word": "di",
+      "prob": 0.998
+    },
+    {
+      "start": 17.4,
+      "end": 17.78,
+      "word": "Indonesia",
+      "prob": 0.998
+    },
+    {
+      "start": 17.78,
+      "end": 18.34,
+      "word": "duduk",
+      "prob": 0.997
+    },
+    {
+      "start": 18.34,
+      "end": 18.78,
+      "word": "jauh,",
+      "prob": 0.993
+    },
+    {
+      "start": 18.94,
+      "end": 19.4,
+      "word": "ratusan",
+      "prob": 0.947
+    },
+    {
+      "start": 19.4,
+      "end": 19.84,
+      "word": "kilometer",
+      "prob": 0.689
+    },
+    {
+      "start": 19.84,
+      "end": 20.24,
+      "word": "dari",
+      "prob": 0.997
+    },
+    {
+      "start": 20.24,
+      "end": 20.56,
+      "word": "jalur",
+      "prob": 0.97
+    },
+    {
+      "start": 20.56,
+      "end": 20.88,
+      "word": "tunjaman",
+      "prob": 0.745
+    },
+    {
+      "start": 20.88,
+      "end": 21.2,
+      "word": "itu,",
+      "prob": 0.996
+    },
+    {
+      "start": 21.66,
+      "end": 22.08,
+      "word": "tepat",
+      "prob": 0.988
+    },
+    {
+      "start": 22.08,
+      "end": 22.26,
+      "word": "di",
+      "prob": 0.999
+    },
+    {
+      "start": 22.26,
+      "end": 22.66,
+      "word": "atas,",
+      "prob": 0.928
+    },
+    {
+      "start": 23.18,
+      "end": 23.58,
+      "word": "perisai",
+      "prob": 0.883
+    },
+    {
+      "start": 23.58,
+      "end": 23.84,
+      "word": "benua",
+      "prob": 0.894
+    },
+    {
+      "start": 23.84,
+      "end": 24.24,
+      "word": "purba",
+      "prob": 0.732
+    },
+    {
+      "start": 24.24,
+      "end": 24.68,
+      "word": "kraton",
+      "prob": 0.778
+    },
+    {
+      "start": 24.68,
+      "end": 25.08,
+      "word": "sundalen",
+      "prob": 0.488
+    },
+    {
+      "start": 25.08,
+      "end": 25.4,
+      "word": "yang",
+      "prob": 0.997
+    },
+    {
+      "start": 25.4,
+      "end": 25.8,
+      "word": "dingin",
+      "prob": 0.98
+    },
+    {
+      "start": 25.8,
+      "end": 25.94,
+      "word": "dan",
+      "prob": 0.998
+    },
+    {
+      "start": 25.94,
+      "end": 26.26,
+      "word": "tebal.",
+      "prob": 0.993
+    },
+    {
+      "start": 26.26,
+      "end": 27.18,
+      "word": "Meski",
+      "prob": 0.905
+    },
+    {
+      "start": 27.18,
+      "end": 27.48,
+      "word": "bebas",
+      "prob": 0.97
+    },
+    {
+      "start": 27.48,
+      "end": 27.98,
+      "word": "erupsi,",
+      "prob": 0.744
+    },
+    {
+      "start": 28.36,
+      "end": 28.64,
+      "word": "sesar",
+      "prob": 0.655
+    },
+    {
+      "start": 28.64,
+      "end": 28.92,
+      "word": "lokal",
+      "prob": 0.93
+    },
+    {
+      "start": 28.92,
+      "end": 29.26,
+      "word": "tetap",
+      "prob": 0.995
+    },
+    {
+      "start": 29.26,
+      "end": 29.46,
+      "word": "ada.",
+      "prob": 0.998
+    },
+    {
+      "start": 30.08,
+      "end": 30.48,
+      "word": "Posisi",
+      "prob": 0.982
+    },
+    {
+      "start": 30.48,
+      "end": 31.0,
+      "word": "geologis",
+      "prob": 0.985
+    },
+    {
+      "start": 31.0,
+      "end": 31.12,
+      "word": "yang",
+      "prob": 0.998
+    },
+    {
+      "start": 31.12,
+      "end": 31.4,
+      "word": "tenang",
+      "prob": 0.996
+    },
+    {
+      "start": 31.4,
+      "end": 31.78,
+      "word": "inilah",
+      "prob": 0.979
+    },
+    {
+      "start": 31.78,
+      "end": 32.42,
+      "word": "alasan",
+      "prob": 0.928
+    },
+    {
+      "start": 32.42,
+      "end": 32.82,
+      "word": "utama",
+      "prob": 0.996
+    },
+    {
+      "start": 32.82,
+      "end": 33.2,
+      "word": "kenapa?",
+      "prob": 0.996
+    }
+  ],
+  "aligned": [
+    {
+      "start": 0.03,
+      "end": 0.72,
+      "word": "Kalimantan",
+      "prob": 0.969,
+      "start_raw": 0.0
+    },
+    {
+      "start": 0.72,
+      "end": 1.44,
+      "word": "punya",
+      "prob": 0.938
+    },
+    {
+      "start": 1.44,
+      "end": 2.0,
+      "word": "nol",
+      "prob": 0.852
+    },
+    {
+      "start": 2.0,
+      "end": 2.3,
+      "word": "gunung",
+      "prob": 0.973
+    },
+    {
+      "start": 2.3,
+      "end": 2.68,
+      "word": "api.",
+      "prob": 0.988
+    },
+    {
+      "start": 3.36,
+      "end": 3.86,
+      "word": "Padahal",
+      "prob": 0.982,
+      "start_raw": 3.22
+    },
+    {
+      "start": 3.86,
+      "end": 4.38,
+      "word": "Indonesia",
+      "prob": 0.749
+    },
+    {
+      "start": 4.38,
+      "end": 4.98,
+      "word": "dikepung",
+      "prob": 0.974
+    },
+    {
+      "start": 4.98,
+      "end": 5.48,
+      "word": "seratus",
+      "prob": 0.469
+    },
+    {
+      "start": 5.48,
+      "end": 5.72,
+      "word": "dua",
+      "prob": 0.467
+    },
+    {
+      "start": 5.72,
+      "end": 5.88,
+      "word": "puluh",
+      "prob": 0.883
+    },
+    {
+      "start": 5.88,
+      "end": 6.22,
+      "word": "tujuh",
+      "prob": 0.467
+    },
+    {
+      "start": 6.22,
+      "end": 6.6,
+      "word": "gunung",
+      "prob": 0.992
+    },
+    {
+      "start": 6.6,
+      "end": 6.86,
+      "word": "api",
+      "prob": 0.996
+    },
+    {
+      "start": 6.86,
+      "end": 7.24,
+      "word": "aktif.",
+      "prob": 0.987
+    },
+    {
+      "start": 8.04,
+      "end": 8.14,
+      "word": "Di",
+      "prob": 0.737,
+      "start_raw": 7.92
+    },
+    {
+      "start": 8.14,
+      "end": 8.44,
+      "word": "selatan",
+      "prob": 0.894
+    },
+    {
+      "start": 8.44,
+      "end": 8.82,
+      "word": "Jawa",
+      "prob": 0.751
+    },
+    {
+      "start": 8.82,
+      "end": 9.02,
+      "word": "dan",
+      "prob": 0.981
+    },
+    {
+      "start": 9.02,
+      "end": 9.8,
+      "word": "Sumatera,",
+      "prob": 0.677
+    },
+    {
+      "start": 10.02,
+      "end": 10.28,
+      "word": "lempeng",
+      "prob": 0.609
+    },
+    {
+      "start": 10.28,
+      "end": 10.8,
+      "word": "samudra",
+      "prob": 0.73
+    },
+    {
+      "start": 10.8,
+      "end": 11.32,
+      "word": "menunjam",
+      "prob": 0.977
+    },
+    {
+      "start": 11.32,
+      "end": 11.66,
+      "word": "dalam,",
+      "prob": 0.9
+    },
+    {
+      "start": 12.16,
+      "end": 12.44,
+      "word": "melepas",
+      "prob": 0.974,
+      "start_raw": 12.1
+    },
+    {
+      "start": 12.44,
+      "end": 12.76,
+      "word": "air",
+      "prob": 0.998
+    },
+    {
+      "start": 12.76,
+      "end": 13.16,
+      "word": "hingga",
+      "prob": 0.995
+    },
+    {
+      "start": 13.16,
+      "end": 13.54,
+      "word": "mantel",
+      "prob": 0.953
+    },
+    {
+      "start": 13.54,
+      "end": 13.68,
+      "word": "di",
+      "prob": 0.998
+    },
+    {
+      "start": 13.68,
+      "end": 14.14,
+      "word": "atasnya",
+      "prob": 0.913
+    },
+    {
+      "start": 14.14,
+      "end": 14.6,
+      "word": "meleleh",
+      "prob": 0.912
+    },
+    {
+      "start": 14.6,
+      "end": 14.8,
+      "word": "jadi",
+      "prob": 0.956
+    },
+    {
+      "start": 14.8,
+      "end": 15.18,
+      "word": "magma.",
+      "prob": 0.619
+    },
+    {
+      "start": 15.88,
+      "end": 16.46,
+      "word": "Sedangkan",
+      "prob": 0.982,
+      "start_raw": 15.82
+    },
+    {
+      "start": 16.46,
+      "end": 17.3,
+      "word": "Kalimantan",
+      "prob": 0.768
+    },
+    {
+      "start": 17.3,
+      "end": 17.4,
+      "word": "di",
+      "prob": 0.997
+    },
+    {
+      "start": 17.4,
+      "end": 17.78,
+      "word": "Indonesia",
+      "prob": 0.998
+    },
+    {
+      "start": 17.78,
+      "end": 18.34,
+      "word": "duduk",
+      "prob": 0.997
+    },
+    {
+      "start": 18.34,
+      "end": 18.78,
+      "word": "jauh,",
+      "prob": 0.994
+    },
+    {
+      "start": 18.97,
+      "end": 19.4,
+      "word": "ratusan",
+      "prob": 0.983,
+      "start_raw": 18.94
+    },
+    {
+      "start": 19.4,
+      "end": 19.84,
+      "word": "kilometer",
+      "prob": 0.694
+    },
+    {
+      "start": 19.84,
+      "end": 20.24,
+      "word": "dari",
+      "prob": 0.996
+    },
+    {
+      "start": 20.24,
+      "end": 20.56,
+      "word": "jalur",
+      "prob": 0.971
+    },
+    {
+      "start": 20.56,
+      "end": 20.88,
+      "word": "tunjaman",
+      "prob": 0.543
+    },
+    {
+      "start": 20.88,
+      "end": 21.2,
+      "word": "itu,",
+      "prob": 0.993
+    },
+    {
+      "start": 21.76,
+      "end": 22.1,
+      "word": "tepat",
+      "prob": 0.504,
+      "start_raw": 21.38
+    },
+    {
+      "start": 22.1,
+      "end": 22.26,
+      "word": "di",
+      "prob": 0.998
+    },
+    {
+      "start": 22.26,
+      "end": 22.66,
+      "word": "atas",
+      "prob": 0.933
+    },
+    {
+      "start": 22.66,
+      "end": 23.56,
+      "word": "perisai",
+      "prob": 0.664
+    },
+    {
+      "start": 23.56,
+      "end": 23.84,
+      "word": "benua",
+      "prob": 0.875
+    },
+    {
+      "start": 23.84,
+      "end": 24.24,
+      "word": "purba",
+      "prob": 0.728
+    },
+    {
+      "start": 24.24,
+      "end": 24.68,
+      "word": "Kraton",
+      "prob": 0.599
+    },
+    {
+      "start": 24.68,
+      "end": 25.08,
+      "word": "Sundaland",
+      "prob": 0.366
+    },
+    {
+      "start": 25.08,
+      "end": 25.4,
+      "word": "yang",
+      "prob": 0.996
+    },
+    {
+      "start": 25.4,
+      "end": 25.8,
+      "word": "dingin",
+      "prob": 0.986
+    },
+    {
+      "start": 25.8,
+      "end": 25.94,
+      "word": "dan",
+      "prob": 0.996
+    },
+    {
+      "start": 25.94,
+      "end": 26.28,
+      "word": "tebal.",
+      "prob": 0.452
+    },
+    {
+      "start": 26.85,
+      "end": 27.16,
+      "word": "Meski",
+      "prob": 0.908,
+      "start_raw": 26.28
+    },
+    {
+      "start": 27.16,
+      "end": 27.48,
+      "word": "bebas",
+      "prob": 0.974
+    },
+    {
+      "start": 27.48,
+      "end": 27.98,
+      "word": "erupsi,",
+      "prob": 0.614
+    },
+    {
+      "start": 28.36,
+      "end": 28.64,
+      "word": "sesar",
+      "prob": 0.663
+    },
+    {
+      "start": 28.64,
+      "end": 28.92,
+      "word": "lokal",
+      "prob": 0.941
+    },
+    {
+      "start": 28.92,
+      "end": 29.24,
+      "word": "tetap",
+      "prob": 0.482
+    },
+    {
+      "start": 29.24,
+      "end": 29.46,
+      "word": "ada.",
+      "prob": 0.997
+    },
+    {
+      "start": 30.13,
+      "end": 30.48,
+      "word": "Posisi",
+      "prob": 0.981,
+      "start_raw": 30.06
+    },
+    {
+      "start": 30.48,
+      "end": 31.0,
+      "word": "geologis",
+      "prob": 0.983
+    },
+    {
+      "start": 31.0,
+      "end": 31.12,
+      "word": "yang",
+      "prob": 0.997
+    },
+    {
+      "start": 31.12,
+      "end": 31.4,
+      "word": "tenang",
+      "prob": 0.37
+    },
+    {
+      "start": 31.4,
+      "end": 31.78,
+      "word": "inilah",
+      "prob": 0.978
+    },
+    {
+      "start": 31.78,
+      "end": 32.42,
+      "word": "alasan",
+      "prob": 0.926
+    },
+    {
+      "start": 32.42,
+      "end": 32.82,
+      "word": "utama",
+      "prob": 0.997
+    },
+    {
+      "start": 32.82,
+      "end": 33.38,
+      "word": "kenapa...",
+      "prob": 0.711
+    }
+  ]
+}
